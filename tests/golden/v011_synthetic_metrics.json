@@ -1,0 +1,110 @@
+{
+ "validation": {
+  "seasonal": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.107627149124519,
+   "log_loss": 0.380230634429379,
+   "average_precision": 0.1094486591988838,
+   "roc_auc": 0.4646602645727221
+  },
+  "raw_calibrated": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.0634879780802378,
+   "log_loss": 0.2284562050452449,
+   "average_precision": 0.6469324984147017,
+   "roc_auc": 0.8754775042444821
+  },
+  "weather_only": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.0614105678302806,
+   "log_loss": 0.2205562855040317,
+   "average_precision": 0.6835203497286509,
+   "roc_auc": 0.8950198075834748
+  },
+  "weather_site_effects": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.0612883876591315,
+   "log_loss": 0.2188461517287611,
+   "average_precision": 0.6800803501702726,
+   "roc_auc": 0.8980351584606677
+  },
+  "terrain_logistic": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.0621924620825075,
+   "log_loss": 0.2217879930252808,
+   "average_precision": 0.6786453702647581,
+   "roc_auc": 0.8966822297679683
+  },
+  "terrain_boosting": {
+   "n": 1036.0,
+   "events": 124.0,
+   "brier": 0.0648266469560317,
+   "log_loss": 0.2331134836643651,
+   "average_precision": 0.6571949897215383,
+   "roc_auc": 0.8811456564799095
+  }
+ },
+ "test": {
+  "seasonal": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.1067323772696595,
+   "log_loss": 0.371542661405719,
+   "average_precision": 0.1170325738518516,
+   "roc_auc": 0.4401842187759316
+  },
+  "raw_calibrated": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.0741237678454664,
+   "log_loss": 0.2561923225149031,
+   "average_precision": 0.5679773739314448,
+   "roc_auc": 0.8622047244094486
+  },
+  "weather_only": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.0725301449045914,
+   "log_loss": 0.2447842494161543,
+   "average_precision": 0.582212786299135,
+   "roc_auc": 0.8833834295303251
+  },
+  "weather_site_effects": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.0708248379325289,
+   "log_loss": 0.2374543540748816,
+   "average_precision": 0.5999141789388621,
+   "roc_auc": 0.8920227184716665
+  },
+  "terrain_logistic": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.0708015279234872,
+   "log_loss": 0.2376475412883251,
+   "average_precision": 0.6056412139555206,
+   "roc_auc": 0.8913035460731342
+  },
+  "terrain_boosting": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.0725578010872301,
+   "log_loss": 0.2457109896679324,
+   "average_precision": 0.5673003496510056,
+   "roc_auc": 0.8843192756643125
+  },
+  "raw_binary": {
+   "n": 1011.0,
+   "events": 122.0,
+   "brier": 0.3976261127596439,
+   "log_loss": 5.493408361316476,
+   "average_precision": 0.1959780311171343,
+   "roc_auc": 0.7031846429032437
+  }
+ }
+}

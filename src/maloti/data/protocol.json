@@ -1,0 +1,133 @@
+{
+  "protocol_version": "1.0.0",
+  "question": "Does terrain-aware probabilistic post-processing improve next-day satellite-detected snow cover relative to a calibrated ECMWF-derived baseline, at fixed sampling sites in the Maloti-Drakensberg region, beyond what site climatology alone explains?",
+  "endpoint": {
+    "snow_fraction_min": 0.05,
+    "valid_fraction_min": 0.7,
+    "season_months": [
+      5,
+      9
+    ]
+  },
+  "forecast": {
+    "provider": "open-meteo single-runs",
+    "model": "ecmwf_ifs",
+    "run_hour_utc": 0,
+    "window_start_hour_after_run": 1,
+    "window_end_hour_on_target_day": 6,
+    "cycle_50r1_first_run_utc": "2026-05-12T06:00:00Z"
+  },
+  "features": {
+    "raw": [
+      "snowfall_cm",
+      "depth_end_m"
+    ],
+    "weather": [
+      "snowfall_cm",
+      "depth_end_m",
+      "temp_min_c",
+      "temp_mean_c",
+      "positive_degree_hours",
+      "precip_mm",
+      "humidity_mean",
+      "wind_mean",
+      "depth_start_m"
+    ],
+    "static": [
+      "elevation_m",
+      "slope_deg",
+      "aspect_sin",
+      "aspect_cos"
+    ],
+    "season": [
+      "season_sin",
+      "season_cos"
+    ]
+  },
+  "models": {
+    "logistic": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "boosting": {
+      "max_iter": 100,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 40,
+      "learning_rate": 0.05,
+      "l2_regularization": 1.0,
+      "random_state": 42
+    }
+  },
+  "splits": {
+    "development_years": [
+      2024
+    ],
+    "stages": [
+      {
+        "name": "primary",
+        "role": "primary",
+        "train_years": [
+          2024
+        ],
+        "test_year": 2025
+      },
+      {
+        "name": "model_upgrade",
+        "role": "robustness",
+        "train_years": [
+          2024,
+          2025
+        ],
+        "test_year": 2026
+      }
+    ]
+  },
+  "comparison": {
+    "reference": "raw_calibrated",
+    "candidate": "terrain_logistic",
+    "secondary": [
+      "terrain_boosting"
+    ],
+    "controls": [
+      "weather_only",
+      "weather_site_effects"
+    ]
+  },
+  "uncertainty": {
+    "bootstrap_draws": 2000,
+    "block_days": 7,
+    "sensitivity_block_days": [
+      3,
+      14
+    ],
+    "seed": 42
+  },
+  "spatial": {
+    "buffer_km": 40,
+    "development_block": "year-month",
+    "gap_days": 3
+  },
+  "gates": {
+    "max_weather_missing_share": 0.01,
+    "min_events": 30,
+    "required_attestations": [
+      "licence_confirmed",
+      "snow_fields_returned_for_model",
+      "hourly_accumulation_is_preceding_hour",
+      "model_id_is_intended_product",
+      "modis_date_is_acquisition_day"
+    ]
+  },
+  "decision_rule": {
+    "supported_if_all": [
+      "terrain candidate beats the calibrated raw forecast (95% interval of Brier skill above zero)",
+      "terrain candidate beats weather only (95% interval of the Brier difference above zero)",
+      "terrain candidate beats weather only at sites held out of training, with neighbours within the buffer also held out (same test)"
+    ],
+    "not_supported_if_any": [
+      "any of the three comparisons has its whole 95% interval below zero"
+    ],
+    "otherwise": "inconclusive",
+    "context_only": "weather plus a free intercept per site is reported alongside but is not a pass mark, because it is more flexible than four terrain columns"
+  }
+}

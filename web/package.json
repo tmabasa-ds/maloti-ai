@@ -1,0 +1,26 @@
+{
+  "name": "maloti-web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Public research record for the Maloti AI research project",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "typecheck": "tsc --noEmit",
+    "sync": "node scripts/sync-record.mjs",
+    "check": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "typescript": "5.8.3"
+  },
+  "engines": { "node": ">=20" }
+}
