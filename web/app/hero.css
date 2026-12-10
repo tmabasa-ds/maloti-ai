@@ -47,3 +47,7 @@ section.hero::after{z-index:2}
   .hl-rock{left:0;font-size:.6em;max-width:9em}
 }
 .hero-snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* Phones: no bottom bar any more, so the question can run larger */
+@media(max-aspect-ratio:1/1) and (max-width:859px){.hero-carved .hl{font-size:clamp(40px,min(13vw,calc((100svh - var(--rim) - 120px) / 3.3)),72px)}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.hero-carved .hl{font-size:38px}}
+@media(max-width:859px){.hero .hero-foot{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}
