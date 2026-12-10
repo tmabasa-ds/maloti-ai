@@ -1,40 +1,52 @@
 import type { Metadata } from "next";
-import { Block } from "@/components/Ui";
+import { Block, PageHead } from "@/components/Ui";
 import { record } from "@/lib/record";
 
-export const metadata: Metadata = { title: "Record" };
+export const metadata: Metadata = { title: "Method" };
+
+const GATES: Record<string, string> = {
+  licence_confirmed: "Data licence confirmed",
+  snow_fields_returned_for_model: "Forecast includes snow fields",
+  hourly_accumulation_is_preceding_hour: "Hourly totals cover the hour before",
+  model_id_is_intended_product: "Correct forecast model used",
+  modis_date_is_acquisition_day: "Satellite dates are capture dates",
+};
+const STAGES: Record<string, string> = { primary: "Main test", model_upgrade: "Second test" };
 
 export default function RecordPage() {
   const { lock, protocol } = record;
   const hashes = Object.entries(lock.input_sha256 ?? {});
   return (
-    <section>
-      <Block>
-        <h2>Provenance</h2>
+    <div className="wrap">
+      <PageHead title={<>Written down <span className="accent">before we looked</span></>}>
+        The question, the pass mark and the data were fixed before any test season was opened. This page is the paper trail.
+      </PageHead>
+      <section className="section">
+      <Block title="The paper trail">
         <details>
-          <summary>Gates verified by a person</summary>
+          <summary>Human sign-offs</summary>
           <div className="scroll">
             <table>
-              <thead><tr><th>Gate</th><th>Value</th><th>Note</th></tr></thead>
+              <thead><tr><th>Check</th><th>Signed off</th><th>Note</th></tr></thead>
               <tbody>
                 {Object.entries(record.attestations).map(([k, v]) => (
-                  <tr key={k}><td>{k}</td><td>{v?.value ?? "missing"}</td><td>{v?.note ?? ""}</td></tr>
+                  <tr key={k}><td>{GATES[k] ?? k}</td><td>{v?.value ?? "not yet"}</td><td>{v?.note ?? ""}</td></tr>
                 ))}
               </tbody>
             </table>
           </div>
         </details>
         <details>
-          <summary>Test stage ledger</summary>
+          <summary>When each test was opened</summary>
           <div className="scroll">
             <table>
-              <thead><tr><th>UTC</th><th>Event</th><th>Stage</th></tr></thead>
+              <thead><tr><th>Time (UTC)</th><th>Event</th><th>Test</th></tr></thead>
               <tbody>
                 {record.ledger.length === 0 ? (
-                  <tr><td colSpan={3}>No test stage has been opened.</td></tr>
+                  <tr><td colSpan={3}>No test season has been opened.</td></tr>
                 ) : (
                   record.ledger.map((e, i) => (
-                    <tr key={i}><td>{e.utc}</td><td>{e.event}</td><td>{e.stage}</td></tr>
+                    <tr key={i}><td>{e.utc.replace("T", " ").slice(0, 16)}</td><td>{e.event.replace(/_/g, " ")}</td><td>{STAGES[e.stage] ?? e.stage}</td></tr>
                   ))
                 )}
               </tbody>
@@ -42,13 +54,13 @@ export default function RecordPage() {
           </div>
         </details>
         <details>
-          <summary>Input files</summary>
+          <summary>Data fingerprints</summary>
           <div className="scroll">
             <table>
-              <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
+              <thead><tr><th>File</th><th>Fingerprint (SHA-256)</th></tr></thead>
               <tbody>
                 {hashes.length === 0 ? (
-                  <tr><td colSpan={2}>No lock yet.</td></tr>
+                  <tr><td colSpan={2}>Not locked yet.</td></tr>
                 ) : (
                   hashes.map(([p, h]) => (
                     <tr key={p}><td>{p}</td><td className="mono">{h.slice(0, 16)}</td></tr>
@@ -59,25 +71,22 @@ export default function RecordPage() {
           </div>
         </details>
         <details>
-          <summary>Question and decision rule</summary>
+          <summary>The question and the pass mark</summary>
           <p>{protocol.question}</p>
           <p className="sub">{protocol.decision_rule.otherwise ?? ""}</p>
         </details>
-        <p className="sub">Protocol {protocol.version}, hash {protocol.sha256.slice(0, 12)}.</p>
+        <p className="sub">Study plan v{protocol.version}, fingerprint {protocol.sha256.slice(0, 12)}.</p>
       </Block>
-      <Block>
-        <h2>Limits</h2>
+      <Block title="What this can&apos;t tell you">
         <ul className="plain">
-          <li>The target is satellite-detected snow-covered pixels on clear days, not snowfall, snow depth or road safety.</li>
-          <li>Intervals come from a bootstrap over week-long blocks of one season. A few storms drive them, so treat them as a guide.</li>
-          <li>Forecasts are fixed-run hindcasts from a provider, not a historical record of operational forecasts.</li>
-          <li>Twenty sites in one region say little about other places until tested there.</li>
-          <li>This page supports a research question. It is not a forecast and gives no travel or safety guidance.</li>
+          <li>It grades snow cover seen from space on clear mornings. Not snowfall, not depth, not whether a road is safe.</li>
+          <li>The likely ranges come from resampling one season week by week. A handful of storms drive them, so read them as a guide.</li>
+          <li>The forecasts are re-runs of past weather, not the exact forecasts people saw on the day.</li>
+          <li>{record.sites.length || "A few"} sites in one region say little about other mountains until tested there.</li>
+          <li>This is research. It is not a forecast and gives no travel or safety advice.</li>
         </ul>
       </Block>
-      <footer>
-        Generated by maloti {record.maloti_version} at {record.generated_utc} UTC. Static site, no tracking, no external requests.
-      </footer>
-    </section>
+      </section>
+    </div>
   );
 }
