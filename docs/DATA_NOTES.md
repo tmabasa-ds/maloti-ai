@@ -40,10 +40,12 @@ Updated 2026-12-10.
 ## Not yet produced
 
 - Site and MODIS files for 2024 to 2026. Earth Engine project access and authentication are needed.
-- Open-Meteo forecasts. The provider licence tier and protocol attestations need Jack's decision.
+- Open-Meteo forecasts. The free tier is attested for thesis-only use, but five provider gates remain and `data/maloti_sites.csv` is missing.
 - VIIRS points and crosswalk inputs. `maloti viirs-points` cannot run until `data/maloti_sites.csv` exists from the blocked Earth Engine export. AppEEARS also requires an existing NASA Earthdata login. No points file or crosswalk has been produced.
 - ERA5-Land and Copernicus DEM comparisons. Earth Engine access is needed.
 - SAEON station series. Dataset discovery is recorded, but the portal download requires an existing login; no station CSV has been downloaded.
-- `maloti status` listed six missing Open-Meteo attestations: licence tier, snow fields, hourly accumulation window, model id, MODIS acquisition date, and persistence-image availability. Forecast fetching was not attempted.
+- Before the licence attestation, `maloti status` listed six missing Open-Meteo attestations: licence tier, snow fields, hourly accumulation window, model id, MODIS acquisition date, and persistence-image availability. Forecast fetching was not attempted.
+- On 2026-12-10, Jack supplied a screenshot of Open-Meteo's Free/Open-Access API page. The current pricing page says the free API is non-commercial only; the forecast data is CC BY 4.0. Its paid commercial plans include the Single Runs API only on Professional and Enterprise, not Standard. See https://open-meteo.com/en/pricing and https://open-meteo.com/en/licence.
+- `maloti attest licence_confirmed yes` was recorded locally with the note that Free/Open-Access data is for non-commercial thesis use only and excluded from any commercial product. Five attestations remain missing (snow fields, hourly accumulation window, model id, MODIS acquisition date, and persistence-image availability). No forecasts were fetched; the sites CSV is also missing.
 - No protocol files have been changed.
 - `data/manifests/SHA256SUMS.txt` is empty because no final engine input was produced; the closure event table has its own hash in `closure-events.json`.
