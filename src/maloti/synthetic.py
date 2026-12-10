@@ -1,5 +1,5 @@
 """Synthetic data for plumbing tests only. Terrain is built into the truth and cloud is independent of storms,
-so nothing computed from these data says anything about Lesotho."""
+so nothing computed from these data says anything about the Maloti-Drakensberg."""
 from __future__ import annotations
 
 import numpy as np

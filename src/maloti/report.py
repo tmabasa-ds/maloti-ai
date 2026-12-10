@@ -245,7 +245,7 @@ def build_html(rec: dict) -> str:
     h1, lede = headline(rec, primary)
     lock = rec["lock"]
     dev = rec["development"]
-    banner = '<p class="banner">This page was produced from synthetic data. It checks that the software works. It says nothing about snow in Lesotho.</p>' if rec["synthetic"] else ""
+    banner = '<p class="banner">This page was produced from synthetic data. It checks that the software works. It says nothing about snow in the Maloti-Drakensberg.</p>' if rec["synthetic"] else ""
     pill = '<span class="pill warn">Synthetic data</span>' if rec["synthetic"] else '<span class="pill">Exploratory research</span>'
 
     overview = (f'<section class="view" id="overview">{banner}<h1>{esc(h1)}</h1><p class="lede">{esc(lede)}</p>{lights(pr)}'

@@ -23,6 +23,11 @@ npm run sync
 ```
 `npm run sync` refuses a record whose schema it does not know, and so does the build. A synthetic record shows a warning banner on every page, and the site tells search engines not to index it.
 
+## Data from Supabase
+`npm run build` first runs `scripts/fetch-record.mjs`, which pulls the newest record with `published = true` from the Supabase `records` table into `data/record.json`. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (see `.env.example`); without them the build uses the local file. A record only reaches the site after a rebuild (redeploy on Vercel).
+
+Tables (schema `public`, row level security on): `datasets`, `sites`, `snow_observations`, `weather_forecasts`, `records`. The public key can read `records` (published only), `sites` and `datasets`; observations and forecasts are private. The engine writes with the secret key, which must never go into this site.
+
 ## Share it for testing
 The build is plain static files, so any static host works.
 

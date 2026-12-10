@@ -95,7 +95,7 @@ export interface MalotiRecord {
   generated_utc: string;
   synthetic: boolean;
   protocol: { version: string; sha256: string; question: string; decision_rule: { otherwise?: string } };
-  lock: { state: "valid" | "invalid" | "none"; input_sha256?: Record<string, string> };
+  lock: { state: "valid" | "invalid" | "none"; frozen_utc?: string; code_sha256?: string; input_sha256?: Record<string, string> };
   attestations: Record<string, Attestation | null>;
   required_attestations: string[];
   development: Development | null;

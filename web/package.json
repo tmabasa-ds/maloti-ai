@@ -5,6 +5,7 @@
   "description": "Public research record for the Maloti AI research project",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/make-icons.mjs && node scripts/dem/build-dem.mjs && node scripts/fetch-record.mjs",
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
@@ -22,5 +23,7 @@
     "@types/react-dom": "19.1.2",
     "typescript": "5.8.3"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
