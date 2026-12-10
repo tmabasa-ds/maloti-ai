@@ -18,23 +18,29 @@ var metadata = staticBands.reduceRegions({collection:buffers,reducer:ee.Reducer.
 Export.table.toDrive({collection:metadata,description:'maloti_sites',fileFormat:'CSV',
   selectors:['site_id','latitude','longitude','elevation_m','slope_deg','aspect_sin','aspect_cos']});
 var col = ee.ImageCollection('MODIS/061/MOD10A1');
+// Protocol 1.1.0: snow means NDSI snow cover of at least 40 (NDSI 0.4), as in the Lesotho MODIS study (Wunderle et al. 2016).
+// NASA's user guide: "Snow cover always has an NDSI > 0 but not all features with NDSI > 0 are snow."
+// The looser NDSI 0.1 label is exported alongside for the pre-registered sensitivity run. Keep both in step with protocol.json.
+var NDSI_SNOW_MIN = 40;
+var NDSI_SENSITIVITY = 10;
 function sample(image){
   image = ee.Image(image);
   var ndsi = image.select('NDSI_Snow_Cover');
   var valid = ndsi.gte(0).and(ndsi.lte(100))
     .and(image.select('NDSI_Snow_Cover_Basic_QA').lte(1))
     .and(image.select('NDSI_Snow_Cover_Algorithm_Flags_QA').bitwiseAnd(1).eq(0));
-  // NDSI > 0 is a snow-detection proxy, not fractional snow cover per pixel.
-  var snow = ndsi.gt(0).and(valid).unmask(0).rename('snow_pixel_share');
-  var bands = valid.unmask(0).rename('valid_fraction').addBands(snow);
+  // A detection threshold per pixel, not fractional snow cover.
+  var snow = ndsi.gte(NDSI_SNOW_MIN).and(valid).unmask(0).rename('snow_pixel_share');
+  var loose = ndsi.gte(NDSI_SENSITIVITY).and(valid).unmask(0).rename('snow_pixel_share_ndsi10');
+  var bands = valid.unmask(0).rename('valid_fraction').addBands(snow).addBands(loose);
   var date = image.date().format('YYYY-MM-dd');
   return bands.reduceRegions({collection:buffers,reducer:ee.Reducer.mean(),scale:500,
-    crs:ndsi.projection(),tileScale:2}).map(function(f){return f.set('date',date);});
+    crs:ndsi.projection(),tileScale:2}).map(function(f){return f.set('date',date).set('ndsi_threshold',NDSI_SNOW_MIN/100);});
 }
 [2024,2025,2026].forEach(function(y){
   var season = col.filterDate(y+'-05-01',y+'-10-01');
   var rows = ee.FeatureCollection(season.toList(season.size()).map(sample)).flatten();
   Export.table.toDrive({collection:rows,description:'maloti_snow_'+y,fileFormat:'CSV',
-    selectors:['site_id','date','valid_fraction','snow_pixel_share']});
+    selectors:['site_id','date','valid_fraction','snow_pixel_share','snow_pixel_share_ndsi10','ndsi_threshold']});
 });
 Map.centerObject(buffers,7); Map.addLayer(buffers,{color:'yellow'},'Exploratory buffers');

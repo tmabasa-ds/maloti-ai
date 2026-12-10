@@ -1,12 +1,20 @@
 # Protocol in plain language
 
-Version 1.0.0. The authoritative file is protocol/protocol.json; its SHA-256 appears in every output.
+Version 1.1.0. The authoritative file is protocol/protocol.json; its SHA-256 appears in every output.
 
 **Question.** Does terrain-aware probabilistic post-processing improve next-day snow-cover prediction over the forecast alone?
 
-**Label.** A site-day is a snow event if at least 5% of valid MOD10A1 pixels in a 3 km buffer show snow, with at least 70% of pixels valid. Cloud is masked, not called snow-free. These thresholds are provisional.
+**Label.** A pixel shows snow if its MOD10A1 NDSI snow cover is at least 0.4 (it was any value above 0 in 1.0.0; NASA warns that "not all features with NDSI > 0 are snow"). A site-day is a snow event if at least 5% of valid pixels in a 3 km buffer show snow, with at least 70% of pixels valid. Cloud is masked, not called snow-free. The export also carries the label at NDSI 0.1, and the primary stage is rerun with it as a sensitivity check. Every observation file must state its threshold, and a mismatch stops the run.
 
 **Forecast.** ECMWF IFS 00 UTC on the previous day, hours D-1 01 UTC to D 06 UTC, through Open-Meteo Single Runs.
+
+**Lead times.** The 1 day lead is the primary endpoint. Leads of 2, 3, 4 and 5 days are secondary endpoints: the same window of hours before the target morning, taken from the run issued that many days earlier. Each gets the same models, checks and verdict, reported separately and labelled secondary. Opening a stage scores every lead at once.
+
+**Persistence rival.** A pre-registered rival forecasts snow from the newest clear satellite label acquired before the forecast run day (so at least lead plus 1 days before the target), at most 7 looks back, plus season. The terrain model, and terrain plus persistence, are compared with it by the same interval rule. This is a product check: it does not change the terrain verdict.
+
+**Cloud on storm days.** For every season, the share of clear site-days on forecast storm days (at least 1 cm of forecast snow) versus calm days, and the share of storm site-days with a clear look within 3 days. Storm days come from the forecast, never the label, so this is safe for sealed seasons.
+
+**Successor satellite.** From 2027 the label comes from VIIRS (375 m, VJ110A1 or VNP10A1 version 2) with the same thresholds, but only if, on site-days both sensors saw clearly in 2024 to 2026, the binary labels agree at least 90% of the time and event rates differ by at most 0.05. Otherwise the protocol is amended before 2027 is frozen.
 
 **Stages.** Development year 2024 (audit and blocked CV only). Primary: train 2024, test 2025. Model upgrade: train 2024 and 2025, test 2026.
 

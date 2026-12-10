@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.0.0",
+  "protocol_version": "1.1.0",
   "question": "Does terrain-aware probabilistic post-processing improve next-day satellite-detected snow cover relative to a calibrated ECMWF-derived baseline, at fixed sampling sites in the Maloti-Drakensberg region, beyond what site climatology alone explains?",
   "endpoint": {
     "snow_fraction_min": 0.05,
@@ -7,7 +7,13 @@
     "season_months": [
       5,
       9
-    ]
+    ],
+    "ndsi_snow_min": 0.4,
+    "ndsi_sensitivity": [
+      0.1
+    ],
+    "storm_forecast_snowfall_cm": 1.0,
+    "storm_seen_within_days": 3
   },
   "forecast": {
     "provider": "open-meteo single-runs",
@@ -15,7 +21,14 @@
     "run_hour_utc": 0,
     "window_start_hour_after_run": 1,
     "window_end_hour_on_target_day": 6,
-    "cycle_50r1_first_run_utc": "2026-05-12T06:00:00Z"
+    "cycle_50r1_first_run_utc": "2026-05-12T06:00:00Z",
+    "lead_days_primary": 1,
+    "lead_days_secondary": [
+      2,
+      3,
+      4,
+      5
+    ]
   },
   "features": {
     "raw": [
@@ -42,6 +55,11 @@
     "season": [
       "season_sin",
       "season_cos"
+    ],
+    "persistence": [
+      "persist_snow",
+      "persist_age_days",
+      "persist_snow_x_age"
     ]
   },
   "models": {
@@ -86,12 +104,14 @@
     "reference": "raw_calibrated",
     "candidate": "terrain_logistic",
     "secondary": [
-      "terrain_boosting"
+      "terrain_boosting",
+      "terrain_persistence"
     ],
     "controls": [
       "weather_only",
       "weather_site_effects"
-    ]
+    ],
+    "rival": "persistence"
   },
   "uncertainty": {
     "bootstrap_draws": 2000,
@@ -115,7 +135,8 @@
       "snow_fields_returned_for_model",
       "hourly_accumulation_is_preceding_hour",
       "model_id_is_intended_product",
-      "modis_date_is_acquisition_day"
+      "modis_date_is_acquisition_day",
+      "persistence_image_available_before_issue"
     ]
   },
   "decision_rule": {
@@ -128,6 +149,29 @@
       "any of the three comparisons has its whole 95% interval below zero"
     ],
     "otherwise": "inconclusive",
-    "context_only": "weather plus a free intercept per site is reported alongside but is not a pass mark, because it is more flexible than four terrain columns"
+    "context_only": "weather plus a free intercept per site is reported alongside but is not a pass mark, because it is more flexible than four terrain columns",
+    "lead_times": "Lead times 2 to 5 days are secondary endpoints. Each gets the same three checks and its own verdict, reported separately and labelled secondary. Only the 1 day lead decides the primary verdict.",
+    "rival": "Persistence (the most recent clear satellite label available before the forecast run, its age, and season) is a pre-registered rival. The terrain candidate and terrain plus persistence are each compared with it by the same 95% interval rule and reported as a product check. It does not change the terrain verdict, which answers a different question.",
+    "label_sensitivity": "The snow label uses NDSI at least 0.4. The primary stage is rerun with the label at NDSI at least 0.1 and the skill interval reported. If the verdict would differ, that is reported next to it.",
+    "successor": "From the 2027 season the label comes from VIIRS with the same thresholds, but only if, on clear site-days seen by both in 2024 to 2026, the binary labels agree at least 90% of the time and event rates differ by at most 0.05. Otherwise the protocol must be amended before 2027 is frozen."
+  },
+  "persistence": {
+    "image_lag_after_run_day": 1,
+    "max_age_days": 7
+  },
+  "satellite": {
+    "product": "MOD10A1.061",
+    "buffer_m": 3000,
+    "successor": {
+      "product": "VIIRS snow cover daily L3, 375 m (VJ110A1 or VNP10A1, version 2)",
+      "first_season": 2027,
+      "crosswalk_years": [
+        2024,
+        2025,
+        2026
+      ],
+      "min_agreement": 0.9,
+      "max_event_rate_gap": 0.05
+    }
   }
 }

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Protocol 1.1.0 (before the freeze)
+
+Changes the protocol, so its hash changes; no lock existed yet. Scores for the existing six models are unchanged (golden tests pass).
+
+- Lead times: 2 to 5 days as pre-registered secondary endpoints. `maloti fetch --lead-days N`, a `lead_days` column in weather files (files without it count as 1 day), and a `secondary_leads` section in every stage record with its own three checks and verdict.
+- Snow label: NDSI at least 0.4 instead of above 0, with the 0.1 label exported for a sensitivity rerun. Observation files must carry `ndsi_threshold`, checked against the protocol.
+- Cloud on storm days: new `storm_visibility` audit table and stage section, built from forecast storms only, so it never reads sealed labels. Shown on the Sites page of the report.
+- Persistence rival: new `persistence` and `terrain_persistence` models; a `rival` section with the product check; a new attestation, `persistence_image_available_before_issue`.
+- VIIRS successor: `maloti viirs-points`, `maloti viirs-aggregate` (NASA AppEEARS route) and `maloti crosswalk` for the pre-registered handover rule.
+- Dependency: scikit-learn below 1.10 (see DECISIONS 12).
+- Tests: 94 to 114.
+
+### Hardening
+
 Hardening for real use. No change to the protocol, the verdict rule or any scoring code.
 
 - Provider: retries with exponential backoff on rate limits (429), server errors and dropped connections; a User-Agent that names the tool and version; cache and provenance files written crash-safe (provenance first); an unreadable cache file is refetched instead of blocking every rerun; all files read and written as UTF-8 (Windows default encodings could differ).

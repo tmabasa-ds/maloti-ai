@@ -32,12 +32,19 @@ Open `demo_run\runs\record\report.html`. It is one static page with no scripts a
 
 ## Real run, in order
 
-1. Export two weeks of MOD10A1 summaries with `earth_engine/export_snow.js`, then fetch matching forecasts with `maloti fetch` after you have confirmed the Open-Meteo licence tier.
+1. Export two weeks of MOD10A1 summaries with `earth_engine/export_snow.js`, then fetch matching forecasts with `maloti fetch` after you have confirmed the Open-Meteo licence tier. Fetch once per lead time, one file each: `maloti fetch --lead-days 1 ...`, then `--lead-days 2` to `5` for the secondary endpoints, and pass every file to `--weather`.
 2. `maloti dev --obs data/maloti_snow_2024.csv ... --weather data/weather_2024.csv ...` runs the audit and development analysis. It never scores a sealed season.
 3. Check the provider contract by hand, then record each gate: `maloti attest licence_confirmed yes --note "..."`. Repeat for each key shown by `maloti status`.
 4. `maloti freeze` writes `protocol.lock.json`.
 5. `maloti test --stage primary`, then `maloti test --stage model_upgrade`.
 6. `maloti report` builds the research record.
+
+## After MODIS: the VIIRS label
+MODIS is being switched off from late 2026, so the label for the 2027 season comes from VIIRS, if the protocol's handover rule is met. Earth Engine does not carry the VIIRS snow product, so the route is NASA AppEEARS:
+
+1. `maloti viirs-points` writes a point grid covering each site's 3 km buffer at the 375 m VIIRS spacing. Submit it to AppEEARS as a point sample for the VIIRS daily snow cover product (VJ110A1 or VNP10A1, version 2), layers NDSI_Snow_Cover and Basic_QA.
+2. `maloti viirs-aggregate --appeears <AppEEARS csv> --product VJ110A1.002 --out data/viirs_snow_2024.csv` builds the same observation table the MODIS export produces.
+3. `maloti crosswalk --modis data/maloti_snow_*.csv --viirs data/viirs_snow_*.csv` checks the handover rule. Seasons whose test stage has not been opened are reported as sealed and not read.
 
 Run `maloti status` at any point.
 

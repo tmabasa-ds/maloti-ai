@@ -32,7 +32,8 @@ def check_units(units: dict) -> None:
 
 
 def summarize(hourly: dict, target, proto: Protocol) -> dict:
-    """Collapse the fixed forecast window for target day D into one row. Missing or duplicate hours are errors, never imputed."""
+    """Collapse the fixed forecast window for target day D into one row. Missing or duplicate hours are errors, never imputed.
+    The window is fixed relative to the target day for every lead time; only the run it comes from moves earlier."""
     fc = proto["forecast"]
     f = pd.DataFrame(hourly)
     f["time"] = pd.to_datetime(f.time, utc=True)
@@ -76,7 +77,15 @@ def read_cache(file: Path):
         return None
 
 
-def fetch(proto: Protocol, sites_path, start, end, output, cache, pause: float = 2.0, limit: int | None = None) -> None:
+def run_for(target, proto: Protocol, lead_days: int) -> str:
+    """The run a forecast for target day D comes from: 00 UTC (protocol run hour) on day D minus the lead."""
+    return (pd.Timestamp(target) - pd.Timedelta(days=lead_days)).strftime(f"%Y-%m-%dT{proto['forecast']['run_hour_utc']:02d}:00")
+
+
+def fetch(proto: Protocol, sites_path, start, end, output, cache, pause: float = 2.0, limit: int | None = None, lead_days: int | None = None) -> None:
+    lead = proto.lead_days_primary if lead_days is None else int(lead_days)
+    if lead not in (proto.lead_days_primary, *proto.lead_days_secondary):
+        raise ValueError(f"Lead {lead} days is not in the protocol (primary {proto.lead_days_primary}, secondary {list(proto.lead_days_secondary)})")
     sites = validate_sites(pd.read_csv(sites_path))
     out, cache = Path(output), Path(cache)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -88,9 +97,9 @@ def fetch(proto: Protocol, sites_path, start, end, output, cache, pause: float =
     model = proto["forecast"]["model"]
     rows, errors = [], []
     for d in dates:
-        run = (d - pd.Timedelta(days=1)).strftime(f"%Y-%m-%dT{proto['forecast']['run_hour_utc']:02d}:00")
+        run = run_for(d, proto, lead)
         params = dict(latitude=",".join(sites.latitude.astype(str)), longitude=",".join(sites.longitude.astype(str)), hourly=",".join(VARS), models=model,
-                      run=run, forecast_days=2, timezone="GMT", temperature_unit="celsius", wind_speed_unit="kmh", precipitation_unit="mm")
+                      run=run, forecast_days=lead + 1, timezone="GMT", temperature_unit="celsius", wind_speed_unit="kmh", precipitation_unit="mm")
         key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:20]
         file = cache / f"{key}.json"
         try:
@@ -116,7 +125,7 @@ def fetch(proto: Protocol, sites_path, start, end, output, cache, pause: float =
                 if abs(rec["latitude"] - site.latitude) > 0.25 or abs(rec["longitude"] - site.longitude) > 0.25:
                     raise ValueError("Unexpected forecast grid coordinate")
                 check_units(rec["hourly_units"])
-                daily.append(dict(site_id=site.site_id, date=d.strftime("%Y-%m-%d"), run_utc=run, model=model, source_hash=key, grid_lat=rec["latitude"],
+                daily.append(dict(site_id=site.site_id, date=d.strftime("%Y-%m-%d"), lead_days=lead, run_utc=run, model=model, source_hash=key, grid_lat=rec["latitude"],
                                   grid_lon=rec["longitude"], api_elevation_m=rec.get("elevation", np.nan), **summarize(rec["hourly"], d, proto)))
             rows.extend(daily)
             print(d.date(), len(daily), flush=True)

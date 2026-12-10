@@ -1,4 +1,4 @@
-"""Command line: fetch, dev, attest, freeze, test, status, report, demo."""
+"""Command line: fetch, dev, attest, freeze, test, status, report, demo, viirs-points, viirs-aggregate, crosswalk."""
 from __future__ import annotations
 
 import argparse
@@ -6,13 +6,15 @@ import shutil
 import sys
 from pathlib import Path
 
-from maloti import __version__
-from maloti.experiment import load_inputs, prepare_all, run_development, run_stage
+import pandas as pd
+
+from maloti import __version__, viirs
+from maloti.experiment import load_inputs, prepare_all, prepare_leads, run_development, run_stage
 from maloti.protocol import bundled_protocol_path
 from maloti.providers import openmeteo
 from maloti.report import render_report
-from maloti.synthetic import synthetic_data
-from maloti.util import read_json
+from maloti.synthetic import synthetic_data, with_leads
+from maloti.util import read_json, write_json
 from maloti.vault import (
     LockError,
     VaultError,
@@ -29,7 +31,7 @@ from maloti.workspace import Workspace
 
 
 def cmd_fetch(ws: Workspace, a) -> None:
-    openmeteo.fetch(ws.protocol(), ws.abs(a.sites), a.start, a.end, ws.abs(a.output), ws.abs(a.cache), a.pause, a.limit)
+    openmeteo.fetch(ws.protocol(), ws.abs(a.sites), a.start, a.end, ws.abs(a.output), ws.abs(a.cache), a.pause, a.limit, lead_days=a.lead_days)
 
 
 def cmd_dev(ws: Workspace, a, synthetic: bool = False) -> dict:
@@ -70,15 +72,20 @@ def cmd_test(ws: Workspace, a) -> dict:
     spec = lock["inputs"]
     sites, obs, weather = load_inputs(ws.abs(spec["sites"]), [ws.abs(p) for p in spec["obs"]], [ws.abs(p) for p in spec["weather"]])
     d = prepare_all(sites, obs, weather, proto)
+    leads = prepare_leads(sites, obs, weather, proto)
 
     def runner(status: str) -> dict:
-        return run_stage(d, sites, proto, stage, ws.record_dir, synthetic=lock["synthetic"], holdout_status=status)
+        return run_stage(d, sites, proto, stage, ws.record_dir, synthetic=lock["synthetic"], holdout_status=status, by_lead=leads)
 
     rec = open_stage(ws, proto, a.stage, runner, reopen_reason=a.reopen)
     m = rec["metrics"][rec["candidate"]]
     print(f"Stage {rec['stage']} ({rec['role']}): train {rec['train_years']} test {rec['test_year']}  holdout: {rec['holdout_status']}")
     print(f"  {rec['candidate']} skill vs {rec['reference']}: {m['skill_vs_reference']:+.3f}  95% {m['skill_95pct'][0]:+.3f} to {m['skill_95pct'][1]:+.3f}")
     print(f"  verdict: {rec['verdict']['status']}. {rec['verdict']['plain']}")
+    riv = rec["rival"][f"{rec['candidate']}_vs_{rec['rival']['model']}"]
+    print(f"  against persistence (product check): {riv['state']}, Brier difference 95% {riv['delta_brier_95pct'][0]:+.4f} to {riv['delta_brier_95pct'][1]:+.4f}")
+    for k, lr in rec["secondary_leads"].items():
+        print(f"  lead {k} days (secondary): {lr['verdict']['status'] if lr['status'] == 'ok' else lr['status']}")
     return rec
 
 
@@ -116,13 +123,44 @@ def cmd_demo(ws: Workspace, a) -> Path:
     data.mkdir(parents=True, exist_ok=True)
     sites.to_csv(data / "sites.csv", index=False)
     obs.to_csv(data / "obs.csv", index=False)
-    weather.to_csv(data / "weather.csv", index=False)
+    with_leads(weather, demo.protocol().lead_days_secondary).to_csv(data / "weather.csv", index=False)
     ns = argparse.Namespace(sites=data / "sites.csv", obs=[data / "obs.csv"], weather=[data / "weather.csv"])
     cmd_dev(demo, ns, synthetic=True)
     cmd_freeze(demo)
     for s in demo.protocol().stages:
         cmd_test(demo, argparse.Namespace(stage=s.name, reopen=None))
     return cmd_report(demo)
+
+
+def cmd_viirs_points(ws: Workspace, a) -> Path:
+    proto = ws.protocol()
+    pts = viirs.buffer_points(pd.read_csv(ws.abs(a.sites)), proto["satellite"]["buffer_m"])
+    out = ws.abs(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    pts.to_csv(out, index=False)
+    print(f"{len(pts)} points for {pts.Category.nunique()} sites written to {out}. Upload to AppEEARS as a point sample request for the VIIRS snow product.")
+    return out
+
+
+def cmd_viirs_aggregate(ws: Workspace, a) -> Path:
+    obs = viirs.aggregate(pd.concat([pd.read_csv(ws.abs(p)) for p in a.appeears], ignore_index=True), ws.protocol(), a.product)
+    out = ws.abs(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    obs.to_csv(out, index=False)
+    print(f"{len(obs)} site-days written to {out}")
+    return out
+
+
+def cmd_crosswalk(ws: Workspace, a) -> dict:
+    proto = ws.protocol()
+    modis = pd.concat([pd.read_csv(ws.abs(p)) for p in a.modis], ignore_index=True)
+    vi = pd.concat([pd.read_csv(ws.abs(p)) for p in a.viirs], ignore_index=True)
+    rec = viirs.crosswalk(modis, vi, proto, {s.name: stage_state(ws, s.name) for s in proto.stages})
+    write_json(ws.record_dir / "crosswalk.json", rec)
+    for y in rec["years"]:
+        print(f"  {y['year']}: {y['status']}" + (f", agreement {y['agreement']:.3f}, event-rate gap {y['event_rate_gap']:.3f}" if "agreement" in y else ""))
+    print(f"Handover to {rec['successor']}: {rec['handover']}. {rec['plain']}")
+    return rec
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -140,6 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--cache", default="cache")
     a.add_argument("--pause", type=float, default=2.0)
     a.add_argument("--limit", type=int)
+    a.add_argument("--lead-days", type=int, default=None, help="forecast lead in days (default: the protocol's primary lead); one output file per lead")
     a = sub.add_parser("dev", help="audit and development-year analysis; never scores a sealed test season")
     a.add_argument("--sites", default="data/maloti_sites.csv")
     a.add_argument("--obs", nargs="+", required=True)
@@ -156,6 +195,16 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("report", help="write the static research record (HTML and JSON)")
     a = sub.add_parser("demo", help="run the whole flow on synthetic data in an isolated folder")
     a.add_argument("--out", default="runs/SYNTHETIC_ONLY")
+    a = sub.add_parser("viirs-points", help="write the AppEEARS point grid for the VIIRS successor label")
+    a.add_argument("--sites", default="data/maloti_sites.csv")
+    a.add_argument("--out", default="data/viirs_points.csv")
+    a = sub.add_parser("viirs-aggregate", help="turn AppEEARS VIIRS point output into an observation table")
+    a.add_argument("--appeears", nargs="+", required=True)
+    a.add_argument("--product", required=True, help="product and version as delivered, e.g. VJ110A1.002")
+    a.add_argument("--out", required=True)
+    a = sub.add_parser("crosswalk", help="check the MODIS to VIIRS handover rule on seasons whose labels may be read")
+    a.add_argument("--modis", nargs="+", required=True)
+    a.add_argument("--viirs", nargs="+", required=True)
     return p
 
 
@@ -173,7 +222,8 @@ def explain(e: Exception) -> str:
 def main(argv=None) -> None:
     a = build_parser().parse_args(argv)
     ws = Workspace.at(a.root, a.protocol)
-    handlers = {"fetch": cmd_fetch, "dev": cmd_dev, "attest": cmd_attest, "freeze": cmd_freeze, "test": cmd_test, "status": cmd_status, "report": cmd_report, "demo": cmd_demo}
+    handlers = {"fetch": cmd_fetch, "dev": cmd_dev, "attest": cmd_attest, "freeze": cmd_freeze, "test": cmd_test, "status": cmd_status, "report": cmd_report, "demo": cmd_demo,
+                "viirs-points": cmd_viirs_points, "viirs-aggregate": cmd_viirs_aggregate, "crosswalk": cmd_crosswalk}
     try:
         handlers[a.command](ws, a)
     except (LockError, VaultError) as e:

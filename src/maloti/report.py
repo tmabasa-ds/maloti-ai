@@ -17,7 +17,8 @@ from maloti.vault import LockError, read_attestations, read_ledger, stage_state,
 from maloti.workspace import Workspace
 
 LABELS = {"seasonal": "Season only", "raw_calibrated": "Raw forecast (reference)", "weather_only": "Weather only", "weather_site_effects": "Weather and site intercepts",
-          "terrain_logistic": "Terrain, logistic", "terrain_boosting": "Terrain, boosting", "raw_binary": "Raw 1 cm threshold"}
+          "terrain_logistic": "Terrain, logistic", "terrain_boosting": "Terrain, boosting", "raw_binary": "Raw 1 cm threshold",
+          "persistence": "Persistence (last clear satellite look)", "terrain_persistence": "Terrain and persistence"}
 STATE_TEXT = {"pass": "Passes", "inconclusive": "Inconclusive", "worse": "Worse", "unavailable": "Unavailable"}
 MINUS = "−"
 
@@ -61,7 +62,7 @@ def collect(ws: Workspace) -> dict:
     att = read_attestations(ws)
     required = proto["gates"]["required_attestations"]
     audit = {}
-    for name in ("forecast_snowfall", "year"):
+    for name in ("forecast_snowfall", "year", "storm_visibility"):
         f = rd / f"audit_{name}.csv"
         if f.exists():
             audit[name] = pd.read_csv(f).to_dict(orient="records")
@@ -267,6 +268,32 @@ def build_html(rec: dict) -> str:
             body = "".join(f'<tr><td>{esc(label(n))}</td><td class="num">{num(m["skill_vs_reference"])}</td><td class="num">{span(m["skill_95pct"])}</td></tr>' for n, m in u["models"].items() if "skill_vs_reference" in m)
             ev.append(f'<h2>Sites the model never saw</h2><p class="sub">Each site and its neighbours within {u["buffer_km"]:g} km are held out of training, then scored in the test season. {u["held_out_sites"]} sites.</p>'
                       f'<table><thead><tr><th>Model</th><th class="num">Skill</th><th class="num">95% interval</th></tr></thead><tbody>{body}</tbody></table>')
+        riv = pr.get("rival")
+        if riv:
+            rm = riv["model"]
+            body = "".join(row(label(n), f"Brier difference against persistence: {span(riv[f'{n}_vs_{rm}']['delta_brier_95pct'], 4)}", riv[f"{n}_vs_{rm}"]["state"])
+                           for n in (pr["candidate"], "terrain_persistence") if f"{n}_vs_{rm}" in riv)
+            ev.append(f'<h2>Against the last satellite picture</h2><p class="sub">The rival forecasts snow from the newest clear satellite look taken before the forecast run '
+                      f'(at least {riv["image_lag_days"]} days before the target day, at most {riv["max_age_days"]} looks back) and the season. '
+                      'This is a product check, not part of the terrain verdict.</p>'
+                      f'<ul class="rows">{body}</ul>')
+        leads = pr.get("secondary_leads") or {}
+        if leads:
+            def lead_row(k, lr):
+                if lr["status"] != "ok":
+                    return f'<tr><td>{esc(k)} days</td><td colspan="3">{esc(lr["status"].replace("_", " "))}</td></tr>'
+                m = lr["metrics"][lr["candidate"]]
+                return (f'<tr><td>{esc(k)} days</td><td class="num">{num(m["skill_vs_reference"])}</td><td class="num">{span(m["skill_95pct"])}</td>'
+                        f'<td>{esc(lr["verdict"]["status"].replace("_", " "))}</td></tr>')
+            body = "".join(lead_row(k, lr) for k, lr in leads.items())
+            ev.append(f'<h2>Longer lead times</h2><p class="sub">Secondary endpoints, pre-registered. The same three checks at each lead, reported separately; only the '
+                      f'{pr.get("lead_days", 1)} day lead decides the verdict above.</p><table><thead><tr><th>Lead</th><th class="num">Skill</th><th class="num">95% interval</th>'
+                      f'<th>Verdict</th></tr></thead><tbody>{body}</tbody></table>')
+        sens = [x for x in pr.get("label_sensitivity") or [] if x["status"] == "ok"]
+        if sens:
+            body = "".join(f'<tr><td>NDSI at least {x["ndsi_threshold"]:g}</td><td class="num">{x["events_test"]}</td><td class="num">{span(x["skill_95pct"])}</td></tr>' for x in sens)
+            ev.append('<h2>Does the snow threshold matter?</h2><p class="sub">The terrain model against the raw forecast, refitted with the snow label made at a looser NDSI threshold.</p>'
+                      f'<table><thead><tr><th>Label</th><th class="num">Events</th><th class="num">Skill 95% interval</th></tr></thead><tbody>{body}</tbody></table>')
         ev.append(f'<h2>Calibration</h2><p class="sub">Do stated probabilities match how often snow was seen? Test season {pr["test_year"]}.</p>{reliability_svg(pr)}')
     mu = next((s for s in rec["stages"] if s["role"] == "robustness" and s["result"]), None)
     if mu:
@@ -291,6 +318,14 @@ def build_html(rec: dict) -> str:
     if fs:
         sites += ('<div class="block"><h2>Where the data thin out</h2><p class="sub">Only days with enough clear sky can be scored. If storm days are mostly cloudy, this endpoint mostly measures snow that stays after storms.</p>'
                   f"{bins_svg(fs)}</div>")
+    sv = rec["audit"].get("storm_visibility")
+    if sv:
+        body = "".join(f'<tr><td>{r["year"]}</td><td class="num">{r["storm_site_days"]}</td><td class="num">{num(r["clear_share_storm"], 2, False)}</td>'
+                       f'<td class="num">{num(r["clear_share_calm"], 2, False)}</td><td class="num">{num(r["storm_seen_share"], 2, False)}</td></tr>' for r in sv)
+        sites += ('<div class="block"><h2>Is the satellite blind on storm days?</h2><p class="sub">Storm days are days with at least 1 cm of forecast snow. '
+                  'If they are much cloudier than calm days, the label mostly sees snow that outlasts the storm. The last column is the share of storm site-days '
+                  f'with a clear look within {sv[0]["storm_seen_within_days"]} days.</p><table><thead><tr><th>Season</th><th class="num">Storm site-days</th>'
+                  f'<th class="num">Clear, storm</th><th class="num">Clear, calm</th><th class="num">Seen soon after</th></tr></thead><tbody>{body}</tbody></table></div>')
     empty = '<h2>No site data yet</h2><p class="sub">Run the development analysis to see the sites and coverage.</p>'
     sites = f'<section class="view" id="sites">{sites or empty}</section>'
 
