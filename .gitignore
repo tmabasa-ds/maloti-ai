@@ -16,3 +16,7 @@ vault/
 provenance/
 protocol.lock.json
 data/*.csv
+data/raw/
+data/interim/
+data/logs/
+*.grib2

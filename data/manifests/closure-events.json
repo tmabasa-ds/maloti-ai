@@ -1,0 +1,50 @@
+{
+  "source": "official-closure-event-statements",
+  "licence": "Source pages do not state a dataset licence. This file contains factual event metadata and citations only; no article text is reproduced.",
+  "commercial_use": "not assessed; source facts and citation metadata are included only",
+  "attribution": "Each event row cites its source URL and title.",
+  "created_utc": "2026-12-10T12:20:24Z",
+  "tool": "manual extraction from opened official statements and SAnews reports",
+  "files": [
+    {
+      "path": "data/events/closures.csv",
+      "bytes": 2643,
+      "sha256": "ffc5c37a0bfe22f07dc0fd0ff8c421b58e12db6fe27bad3d7ba75499bb36df2a",
+      "rows": 11,
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    }
+  ],
+  "outputs": [],
+  "references": [
+    {
+      "url": "https://www.gov.za/news/media-statements/border-management-authority-warns-travellers-about-ports-entry-closed-due",
+      "title": "Border Management Authority warns travellers about ports of entry closed due to snowfall",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    },
+    {
+      "url": "https://www.gcis.gov.za/newsroom/media-releases/government-urges-caution-amid-severe-snowfall-and-road-closures",
+      "title": "Government urges caution amid severe snowfall and road closures",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    },
+    {
+      "url": "https://www.sanews.gov.za/south-africa/road-reopened-clear-traffic-van-reenens-pass-following-heavy-snow",
+      "title": "Road reopened to clear traffic at Van Reenen's Pass following heavy snow",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    },
+    {
+      "url": "https://www.sanews.gov.za/south-africa/n2-kzn-closed-due-snowfall",
+      "title": "N2 in KZN closed due to snowfall",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    },
+    {
+      "url": "https://www.sanews.gov.za/south-africa/call-motorists-exercise-caution-roads",
+      "title": "Call for motorists to exercise caution on the roads",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    },
+    {
+      "url": "https://www.sanews.gov.za/south-africa/mop-operations-underway-kwazulu-natal-after-heavy-snowfall",
+      "title": "Mop-up operations underway in KwaZulu-Natal after heavy snowfall",
+      "retrieved_utc": "2026-12-10T12:20:24Z"
+    }
+  ]
+}
