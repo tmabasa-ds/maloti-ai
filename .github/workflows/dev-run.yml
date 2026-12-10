@@ -13,6 +13,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     strategy:
       fail-fast: true
       matrix:
@@ -22,10 +23,22 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
       - run: python -m pip install -e .
+      - name: Reuse Open-Meteo responses from earlier runs, so a stopped or throttled run resumes
+        uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: openmeteo-lead${{ matrix.lead }}-${{ github.run_id }}
+          restore-keys: openmeteo-lead${{ matrix.lead }}-
       - name: Probe one site (lead ${{ matrix.lead }})
         run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-05-01 --limit 1 --lead-days ${{ matrix.lead }} --output probe_lead${{ matrix.lead }}.csv
       - name: Fetch 2024 season (lead ${{ matrix.lead }})
         run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-09-30 --lead-days ${{ matrix.lead }} --pause 2 --output weather_2024_lead${{ matrix.lead }}.csv
+      - name: Save responses even if the run is stopped or throttled
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: openmeteo-lead${{ matrix.lead }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
