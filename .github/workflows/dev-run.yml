@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        lead: [1, 2, 3, 4, 5]
+        lead: [1]  # primary endpoint; leads 2-5 exceed Open-Meteo's free daily quota, run them on later days
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,7 +25,7 @@ jobs:
       - name: Probe one site (lead ${{ matrix.lead }})
         run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-05-01 --limit 1 --lead-days ${{ matrix.lead }} --output probe_lead${{ matrix.lead }}.csv
       - name: Fetch 2024 season (lead ${{ matrix.lead }})
-        run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-09-30 --lead-days ${{ matrix.lead }} --pause 1 --output weather_2024_lead${{ matrix.lead }}.csv
+        run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-09-30 --lead-days ${{ matrix.lead }} --pause 2 --output weather_2024_lead${{ matrix.lead }}.csv
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -48,7 +48,7 @@ jobs:
       - name: Development analysis (never scores a sealed season)
         run: |
           maloti dev --sites data/dev2024/maloti_sites.csv --obs data/dev2024/maloti_snow_2024.csv \
-            --weather data/dev2024/weather_2024_lead1.csv data/dev2024/weather_2024_lead2.csv data/dev2024/weather_2024_lead3.csv data/dev2024/weather_2024_lead4.csv data/dev2024/weather_2024_lead5.csv \
+            --weather data/dev2024/weather_2024_lead1.csv \
             | tee dev_summary.txt
           maloti status | tee -a dev_summary.txt
           maloti report
