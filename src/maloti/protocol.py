@@ -7,8 +7,10 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
-MODEL_NAMES = ("seasonal", "raw_calibrated", "weather_only", "weather_site_effects", "terrain_logistic", "terrain_boosting")
-REQUIRED_TOP = ("protocol_version", "endpoint", "forecast", "features", "models", "splits", "comparison", "uncertainty", "spatial", "gates")
+MODEL_NAMES = ("seasonal", "raw_calibrated", "weather_only", "weather_site_effects", "terrain_logistic", "terrain_boosting", "persistence",
+               "terrain_persistence")
+REQUIRED_TOP = ("protocol_version", "endpoint", "forecast", "features", "models", "splits", "comparison", "uncertainty", "spatial", "gates", "persistence",
+                "satellite")
 
 
 class ProtocolError(ValueError):
@@ -60,6 +62,19 @@ class Protocol:
         return list(self.raw["features"][name])
 
     @property
+    def lead_days_primary(self) -> int:
+        return int(self.raw["forecast"]["lead_days_primary"])
+
+    @property
+    def lead_days_secondary(self) -> tuple[int, ...]:
+        return tuple(int(k) for k in self.raw["forecast"]["lead_days_secondary"])
+
+    def image_lag_days(self, lead_days: int) -> int:
+        """Days between the newest satellite image the persistence rival may use and the target day.
+        The run is issued at 00 UTC on day D minus lead; only images acquired on earlier days count."""
+        return int(lead_days) + int(self.raw["persistence"]["image_lag_after_run_day"])
+
+    @property
     def all_features(self) -> list[str]:
         f = self.raw["features"]
         return list(f["weather"]) + list(f["static"]) + list(f["season"])
@@ -85,13 +100,23 @@ def validate(raw: dict) -> None:
         if unknown:
             raise ProtocolError(f"Stage {s['name']}: training years {unknown} are neither development years nor an earlier stage's test year")
     cmp = raw["comparison"]
-    named = [cmp["reference"], cmp["candidate"], *cmp["secondary"], *cmp["controls"]]
+    named = [cmp["reference"], cmp["candidate"], *cmp["secondary"], *cmp["controls"], cmp["rival"]]
     bad = [n for n in named if n not in MODEL_NAMES]
     if bad:
         raise ProtocolError(f"Unknown model names in comparison: {bad}")
     if not {"snow_fraction_min", "valid_fraction_min", "season_months"} <= set(raw["endpoint"]):
         raise ProtocolError("Endpoint section incomplete")
-    for group in ("raw", "weather", "static", "season"):
+    fc = raw["forecast"]
+    primary, secondary = fc.get("lead_days_primary"), fc.get("lead_days_secondary")
+    if not isinstance(primary, int) or primary < 1 or not isinstance(secondary, list) or not all(isinstance(k, int) and k > primary for k in secondary) \
+            or len(set(secondary)) != len(secondary):
+        raise ProtocolError("Lead days: one primary lead of at least 1 day, and distinct secondary leads longer than it")
+    ep = raw["endpoint"]
+    if not 0 < ep.get("ndsi_snow_min", 0) <= 1 or not all(0 < t <= 1 and t != ep["ndsi_snow_min"] for t in ep.get("ndsi_sensitivity", [])):
+        raise ProtocolError("Snow label: ndsi_snow_min must be in (0, 1], and sensitivity thresholds must differ from it")
+    if raw["persistence"].get("image_lag_after_run_day", -1) < 1 or raw["persistence"].get("max_age_days", 0) < 1:
+        raise ProtocolError("Persistence may only use images acquired before the forecast run day, within a positive maximum age")
+    for group in ("raw", "weather", "static", "season", "persistence"):
         if group not in raw["features"]:
             raise ProtocolError(f"Feature group {group!r} missing")
 

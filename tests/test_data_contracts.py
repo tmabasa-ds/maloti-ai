@@ -10,7 +10,7 @@ from maloti.schemas import ContractError, validate_observations, validate_weathe
 def test_cloud_is_not_no_snow(data, proto):
     s, o, w = data
     o.loc[0, "valid_fraction"] = 0
-    o.loc[0, "snow_pixel_share"] = 0
+    o.loc[0, ["snow_pixel_share", "snow_pixel_share_ndsi10"]] = 0
     r = prepare(s, o, w, proto)
     assert pd.isna(r.iloc[0].y) and not r.iloc[0].eligible
 

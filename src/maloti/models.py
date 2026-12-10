@@ -14,6 +14,7 @@ def build_models(proto: Protocol) -> dict:
     """Return {name: (feature columns, fresh unfitted estimator)}."""
     raw, weather = proto.feature_group("raw"), proto.feature_group("weather")
     static, season = proto.feature_group("static"), proto.feature_group("season")
+    persist = proto.feature_group("persistence")
     lg, bo = proto["models"]["logistic"], proto["models"]["boosting"]
 
     def logistic():
@@ -34,4 +35,8 @@ def build_models(proto: Protocol) -> dict:
         "weather_site_effects": (weather + season + ["site_id"], logistic_with_site_intercepts()),
         "terrain_logistic": (weather + static + season, logistic()),
         "terrain_boosting": (weather + static + season, boosting),
+        # Rival: the newest clear satellite label available before the run, its age, and season. No forecast at all.
+        "persistence": (persist + season, logistic()),
+        # What a product would ship: the terrain model that also knows what the satellite last saw.
+        "terrain_persistence": (weather + static + season + persist, logistic()),
     }
