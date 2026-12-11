@@ -1,12 +1,9 @@
 name: dev-run-2024
 # Development season only (2024). The 2025 and 2026 holdout seasons are never fetched or scored here.
 # Runs on main and publishes the record to maloti.akilitech.co.za. Start it from the Actions tab
-# (Run workflow), or it runs by itself when the protocol, the engine or the 2024 inputs change on main.
+# (dev-run-2024 > Run workflow). It never starts by itself, so merges cannot trigger a long fetch.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["protocol/**", "src/**", "data/dev2024/**", ".github/workflows/dev-run.yml"]
 permissions:
   contents: write
 concurrency:
