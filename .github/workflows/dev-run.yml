@@ -1,57 +1,88 @@
 name: dev-run
-# Development seasons only (2016 to 2024, protocol 1.2.0). The 2025 and 2026 holdout seasons are never fetched or scored here.
-# Forecasts: ECMWF control forecasts from TIGGE (ECMWF Data Store, CC BY 4.0). Needs the repository secret ECMWF_DATASTORES_KEY
-# (ecds.ecmwf.int > your profile > API token, after accepting the TIGGE licence once in the browser).
-# Labels: data/dev2024 (Earth Engine) and data/dev_earlier (Planetary Computer, made by labels-earlier.yml).
-# Runs on main and publishes the record to maloti.akilitech.co.za. Start it from the Actions tab; it never starts by itself.
+# Development seasons only (2016 to 2024, protocol 1.2.1). The 2025 and 2026 holdout seasons are never fetched or scored here.
+# Forecasts: ECMWF control forecasts from TIGGE (ECMWF Data Store, CC BY 4.0), using the repository secret ECMWF_DATASTORES_KEY.
+# TIGGE comes off tape through a shared queue, so requests can wait hours. The fetch sends every request once, keeps the job list
+# and downloaded files in the Actions cache, and stops after about 5 hours. While anything is still queued, the marker file
+# .github/dev-run-pending sits on main and this workflow resumes by itself every 2 hours. When everything is in, it analyses,
+# publishes the record to maloti.akilitech.co.za and removes the marker, which stops the schedule.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 */2 * * *"
 permissions:
   contents: write
 concurrency:
-  group: dev-run-${{ github.ref }}
-  cancel-in-progress: true
+  group: dev-run
+  cancel-in-progress: false  # never cancel a run that is collecting queued work
+env:
+  YEARS: "2016 2017 2018 2019 2020 2021 2022 2023 2024"
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 3  # be gentle with the ECMWF Data Store queue
-      matrix:
-        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    timeout-minutes: 340
+    outputs:
+      complete: ${{ steps.fetch.outputs.complete }}
     steps:
       - uses: actions/checkout@v4
+      - name: Scheduled runs only continue an unfinished fetch
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ ! -f .github/dev-run-pending ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "Nothing pending"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
-      - run: python -m pip install -e ".[data]"
-      - name: Reuse TIGGE files from earlier runs, so a stopped or queued-out run resumes
+      - if: steps.gate.outputs.go == 'true'
+        run: python -m pip install -e ".[data]"
+      - name: Restore the job list and files from earlier runs
+        if: steps.gate.outputs.go == 'true'
         uses: actions/cache/restore@v4
         with:
           path: cache
-          key: tigge-${{ matrix.year }}-${{ github.run_id }}
-          restore-keys: tigge-${{ matrix.year }}-
-      - name: Fetch ${{ matrix.year }} season (lead 1, TIGGE control)
+          key: tigge-v2-${{ github.run_id }}
+          restore-keys: tigge-v2-
+      - name: Fetch TIGGE control forecasts, all seasons (lead 1)
+        id: fetch
+        if: steps.gate.outputs.go == 'true'
         env:
           ECMWF_DATASTORES_KEY: ${{ secrets.ECMWF_DATASTORES_KEY }}
         run: |
           test -n "$ECMWF_DATASTORES_KEY" || { echo "::error::Add the repository secret ECMWF_DATASTORES_KEY first"; exit 1; }
-          maloti fetch --provider tigge --sites data/dev2024/maloti_sites.csv --start ${{ matrix.year }}-05-01 --end ${{ matrix.year }}-09-30 \
-            --lead-days 1 --output weather/weather_${{ matrix.year }}_lead1.csv
-      - name: Save files even if the run is stopped
-        if: always()
+          set +e
+          maloti fetch-tigge --sites data/dev2024/maloti_sites.csv --years $YEARS --lead-days 1 --out-dir weather --max-wait-min 290
+          code=$?
+          set -e
+          if [ $code -eq 0 ]; then echo "complete=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "complete=false" >> "$GITHUB_OUTPUT"
+          if [ $code -eq 3 ]; then
+            echo "Requests still queued at ECMWF; this workflow resumes every 2 hours." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit $code
+      - name: Keep the job list and files for the next run, even if this one is stopped
+        if: always() && steps.gate.outputs.go == 'true'
         uses: actions/cache/save@v4
         with:
           path: cache
-          key: tigge-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: tigge-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Mark the fetch as pending on main, so the schedule picks it up
+        if: steps.fetch.outputs.complete == 'false' && github.ref == 'refs/heads/main'
+        run: |
+          if [ ! -f .github/dev-run-pending ]; then
+            date -u +%FT%TZ > .github/dev-run-pending
+            git config user.name "maloti-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add .github/dev-run-pending
+            git commit -m "dev-run: TIGGE requests queued at ECMWF, resuming every 2 hours [skip ci]"
+            git pull --rebase -q && git push
+          fi
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: steps.fetch.outputs.complete == 'true'
         with:
-          name: weather-${{ matrix.year }}
+          name: weather
           path: weather/
-          if-no-files-found: warn
   analyse:
     needs: fetch
+    if: needs.fetch.outputs.complete == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -59,13 +90,15 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
       - run: python -m pip install -e .
       - uses: actions/download-artifact@v4
-        with: { pattern: weather-*, merge-multiple: true, path: weather }
+        with: { name: weather, path: weather }
       - name: Development analysis (never scores a sealed season)
         run: |
           maloti dev --sites data/dev2024/maloti_sites.csv \
             --obs data/dev2024/maloti_snow_2024.csv data/dev_earlier/maloti_snow_20*.csv \
             --weather weather/weather_20*_lead1.csv \
+            --unavailable weather/weather_20*_lead1.unavailable.json \
             | tee dev_summary.txt
+          echo "Days ECMWF could not supply: $(cat weather/*.unavailable.json | tr -d '\n ')" | tee -a dev_summary.txt
           maloti status | tee -a dev_summary.txt
           maloti report
       - uses: actions/upload-artifact@v4
@@ -74,16 +107,18 @@ jobs:
           name: dev-record
           path: |
             runs/
+            weather/
             dev_summary.txt
-      - name: Publish record to main
+      - name: Publish record to main and stop the schedule
         if: github.ref == 'refs/heads/main'
         run: |
           cp runs/record/record.json web/data/record.json
           git config user.name "maloti-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/record.json
+          git rm -q --ignore-unmatch .github/dev-run-pending
           git commit -m "Dev record from run ${{ github.run_id }} (2016 to 2024) [skip ci]" || echo "No change"
-          git push
+          git pull --rebase -q && git push
       - name: Ask Vercel to deploy the new record to production
         if: github.ref == 'refs/heads/main'
         # Vercel blocks builds for commits made by the Actions bot. A deploy hook (repository secret VERCEL_DEPLOY_HOOK,

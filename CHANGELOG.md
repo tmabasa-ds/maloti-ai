@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Protocol 1.2.1: resumable TIGGE fetch
+
+- `maloti fetch-tigge --years ...` puts every request into the ECMWF Data Store queue once, records the job ids in `cache/tigge_jobs.json`, downloads what has finished, and stops after `--max-wait-min` with exit code 3 while work is still queued. A rerun collects instead of queueing again, and adopts jobs an earlier run left queued.
+- Data ECMWF cannot serve (the first run hit a damaged tape for May 2017) is retried day by day; days it still cannot serve are written to `weather_<year>_lead1.unavailable.json`, excluded from development with `maloti dev --unavailable`, and listed in the record. Never imputed; refused for test seasons. Protocol `tigge.unavailable_at_source` states the rule.
+- `dev-run` runs as one fetch job, never cancels itself, and resumes every 2 hours while `.github/dev-run-pending` is on main. It publishes the record and removes the marker when done.
+- Client: `ecmwf-datastores-client` replaces `cdsapi`.
+
 ### Protocol 1.2.0 (before the freeze)
 
 Changes the protocol, so its hash changes; no lock existed yet. NDSI 0.4 and the sealed 2025 and 2026 labels are unchanged.

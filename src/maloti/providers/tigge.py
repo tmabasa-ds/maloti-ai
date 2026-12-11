@@ -94,8 +94,18 @@ def requests_for(run_dates: list[pd.Timestamp], steps: list[int], sites: pd.Data
             dict(base, param="/".join(str(v) for v in PERIOD.values()), step="/".join(map(str, period_steps)))]
 
 
+_DECODED: dict = {}
+
+
 def decode(grib_path: Path, sites: pd.DataFrame) -> tuple[dict, dict]:
     """{(run_date, site_id): {short_name: {step: value}}} at the grid point nearest each site, plus the grid point used per site."""
+    memo = (str(grib_path), grib_path.stat().st_mtime_ns, tuple(sites.site_id), tuple(sites.latitude), tuple(sites.longitude))
+    if memo not in _DECODED:
+        _DECODED[memo] = _decode(grib_path, sites)
+    return _DECODED[memo]
+
+
+def _decode(grib_path: Path, sites: pd.DataFrame) -> tuple[dict, dict]:
     import eccodes
 
     out, points = {}, {}
@@ -121,36 +131,42 @@ def decode(grib_path: Path, sites: pd.DataFrame) -> tuple[dict, dict]:
     return out, points
 
 
-def retrieve(request: dict, target: Path, key: str | None, attempts: int = 4) -> None:
-    import cdsapi
-
-    client = cdsapi.Client(url=API_URL, key=key, quiet=True, progress=False) if key else cdsapi.Client(url=API_URL, quiet=True, progress=False)
-    for attempt in range(attempts):
-        try:
-            client.retrieve(DATASET, request, str(target))
-            return
-        except Exception:
-            if attempt == attempts - 1:
-                raise
-            time.sleep(30 * 2**attempt)
+UNAVAILABLE_MARKERS = ("damaged tape", "data unavailab", "no data", "not available")
 
 
-def fetch(proto: Protocol, sites_path, start, end, output, cache, lead_days: int | None = None, key: str | None = None, chunk_days: int = 31) -> None:
-    """Fixed-run TIGGE control forecasts for every season day in [start, end], one CSV in the same shape as the Open-Meteo fetch."""
-    lead = proto.lead_days_primary if lead_days is None else int(lead_days)
-    if lead not in (proto.lead_days_primary, *proto.lead_days_secondary):
-        raise ValueError(f"Lead {lead} days is not in the protocol")
-    t = proto["tigge"]
-    sites = validate_sites(pd.read_csv(sites_path))
-    out, cache = Path(output), Path(cache)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    cache.mkdir(parents=True, exist_ok=True)
+def request_key(req: dict) -> str:
+    return hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:20]
+
+
+def _same_request(ours: dict, theirs: dict) -> bool:
+    """Whether a job already in the Data Store asks for exactly this request (lets a rerun adopt jobs an earlier run left queued)."""
+    norm = lambda v: "/".join(map(str, v)) if isinstance(v, list | tuple) else str(v)  # noqa: E731
+    return all(norm(theirs.get(k, "")) == norm(v) for k, v in ours.items())
+
+
+class Ledger:
+    """Data Store jobs by request key, kept in the cache so a run that times out or is cancelled loses nothing.
+    A rerun collects finished jobs instead of queueing them again."""
+
+    def __init__(self, path: Path):
+        self.path = path
+        self.jobs: dict = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+    def save(self) -> None:
+        write_text_atomic(self.path, json.dumps(self.jobs, indent=2, sort_keys=True))
+
+
+def _client(key: str | None):
+    from ecmwf.datastores import Client
+
+    return Client(url=API_URL, key=key, progress=False, maximum_tries=10, retry_after=60) if key else Client(url=API_URL, progress=False, maximum_tries=10, retry_after=60)
+
+
+def plan(proto: Protocol, sites: pd.DataFrame, start, end, lead: int, chunk_days: int = 31) -> tuple[list[pd.Timestamp], list[dict]]:
+    """Target days in the season and the requests that cover their runs: contiguous runs only, at most `chunk_days` per request."""
     lo, hi = proto["endpoint"]["season_months"]
     targets = [d for d in pd.date_range(start, end) if lo <= d.month <= hi]
     runs = sorted({d - pd.Timedelta(days=lead) for d in targets})
-    steps = window_steps(proto, lead)
-    values, points = {}, {}
-    # Contiguous runs only (a request never spans the off-season), at most `chunk_days` per request.
     chunks, current = [], []
     for r in runs:
         if current and (r - current[-1] != pd.Timedelta(days=1) or len(current) == chunk_days):
@@ -158,39 +174,177 @@ def fetch(proto: Protocol, sites_path, start, end, output, cache, lead_days: int
             current = []
         current.append(r)
     chunks += [current] if current else []
-    for chunk in chunks:
-        for req in requests_for(chunk, steps, sites, t["grid_deg"]):
-            h = hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:20]
+    reqs = [req for chunk in chunks for req in requests_for(chunk, window_steps(proto, lead), sites, proto["tigge"]["grid_deg"])]
+    return targets, reqs
+
+
+def _dates(req: dict) -> list[pd.Timestamp]:
+    a, b = req["date"].split("/")
+    return list(pd.date_range(a, b))
+
+
+def _existing_jobs(client) -> list[tuple[str, dict]]:
+    """Jobs already in the Data Store for this account (queued, running or done), with their requests. Best effort."""
+    out = []
+    try:
+        jobs = client.get_jobs(limit=100, status=["accepted", "running", "successful"]).json.get("jobs", [])
+        for j in jobs:
+            rid = j.get("jobID") or j.get("request_id")
+            if rid and j.get("processID", DATASET) == DATASET:
+                out.append((rid, client.get_remote(rid).request))
+    except Exception as e:  # adoption only saves queue time; submitting again is always correct
+        print(f"could not list existing jobs ({e}); submitting fresh", flush=True)
+    return out
+
+
+def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: float = 300, poll_s: float = 120, client=None) -> dict:
+    """Submit each request once, poll, and download what finishes, until all are settled or `max_wait_min` passes.
+    A request ECMWF cannot serve because the data is unavailable (for example on a damaged tape) is split into single days;
+    a single day it cannot serve is recorded as unavailable at source, never imputed.
+    Returns {"files": {request key: path}, "unavailable": [dates], "pending": n}."""
+    cache.mkdir(parents=True, exist_ok=True)
+    ledger = Ledger(cache / "tigge_jobs.json")
+    client = client or _client(key)
+    existing = None
+    deadline = time.monotonic() + max_wait_min * 60
+    while True:
+        files, unavailable, pending = {}, set(), 0
+        stack = list(reversed(requests))
+        while stack:
+            req = stack.pop()
+            h = request_key(req)
             grib = cache / f"tigge_{h}.grib"
-            if not grib.exists():
+            job = ledger.jobs.setdefault(h, {"request": req})
+            if grib.exists():
+                files[h] = grib
+                continue
+            if job.get("state") == "unavailable":
+                unavailable.update(str(d.date()) for d in _dates(req))
+                continue
+            if job.get("state") == "split":
+                stack.extend(reversed(job["parts"]))
+                continue
+            if not job.get("request_id"):
+                if existing is None:
+                    existing = _existing_jobs(client)
+                match = next((rid for rid, theirs in existing if theirs and _same_request(req, theirs)), None)
+                try:
+                    job["request_id"] = match or client.submit(DATASET, req).request_id
+                except Exception as e:  # for example a per-user queue limit; try again on the next pass
+                    print(f"could not submit {req['date']} yet: {str(e)[:200]}", flush=True)
+                    pending += 1
+                    continue
+                job["submitted_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
+                ledger.save()
+                print(f"{'adopted' if match else 'submitted'} {req['date']} params {req['param']}", flush=True)
+            remote = client.get_remote(job["request_id"])
+            status = remote.status
+            job["status"] = status
+            if status == "successful":
                 part = grib.with_suffix(".part")
-                retrieve(req, part, key)
+                remote.download(str(part))
                 write_text_atomic(cache / f"tigge_{h}.meta.json", json.dumps(dict(
-                    dataset=DATASET, request=req, retrieved_utc=datetime.now(UTC).isoformat(timespec="seconds"),
+                    dataset=DATASET, request=req, request_id=job["request_id"], retrieved_utc=datetime.now(UTC).isoformat(timespec="seconds"),
                     sha256=hashlib.sha256(part.read_bytes()).hexdigest(), maloti_version=__version__, licence="CC BY 4.0 (ECMWF, TIGGE)"), indent=2))
                 part.replace(grib)
-            v, p = decode(grib, sites)
-            for k, f in v.items():
-                for name, by_step in f.items():
-                    values.setdefault(k, {}).setdefault(name, {}).update(by_step)
-            points.update(p)
-            print(f"{chunk[0].date()}..{chunk[-1].date()} {req['param']}", flush=True)
-    rows, errors = [], []
+                files[h] = grib
+                print(f"downloaded {req['date']} params {req['param']}", flush=True)
+            elif status in ("failed", "rejected", "dismissed", "deleted"):
+                try:
+                    message = json.dumps(remote.get_results().json)
+                except Exception as e:  # the Data Store returns the error text as an exception
+                    message = str(e)
+                job.setdefault("errors", []).append(message[-2000:])
+                job.pop("request_id", None)
+                days = _dates(req)
+                if any(m in message.lower() for m in UNAVAILABLE_MARKERS):
+                    if len(days) > 1:
+                        job.update(state="split", parts=[dict(req, date=f"{d:%Y-%m-%d}/{d:%Y-%m-%d}") for d in days])
+                        stack.extend(reversed(job["parts"]))
+                        print(f"data unavailable at ECMWF, retrying day by day: {req['date']} params {req['param']}", flush=True)
+                    else:
+                        job["state"] = "unavailable"
+                        unavailable.add(str(days[0].date()))
+                        print(f"unavailable at ECMWF: {req['date']} params {req['param']}", flush=True)
+                elif len(job["errors"]) >= 3:
+                    ledger.save()
+                    raise RuntimeError(f"Request failed three times: {req['date']} params {req['param']}: {message[-500:]}")
+                else:
+                    pending += 1  # resubmitted on the next pass
+            else:
+                pending += 1
+            ledger.save()
+        if not pending or time.monotonic() >= deadline:
+            return {"files": files, "unavailable": sorted(unavailable), "pending": pending}
+        print(f"{pending} requests waiting in the ECMWF queue; next check in {poll_s:.0f} s", flush=True)
+        time.sleep(poll_s)
+
+
+def build(proto: Protocol, sites: pd.DataFrame, targets, lead: int, files: list[Path], unavailable: list[str], output: Path) -> dict:
+    """Write the weather CSV for one season from downloaded files. Days ECMWF cannot supply are listed, never imputed."""
+    steps = window_steps(proto, lead)
+    values, points = {}, {}
+    for grib in files:
+        v, p = decode(grib, sites)
+        for k, f in v.items():
+            for name, by_step in f.items():
+                values.setdefault(k, {}).setdefault(name, {}).update(by_step)
+        points.update(p)
+    gone = {pd.Timestamp(d) for d in unavailable}
+    rows, errors, skipped = [], [], []
     for d in targets:
         run = d - pd.Timedelta(days=lead)
+        if run in gone:
+            skipped.append(str(d.date()))
+            continue
         for s in sites.itertuples():
-            fields = values.get((run, s.site_id), {})
             try:
-                row = summarize(fields, steps, proto)
+                row = summarize(values.get((run, s.site_id), {}), steps, proto)
             except (ValueError, KeyError) as e:
                 errors.append({"date": str(d.date()), "site_id": s.site_id, "error": str(e)})
                 continue
             rows.append(dict(site_id=s.site_id, date=d.strftime("%Y-%m-%d"), lead_days=lead, run_utc=run.strftime("%Y-%m-%dT00:00"),
                              model=proto["forecast"]["model"], source_hash="tigge", grid_lat=points[s.site_id][0], grid_lon=points[s.site_id][1],
                              api_elevation_m=np.nan, **row))
-    write_text_atomic(out.with_suffix(".errors.json"), json.dumps(errors, indent=2))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    write_text_atomic(output.with_suffix(".errors.json"), json.dumps(errors, indent=2))
+    write_text_atomic(output.with_suffix(".unavailable.json"), json.dumps(sorted(skipped), indent=2))
     if errors or not rows:
         if rows:
-            pd.DataFrame(rows).to_csv(out.with_suffix(".partial.csv"), index=False)
-        raise SystemExit(f"Incomplete retrieval ({len(errors)} site-days missing). Inspect {out.with_suffix('.errors.json')}; rerun to reuse the cache.")
-    pd.DataFrame(rows).to_csv(out, index=False)
+            pd.DataFrame(rows).to_csv(output.with_suffix(".partial.csv"), index=False)
+        raise SystemExit(f"Incomplete retrieval ({len(errors)} site-days missing). Inspect {output.with_suffix('.errors.json')}; rerun to reuse the cache.")
+    pd.DataFrame(rows).to_csv(output, index=False)
+    return {"rows": len(rows), "unavailable_days": sorted(skipped)}
+
+
+def fetch_seasons(proto: Protocol, sites_path, years: list[int], out_dir, cache, lead_days: int | None = None, key: str | None = None,
+                  max_wait_min: float = 300, poll_s: float = 120, client=None) -> int:
+    """All seasons in one pass: every request goes into the ECMWF queue at once, and each season's CSV is written once all are in.
+    Returns the number of requests still waiting (0 when every season is written)."""
+    lead = proto.lead_days_primary if lead_days is None else int(lead_days)
+    if lead not in (proto.lead_days_primary, *proto.lead_days_secondary):
+        raise ValueError(f"Lead {lead} days is not in the protocol")
+    sites = validate_sites(pd.read_csv(sites_path))
+    out_dir, cache = Path(out_dir), Path(cache)
+    plans = {y: plan(proto, sites, f"{y}-01-01", f"{y}-12-31", lead) for y in years}
+    result = collect([r for _, reqs in plans.values() for r in reqs], cache, key, max_wait_min, poll_s, client)
+    if result["pending"]:
+        print(f"{result['pending']} requests still waiting in the ECMWF queue. Run again later: finished work is kept.", flush=True)
+        return result["pending"]
+    files = list(result["files"].values())
+    for y, (targets, _) in plans.items():
+        info = build(proto, sites, targets, lead, files, result["unavailable"], out_dir / f"weather_{y}_lead{lead}.csv")
+        print(f"{y}: {info['rows']} rows, {len(info['unavailable_days'])} days ECMWF cannot supply", flush=True)
+    return 0
+
+
+def fetch(proto: Protocol, sites_path, start, end, output, cache, lead_days: int | None = None, key: str | None = None, chunk_days: int = 31,
+          max_wait_min: float = 300, client=None) -> None:
+    """One date range into one CSV (same shape as the Open-Meteo fetch)."""
+    lead = proto.lead_days_primary if lead_days is None else int(lead_days)
+    sites = validate_sites(pd.read_csv(sites_path))
+    targets, reqs = plan(proto, sites, start, end, lead, chunk_days)
+    result = collect(reqs, Path(cache), key, max_wait_min, client=client)
+    if result["pending"]:
+        raise SystemExit(f"{result['pending']} requests still waiting in the ECMWF queue. Run again later: finished work is kept.")
+    build(proto, sites, targets, lead, list(result["files"].values()), result["unavailable"], Path(output))

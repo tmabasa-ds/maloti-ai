@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -40,11 +41,26 @@ def cmd_fetch(ws: Workspace, a) -> None:
     openmeteo.fetch(ws.protocol(), ws.abs(a.sites), a.start, a.end, ws.abs(a.output), ws.abs(a.cache), a.pause, a.limit, lead_days=a.lead_days)
 
 
+def cmd_fetch_tigge(ws: Workspace, a) -> None:
+    """Every season in one pass through the ECMWF queue. Exits with code 3 while requests are still queued; rerun to collect them."""
+    waiting = tigge.fetch_seasons(ws.protocol(), ws.abs(a.sites), a.years, ws.abs(a.out_dir), ws.abs(a.cache), lead_days=a.lead_days,
+                                  key=os.environ.get("ECMWF_DATASTORES_KEY"), max_wait_min=a.max_wait_min)
+    if waiting:
+        raise SystemExit(3)
+
+
 def cmd_dev(ws: Workspace, a, synthetic: bool = False) -> dict:
     proto = ws.protocol()
     spec = make_spec(ws, ws.abs(a.sites), [ws.abs(p) for p in a.obs], [ws.abs(p) for p in a.weather])
     sites, obs, weather = load_inputs(ws.abs(spec["sites"]), [ws.abs(p) for p in spec["obs"]], [ws.abs(p) for p in spec["weather"]])
-    rec = run_development(sites, obs, weather, proto, ws.record_dir, synthetic=synthetic, inputs_spec=spec, input_hashes=hash_inputs(ws, spec))
+    excluded = sorted({d for f in (getattr(a, "unavailable", None) or []) for d in json.loads(Path(ws.abs(f)).read_text(encoding="utf-8"))})
+    if excluded:
+        years = {int(d[:4]) for d in excluded}
+        if not years <= set(proto.development_years):
+            raise ValueError(f"Unavailable forecast days may only be excluded from development seasons, not {sorted(years - set(proto.development_years))}")
+        obs = obs[~obs.date.astype(str).str[:10].isin(excluded)].copy()
+    rec = run_development(sites, obs, weather, proto, ws.record_dir, synthetic=synthetic, inputs_spec=spec, input_hashes=hash_inputs(ws, spec),
+                          excluded_dates=excluded)
     print(f"Development analysis written to {ws.record_dir}")
     print(f"  development events: {rec['power']['events']} (minimum {rec['power']['min_events']}), weather missing: {rec['weather_missing_share']:.2%}")
     cv = rec["blocked_cv"]
@@ -187,10 +203,18 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--lead-days", type=int, default=None, help="forecast lead in days (default: the protocol's primary lead); one output file per lead")
     a.add_argument("--provider", choices=["tigge", "open-meteo"], default=None,
                    help="forecast source (default: the protocol's provider). tigge reads the ECMWF Data Store key from ECMWF_DATASTORES_KEY")
+    a = sub.add_parser("fetch-tigge", help="TIGGE control forecasts for several seasons through the ECMWF queue; resumable (exit 3 = still queued)")
+    a.add_argument("--sites", default="data/maloti_sites.csv")
+    a.add_argument("--years", type=int, nargs="+", required=True)
+    a.add_argument("--out-dir", default="weather")
+    a.add_argument("--cache", default="cache")
+    a.add_argument("--lead-days", type=int, default=None)
+    a.add_argument("--max-wait-min", type=float, default=300, help="stop polling after this many minutes; queued work is kept for the next run")
     a = sub.add_parser("dev", help="audit and development-year analysis; never scores a sealed test season")
     a.add_argument("--sites", default="data/maloti_sites.csv")
     a.add_argument("--obs", nargs="+", required=True)
     a.add_argument("--weather", nargs="+", required=True)
+    a.add_argument("--unavailable", nargs="*", default=[], help="JSON lists of days ECMWF cannot supply (written by fetch-tigge); excluded and recorded")
     a = sub.add_parser("attest", help="record a provider or data gate as verified by a person")
     a.add_argument("key")
     a.add_argument("value", choices=["yes", "no"])
@@ -230,7 +254,8 @@ def explain(e: Exception) -> str:
 def main(argv=None) -> None:
     a = build_parser().parse_args(argv)
     ws = Workspace.at(a.root, a.protocol)
-    handlers = {"fetch": cmd_fetch, "dev": cmd_dev, "attest": cmd_attest, "freeze": cmd_freeze, "test": cmd_test, "status": cmd_status, "report": cmd_report, "demo": cmd_demo,
+    handlers = {"fetch": cmd_fetch, "fetch-tigge": cmd_fetch_tigge, "dev": cmd_dev,
+                "attest": cmd_attest, "freeze": cmd_freeze, "test": cmd_test, "status": cmd_status, "report": cmd_report, "demo": cmd_demo,
                 "viirs-points": cmd_viirs_points, "viirs-aggregate": cmd_viirs_aggregate, "crosswalk": cmd_crosswalk}
     try:
         handlers[a.command](ws, a)
