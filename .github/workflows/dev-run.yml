@@ -1,10 +1,12 @@
 name: dev-run-2024
 # Development season only (2024). The 2025 and 2026 holdout seasons are never fetched or scored here.
+# Runs on main and publishes the record to maloti.akilitech.co.za. Start it from the Actions tab
+# (Run workflow), or it runs by itself when the protocol, the engine or the 2024 inputs change on main.
 on:
-  push:
-    branches: ["dev-run/**"]
-    paths-ignore: ["web/data/record.json"]
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["protocol/**", "src/**", "data/dev2024/**", ".github/workflows/dev-run.yml"]
 permissions:
   contents: write
 concurrency:
@@ -72,21 +74,21 @@ jobs:
           path: |
             runs/
             dev_summary.txt
-      - name: Publish record to this branch (Vercel builds a preview)
+      - name: Publish record to main
         run: |
           cp runs/record/record.json web/data/record.json
           git config user.name "maloti-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/record.json
-          git commit -m "Dev record from 2024 run ${{ github.run_id }}" || echo "No change"
+          git commit -m "Dev record from 2024 run ${{ github.run_id }} [skip ci]" || echo "No change"
           git push
-      - name: Ask Vercel to build this branch
+      - name: Ask Vercel to deploy the new record to production
         # Vercel blocks builds for commits made by the Actions bot, which has no Vercel account.
-        # A deploy hook builds the branch's latest commit as the project owner. Create one in
-        # Vercel (maloti-ai > Settings > Git > Deploy Hooks, branch dev-run/2024) and save its URL
-        # as the repository secret VERCEL_DEPLOY_HOOK. Without the secret this step does nothing.
+        # A deploy hook builds main's latest commit as the project owner. Create one in Vercel
+        # (maloti-ai > Settings > Git > Deploy Hooks, branch main) and save its URL as the
+        # repository secret VERCEL_DEPLOY_HOOK. Without it the record goes live with the next commit to main.
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
-          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "Vercel build requested"; else echo "No VERCEL_DEPLOY_HOOK secret; push any commit to the branch to build the preview"; fi
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "Vercel build requested"; else echo "No VERCEL_DEPLOY_HOOK secret; the record goes live with the next commit to main"; fi
       - run: cat dev_summary.txt >> "$GITHUB_STEP_SUMMARY"
