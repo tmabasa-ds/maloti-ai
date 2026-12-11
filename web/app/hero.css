@@ -1,0 +1,53 @@
+/* The hero: type set with the Amphitheatre wall, not on top of it.
+   Loaded after globals.css; the first rules replace the older hero layout. */
+.hero{--fx:.5;--aw:max(100vw,160svh);--ar:.42;--lb:min(0px,calc(46svh - var(--aw) * var(--ar) * .6467))}
+.hero .amph{--fx:inherit;--aw:inherit;--ar:inherit}
+.hero .hero-art{z-index:auto}
+.hero .amph-land,.amph-pins{position:absolute;bottom:var(--lb);left:calc(50% - var(--fx) * var(--aw));width:var(--aw);height:calc(var(--aw) * var(--ar));display:block;overflow:visible}
+@media(max-aspect-ratio:1/1){.hero{--fx:.7;--aw:175vw;--ar:.5;--lb:210px}}
+.hero .hero-foot{padding-top:0}
+section.hero::after{z-index:2}
+.amph-stars{z-index:0}
+.amph-land{z-index:2}
+.amph-pins{z-index:3;pointer-events:none}
+.hero-stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-stage .wrap{position:relative;height:100%}
+/* rim height above the hero's bottom edge, for a skyline y in outline units */
+.hero{--rim:calc(var(--lb) + var(--aw) * var(--ar) * (1 - 10.6 / 30))}
+.hl{position:absolute;left:var(--pad);right:var(--pad);margin:0;font-weight:400;display:flex;flex-direction:column}
+.hero-carved .hl{top:0;bottom:0;--sky-lines:3.3;font-size:clamp(44px,min(8vw,11.2vh,calc((100svh - var(--rim) - 132px) / var(--sky-lines))),150px);font-weight:700;line-height:.98;letter-spacing:-.045em}
+.hl-sky{position:absolute;left:0;bottom:calc(var(--rim) + .26em);max-width:7.4em}
+.hl-rock{position:absolute;left:clamp(0px,24vw,300px);max-width:11.5em;top:calc(100% - var(--rim) + .3em);font-size:.56em;line-height:1.02;letter-spacing:-.03em;z-index:3;filter:drop-shadow(0 2px 10px rgba(3,11,23,.55))}
+@media(min-aspect-ratio:3/2) and (min-width:860px){.hero-carved .hl{--sky-lines:2.3}.hl-sky{max-width:10em}}
+.rk-m{color:#f6d3c4}
+.rk-m,.rk-s{display:block;width:max-content;max-width:100%}
+.rk-s{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero-carved .hero-stage{z-index:3}
+.hero-foot{position:relative;z-index:4;margin-top:auto}
+.hero-lede{margin:0;color:var(--soft);font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.6;max-width:46ch}
+.hero-down{position:relative;display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);padding-bottom:5px;width:max-content}
+.hero-down::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ember)}
+.hero-down span{color:var(--ember1);transition:transform .3s}
+.hero-down:hover span{transform:translateY(3px)}
+@media(min-width:860px){.hero-foot{padding-bottom:clamp(28px,5vh,48px);grid-template-columns:1fr auto;align-items:end;gap:28px 48px}}
+.pin{position:absolute;width:0;height:0}
+.pin::before{content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(255,111,110,.18)}
+.pin::after{content:"";position:absolute;left:0;width:1px;background:rgba(238,242,246,.35)}
+.pin-up::after{bottom:6px;height:clamp(34px,5vh,56px)}
+.pin-down::after{top:6px;height:clamp(28px,4vh,44px)}
+.pin-label{position:absolute;left:10px;display:flex;flex-direction:column;font:400 12.5px/1.35 var(--s);color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pin-label b{font-weight:500;color:var(--ink)}
+.pin-up .pin-label{bottom:calc(clamp(34px,5vh,56px) - 10px)}
+.pin-down .pin-label{top:calc(clamp(28px,4vh,44px) - 8px)}
+.pin-up .pin-label{left:auto;right:10px;text-align:right}
+@media(max-aspect-ratio:1/1){.pin-label{font-size:11.5px}}
+@media(max-width:600px){
+  .pin-label,.pin::after{display:none}
+  .hl-sky{max-width:6.2em}
+  .hl-rock{left:0;font-size:.6em;max-width:9em}
+}
+.hero-snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+/* Phones: no bottom bar any more, so the question can run larger */
+@media(max-aspect-ratio:1/1) and (max-width:859px){.hero-carved .hl{font-size:clamp(40px,min(13vw,calc((100svh - var(--rim) - 120px) / 3.3)),72px)}}
+@media(max-aspect-ratio:1/1) and (max-height:700px){.hero-carved .hl{font-size:38px}}
+@media(max-width:859px){.hero .hero-foot{padding-bottom:calc(28px + env(safe-area-inset-bottom))}}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
-import { Block, Row, SkillTable, intervalText } from "@/components/Ui";
+import { Block, PageHead, SkillTable } from "@/components/Ui";
+import { Ridges } from "@/components/Verdict";
 import { label, num, span } from "@/lib/format";
 import { primary, record, robustness } from "@/lib/record";
 
-export const metadata: Metadata = { title: "Evidence" };
+export const metadata: Metadata = { title: "Results" };
 
 export default function Evidence() {
   const pr = primary?.result;
@@ -16,32 +17,24 @@ export default function Evidence() {
     const v = pr.verdict;
     if (v.checks.length) {
       blocks.push(
-        <Block key="checks">
-          <h2>Three checks on the terrain model</h2>
-          <p className="sub">All three must pass for the evidence to count as supportive. A pass means the 95% interval is entirely above zero.</p>
-          <ul className="rows">
-            {v.checks.map((c) => (
-              <Row key={c.id} title={c.label} state={c.state} detail={c.interval ? `${c.unit}: ${intervalText(c.interval, c.unit.includes("difference") ? 4 : 3)}` : "Not computed"} />
-            ))}
-          </ul>
+        <Block key="checks" title="The three tests" note={<>The terrain model needs to pass all three.</>}>
+          <Ridges checks={v.checks} />
           <p className="sub">
-            Context, not a pass mark: against weather plus a free intercept per site, the Brier difference is {span(v.context.terrain_vs_site_effects, 4)}. Free site intercepts are more
-            flexible than four terrain columns, so they can win without terrain physics being wrong.
+            For context, not a pass mark: a model that simply learns each site&apos;s habit (how often it tends to hold snow) differs from the terrain model by {span(v.context.terrain_vs_site_effects, 4)} in forecast error.
+            Learning each site&apos;s habit is more flexible than four terrain measures, so it can win without the terrain idea being wrong.
           </p>
         </Block>,
       );
     }
     blocks.push(
-      <Block key="forest">
-        <h2>How the models compare</h2>
-        <p className="sub">Brier skill against the raw forecast, test season {pr.test_year}. Higher is better and zero means no gain.</p>
+      <Block key="forest" title="How the models compare" note={<>How much each model cuts forecast error (Brier score) compared with the weather forecast alone, in the {pr.test_year} test season. Zero means no gain; right is better.</>}>
         <ForestChart result={pr} />
         <details>
           <summary>Numbers</summary>
           <div className="scroll">
             <table>
               <thead>
-                <tr><th>Model</th><th className="num">Brier</th><th className="num">Skill</th><th className="num">AUC</th></tr>
+                <tr><th>Model</th><th className="num">Error (Brier)</th><th className="num">Skill</th><th className="num">Ranking (AUC)</th></tr>
               </thead>
               <tbody>
                 {Object.entries(pr.metrics).map(([n, m]) => (
@@ -61,19 +54,15 @@ export default function Evidence() {
     const u = pr.unseen_site;
     if (u.status === "ok" && u.models) {
       blocks.push(
-        <Block key="unseen">
-          <h2>Sites the model never saw</h2>
-          <p className="sub">
-            Each site and its neighbours within {u.buffer_km} km are held out of training, then scored in the test season. {u.held_out_sites} sites.
-          </p>
+        <Block key="unseen" title="Sites the model never saw" note={<>
+            Can it forecast a place it has never learned from? Each site, and every neighbour within {u.buffer_km} km, is left out of training and then graded. {u.held_out_sites} sites.
+          </>}>
           <SkillTable models={u.models} />
         </Block>,
       );
     }
     blocks.push(
-      <Block key="cal">
-        <h2>Calibration</h2>
-        <p className="sub">Do stated probabilities match how often snow was seen? Test season {pr.test_year}.</p>
+      <Block key="cal" title="Does 30% mean 30%?" note={<>When a model says 30%, does snow show up about 30% of the time? Points on the diagonal mean yes. Test season {pr.test_year}.</>}>
         <ReliabilityChart result={pr} />
       </Block>,
     );
@@ -82,15 +71,13 @@ export default function Evidence() {
   if (mu) {
     const m = mu.metrics[mu.candidate]!;
     blocks.push(
-      <Block key="upgrade">
-        <h2>Model upgrade check</h2>
-        <p className="sub">
-          Train {mu.train_years.join(", ")}, test {mu.test_year}. {label(mu.candidate)}: skill {num(m.skill_vs_reference)} (95% {span(m.skill_95pct)}). Verdict: {mu.verdict.status.replace("_", " ")}.
-        </p>
+      <Block key="upgrade" title="After the forecast upgrade" note={<>
+          The weather model behind the forecast changed, so the study runs a second test. Learned from {mu.train_years.join(", ")}, graded on {mu.test_year}. {label(mu.candidate)}: skill {num(m.skill_vs_reference)}, likely range {span(m.skill_95pct)}. Result: {mu.verdict.status.replace("_", " ")}.
+        </>}>
         <div className="scroll">
           <table>
             <thead>
-              <tr><th>Forecast model version (assumed)</th><th className="num">Rows</th><th className="num">Events</th><th className="num">Skill</th></tr>
+              <tr><th>Forecast model version</th><th className="num">Site-mornings</th><th className="num">Snowy</th><th className="num">Skill</th></tr>
             </thead>
             <tbody>
               {Object.entries(mu.ifs_cycle_split).map(([k, v]) => (
@@ -110,11 +97,9 @@ export default function Evidence() {
 
   if (cv?.status === "ok" && cv.models) {
     blocks.push(
-      <Block key="dev">
-        <h2>Development check</h2>
-        <p className="sub">
-          Development years only. One site and its neighbours held out per month block, with a {cv.gap_days} day gap. Deliberately pessimistic. {cv.held_out_sites} sites.
-        </p>
+      <Block key="dev" title="The practice check" note={<>
+          Practice years only, before any test season was opened. One site and its neighbours are left out per month, with a {cv.gap_days} day gap either side. A deliberately harsh check. {cv.held_out_sites} sites.
+        </>}>
         <SkillTable models={cv.models} />
       </Block>,
     );
@@ -122,11 +107,16 @@ export default function Evidence() {
 
   if (blocks.length === 0) {
     blocks.push(
-      <Block key="none">
-        <h2>No evidence yet</h2>
-        <p className="sub">Test seasons are sealed. Nothing has been scored on them, so there are no comparisons to show.</p>
+      <Block key="none" title="No results yet" note={<>The test seasons are still sealed, so nothing has been graded.</>}>
       </Block>,
     );
   }
-  return <section>{blocks}</section>;
+  return (
+    <div className="wrap">
+      <PageHead title={<>Every number, <span className="accent">no spin</span></>}>
+        Every comparison is graded on a season the models never saw. We report likely ranges, not single numbers, and the ranges decide the result.
+      </PageHead>
+      <section className="section">{blocks}</section>
+    </div>
+  );
 }

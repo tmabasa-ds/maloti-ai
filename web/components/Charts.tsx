@@ -12,8 +12,8 @@ export function ForestChart({ result }: { result: StageResult }) {
   const X = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   return (
     <svg viewBox={`0 0 360 ${rh * rows.length + 30}`} role="img" aria-labelledby="ft fd" className="chart">
-      <title id="ft">Brier skill against the raw forecast, with 95 percent intervals</title>
-      <desc id="fd">Each row is a model. The dot is the estimate and the line is the interval. Values to the right of the dashed line beat the raw forecast.</desc>
+      <title id="ft">Forecast skill against the weather forecast alone, with likely ranges</title>
+      <desc id="fd">Each row is a model. The dot is the estimate and the line is the interval. Values right of the dashed line beat the weather forecast alone.</desc>
       {rows.map(([name, m], i) => {
         const y = 10 + i * rh;
         const c = cls(name, result);
@@ -21,14 +21,14 @@ export function ForestChart({ result }: { result: StageResult }) {
         return (
           <g key={name}>
             <text x={x0} y={y + 12} className="t-lab">{label(name)}</text>
-            <text x={x0} y={y + 29} className="t-val">{num(m.skill_vs_reference)}, 95% interval {span(m.skill_95pct)}</text>
+            <text x={x0} y={y + 29} className="t-val">{num(m.skill_vs_reference)}, likely range {span(m.skill_95pct)}</text>
             <line x1={X(0)} x2={X(0)} y1={y + 37} y2={y + 55} className="zero" />
             <line x1={X(a)} x2={X(b)} y1={y + 46} y2={y + 46} className={`ci ${c}`} />
             <circle cx={X(m.skill_vs_reference!)} cy={y + 46} r={4.5} className={`dot ${c}`} />
           </g>
         );
       })}
-      <text x={x0} y={rh * rows.length + 22} className="t-ax">Tick marks zero (the raw forecast). Right is better.</text>
+      <text x={x0} y={rh * rows.length + 22} className="t-ax">Dashed line: no better than the weather forecast. Right is better.</text>
     </svg>
   );
 }
@@ -43,7 +43,7 @@ export function ReliabilityChart({ result }: { result: StageResult }) {
     .filter((s) => s.pts.length > 0);
   return (
     <svg viewBox={`0 0 ${size} ${size + legendH}`} role="img" aria-labelledby="rt rd" className="chart">
-      <title id="rt">Reliability: predicted probability against observed frequency</title>
+      <title id="rt">Stated chance of snow against how often snow was seen</title>
       <desc id="rd">Points on the diagonal mean predicted probabilities match what happened.</desc>
       <rect x={pad} y={pad} width={plot} height={plot} className="frame" />
       <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(1)} className="zero" />
@@ -69,8 +69,8 @@ export function ReliabilityChart({ result }: { result: StageResult }) {
           </g>
         );
       })}
-      <text x={size / 2} y={size - 4} textAnchor="middle" className="t-ax">Predicted probability</text>
-      <text x={10} y={size / 2} textAnchor="middle" className="t-ax" transform={`rotate(-90 10 ${size / 2})`}>Observed frequency</text>
+      <text x={size / 2} y={size - 4} textAnchor="middle" className="t-ax">Stated chance</text>
+      <text x={10} y={size / 2} textAnchor="middle" className="t-ax" transform={`rotate(-90 10 ${size / 2})`}>How often snow was seen</text>
     </svg>
   );
 }
@@ -80,14 +80,14 @@ export function BinsChart({ rows }: { rows: BinRow[] }) {
   const rh = 44, x0 = 14, x1 = 346;
   return (
     <svg viewBox={`0 0 360 ${rh * rows.length + 6}`} role="img" aria-labelledby="bt" className="chart">
-      <title id="bt">Share of site-days usable, by forecast snowfall</title>
+      <title id="bt">Share of mornings clear enough to grade, by forecast snowfall</title>
       {rows.map((r, i) => {
         const y = 4 + i * rh;
         const share = r.eligible_share ?? 0;
         return (
           <g key={r.forecast_snowfall_bin}>
-            <text x={x0} y={y + 12} className="t-lab">Forecast snowfall {r.forecast_snowfall_bin} cm</text>
-            <text x={x1} y={y + 12} textAnchor="end" className="t-val">{Math.round(share * 100)}% usable of {r.rows}</text>
+            <text x={x0} y={y + 12} className="t-lab">Forecast {r.forecast_snowfall_bin} cm</text>
+            <text x={x1} y={y + 12} textAnchor="end" className="t-val">{Math.round(share * 100)}% of {r.rows.toLocaleString("en-GB")} clear</text>
             <rect x={x0} y={y + 20} width={x1 - x0} height={8} className="track" />
             <rect x={x0} y={y + 20} width={(x1 - x0) * share} height={8} className="fill" />
           </g>
@@ -112,7 +112,7 @@ export function SitesMap({ sites }: { sites: Site[] }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby="mt md" className="chart map">
       <title id="mt">Sampling sites</title>
-      <desc id="md">Each circle is a site. Darker means higher ground. Larger means more snow site-days in the development year.</desc>
+      <desc id="md">Each circle is a site. Darker means higher ground. Larger means more snow days in the practice year.</desc>
       {sites.map((s) => {
         const e = s.development_events ?? 0;
         const x = ox + (s.longitude - minLon) * k * sc;
@@ -129,7 +129,7 @@ export function SitesMap({ sites }: { sites: Site[] }) {
         );
       })}
       <text x={pad} y={h - 22} className="t-ax">Darker is higher ground ({Math.round(emin)} to {Math.round(emax)} m).</text>
-      <text x={pad} y={h - 6} className="t-ax">Larger is more snow days in the development year.</text>
+      <text x={pad} y={h - 6} className="t-ax">Larger is more snow days in the practice year.</text>
     </svg>
   );
 }

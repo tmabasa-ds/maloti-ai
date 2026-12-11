@@ -3,13 +3,13 @@ import type { Interval } from "./types";
 const MINUS = "\u2212";
 
 export const LABELS: Record<string, string> = {
-  seasonal: "Season only",
-  raw_calibrated: "Raw forecast (reference)",
-  weather_only: "Weather only",
-  weather_site_effects: "Weather and site intercepts",
-  terrain_logistic: "Terrain, logistic",
-  terrain_boosting: "Terrain, boosting",
-  raw_binary: "Raw 1 cm threshold",
+  seasonal: "Time of year only",
+  raw_calibrated: "Weather forecast alone",
+  weather_only: "Weather-only model",
+  weather_site_effects: "Weather plus each site's habit",
+  terrain_logistic: "Terrain model",
+  terrain_boosting: "Terrain model, boosted trees",
+  raw_binary: "Forecast of 1 cm or more",
 };
 
 export const STATE_TEXT: Record<string, string> = {
