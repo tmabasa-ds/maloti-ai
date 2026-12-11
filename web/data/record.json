@@ -1,11 +1,11 @@
 {
   "schema": "maloti.record/1",
   "maloti_version": "0.2.0",
-  "generated_utc": "2026-12-07T08:20:54+00:00",
-  "synthetic": true,
+  "generated_utc": "2026-12-11T05:41:24+00:00",
+  "synthetic": false,
   "protocol": {
-    "version": "1.0.0",
-    "sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
+    "version": "1.1.0",
+    "sha256": "ee82c4d236ee8455746fe7ef446fb70ed49f4185ab8fe38617d3fefe388d7672",
     "question": "Does terrain-aware probabilistic post-processing improve next-day satellite-detected snow cover relative to a calibrated ECMWF-derived baseline, at fixed sampling sites in the Maloti-Drakensberg region, beyond what site climatology alone explains?",
     "decision_rule": {
       "supported_if_all": [
@@ -17,150 +17,78 @@
         "any of the three comparisons has its whole 95% interval below zero"
       ],
       "otherwise": "inconclusive",
-      "context_only": "weather plus a free intercept per site is reported alongside but is not a pass mark, because it is more flexible than four terrain columns"
+      "context_only": "weather plus a free intercept per site is reported alongside but is not a pass mark, because it is more flexible than four terrain columns",
+      "lead_times": "Lead times 2 to 5 days are secondary endpoints. Each gets the same three checks and its own verdict, reported separately and labelled secondary. Only the 1 day lead decides the primary verdict.",
+      "rival": "Persistence (the most recent clear satellite label available before the forecast run, its age, and season) is a pre-registered rival. The terrain candidate and terrain plus persistence are each compared with it by the same 95% interval rule and reported as a product check. It does not change the terrain verdict, which answers a different question.",
+      "label_sensitivity": "The snow label uses NDSI at least 0.4. The primary stage is rerun with the label at NDSI at least 0.1 and the skill interval reported. If the verdict would differ, that is reported next to it.",
+      "successor": "From the 2027 season the label comes from VIIRS with the same thresholds, but only if, on clear site-days seen by both in 2024 to 2026, the binary labels agree at least 90% of the time and event rates differ by at most 0.05. Otherwise the protocol must be amended before 2027 is frozen."
     }
   },
   "lock": {
-    "state": "valid",
-    "frozen_utc": "2026-12-07T08:20:51+00:00",
-    "synthetic": true,
-    "code_sha256": "bff862eee01a3777c3f06d51406cd7fc0d91b4e6c5c65542a27c61f0b43328e7",
-    "git_commit": null,
-    "input_sha256": {
-      "data/sites.csv": "393e5e6e21a4ba2ced0073c1056fe0af53a36e4f507f92fffe7d775a94a3c3f9",
-      "data/obs.csv": "d387c21fae086419dbf28edd480594b341a75ac69812c846044b3366efc520e3",
-      "data/weather.csv": "965c5f4dcb238eaebc0ec0ffe65ef47762b92437711270aac548140fdd8e8a85"
-    }
+    "state": "none",
+    "detail": "No protocol.lock.json. Run: maloti freeze ..."
   },
   "attestations": {
     "licence_confirmed": null,
     "snow_fields_returned_for_model": null,
     "hourly_accumulation_is_preceding_hour": null,
     "model_id_is_intended_product": null,
-    "modis_date_is_acquisition_day": null
+    "modis_date_is_acquisition_day": null,
+    "persistence_image_available_before_issue": null
   },
   "required_attestations": [
     "licence_confirmed",
     "snow_fields_returned_for_model",
     "hourly_accumulation_is_preceding_hour",
     "model_id_is_intended_product",
-    "modis_date_is_acquisition_day"
+    "modis_date_is_acquisition_day",
+    "persistence_image_available_before_issue"
   ],
   "development": {
     "schema": "maloti.development/1",
     "maloti_version": "0.2.0",
-    "created_utc": "2026-12-07T08:20:46+00:00",
-    "synthetic": true,
-    "protocol_sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
-    "protocol_version": "1.0.0",
+    "created_utc": "2026-12-11T05:41:14+00:00",
+    "synthetic": false,
+    "protocol_sha256": "ee82c4d236ee8455746fe7ef446fb70ed49f4185ab8fe38617d3fefe388d7672",
+    "protocol_version": "1.1.0",
     "inputs": {
-      "sites": "data/sites.csv",
+      "sites": "data/dev2024/maloti_sites.csv",
       "obs": [
-        "data/obs.csv"
+        "data/dev2024/maloti_snow_2024.csv"
       ],
       "weather": [
-        "data/weather.csv"
+        "data/dev2024/weather_2024_lead1.csv"
       ]
     },
     "input_sha256": {
-      "data/sites.csv": "393e5e6e21a4ba2ced0073c1056fe0af53a36e4f507f92fffe7d775a94a3c3f9",
-      "data/obs.csv": "d387c21fae086419dbf28edd480594b341a75ac69812c846044b3366efc520e3",
-      "data/weather.csv": "965c5f4dcb238eaebc0ec0ffe65ef47762b92437711270aac548140fdd8e8a85"
+      "data/dev2024/maloti_sites.csv": "e0a99ec70e32e9f5557f33623f6dbd7ce01756a1ff2eb4201a29c1de65df5834",
+      "data/dev2024/maloti_snow_2024.csv": "58a448fc2828db88b9fe85ab32394635503073934561a7ede439ffc51758b06d",
+      "data/dev2024/weather_2024_lead1.csv": "a74c015a1b1923ea20fa378d37a1982bdca5ba615fcff5751b32c141689fea3d"
     },
     "weather_missing_share": 0.0,
     "development_years": [
       2024
     ],
-    "development_rows": 943,
+    "development_rows": 2403,
     "development_events_by_year": {
-      "2024": 89
+      "2024": 5
     },
     "power": {
       "min_events": 30,
-      "events": 89,
-      "ok": true
+      "events": 5,
+      "ok": false
     },
     "audit_files": [
       "audit_site_month.csv",
       "audit_elevation_month.csv",
       "audit_forecast_snowfall.csv",
       "audit_year.csv",
-      "coverage.csv"
+      "coverage.csv",
+      "audit_storm_visibility.csv"
     ],
     "blocked_cv": {
-      "status": "ok",
-      "n": 943,
-      "events": 89,
-      "held_out_sites": 12,
-      "reference": "raw_calibrated",
-      "models": {
-        "raw_calibrated": {
-          "n": 943,
-          "events": 89,
-          "prevalence": 0.09437963944856839,
-          "brier": 0.061138988722991595,
-          "log_loss": 0.229362560577432,
-          "average_precision": 0.5198761405447065,
-          "roc_auc": 0.7963384469647132
-        },
-        "weather_only": {
-          "n": 943,
-          "events": 89,
-          "prevalence": 0.09437963944856839,
-          "brier": 0.06428076092634374,
-          "log_loss": 0.23038779557751168,
-          "average_precision": 0.4946499563515881,
-          "roc_auc": 0.8566428966134252,
-          "skill_vs_reference": -0.05138737602590848,
-          "skill_95pct": [
-            -0.16995120664829466,
-            0.048043340608443785
-          ]
-        },
-        "terrain_logistic": {
-          "n": 943,
-          "events": 89,
-          "prevalence": 0.09437963944856839,
-          "brier": 0.06587079901948623,
-          "log_loss": 0.2273246874734726,
-          "average_precision": 0.5045803857657712,
-          "roc_auc": 0.8739967897271268,
-          "skill_vs_reference": -0.07739431736323787,
-          "skill_95pct": [
-            -0.31922803326008986,
-            0.09644977453454893
-          ]
-        },
-        "terrain_boosting": {
-          "n": 943,
-          "events": 89,
-          "prevalence": 0.09437963944856839,
-          "brier": 0.06497487519054276,
-          "log_loss": 0.23927095678500426,
-          "average_precision": 0.45843038965011224,
-          "roc_auc": 0.835361681972476,
-          "skill_vs_reference": -0.06274043041390165,
-          "skill_95pct": [
-            -0.22133183058596864,
-            0.06914230583920278
-          ]
-        }
-      },
-      "pairs": {
-        "terrain_vs_weather_only": {
-          "block_days": 7,
-          "n_blocks": 22,
-          "delta_brier_95pct": [
-            -0.009764924733098023,
-            0.0060178076438216896
-          ],
-          "skill_95pct": [
-            -0.1772897538012063,
-            0.08861134073940946
-          ]
-        }
-      },
-      "folds_skipped": 0,
+      "status": "single_class",
+      "folds_skipped": 20,
       "buffer_km": 40,
       "gap_days": 3
     }
@@ -173,611 +101,8 @@
         2024
       ],
       "test_year": 2025,
-      "state": "opened",
-      "result": {
-        "schema": "maloti.stage/1",
-        "maloti_version": "0.2.0",
-        "created_utc": "2026-12-07T08:20:51+00:00",
-        "synthetic": true,
-        "stage": "primary",
-        "role": "primary",
-        "protocol_sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
-        "train_years": [
-          2024
-        ],
-        "test_year": 2025,
-        "n_train": 943,
-        "events_train": 89,
-        "n_test": 1036,
-        "events_test": 124,
-        "reference": "raw_calibrated",
-        "candidate": "terrain_logistic",
-        "secondary": [
-          "terrain_boosting"
-        ],
-        "controls": [
-          "weather_only",
-          "weather_site_effects"
-        ],
-        "holdout_status": "opened_once",
-        "metrics": {
-          "seasonal": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.10762714912451904,
-            "log_loss": 0.380230634429379,
-            "average_precision": 0.1094486591988838,
-            "roc_auc": 0.46466026457272214,
-            "skill_vs_reference": -0.6952366791157993,
-            "delta_brier_95pct": [
-              -0.05818020202352021,
-              -0.030341129775830093
-            ],
-            "skill_95pct": [
-              -0.9807299042952589,
-              -0.4583658944842249
-            ]
-          },
-          "raw_calibrated": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.06348797808023783,
-            "log_loss": 0.2284562050452449,
-            "average_precision": 0.6469324984147017,
-            "roc_auc": 0.8754775042444821
-          },
-          "weather_only": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.06141056783028067,
-            "log_loss": 0.22055628550403175,
-            "average_precision": 0.6835203497286509,
-            "roc_auc": 0.8950198075834748,
-            "skill_vs_reference": 0.032721316897691644,
-            "delta_brier_95pct": [
-              -0.002114015196832638,
-              0.007554056658585777
-            ],
-            "skill_95pct": [
-              -0.03416948929180376,
-              0.11249683392850646
-            ]
-          },
-          "weather_site_effects": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.0612883876591317,
-            "log_loss": 0.2188461517287619,
-            "average_precision": 0.6800803501702726,
-            "roc_auc": 0.8980351584606677,
-            "skill_vs_reference": 0.034645778423219364,
-            "delta_brier_95pct": [
-              -0.002018490941960883,
-              0.00787849166388361
-            ],
-            "skill_95pct": [
-              -0.03360340805921408,
-              0.11443669885448979
-            ]
-          },
-          "terrain_logistic": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.06219246208250755,
-            "log_loss": 0.22178799302528093,
-            "average_precision": 0.6786453702647581,
-            "roc_auc": 0.8966822297679683,
-            "skill_vs_reference": 0.02040568997319414,
-            "delta_brier_95pct": [
-              -0.0030466882467054222,
-              0.006951633081621818
-            ],
-            "skill_95pct": [
-              -0.05058043960473187,
-              0.1019504926118948
-            ]
-          },
-          "terrain_boosting": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.06482664695603178,
-            "log_loss": 0.2331134836643651,
-            "average_precision": 0.6571949897215383,
-            "roc_auc": 0.8811456564799095,
-            "skill_vs_reference": -0.021085391538254727,
-            "delta_brier_95pct": [
-              -0.004946896622130465,
-              0.0019155249449779822
-            ],
-            "skill_95pct": [
-              -0.08501856278299406,
-              0.027212705582871626
-            ]
-          },
-          "raw_binary": {
-            "n": 1036,
-            "events": 124,
-            "prevalence": 0.11969111969111969,
-            "brier": 0.37741312741312744,
-            "log_loss": 5.21415566906743,
-            "average_precision": 0.1923786263993886,
-            "roc_auc": 0.6950516411997735
-          }
-        },
-        "contrasts": {
-          "terrain_vs_weather_only": {
-            "block_days": 7,
-            "n_blocks": 22,
-            "delta_brier_95pct": [
-              -0.003756788292121616,
-              0.0019810428608311383
-            ],
-            "skill_95pct": [
-              -0.06474689637440367,
-              0.031689600846700375
-            ]
-          },
-          "terrain_vs_site_effects": {
-            "block_days": 7,
-            "n_blocks": 22,
-            "delta_brier_95pct": [
-              -0.0018260303210459472,
-              -4.4142837184610466e-05
-            ],
-            "skill_95pct": [
-              -0.029582806581274435,
-              -0.0007502131440983367
-            ]
-          }
-        },
-        "block_sensitivity": [
-          {
-            "block_days": 3,
-            "n_blocks": 51,
-            "delta_brier_95pct": [
-              -0.0030407798983236377,
-              0.005924484980713426
-            ],
-            "skill_95pct": [
-              -0.04681237055491287,
-              0.0909274075560243
-            ]
-          },
-          {
-            "block_days": 14,
-            "n_blocks": 11,
-            "delta_brier_95pct": [
-              -0.0032394393495032508,
-              0.006782298484565835
-            ],
-            "skill_95pct": [
-              -0.04901257109274346,
-              0.10167903675339644
-            ]
-          }
-        ],
-        "unseen_site": {
-          "status": "ok",
-          "n": 1036,
-          "events": 124,
-          "held_out_sites": 12,
-          "reference": "raw_calibrated",
-          "models": {
-            "raw_calibrated": {
-              "n": 1036,
-              "events": 124,
-              "prevalence": 0.11969111969111969,
-              "brier": 0.06663096900396484,
-              "log_loss": 0.24115119853022657,
-              "average_precision": 0.6145752046979702,
-              "roc_auc": 0.8449393392756084
-            },
-            "weather_only": {
-              "n": 1036,
-              "events": 124,
-              "prevalence": 0.11969111969111969,
-              "brier": 0.06406831594277336,
-              "log_loss": 0.2288283907417677,
-              "average_precision": 0.6544881850489421,
-              "roc_auc": 0.8886442416525184,
-              "skill_vs_reference": 0.03846039010837421,
-              "skill_95pct": [
-                -0.020009074082669175,
-                0.10654494264493991
-              ]
-            },
-            "terrain_logistic": {
-              "n": 1036,
-              "events": 124,
-              "prevalence": 0.11969111969111969,
-              "brier": 0.06381745418007832,
-              "log_loss": 0.22762823705042193,
-              "average_precision": 0.6675493950731353,
-              "roc_auc": 0.8894754527447651,
-              "skill_vs_reference": 0.042225332543476934,
-              "skill_95pct": [
-                -0.07876089874030588,
-                0.15476341778747027
-              ]
-            },
-            "terrain_boosting": {
-              "n": 1036,
-              "events": 124,
-              "prevalence": 0.11969111969111969,
-              "brier": 0.0672126869978731,
-              "log_loss": 0.241547816397423,
-              "average_precision": 0.614118218103087,
-              "roc_auc": 0.8760743845500849,
-              "skill_vs_reference": -0.008730444755705724,
-              "skill_95pct": [
-                -0.08604923029908654,
-                0.05597931428959313
-              ]
-            }
-          },
-          "pairs": {
-            "terrain_vs_weather_only": {
-              "block_days": 7,
-              "n_blocks": 22,
-              "delta_brier_95pct": [
-                -0.005520704924354613,
-                0.006329168725879125
-              ],
-              "skill_95pct": [
-                -0.09078397167727904,
-                0.09184132007661458
-              ]
-            }
-          },
-          "folds_skipped": 0,
-          "buffer_km": 40
-        },
-        "ifs_cycle_split": {
-          "49R1": {
-            "n": 1036,
-            "events": 124,
-            "brier_reference": 0.06348797808023783,
-            "brier_candidate": 0.06219246208250755,
-            "skill": 0.02040568997319414
-          }
-        },
-        "ifs_cycle_basis": "assumed from run date per provider documentation; verify",
-        "lag_subset": {
-          "seasonal": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.10498506427546384,
-            "log_loss": 0.36958087025575403,
-            "average_precision": 0.12078043818444192,
-            "roc_auc": 0.5151334958672772
-          },
-          "raw_calibrated": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.06658674707459888,
-            "log_loss": 0.2391467189948047,
-            "average_precision": 0.6332076304550457,
-            "roc_auc": 0.8605577689243028
-          },
-          "weather_only": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.06227610262569039,
-            "log_loss": 0.2258706109890939,
-            "average_precision": 0.6771491705777365,
-            "roc_auc": 0.8858298150680859
-          },
-          "weather_site_effects": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.062002053467397435,
-            "log_loss": 0.2261140618158021,
-            "average_precision": 0.6735752633512946,
-            "roc_auc": 0.8853838377831955
-          },
-          "terrain_logistic": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.06278541183909583,
-            "log_loss": 0.22998508157895367,
-            "average_precision": 0.6686266087625286,
-            "roc_auc": 0.882024142237022
-          },
-          "terrain_boosting": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.06536522192932596,
-            "log_loss": 0.23786678444020656,
-            "average_precision": 0.6439214584127043,
-            "roc_auc": 0.8731937919961944
-          },
-          "raw_binary": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.38312829525483305,
-            "log_loss": 5.293113625009753,
-            "average_precision": 0.18462952476324057,
-            "roc_auc": 0.6858684664327764
-          },
-          "lag2_snow": {
-            "n": 569,
-            "events": 67,
-            "prevalence": 0.11775043936731107,
-            "brier": 0.21616871704745166,
-            "log_loss": 2.98648197649905,
-            "average_precision": 0.11827044892386025,
-            "roc_auc": 0.5024231432479038
-          }
-        },
-        "reliability": [
-          {
-            "model": "raw_calibrated",
-            "bin": 0,
-            "n": 833,
-            "mean_p": 0.03437059827480032,
-            "event_rate": 0.03481392557022809
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 1,
-            "n": 58,
-            "mean_p": 0.14499855415175764,
-            "event_rate": 0.1724137931034483
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 2,
-            "n": 26,
-            "mean_p": 0.24159402457167461,
-            "event_rate": 0.2692307692307692
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 3,
-            "n": 35,
-            "mean_p": 0.34052217819474095,
-            "event_rate": 0.45714285714285713
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 4,
-            "n": 18,
-            "mean_p": 0.4526239245929251,
-            "event_rate": 0.6111111111111112
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 5,
-            "n": 10,
-            "mean_p": 0.5425226612449245,
-            "event_rate": 0.7
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 6,
-            "n": 8,
-            "mean_p": 0.6379958150998857,
-            "event_rate": 0.5
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 7,
-            "n": 18,
-            "mean_p": 0.7476214601278541,
-            "event_rate": 0.7777777777777778
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 8,
-            "n": 18,
-            "mean_p": 0.8436243755612698,
-            "event_rate": 0.8333333333333334
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 9,
-            "n": 12,
-            "mean_p": 0.9295485650449243,
-            "event_rate": 0.9166666666666666
-          },
-          {
-            "model": "weather_only",
-            "bin": 0,
-            "n": 810,
-            "mean_p": 0.022516921252775098,
-            "event_rate": 0.03209876543209877
-          },
-          {
-            "model": "weather_only",
-            "bin": 1,
-            "n": 74,
-            "mean_p": 0.14183239642185697,
-            "event_rate": 0.13513513513513514
-          },
-          {
-            "model": "weather_only",
-            "bin": 2,
-            "n": 32,
-            "mean_p": 0.2482223884273278,
-            "event_rate": 0.375
-          },
-          {
-            "model": "weather_only",
-            "bin": 3,
-            "n": 28,
-            "mean_p": 0.3355690076871348,
-            "event_rate": 0.32142857142857145
-          },
-          {
-            "model": "weather_only",
-            "bin": 4,
-            "n": 20,
-            "mean_p": 0.45537786162753446,
-            "event_rate": 0.5
-          },
-          {
-            "model": "weather_only",
-            "bin": 5,
-            "n": 11,
-            "mean_p": 0.5596791947127674,
-            "event_rate": 0.7272727272727273
-          },
-          {
-            "model": "weather_only",
-            "bin": 6,
-            "n": 19,
-            "mean_p": 0.6492453597698166,
-            "event_rate": 0.631578947368421
-          },
-          {
-            "model": "weather_only",
-            "bin": 7,
-            "n": 20,
-            "mean_p": 0.7510584792311171,
-            "event_rate": 0.85
-          },
-          {
-            "model": "weather_only",
-            "bin": 8,
-            "n": 9,
-            "mean_p": 0.8570723622835135,
-            "event_rate": 0.8888888888888888
-          },
-          {
-            "model": "weather_only",
-            "bin": 9,
-            "n": 13,
-            "mean_p": 0.9288418531755267,
-            "event_rate": 0.9230769230769231
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 0,
-            "n": 810,
-            "mean_p": 0.02026278509836124,
-            "event_rate": 0.02962962962962963
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 1,
-            "n": 75,
-            "mean_p": 0.13662431797187766,
-            "event_rate": 0.16
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 2,
-            "n": 38,
-            "mean_p": 0.24239986394998178,
-            "event_rate": 0.39473684210526316
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 3,
-            "n": 22,
-            "mean_p": 0.3427884065622547,
-            "event_rate": 0.4090909090909091
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 4,
-            "n": 18,
-            "mean_p": 0.44944342955131955,
-            "event_rate": 0.4444444444444444
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 5,
-            "n": 13,
-            "mean_p": 0.5480721267484199,
-            "event_rate": 0.5384615384615384
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 6,
-            "n": 21,
-            "mean_p": 0.6535376333550629,
-            "event_rate": 0.7142857142857143
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 7,
-            "n": 12,
-            "mean_p": 0.7558120942848731,
-            "event_rate": 0.6666666666666666
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 8,
-            "n": 12,
-            "mean_p": 0.8481932795233985,
-            "event_rate": 1.0
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 9,
-            "n": 15,
-            "mean_p": 0.9489308876687377,
-            "event_rate": 0.9333333333333333
-          }
-        ],
-        "verdict": {
-          "status": "inconclusive",
-          "checks": [
-            {
-              "id": "vs_reference",
-              "label": "Terrain model against the raw forecast",
-              "state": "inconclusive",
-              "interval": [
-                -0.05058043960473187,
-                0.1019504926118948
-              ],
-              "unit": "Brier skill"
-            },
-            {
-              "id": "vs_weather_only",
-              "label": "Terrain model against weather only",
-              "state": "inconclusive",
-              "interval": [
-                -0.003756788292121616,
-                0.0019810428608311383
-              ],
-              "unit": "Brier difference"
-            },
-            {
-              "id": "unseen_vs_weather_only",
-              "label": "Terrain model against weather only, at sites it never saw",
-              "state": "inconclusive",
-              "interval": [
-                -0.005520704924354613,
-                0.006329168725879125
-              ],
-              "unit": "Brier difference"
-            }
-          ],
-          "context": {
-            "terrain_vs_site_effects": [
-              -0.0018260303210459472,
-              -4.4142837184610466e-05
-            ]
-          },
-          "min_events": 30,
-          "plain": "The intervals do not separate the terrain model from the simpler ones. More seasons or sites are needed."
-        }
-      }
+      "state": "sealed",
+      "result": null
     },
     {
       "name": "model_upgrade",
@@ -787,814 +112,232 @@
         2025
       ],
       "test_year": 2026,
-      "state": "opened",
-      "result": {
-        "schema": "maloti.stage/1",
-        "maloti_version": "0.2.0",
-        "created_utc": "2026-12-07T08:20:53+00:00",
-        "synthetic": true,
-        "stage": "model_upgrade",
-        "role": "robustness",
-        "protocol_sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
-        "train_years": [
-          2024,
-          2025
-        ],
-        "test_year": 2026,
-        "n_train": 1979,
-        "events_train": 213,
-        "n_test": 1011,
-        "events_test": 122,
-        "reference": "raw_calibrated",
-        "candidate": "terrain_logistic",
-        "secondary": [
-          "terrain_boosting"
-        ],
-        "controls": [
-          "weather_only",
-          "weather_site_effects"
-        ],
-        "holdout_status": "opened_once",
-        "metrics": {
-          "seasonal": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.10673237726965953,
-            "log_loss": 0.37154266140571907,
-            "average_precision": 0.11703257385185167,
-            "roc_auc": 0.44018421877593167,
-            "skill_vs_reference": -0.4399210991564224,
-            "delta_brier_95pct": [
-              -0.04901071166884318,
-              -0.01820177575723903
-            ],
-            "skill_95pct": [
-              -0.629446732888954,
-              -0.2597450488709353
-            ]
-          },
-          "raw_calibrated": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.07412376784546645,
-            "log_loss": 0.25619232251490315,
-            "average_precision": 0.5679773739314448,
-            "roc_auc": 0.8622047244094486
-          },
-          "weather_only": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.07253014490459148,
-            "log_loss": 0.24478424941615445,
-            "average_precision": 0.582212786299135,
-            "roc_auc": 0.8833834295303251,
-            "skill_vs_reference": 0.02149948642920274,
-            "delta_brier_95pct": [
-              -0.0009511986407798075,
-              0.0040336915209985185
-            ],
-            "skill_95pct": [
-              -0.01312898064309718,
-              0.05108756204619101
-            ]
-          },
-          "weather_site_effects": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.07082483793255857,
-            "log_loss": 0.23745435407497711,
-            "average_precision": 0.5999141789388621,
-            "roc_auc": 0.8920227184716665,
-            "skill_vs_reference": 0.04450569646952518,
-            "delta_brier_95pct": [
-              -0.001127949001489253,
-              0.007686846402755618
-            ],
-            "skill_95pct": [
-              -0.01595931021301007,
-              0.09933393931542951
-            ]
-          },
-          "terrain_logistic": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.07080152792348716,
-            "log_loss": 0.23764754128832494,
-            "average_precision": 0.6056412139555206,
-            "roc_auc": 0.8913035460731342,
-            "skill_vs_reference": 0.0448201706219995,
-            "delta_brier_95pct": [
-              -0.0010699478187128806,
-              0.007541528208900178
-            ],
-            "skill_95pct": [
-              -0.015785371062357417,
-              0.09945983245380502
-            ]
-          },
-          "terrain_boosting": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.07255780108723016,
-            "log_loss": 0.24571098966793242,
-            "average_precision": 0.5673003496510056,
-            "roc_auc": 0.8843192756643125,
-            "skill_vs_reference": 0.02112637826912722,
-            "delta_brier_95pct": [
-              -0.0034063150202324776,
-              0.0060307189826785635
-            ],
-            "skill_95pct": [
-              -0.0459341674047565,
-              0.08221598198221514
-            ]
-          },
-          "raw_binary": {
-            "n": 1011,
-            "events": 122,
-            "prevalence": 0.12067260138476756,
-            "brier": 0.39762611275964393,
-            "log_loss": 5.493408361316476,
-            "average_precision": 0.19597803111713435,
-            "roc_auc": 0.7031846429032437
-          }
-        },
-        "contrasts": {
-          "terrain_vs_weather_only": {
-            "block_days": 7,
-            "n_blocks": 22,
-            "delta_brier_95pct": [
-              -0.0007174657233088645,
-              0.0040383415514892
-            ],
-            "skill_95pct": [
-              -0.010252928031458086,
-              0.0582584158461086
-            ]
-          },
-          "terrain_vs_site_effects": {
-            "block_days": 7,
-            "n_blocks": 22,
-            "delta_brier_95pct": [
-              -0.0007303375628630079,
-              0.0007991295883399905
-            ],
-            "skill_95pct": [
-              -0.010419987937339231,
-              0.011224322979287873
-            ]
-          }
-        },
-        "block_sensitivity": [
-          {
-            "block_days": 3,
-            "n_blocks": 51,
-            "delta_brier_95pct": [
-              -0.0010036574054334557,
-              0.0076631082510977
-            ],
-            "skill_95pct": [
-              -0.01420358037180399,
-              0.09505386144328103
-            ]
-          },
-          {
-            "block_days": 14,
-            "n_blocks": 11,
-            "delta_brier_95pct": [
-              -0.002167820015133058,
-              0.007637719629765934
-            ],
-            "skill_95pct": [
-              -0.0320463196834619,
-              0.10696245406396387
-            ]
-          }
-        ],
-        "unseen_site": {
-          "status": "ok",
-          "n": 1011,
-          "events": 122,
-          "held_out_sites": 12,
-          "reference": "raw_calibrated",
-          "models": {
-            "raw_calibrated": {
-              "n": 1011,
-              "events": 122,
-              "prevalence": 0.12067260138476756,
-              "brier": 0.0762474447415964,
-              "log_loss": 0.26553166586592186,
-              "average_precision": 0.5522528038683374,
-              "roc_auc": 0.8427870696490808
-            },
-            "weather_only": {
-              "n": 1011,
-              "events": 122,
-              "prevalence": 0.12067260138476756,
-              "brier": 0.07332905076716296,
-              "log_loss": 0.2488680757703567,
-              "average_precision": 0.5689488508963035,
-              "roc_auc": 0.8791329362518209,
-              "skill_vs_reference": 0.03827530200289231,
-              "skill_95pct": [
-                0.006635238031043403,
-                0.06446404797556352
-              ]
-            },
-            "terrain_logistic": {
-              "n": 1011,
-              "events": 122,
-              "prevalence": 0.12067260138476756,
-              "brier": 0.07125674821367195,
-              "log_loss": 0.24094644085973388,
-              "average_precision": 0.6093139754185483,
-              "roc_auc": 0.8869608512050748,
-              "skill_vs_reference": 0.06545395120896169,
-              "skill_95pct": [
-                -0.021148858407740175,
-                0.14756561909195332
-              ]
-            },
-            "terrain_boosting": {
-              "n": 1011,
-              "events": 122,
-              "prevalence": 0.12067260138476756,
-              "brier": 0.07587345075206539,
-              "log_loss": 0.25988253459030947,
-              "average_precision": 0.5009611245234743,
-              "roc_auc": 0.8668148038872191,
-              "skill_vs_reference": 0.00490500358141166,
-              "skill_95pct": [
-                -0.05347694023148031,
-                0.06025045993163076
-              ]
-            }
-          },
-          "pairs": {
-            "terrain_vs_weather_only": {
-              "block_days": 7,
-              "n_blocks": 22,
-              "delta_brier_95pct": [
-                -0.0032870709367342475,
-                0.007066992517378181
-              ],
-              "skill_95pct": [
-                -0.04410832426818858,
-                0.09954528969233205
-              ]
-            }
-          },
-          "folds_skipped": 0,
-          "buffer_km": 40
-        },
-        "ifs_cycle_split": {
-          "49R1": {
-            "n": 72,
-            "events": 11,
-            "brier_reference": 0.07860467562530904,
-            "brier_candidate": 0.06957868386457047,
-            "skill": 0.11482767009641326
-          },
-          "50R1": {
-            "n": 939,
-            "events": 111,
-            "brier_reference": 0.07378018386234754,
-            "brier_candidate": 0.07089529232417086,
-            "skill": 0.039101170357057624
-          }
-        },
-        "ifs_cycle_basis": "assumed from run date per provider documentation; verify",
-        "lag_subset": {
-          "seasonal": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.11197743999923038,
-            "log_loss": 0.3853995693146603,
-            "average_precision": 0.1362102328459535,
-            "roc_auc": 0.4615568147927229
-          },
-          "raw_calibrated": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.08124099649651179,
-            "log_loss": 0.27867357757542444,
-            "average_precision": 0.5564696617724532,
-            "roc_auc": 0.8420220697882492
-          },
-          "weather_only": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.07899749343073768,
-            "log_loss": 0.2656361317489533,
-            "average_precision": 0.5755335397444318,
-            "roc_auc": 0.8686847599164927
-          },
-          "weather_site_effects": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.07702633945142837,
-            "log_loss": 0.2585278668807455,
-            "average_precision": 0.5938553348914173,
-            "roc_auc": 0.8761109454220102
-          },
-          "terrain_logistic": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.07704875502861808,
-            "log_loss": 0.26050363486261296,
-            "average_precision": 0.5969141103862758,
-            "roc_auc": 0.8711303310468237
-          },
-          "terrain_boosting": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.08018777713941536,
-            "log_loss": 0.2708360276178829,
-            "average_precision": 0.5496614591441231,
-            "roc_auc": 0.8625857441097525
-          },
-          "raw_binary": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.4007285974499089,
-            "log_loss": 5.536270768208187,
-            "average_precision": 0.20559080087462767,
-            "roc_auc": 0.7032657321801372
-          },
-          "lag2_snow": {
-            "n": 549,
-            "events": 70,
-            "prevalence": 0.12750455373406194,
-            "brier": 0.22586520947176686,
-            "log_loss": 3.1204439602660416,
-            "average_precision": 0.12436779977763586,
-            "roc_auc": 0.4802266626901282
-          }
-        },
-        "reliability": [
-          {
-            "model": "raw_calibrated",
-            "bin": 0,
-            "n": 752,
-            "mean_p": 0.036678346353464966,
-            "event_rate": 0.03856382978723404
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 1,
-            "n": 76,
-            "mean_p": 0.14614699711168577,
-            "event_rate": 0.11842105263157894
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 2,
-            "n": 47,
-            "mean_p": 0.2382206505653752,
-            "event_rate": 0.19148936170212766
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 3,
-            "n": 26,
-            "mean_p": 0.33389562717527793,
-            "event_rate": 0.34615384615384615
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 4,
-            "n": 35,
-            "mean_p": 0.4431837562931363,
-            "event_rate": 0.45714285714285713
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 5,
-            "n": 13,
-            "mean_p": 0.5470002046065073,
-            "event_rate": 0.6923076923076923
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 6,
-            "n": 22,
-            "mean_p": 0.6483675601256015,
-            "event_rate": 0.5909090909090909
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 7,
-            "n": 10,
-            "mean_p": 0.7333007573997528,
-            "event_rate": 0.6
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 8,
-            "n": 11,
-            "mean_p": 0.8611586142322046,
-            "event_rate": 0.5454545454545454
-          },
-          {
-            "model": "raw_calibrated",
-            "bin": 9,
-            "n": 19,
-            "mean_p": 0.9445478332959206,
-            "event_rate": 0.8421052631578947
-          },
-          {
-            "model": "weather_only",
-            "bin": 0,
-            "n": 741,
-            "mean_p": 0.031158582345188736,
-            "event_rate": 0.032388663967611336
-          },
-          {
-            "model": "weather_only",
-            "bin": 1,
-            "n": 89,
-            "mean_p": 0.14276045978756874,
-            "event_rate": 0.15730337078651685
-          },
-          {
-            "model": "weather_only",
-            "bin": 2,
-            "n": 48,
-            "mean_p": 0.24541418760483202,
-            "event_rate": 0.20833333333333334
-          },
-          {
-            "model": "weather_only",
-            "bin": 3,
-            "n": 27,
-            "mean_p": 0.3502073693051263,
-            "event_rate": 0.37037037037037035
-          },
-          {
-            "model": "weather_only",
-            "bin": 4,
-            "n": 34,
-            "mean_p": 0.44821280958550086,
-            "event_rate": 0.47058823529411764
-          },
-          {
-            "model": "weather_only",
-            "bin": 5,
-            "n": 26,
-            "mean_p": 0.5413844750652518,
-            "event_rate": 0.6538461538461539
-          },
-          {
-            "model": "weather_only",
-            "bin": 6,
-            "n": 14,
-            "mean_p": 0.6470542111394434,
-            "event_rate": 0.6428571428571429
-          },
-          {
-            "model": "weather_only",
-            "bin": 7,
-            "n": 10,
-            "mean_p": 0.7516433951509415,
-            "event_rate": 0.4
-          },
-          {
-            "model": "weather_only",
-            "bin": 8,
-            "n": 9,
-            "mean_p": 0.8588972566847145,
-            "event_rate": 0.6666666666666666
-          },
-          {
-            "model": "weather_only",
-            "bin": 9,
-            "n": 13,
-            "mean_p": 0.9464481958726302,
-            "event_rate": 0.9230769230769231
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 0,
-            "n": 740,
-            "mean_p": 0.02768152528055773,
-            "event_rate": 0.02702702702702703
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 1,
-            "n": 94,
-            "mean_p": 0.14534390482099727,
-            "event_rate": 0.14893617021276595
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 2,
-            "n": 45,
-            "mean_p": 0.2441904456499134,
-            "event_rate": 0.3333333333333333
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 3,
-            "n": 29,
-            "mean_p": 0.33697593140244914,
-            "event_rate": 0.3448275862068966
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 4,
-            "n": 26,
-            "mean_p": 0.45453103153309843,
-            "event_rate": 0.5
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 5,
-            "n": 16,
-            "mean_p": 0.5415280194041362,
-            "event_rate": 0.5
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 6,
-            "n": 24,
-            "mean_p": 0.6502020968875483,
-            "event_rate": 0.5416666666666666
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 7,
-            "n": 11,
-            "mean_p": 0.7555919846968276,
-            "event_rate": 0.8181818181818182
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 8,
-            "n": 13,
-            "mean_p": 0.8506788647408261,
-            "event_rate": 0.5384615384615384
-          },
-          {
-            "model": "terrain_logistic",
-            "bin": 9,
-            "n": 13,
-            "mean_p": 0.9506085570486735,
-            "event_rate": 1.0
-          }
-        ],
-        "verdict": {
-          "status": "inconclusive",
-          "checks": [
-            {
-              "id": "vs_reference",
-              "label": "Terrain model against the raw forecast",
-              "state": "inconclusive",
-              "interval": [
-                -0.015785371062357417,
-                0.09945983245380502
-              ],
-              "unit": "Brier skill"
-            },
-            {
-              "id": "vs_weather_only",
-              "label": "Terrain model against weather only",
-              "state": "inconclusive",
-              "interval": [
-                -0.0007174657233088645,
-                0.0040383415514892
-              ],
-              "unit": "Brier difference"
-            },
-            {
-              "id": "unseen_vs_weather_only",
-              "label": "Terrain model against weather only, at sites it never saw",
-              "state": "inconclusive",
-              "interval": [
-                -0.0032870709367342475,
-                0.007066992517378181
-              ],
-              "unit": "Brier difference"
-            }
-          ],
-          "context": {
-            "terrain_vs_site_effects": [
-              -0.0007303375628630079,
-              0.0007991295883399905
-            ]
-          },
-          "min_events": 30,
-          "plain": "The intervals do not separate the terrain model from the simpler ones. More seasons or sites are needed."
-        }
-      }
+      "state": "sealed",
+      "result": null
     }
   ],
   "audit": {
     "forecast_snowfall": [
       {
         "forecast_snowfall_bin": "0",
-        "rows": 3705,
-        "mean_valid_fraction": 0.7234053152597487,
-        "clear_share": 0.5484480431848853,
-        "eligible_share": 0.5484480431848853,
-        "development_events": 20.0,
-        "development_event_rate": 0.029940119760479
+        "rows": 2928,
+        "mean_valid_fraction": 0.8207511244251247,
+        "clear_share": 0.8066939890710383,
+        "eligible_share": 0.8066939890710383,
+        "development_events": 4.0,
+        "development_event_rate": 0.0016934801016088
       },
       {
         "forecast_snowfall_bin": "0-1",
-        "rows": 359,
-        "mean_valid_fraction": 0.7198794421938004,
-        "clear_share": 0.5181058495821727,
-        "eligible_share": 0.5181058495821727,
-        "development_events": 4.0,
-        "development_event_rate": 0.0571428571428571
+        "rows": 55,
+        "mean_valid_fraction": 0.5591972263390218,
+        "clear_share": 0.5454545454545454,
+        "eligible_share": 0.5454545454545454,
+        "development_events": 1.0,
+        "development_event_rate": 0.0333333333333333
       },
       {
         "forecast_snowfall_bin": "1-5",
-        "rows": 1077,
-        "mean_valid_fraction": 0.7237879629015528,
-        "clear_share": 0.5413184772516249,
-        "eligible_share": 0.5413184772516249,
-        "development_events": 34.0,
-        "development_event_rate": 0.2085889570552147
+        "rows": 43,
+        "mean_valid_fraction": 0.265855400047936,
+        "clear_share": 0.1860465116279069,
+        "eligible_share": 0.1860465116279069,
+        "development_events": 0.0,
+        "development_event_rate": 0.0
       },
       {
         "forecast_snowfall_bin": ">5",
-        "rows": 367,
-        "mean_valid_fraction": 0.7202835550317143,
-        "clear_share": 0.5149863760217984,
-        "eligible_share": 0.5149863760217984,
-        "development_events": 31.0,
-        "development_event_rate": 0.7380952380952381
+        "rows": 34,
+        "mean_valid_fraction": 0.1052818041754861,
+        "clear_share": 0.088235294117647,
+        "eligible_share": 0.088235294117647,
+        "development_events": 0.0,
+        "development_event_rate": 0.0
       }
     ],
     "year": [
       {
         "year": 2024,
-        "rows": 1836,
-        "mean_valid_fraction": 0.7147633827411392,
-        "clear_share": 0.5136165577342048,
-        "eligible_share": 0.5136165577342048,
-        "development_events": 89.0,
-        "development_event_rate": 0.0943796394485683
-      },
+        "rows": 3060,
+        "mean_valid_fraction": 0.8003027788592938,
+        "clear_share": 0.7852941176470588,
+        "eligible_share": 0.7852941176470588,
+        "development_events": 5.0,
+        "development_event_rate": 0.002080732417811
+      }
+    ],
+    "storm_visibility": [
       {
-        "year": 2025,
-        "rows": 1836,
-        "mean_valid_fraction": 0.7289748121771593,
-        "clear_share": 0.5642701525054467,
-        "eligible_share": 0.5642701525054467,
-        "development_events": null,
-        "development_event_rate": null
-      },
-      {
-        "year": 2026,
-        "rows": 1836,
-        "mean_valid_fraction": 0.72538877323342,
-        "clear_share": 0.5506535947712419,
-        "eligible_share": 0.5506535947712419,
-        "development_events": null,
-        "development_event_rate": null
+        "year": 2024,
+        "storm_site_days": 77,
+        "clear_share_storm": 0.1428571428571428,
+        "clear_share_calm": 0.8018773047267851,
+        "storm_seen_within_days": 3,
+        "storm_seen_share": 0.8441558441558441
       }
     ]
   },
   "sites": [
     {
-      "site_id": "S00",
+      "site_id": "M00",
       "latitude": -28.8,
       "longitude": 28.4,
-      "elevation_m": 1700.0,
+      "elevation_m": 1861.3043083373188,
       "development_events": 0,
-      "rows": 459
+      "rows": 153
     },
     {
-      "site_id": "S01",
-      "latitude": -28.90909090909091,
-      "longitude": 28.48181818181818,
-      "elevation_m": 1836.3636363636365,
-      "development_events": 5,
-      "rows": 459
+      "site_id": "M01",
+      "latitude": -28.8,
+      "longitude": 28.7,
+      "elevation_m": 3092.878837996436,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S02",
-      "latitude": -29.01818181818182,
-      "longitude": 28.563636363636363,
-      "elevation_m": 1972.7272727272727,
-      "development_events": 4,
-      "rows": 459
+      "site_id": "M02",
+      "latitude": -28.8,
+      "longitude": 29.0,
+      "elevation_m": 1802.3472831434888,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S03",
-      "latitude": -29.12727272727273,
-      "longitude": 28.645454545454545,
-      "elevation_m": 2109.090909090909,
-      "development_events": 4,
-      "rows": 459
+      "site_id": "M03",
+      "latitude": -28.8,
+      "longitude": 29.3,
+      "elevation_m": 1191.538332778982,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S04",
-      "latitude": -29.23636363636364,
-      "longitude": 28.727272727272727,
-      "elevation_m": 2245.454545454545,
-      "development_events": 8,
-      "rows": 459
-    },
-    {
-      "site_id": "S05",
-      "latitude": -29.345454545454547,
-      "longitude": 28.80909090909091,
-      "elevation_m": 2381.818181818182,
+      "site_id": "M10",
+      "latitude": -29.1,
+      "longitude": 28.4,
+      "elevation_m": 2910.5586930331106,
       "development_events": 1,
-      "rows": 459
+      "rows": 153
     },
     {
-      "site_id": "S06",
-      "latitude": -29.454545454545453,
-      "longitude": 28.89090909090909,
-      "elevation_m": 2518.181818181818,
-      "development_events": 6,
-      "rows": 459
+      "site_id": "M11",
+      "latitude": -29.1,
+      "longitude": 28.7,
+      "elevation_m": 2720.6957707524666,
+      "development_events": 2,
+      "rows": 153
     },
     {
-      "site_id": "S07",
-      "latitude": -29.563636363636363,
-      "longitude": 28.972727272727276,
-      "elevation_m": 2654.5454545454545,
-      "development_events": 6,
-      "rows": 459
+      "site_id": "M12",
+      "latitude": -29.1,
+      "longitude": 29.0,
+      "elevation_m": 2632.904771802101,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S08",
-      "latitude": -29.672727272727272,
-      "longitude": 29.05454545454545,
-      "elevation_m": 2790.909090909091,
-      "development_events": 12,
-      "rows": 459
+      "site_id": "M13",
+      "latitude": -29.1,
+      "longitude": 29.3,
+      "elevation_m": 3077.086957450783,
+      "development_events": 1,
+      "rows": 153
     },
     {
-      "site_id": "S09",
-      "latitude": -29.78181818181818,
-      "longitude": 29.13636363636364,
-      "elevation_m": 2927.2727272727275,
-      "development_events": 11,
-      "rows": 459
+      "site_id": "M20",
+      "latitude": -29.4,
+      "longitude": 28.4,
+      "elevation_m": 2622.6777357619458,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S10",
-      "latitude": -29.89090909090909,
-      "longitude": 29.21818181818182,
-      "elevation_m": 3063.636363636364,
-      "development_events": 16,
-      "rows": 459
+      "site_id": "M21",
+      "latitude": -29.4,
+      "longitude": 28.7,
+      "elevation_m": 2420.414407369915,
+      "development_events": 0,
+      "rows": 153
     },
     {
-      "site_id": "S11",
+      "site_id": "M22",
+      "latitude": -29.4,
+      "longitude": 29.0,
+      "elevation_m": 2810.592329253893,
+      "development_events": 1,
+      "rows": 153
+    },
+    {
+      "site_id": "M23",
+      "latitude": -29.4,
+      "longitude": 29.3,
+      "elevation_m": 2770.012290610281,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M30",
+      "latitude": -29.7,
+      "longitude": 28.4,
+      "elevation_m": 2304.4269990022653,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M31",
+      "latitude": -29.7,
+      "longitude": 28.7,
+      "elevation_m": 2084.904983537128,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M32",
+      "latitude": -29.7,
+      "longitude": 29.0,
+      "elevation_m": 2860.727590795947,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M33",
+      "latitude": -29.7,
+      "longitude": 29.3,
+      "elevation_m": 1900.2779723723536,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M40",
+      "latitude": -30.0,
+      "longitude": 28.4,
+      "elevation_m": 1902.1747790262511,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M41",
+      "latitude": -30.0,
+      "longitude": 28.7,
+      "elevation_m": 1868.6068726173885,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M42",
+      "latitude": -30.0,
+      "longitude": 29.0,
+      "elevation_m": 2266.188922663357,
+      "development_events": 0,
+      "rows": 153
+    },
+    {
+      "site_id": "M43",
       "latitude": -30.0,
       "longitude": 29.3,
-      "elevation_m": 3200.0,
-      "development_events": 16,
-      "rows": 459
+      "elevation_m": 1769.8083142997907,
+      "development_events": 0,
+      "rows": 153
     }
   ],
-  "ledger": [
-    {
-      "event": "open",
-      "stage": "primary",
-      "utc": "2026-12-07T08:20:51+00:00",
-      "lock_protocol_sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
-      "lock_code_sha256": "bff862eee01a3777c3f06d51406cd7fc0d91b4e6c5c65542a27c61f0b43328e7",
-      "reason": null
-    },
-    {
-      "event": "complete",
-      "stage": "primary",
-      "utc": "2026-12-07T08:20:52+00:00"
-    },
-    {
-      "event": "open",
-      "stage": "model_upgrade",
-      "utc": "2026-12-07T08:20:52+00:00",
-      "lock_protocol_sha256": "dbbe6fa265beb5ca4bbee1a7d22ff0ae82986ae51a7b6653909e8b7cc6e7afa3",
-      "lock_code_sha256": "bff862eee01a3777c3f06d51406cd7fc0d91b4e6c5c65542a27c61f0b43328e7",
-      "reason": null
-    },
-    {
-      "event": "complete",
-      "stage": "model_upgrade",
-      "utc": "2026-12-07T08:20:54+00:00"
-    }
-  ]
+  "ledger": []
 }

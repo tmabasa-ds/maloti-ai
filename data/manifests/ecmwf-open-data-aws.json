@@ -1,0 +1,17 @@
+{
+  "source": "ecmwf-open-data-aws",
+  "licence": "CC BY 4.0 + ECMWF Terms of Use",
+  "commercial_use": "yes",
+  "attribution": "Contains ECMWF open data, CC BY 4.0",
+  "created_utc": "2026-12-10T12:47:35Z",
+  "tool": "scripts/data/ecmwf_backfill.py",
+  "files": [],
+  "outputs": [],
+  "status": "blocked_503_no_index_files_verified",
+  "source_registry": "https://registry.opendata.aws/ecmwf-forecasts/",
+  "notes": [
+    "No forecast payload or index was downloaded. The public index request returned S3 SlowDown (HTTP 503) on four attempts with exponential backoff.",
+    "The AWS historical index and first dates containing sf/sd remain unverified.",
+    "The pipeline code hashes ranged bytes and caches only the requested bounding-box crop if an index can be retrieved."
+  ]
+}
