@@ -1,7 +1,9 @@
-name: dev-run-2024
-# Development season only (2024). The 2025 and 2026 holdout seasons are never fetched or scored here.
-# Runs on main and publishes the record to maloti.akilitech.co.za. Start it from the Actions tab
-# (dev-run-2024 > Run workflow). It never starts by itself, so merges cannot trigger a long fetch.
+name: dev-run
+# Development seasons only (2016 to 2024, protocol 1.2.0). The 2025 and 2026 holdout seasons are never fetched or scored here.
+# Forecasts: ECMWF control forecasts from TIGGE (ECMWF Data Store, CC BY 4.0). Needs the repository secret ECMWF_DATASTORES_KEY
+# (ecds.ecmwf.int > your profile > API token, after accepting the TIGGE licence once in the browser).
+# Labels: data/dev2024 (Earth Engine) and data/dev_earlier (Planetary Computer, made by labels-earlier.yml).
+# Runs on main and publishes the record to maloti.akilitech.co.za. Start it from the Actions tab; it never starts by itself.
 on:
   workflow_dispatch:
 permissions:
@@ -12,40 +14,41 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     strategy:
-      fail-fast: true
+      fail-fast: false
+      max-parallel: 3  # be gentle with the ECMWF Data Store queue
       matrix:
-        lead: [1]  # primary endpoint; leads 2-5 exceed Open-Meteo's free daily quota, run them on later days
+        year: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
-      - run: python -m pip install -e .
-      - name: Reuse Open-Meteo responses from earlier runs, so a stopped or throttled run resumes
+      - run: python -m pip install -e ".[data]"
+      - name: Reuse TIGGE files from earlier runs, so a stopped or queued-out run resumes
         uses: actions/cache/restore@v4
         with:
           path: cache
-          key: openmeteo-lead${{ matrix.lead }}-${{ github.run_id }}
-          restore-keys: openmeteo-lead${{ matrix.lead }}-
-      - name: Probe one site (lead ${{ matrix.lead }})
-        run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-05-01 --limit 1 --lead-days ${{ matrix.lead }} --output probe_lead${{ matrix.lead }}.csv
-      - name: Fetch 2024 season (lead ${{ matrix.lead }})
-        run: maloti fetch --sites data/dev2024/maloti_sites.csv --start 2024-05-01 --end 2024-09-30 --lead-days ${{ matrix.lead }} --pause 2 --output weather_2024_lead${{ matrix.lead }}.csv
-      - name: Save responses even if the run is stopped or throttled
+          key: tigge-${{ matrix.year }}-${{ github.run_id }}
+          restore-keys: tigge-${{ matrix.year }}-
+      - name: Fetch ${{ matrix.year }} season (lead 1, TIGGE control)
+        env:
+          ECMWF_DATASTORES_KEY: ${{ secrets.ECMWF_DATASTORES_KEY }}
+        run: |
+          test -n "$ECMWF_DATASTORES_KEY" || { echo "::error::Add the repository secret ECMWF_DATASTORES_KEY first"; exit 1; }
+          maloti fetch --provider tigge --sites data/dev2024/maloti_sites.csv --start ${{ matrix.year }}-05-01 --end ${{ matrix.year }}-09-30 \
+            --lead-days 1 --output weather/weather_${{ matrix.year }}_lead1.csv
+      - name: Save files even if the run is stopped
         if: always()
         uses: actions/cache/save@v4
         with:
           path: cache
-          key: openmeteo-lead${{ matrix.lead }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: tigge-${{ matrix.year }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: weather-lead${{ matrix.lead }}
-          path: |
-            probe_lead${{ matrix.lead }}.csv
-            weather_2024_lead${{ matrix.lead }}.csv
-            *.errors.json
+          name: weather-${{ matrix.year }}
+          path: weather/
           if-no-files-found: warn
   analyse:
     needs: fetch
@@ -56,34 +59,35 @@ jobs:
         with: { python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml }
       - run: python -m pip install -e .
       - uses: actions/download-artifact@v4
-        with: { pattern: weather-lead*, merge-multiple: true, path: data/dev2024 }
+        with: { pattern: weather-*, merge-multiple: true, path: weather }
       - name: Development analysis (never scores a sealed season)
         run: |
-          maloti dev --sites data/dev2024/maloti_sites.csv --obs data/dev2024/maloti_snow_2024.csv \
-            --weather data/dev2024/weather_2024_lead1.csv \
+          maloti dev --sites data/dev2024/maloti_sites.csv \
+            --obs data/dev2024/maloti_snow_2024.csv data/dev_earlier/maloti_snow_20*.csv \
+            --weather weather/weather_20*_lead1.csv \
             | tee dev_summary.txt
           maloti status | tee -a dev_summary.txt
           maloti report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dev-record-2024
+          name: dev-record
           path: |
             runs/
             dev_summary.txt
       - name: Publish record to main
+        if: github.ref == 'refs/heads/main'
         run: |
           cp runs/record/record.json web/data/record.json
           git config user.name "maloti-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/record.json
-          git commit -m "Dev record from 2024 run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git commit -m "Dev record from run ${{ github.run_id }} (2016 to 2024) [skip ci]" || echo "No change"
           git push
       - name: Ask Vercel to deploy the new record to production
-        # Vercel blocks builds for commits made by the Actions bot, which has no Vercel account.
-        # A deploy hook builds main's latest commit as the project owner. Create one in Vercel
-        # (maloti-ai > Settings > Git > Deploy Hooks, branch main) and save its URL as the
-        # repository secret VERCEL_DEPLOY_HOOK. Without it the record goes live with the next commit to main.
+        if: github.ref == 'refs/heads/main'
+        # Vercel blocks builds for commits made by the Actions bot. A deploy hook (repository secret VERCEL_DEPLOY_HOOK,
+        # from Vercel > maloti-ai > Settings > Git > Deploy Hooks, branch main) builds main's latest commit as the project owner.
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |

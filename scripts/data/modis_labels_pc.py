@@ -98,7 +98,7 @@ def read_day(items, sites, geometry_cache):
         for band in BANDS:
             href = planetary_computer.sign(item.assets[band].href)
 
-            def load(href=href, band=band):
+            def load(href=href, tile=tile):
                 with rasterio.open(href) as src:
                     if tile not in geometry_cache:
                         geometry_cache[tile] = site_pixels(src, sites)

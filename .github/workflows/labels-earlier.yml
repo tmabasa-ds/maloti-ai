@@ -12,7 +12,7 @@ on:
     branches: [claude/project-thread-072kzd]
     paths: [.github/workflows/labels-earlier.yml, scripts/data/modis_labels_pc.py]
 permissions:
-  contents: read
+  contents: write
 jobs:
   labels:
     runs-on: ubuntu-latest
@@ -44,3 +44,16 @@ jobs:
       - run: python -I scripts/data/count_events.py out/maloti_snow_*.csv --reference data/dev2024/maloti_snow_2024.csv | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with: { name: labels-all, path: out/ }
+      - name: Commit the earlier seasons' labels to this branch (2024 stays with the Earth Engine file)
+        run: |
+          mkdir -p data/dev_earlier
+          for f in out/maloti_snow_20*.csv; do
+            y=$(basename "$f" .csv | sed 's/.*_//'); [ "$y" -lt 2024 ] || continue
+            cp "$f" "out/maloti_snow_$y.missing.json" data/dev_earlier/
+          done
+          python -I scripts/data/count_events.py data/dev_earlier/maloti_snow_20*.csv data/dev2024/maloti_snow_2024.csv > data/dev_earlier/EVENTS.md
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/dev_earlier
+          git commit -m "MODIS labels for development seasons from Planetary Computer, run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git push

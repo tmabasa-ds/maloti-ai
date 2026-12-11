@@ -28,7 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "ruff>=0.6"]
-data = ["eccodes", "pyarrow"]
+data = ["eccodes", "pyarrow", "cdsapi>=0.7.6"]
 
 [project.scripts]
 maloti = "maloti.cli:main"
