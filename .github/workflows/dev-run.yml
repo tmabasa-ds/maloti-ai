@@ -80,4 +80,13 @@ jobs:
           git add web/data/record.json
           git commit -m "Dev record from 2024 run ${{ github.run_id }}" || echo "No change"
           git push
+      - name: Ask Vercel to build this branch
+        # Vercel blocks builds for commits made by the Actions bot, which has no Vercel account.
+        # A deploy hook builds the branch's latest commit as the project owner. Create one in
+        # Vercel (maloti-ai > Settings > Git > Deploy Hooks, branch dev-run/2024) and save its URL
+        # as the repository secret VERCEL_DEPLOY_HOOK. Without the secret this step does nothing.
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK" > /dev/null && echo "Vercel build requested"; else echo "No VERCEL_DEPLOY_HOOK secret; push any commit to the branch to build the preview"; fi
       - run: cat dev_summary.txt >> "$GITHUB_STEP_SUMMARY"
