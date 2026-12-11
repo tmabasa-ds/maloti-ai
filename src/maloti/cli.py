@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -11,7 +12,7 @@ import pandas as pd
 from maloti import __version__, viirs
 from maloti.experiment import load_inputs, prepare_all, prepare_leads, run_development, run_stage
 from maloti.protocol import bundled_protocol_path
-from maloti.providers import openmeteo
+from maloti.providers import openmeteo, tigge
 from maloti.report import render_report
 from maloti.synthetic import synthetic_data, with_leads
 from maloti.util import read_json, write_json
@@ -31,6 +32,11 @@ from maloti.workspace import Workspace
 
 
 def cmd_fetch(ws: Workspace, a) -> None:
+    proto = ws.protocol()
+    provider = a.provider or ("tigge" if "tigge" in proto["forecast"]["provider"] else "open-meteo")
+    if provider == "tigge":
+        tigge.fetch(proto, ws.abs(a.sites), a.start, a.end, ws.abs(a.output), ws.abs(a.cache), lead_days=a.lead_days, key=os.environ.get("ECMWF_DATASTORES_KEY"))
+        return
     openmeteo.fetch(ws.protocol(), ws.abs(a.sites), a.start, a.end, ws.abs(a.output), ws.abs(a.cache), a.pause, a.limit, lead_days=a.lead_days)
 
 
@@ -179,6 +185,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--pause", type=float, default=2.0)
     a.add_argument("--limit", type=int)
     a.add_argument("--lead-days", type=int, default=None, help="forecast lead in days (default: the protocol's primary lead); one output file per lead")
+    a.add_argument("--provider", choices=["tigge", "open-meteo"], default=None,
+                   help="forecast source (default: the protocol's provider). tigge reads the ECMWF Data Store key from ECMWF_DATASTORES_KEY")
     a = sub.add_parser("dev", help="audit and development-year analysis; never scores a sealed test season")
     a.add_argument("--sites", default="data/maloti_sites.csv")
     a.add_argument("--obs", nargs="+", required=True)

@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.1.0",
+  "protocol_version": "1.2.0",
   "question": "Does terrain-aware probabilistic post-processing improve next-day satellite-detected snow cover relative to a calibrated ECMWF-derived baseline, at fixed sampling sites in the Maloti-Drakensberg region, beyond what site climatology alone explains?",
   "endpoint": {
     "snow_fraction_min": 0.05,
@@ -16,7 +16,7 @@
     "storm_seen_within_days": 3
   },
   "forecast": {
-    "provider": "open-meteo single-runs",
+    "provider": "ecmwf tigge control forecast",
     "model": "ecmwf_ifs",
     "run_hour_utc": 0,
     "window_start_hour_after_run": 1,
@@ -28,7 +28,8 @@
       3,
       4,
       5
-    ]
+    ],
+    "member": "control"
   },
   "features": {
     "raw": [
@@ -78,6 +79,14 @@
   },
   "splits": {
     "development_years": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
       2024
     ],
     "stages": [
@@ -85,6 +94,14 @@
         "name": "primary",
         "role": "primary",
         "train_years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
           2024
         ],
         "test_year": 2025
@@ -93,6 +110,14 @@
         "name": "model_upgrade",
         "role": "robustness",
         "train_years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
           2024,
           2025
         ],
@@ -133,7 +158,7 @@
     "required_attestations": [
       "licence_confirmed",
       "snow_fields_returned_for_model",
-      "hourly_accumulation_is_preceding_hour",
+      "accumulations_start_at_step_zero",
       "model_id_is_intended_product",
       "modis_date_is_acquisition_day",
       "persistence_image_available_before_issue"
@@ -153,7 +178,8 @@
     "lead_times": "Lead times 2 to 5 days are secondary endpoints. Each gets the same three checks and its own verdict, reported separately and labelled secondary. Only the 1 day lead decides the primary verdict.",
     "rival": "Persistence (the most recent clear satellite label available before the forecast run, its age, and season) is a pre-registered rival. The terrain candidate and terrain plus persistence are each compared with it by the same 95% interval rule and reported as a product check. It does not change the terrain verdict, which answers a different question.",
     "label_sensitivity": "The snow label uses NDSI at least 0.4. The primary stage is rerun with the label at NDSI at least 0.1 and the skill interval reported. If the verdict would differ, that is reported next to it.",
-    "successor": "From the 2027 season the label comes from VIIRS with the same thresholds, but only if, on clear site-days seen by both in 2024 to 2026, the binary labels agree at least 90% of the time and event rates differ by at most 0.05. Otherwise the protocol must be amended before 2027 is frozen."
+    "successor": "From the 2027 season the label comes from VIIRS with the same thresholds, but only if, on clear site-days seen by both in 2024 to 2026, the binary labels agree at least 90% of the time and event rates differ by at most 0.05. Otherwise the protocol must be amended before 2027 is frozen.",
+    "development_seasons": "Development seasons 2016 to 2024 come from TIGGE control forecasts and MODIS Terra labels (2016 to 2023 read from Planetary Computer with the same rule as Earth Engine, checked against the Earth Engine 2024 labels). Results are also reported split at 27 June 2023, when the ensemble control moved from 18 km to 9 km."
   },
   "persistence": {
     "image_lag_after_run_day": 1,
@@ -173,5 +199,18 @@
       "min_agreement": 0.9,
       "max_event_rate_gap": 0.05
     }
+  },
+  "tigge": {
+    "dataset": "tigge-forecasts (ECMWF Data Store)",
+    "origin": "ecmf",
+    "type": "cf",
+    "licence": "CC BY 4.0",
+    "grid_deg": 0.25,
+    "step_hours": 6,
+    "snow_density_kg_m3": 250,
+    "snowfall_cm_per_mm_water": 0.7,
+    "seasons": "every season, development and test, comes from the same source",
+    "ens_9km_first_run_utc": "2023-06-27T00:00:00Z",
+    "cross_check": "2024 is also held from Open-Meteo Single Runs (HRES, hourly). Before the freeze, the 2024 TIGGE and Open-Meteo features are compared and the comparison is published; it does not change the plan."
   }
 }

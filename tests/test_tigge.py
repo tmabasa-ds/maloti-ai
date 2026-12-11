@@ -1,0 +1,91 @@
+"""TIGGE provider (protocol 1.2.0): 6-hourly steps, window summary and conversions."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from maloti.providers import tigge
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.parametrize("lead,steps", [(1, [0, 6, 12, 18, 24, 30]), (2, [24, 30, 36, 42, 48, 54]), (5, [96, 102, 108, 114, 120, 126])])
+def test_window_steps_bracket_the_protocol_window(proto, lead, steps):
+    assert tigge.window_steps(proto, lead) == steps
+
+
+def fields(steps, t_c=-2.0, sf_end=10.0, tp_end=12.0, swe=(5.0, 25.0)):
+    f = {"2t": {}, "2d": {}, "10u": {}, "10v": {}, "sd": {}, "sf": {}, "tp": {}, "mn2t6": {}}
+    for i, s in enumerate(steps):
+        frac = i / (len(steps) - 1)
+        f["2t"][s] = 273.15 + t_c
+        f["2d"][s] = 273.15 + t_c
+        f["10u"][s], f["10v"][s] = 3.0, 4.0
+        f["sd"][s] = swe[0] + (swe[1] - swe[0]) * frac
+        if s > 0:
+            f["sf"][s], f["tp"][s] = sf_end * frac, tp_end * frac
+            f["mn2t6"][s] = 273.15 + t_c - 1
+    return f
+
+
+def test_summary_matches_hand_calculation(proto):
+    steps = tigge.window_steps(proto, 1)
+    row = tigge.summarize(fields(steps), steps, proto)
+    t = proto["tigge"]
+    assert row["snowfall_cm"] == pytest.approx(10.0 * t["snowfall_cm_per_mm_water"])
+    assert row["precip_mm"] == pytest.approx(12.0)
+    assert row["depth_end_m"] == pytest.approx(25.0 / t["snow_density_kg_m3"]) and row["depth_start_m"] == pytest.approx(5.0 / t["snow_density_kg_m3"])
+    assert row["temp_min_c"] == pytest.approx(-3.0) and row["temp_mean_c"] == pytest.approx(-2.0)
+    assert row["positive_degree_hours"] == 0 and row["humidity_mean"] == pytest.approx(100.0)
+    assert row["wind_mean"] == pytest.approx(18.0)  # 5 m/s
+
+
+def test_accumulations_are_differenced_for_longer_leads(proto):
+    steps = tigge.window_steps(proto, 2)
+    f = fields(steps)
+    for name in ("sf", "tp"):
+        f[name] = {s: 100.0 + v for s, v in fields(steps, sf_end=10.0, tp_end=10.0)[name].items()}
+        f[name][steps[0]] = 100.0
+    row = tigge.summarize(f, steps, proto)
+    assert row["precip_mm"] == pytest.approx(10.0) and row["snowfall_cm"] == pytest.approx(7.0)
+
+
+def test_missing_step_is_an_error_not_imputed(proto):
+    steps = tigge.window_steps(proto, 1)
+    f = fields(steps)
+    del f["2t"][12]
+    with pytest.raises(ValueError, match="no imputation"):
+        tigge.summarize(f, steps, proto)
+
+
+def test_relative_humidity_is_bounded():
+    rh = tigge.relative_humidity(np.array([10.0, 0.0, -10.0]), np.array([0.0, 0.0, -10.0]))
+    assert 45 < rh[0] < 55 and rh[1] == pytest.approx(100) and rh[2] == pytest.approx(100)
+
+
+def test_requests_name_the_control_forecast_and_area(proto):
+    import pandas as pd
+    sites = pd.DataFrame({"latitude": [-28.8, -30.0], "longitude": [28.4, 29.3]})
+    reqs = tigge.requests_for([pd.Timestamp("2019-05-01"), pd.Timestamp("2019-05-31")], tigge.window_steps(proto, 1), sites, 0.25)
+    assert all(r["type"] == "cf" and r["origin"] == "ecmf" and r["date"] == "2019-05-01/2019-05-31" for r in reqs)
+    assert reqs[0]["step"].startswith("0/") and not reqs[1]["step"].startswith("0/")
+
+
+def test_protocol_development_seasons_never_include_a_test_season(proto):
+    tests = {s.test_year for s in proto.stages}
+    assert set(proto.development_years) == set(range(2016, 2025)) and not tests & set(proto.development_years)
+
+
+@pytest.mark.parametrize("year", [2025, 2026, 2027])
+def test_label_script_refuses_sealed_seasons(year, tmp_path):
+    r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/data/modis_labels_pc.py"), "--year", str(year), "--out", str(tmp_path / "x.csv")],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "sealed" in (r.stdout + r.stderr)
+    assert not (tmp_path / "x.csv").exists()
+
+
+def test_bundled_protocol_matches(proto):
+    assert json.loads((ROOT / "src/maloti/data/protocol.json").read_text(encoding="utf-8")) == proto.raw

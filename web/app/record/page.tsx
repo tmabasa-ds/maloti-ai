@@ -8,6 +8,8 @@ const GATES: Record<string, string> = {
   licence_confirmed: "Data licence confirmed",
   snow_fields_returned_for_model: "Forecast includes snow fields",
   hourly_accumulation_is_preceding_hour: "Hourly totals cover the hour before",
+  accumulations_start_at_step_zero: "Forecast totals counted from the run start",
+  persistence_image_available_before_issue: "Satellite image existed before the forecast",
   model_id_is_intended_product: "Correct forecast model used",
   modis_date_is_acquisition_day: "Satellite dates are capture dates",
 };

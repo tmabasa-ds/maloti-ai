@@ -23,7 +23,7 @@ def test_hash_ignores_key_order(proto):
 
 def test_stages_and_primary(proto):
     assert [s.name for s in proto.stages] == ["primary", "model_upgrade"]
-    assert proto.primary_stage.test_year == 2025 and proto.primary_stage.train_years == (2024,)
+    assert proto.primary_stage.test_year == 2025 and proto.primary_stage.train_years == tuple(range(2016, 2025))
     with pytest.raises(ProtocolError):
         proto.stage("nope")
 
