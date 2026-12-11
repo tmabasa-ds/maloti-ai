@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.2.0",
+  "protocol_version": "1.2.1",
   "question": "Does terrain-aware probabilistic post-processing improve next-day satellite-detected snow cover relative to a calibrated ECMWF-derived baseline, at fixed sampling sites in the Maloti-Drakensberg region, beyond what site climatology alone explains?",
   "endpoint": {
     "snow_fraction_min": 0.05,
@@ -211,6 +211,7 @@
     "snowfall_cm_per_mm_water": 0.7,
     "seasons": "every season, development and test, comes from the same source",
     "ens_9km_first_run_utc": "2023-06-27T00:00:00Z",
-    "cross_check": "2024 is also held from Open-Meteo Single Runs (HRES, hourly). Before the freeze, the 2024 TIGGE and Open-Meteo features are compared and the comparison is published; it does not change the plan."
+    "cross_check": "2024 is also held from Open-Meteo Single Runs (HRES, hourly). Before the freeze, the 2024 TIGGE and Open-Meteo features are compared and the comparison is published; it does not change the plan.",
+    "unavailable_at_source": "A day ECMWF cannot supply (for example data on a damaged tape) is excluded from its development season and listed in the development record; it is never imputed. This applies to development seasons only."
   }
 }

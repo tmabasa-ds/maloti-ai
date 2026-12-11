@@ -25,7 +25,8 @@ def load_inputs(sites_path, obs_paths, weather_paths):
     return sites, obs, weather
 
 
-def run_development(sites, obs, weather, proto: Protocol, out, synthetic: bool = False, inputs_spec: dict | None = None, input_hashes: dict | None = None) -> dict:
+def run_development(sites, obs, weather, proto: Protocol, out, synthetic: bool = False, inputs_spec: dict | None = None, input_hashes: dict | None = None,
+                    excluded_dates: list[str] | None = None) -> dict:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     d = prepare(sites, obs, weather, proto)
@@ -42,7 +43,7 @@ def run_development(sites, obs, weather, proto: Protocol, out, synthetic: bool =
     min_events = proto["gates"]["min_events"]
     rec = {"schema": "maloti.development/1", "maloti_version": __version__, "created_utc": utc_now(), "synthetic": synthetic, "protocol_sha256": proto.sha256,
            "protocol_version": proto.version, "inputs": inputs_spec or {}, "input_sha256": input_hashes or {}, "weather_missing_share": missing_share,
-           "development_years": list(proto.development_years),
+           "development_years": list(proto.development_years), "excluded_unavailable_forecast_dates": list(excluded_dates or []),
            "development_rows": int(len(dev)), "development_events_by_year": events, "power": {"min_events": min_events, "events": int(sum(events.values())),
            "ok": sum(events.values()) >= min_events}, "audit_files": files,
            "blocked_cv": development_blocked_cv(dev, sites, proto) if dev.y.nunique() == 2 else {"status": "single_class"}}

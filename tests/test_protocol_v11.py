@@ -37,7 +37,7 @@ def test_new_protocol_fields_are_validated(proto, edit, match):
 
 
 def test_protocol_pre_registers_the_additions(proto):
-    assert proto.version == "1.2.0"
+    assert proto.version == "1.2.1"
     assert proto.lead_days_primary == 1 and proto.lead_days_secondary == (2, 3, 4, 5)
     assert proto["endpoint"]["ndsi_snow_min"] == 0.4 and proto["comparison"]["rival"] == "persistence"
     assert "persistence_image_available_before_issue" in proto["gates"]["required_attestations"]

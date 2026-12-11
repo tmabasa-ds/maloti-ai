@@ -89,3 +89,81 @@ def test_label_script_refuses_sealed_seasons(year, tmp_path):
 
 def test_bundled_protocol_matches(proto):
     assert json.loads((ROOT / "src/maloti/data/protocol.json").read_text(encoding="utf-8")) == proto.raw
+
+
+class FakeRemote:
+    def __init__(self, store, rid):
+        self.store, self.request_id = store, rid
+
+    @property
+    def status(self):
+        return self.store.jobs[self.request_id]["status"]
+
+    @property
+    def request(self):
+        return self.store.jobs[self.request_id]["request"]
+
+    def download(self, target):
+        Path(target).write_bytes(b"GRIB" + self.request_id.encode())
+
+    def get_results(self):
+        raise RuntimeError(self.store.jobs[self.request_id]["error"])
+
+
+class FakeClient:
+    """Data Store stand-in: jobs stay queued for `delay` polls; days in `damaged` fail like a damaged tape."""
+
+    def __init__(self, delay=1, damaged=()):
+        self.jobs, self.delay, self.damaged, self.submitted = {}, delay, set(damaged), []
+
+    def submit(self, dataset, request):
+        rid = f"job{len(self.jobs)}"
+        days = tigge._dates(request)
+        bad = any(str(d.date()) in self.damaged for d in days)
+        self.jobs[rid] = {"request": request, "polls": 0, "status": "accepted", "bad": bad,
+                          "error": "MARS AccessError: Requested data is on one or more damaged tape"}
+        self.submitted.append(request)
+        return FakeRemote(self, rid)
+
+    def get_remote(self, rid):
+        j = self.jobs[rid]
+        j["polls"] += 1
+        if j["polls"] > self.delay:
+            j["status"] = "failed" if j["bad"] else "successful"
+        return FakeRemote(self, rid)
+
+    def get_jobs(self, limit=None, status=None):
+        class J:
+            json = {"jobs": [{"jobID": rid} for rid, j in self.jobs.items() if j["status"] != "failed"]}
+        return J()
+
+
+def reqs(n_days=3, start="2017-05-01"):
+    import pandas as pd
+    days = list(pd.date_range(start, periods=n_days))
+    sites = pd.DataFrame({"latitude": [-29.0], "longitude": [28.5]})
+    return tigge.requests_for(days, [0, 6, 12, 18, 24, 30], sites, 0.25)
+
+
+def test_collect_stops_at_deadline_and_resumes_without_resubmitting(tmp_path):
+    client = FakeClient(delay=5)
+    r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+    assert r["pending"] == 2 and len(client.submitted) == 2
+    # A second run (for example after a GitHub timeout) reuses the ledger: nothing new is queued.
+    for _ in range(5):
+        r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+    assert r["pending"] == 0 and len(r["files"]) == 2 and len(client.submitted) == 2
+
+
+def test_collect_adopts_a_job_an_earlier_run_left_queued(tmp_path):
+    client = FakeClient(delay=0)
+    client.submit("tigge-forecasts", reqs()[0])
+    r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+    assert r["pending"] == 0 and len(client.submitted) == 2  # one adopted, one new
+
+
+def test_damaged_tape_is_split_by_day_and_recorded_not_imputed(tmp_path):
+    client = FakeClient(delay=0, damaged={"2017-05-02"})
+    r = tigge.collect(reqs(), tmp_path, None, max_wait_min=1, poll_s=0, client=client)
+    assert r["pending"] == 0 and r["unavailable"] == ["2017-05-02"]
+    assert len(r["files"]) == 4  # both parameter groups split; the two good days of each are kept
