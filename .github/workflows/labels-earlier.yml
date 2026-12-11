@@ -8,9 +8,6 @@ on:
       years:
         description: "JSON list of seasons, e.g. [2016,2017]"
         default: "[2016,2017,2018,2019,2020,2021,2022,2023,2024]"
-  push:
-    branches: [claude/project-thread-072kzd]
-    paths: [.github/workflows/labels-earlier.yml, scripts/data/modis_labels_pc.py]
 permissions:
   contents: write
 jobs:

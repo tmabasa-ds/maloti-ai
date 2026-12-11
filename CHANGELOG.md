@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Protocol 1.2.0 (before the freeze)
+
+Changes the protocol, so its hash changes; no lock existed yet. NDSI 0.4 and the sealed 2025 and 2026 labels are unchanged.
+
+- Development seasons 2016 to 2024 (was 2024 only): 93 snow site-days at NDSI 0.4 instead of 5. Both stages train on them.
+- Forecast provider: ECMWF control forecast from TIGGE (`maloti fetch --provider tigge`, `src/maloti/providers/tigge.py`), CC BY 4.0, for every season. New `tigge` protocol section with the conversions. Attestation `hourly_accumulation_is_preceding_hour` replaced by `accumulations_start_at_step_zero`.
+- Labels: `scripts/data/modis_labels_pc.py` reproduces the Earth Engine export from Planetary Computer and refuses test seasons; `scripts/data/count_events.py` counts events and compares with Earth Engine. Workflow `labels-earlier`.
+- Workflow `dev-run` now fetches 2016 to 2024 from TIGGE (needs the `ECMWF_DATASTORES_KEY` secret) and publishes the record only from main.
+
 ### Protocol 1.1.0 (before the freeze)
 
 Changes the protocol, so its hash changes; no lock existed yet. Scores for the existing six models are unchanged (golden tests pass).
