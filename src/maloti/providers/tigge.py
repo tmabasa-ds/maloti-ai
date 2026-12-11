@@ -274,7 +274,7 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
             else:
                 pending += 1
             ledger.save()
-        if not pending or time.monotonic() > deadline:
+        if not pending or time.monotonic() >= deadline:
             return {"files": files, "unavailable": sorted(unavailable), "pending": pending}
         print(f"{pending} requests waiting in the ECMWF queue; next check in {poll_s:.0f} s", flush=True)
         time.sleep(poll_s)
