@@ -187,11 +187,13 @@ def _existing_jobs(client) -> list[tuple[str, dict]]:
     """Jobs already in the Data Store for this account (queued, running or done), with their requests. Best effort."""
     out = []
     try:
-        jobs = client.get_jobs(limit=100, status=["accepted", "running", "successful"]).json.get("jobs", [])
-        for j in jobs:
-            rid = j.get("jobID") or j.get("request_id")
-            if rid and j.get("processID", DATASET) == DATASET:
-                out.append((rid, client.get_remote(rid).request))
+        page, pages = client.get_jobs(limit=100, status=["accepted", "running", "successful"]), 0
+        while page is not None and pages < 20:  # every page, so a long earlier run's jobs are all adopted
+            for j in page.json.get("jobs", []):
+                rid = j.get("jobID") or j.get("request_id")
+                if rid and j.get("processID", DATASET) == DATASET:
+                    out.append((rid, client.get_remote(rid).request))
+            page, pages = getattr(page, "next", None), pages + 1
     except Exception as e:  # adoption only saves queue time; submitting again is always correct
         print(f"could not list existing jobs ({e}); submitting fresh", flush=True)
     return out
