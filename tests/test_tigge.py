@@ -167,3 +167,59 @@ def test_damaged_tape_is_split_by_day_and_recorded_not_imputed(tmp_path):
     r = tigge.collect(reqs(), tmp_path, None, max_wait_min=1, poll_s=0, client=client)
     assert r["pending"] == 0 and r["unavailable"] == ["2017-05-02"]
     assert len(r["files"]) == 4  # both parameter groups split; the two good days of each are kept
+
+
+def test_adoption_reads_every_page_of_existing_jobs(tmp_path):
+    client = FakeClient(delay=0)
+    first, second = reqs()
+    client.submit("tigge-forecasts", first)
+    client.submit("tigge-forecasts", second)
+
+    class Page:
+        def __init__(self, ids, nxt=None):
+            self.json, self.next = {"jobs": [{"jobID": i} for i in ids]}, nxt
+
+    client.get_jobs = lambda limit=None, status=None: Page(["job0"], Page(["job1"]))
+    r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+    assert r["pending"] == 0 and len(client.submitted) == 2  # both adopted, the second from page two
+
+
+def test_local_script_refuses_sealed_seasons_and_needs_a_key(tmp_path, monkeypatch):
+    import importlib.util
+
+    import pytest
+
+    spec = importlib.util.spec_from_file_location("tigge_local", Path(__file__).resolve().parents[1] / "scripts" / "data" / "tigge_local.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    with pytest.raises(SystemExit, match="sealed"):
+        mod.main(["--years", "2025", "--cache", str(tmp_path)])
+    monkeypatch.delenv("ECMWF_DATASTORES_KEY", raising=False)
+    monkeypatch.setattr(mod, "RC_FILE", tmp_path / "missing")
+    assert mod.main(["--years", "2017", "--cache", str(tmp_path), "--out-dir", str(tmp_path)]) == 2
+
+
+def test_queue_full_rejection_is_resubmitted_not_fatal(tmp_path):
+    """ECMWF rejects jobs once the per-user queue is full; that must never count as one of the three strikes."""
+    client = FakeClient(delay=0)
+    real_get = client.get_remote
+    refusals = {"left": 4}
+
+    def get_remote(rid):
+        j = client.jobs[rid]
+        if refusals["left"] and j["status"] == "accepted":
+            refusals["left"] -= 1
+            j.update(status="rejected", error="The job has been rejected\nMaximum number queued requests for this dataset has been reached. "
+                                              "Please configure your scripts to request data sequentially")
+            return FakeRemote(client, rid)
+        return real_get(rid)
+
+    client.get_remote = get_remote
+    r = None
+    for _ in range(6):
+        r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+        if not r["pending"]:
+            break
+    assert r["pending"] == 0 and len(r["files"]) == 2
+    ledger = json.loads((tmp_path / "tigge_jobs.json").read_text())
+    assert all(not j.get("errors") for j in ledger.values())
