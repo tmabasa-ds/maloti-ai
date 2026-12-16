@@ -197,3 +197,29 @@ def test_local_script_refuses_sealed_seasons_and_needs_a_key(tmp_path, monkeypat
     monkeypatch.delenv("ECMWF_DATASTORES_KEY", raising=False)
     monkeypatch.setattr(mod, "RC_FILE", tmp_path / "missing")
     assert mod.main(["--years", "2017", "--cache", str(tmp_path), "--out-dir", str(tmp_path)]) == 2
+
+
+def test_queue_full_rejection_is_resubmitted_not_fatal(tmp_path):
+    """ECMWF rejects jobs once the per-user queue is full; that must never count as one of the three strikes."""
+    client = FakeClient(delay=0)
+    real_get = client.get_remote
+    refusals = {"left": 4}
+
+    def get_remote(rid):
+        j = client.jobs[rid]
+        if refusals["left"] and j["status"] == "accepted":
+            refusals["left"] -= 1
+            j.update(status="rejected", error="The job has been rejected\nMaximum number queued requests for this dataset has been reached. "
+                                              "Please configure your scripts to request data sequentially")
+            return FakeRemote(client, rid)
+        return real_get(rid)
+
+    client.get_remote = get_remote
+    r = None
+    for _ in range(6):
+        r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+        if not r["pending"]:
+            break
+    assert r["pending"] == 0 and len(r["files"]) == 2
+    ledger = json.loads((tmp_path / "tigge_jobs.json").read_text())
+    assert all(not j.get("errors") for j in ledger.values())

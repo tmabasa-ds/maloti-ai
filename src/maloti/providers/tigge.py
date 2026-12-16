@@ -132,6 +132,9 @@ def _decode(grib_path: Path, sites: pd.DataFrame) -> tuple[dict, dict]:
 
 
 UNAVAILABLE_MARKERS = ("damaged tape", "data unavailab", "no data", "not available")
+# The Data Store rejects a job when the per-user queue for the dataset is full. That is not a fault of the request:
+# it is resubmitted on a later pass and never counts towards the three-strikes limit.
+QUEUE_FULL_MARKERS = ("maximum number queued requests", "request data sequentially")
 
 
 def request_key(req: dict) -> str:
@@ -210,7 +213,7 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
     existing = None
     deadline = time.monotonic() + max_wait_min * 60
     while True:
-        files, unavailable, pending = {}, set(), 0
+        files, unavailable, pending, queue_full = {}, set(), 0, False
         stack = list(reversed(requests))
         while stack:
             req = stack.pop()
@@ -227,6 +230,9 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                 stack.extend(reversed(job["parts"]))
                 continue
             if not job.get("request_id"):
+                if queue_full:  # the queue said it is full on this pass; wait for the next one
+                    pending += 1
+                    continue
                 if existing is None:
                     existing = _existing_jobs(client)
                 match = next((rid for rid, theirs in existing if theirs and _same_request(req, theirs)), None)
@@ -234,6 +240,7 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     job["request_id"] = match or client.submit(DATASET, req).request_id
                 except Exception as e:  # for example a per-user queue limit; try again on the next pass
                     print(f"could not submit {req['date']} yet: {str(e)[:200]}", flush=True)
+                    queue_full = queue_full or any(m in str(e).lower() for m in QUEUE_FULL_MARKERS)
                     pending += 1
                     continue
                 job["submitted_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
@@ -256,8 +263,15 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     message = json.dumps(remote.get_results().json)
                 except Exception as e:  # the Data Store returns the error text as an exception
                     message = str(e)
-                job.setdefault("errors", []).append(message[-2000:])
                 job.pop("request_id", None)
+                if any(m in message.lower() for m in QUEUE_FULL_MARKERS):
+                    job["queue_full_rejections"] = job.get("queue_full_rejections", 0) + 1
+                    queue_full = True
+                    pending += 1
+                    ledger.save()
+                    print(f"ECMWF queue full, will resubmit later: {req['date']} params {req['param']}", flush=True)
+                    continue
+                job.setdefault("errors", []).append(message[-2000:])
                 days = _dates(req)
                 if any(m in message.lower() for m in UNAVAILABLE_MARKERS):
                     if len(days) > 1:
