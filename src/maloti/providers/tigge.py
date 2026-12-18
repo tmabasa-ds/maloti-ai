@@ -249,7 +249,8 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     continue
                 if existing is None:
                     existing = _existing_jobs(client)
-                match = next((rid for rid, theirs in existing if theirs and _same_request(req, theirs)), None)
+                dead = set(job.get("expired_ids", []))
+                match = next((rid for rid, theirs in existing if theirs and rid not in dead and _same_request(req, theirs)), None)
                 try:
                     job["request_id"] = match or client.submit(DATASET, req).request_id
                 except Exception as e:  # for example a per-user queue limit; try again on the next pass
@@ -272,7 +273,22 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
             job["status"] = status
             if status == "successful":
                 part = grib.with_suffix(".part")
-                remote.download(str(part))
+                try:
+                    remote.download(str(part))
+                except Exception as e:
+                    msg = f"{type(e).__name__} {e}"
+                    if _is_network(msg):
+                        print(f"network trouble downloading {req['date']}, will try again", flush=True)
+                        pending += 1
+                        continue
+                    if "expired" not in msg.lower() and "404" not in msg:
+                        raise
+                    # The Data Store deletes results after a while. Forget that job, never adopt it again, and resubmit.
+                    job.setdefault("expired_ids", []).append(job.pop("request_id"))
+                    pending += 1
+                    ledger.save()
+                    print(f"results expired at ECMWF, resubmitting: {req['date']} params {req['param']}", flush=True)
+                    continue
                 write_text_atomic(cache / f"tigge_{h}.meta.json", json.dumps(dict(
                     dataset=DATASET, request=req, request_id=job["request_id"], retrieved_utc=datetime.now(UTC).isoformat(timespec="seconds"),
                     sha256=hashlib.sha256(part.read_bytes()).hexdigest(), maloti_version=__version__, licence="CC BY 4.0 (ECMWF, TIGGE)"), indent=2))

@@ -252,3 +252,28 @@ def test_old_queue_full_and_network_errors_do_not_count_as_strikes():
     job = {"errors": ["The job has been rejected\nMaximum number queued requests for this dataset has been reached"] * 2
            + ["Max retries exceeded with url (Caused by NameResolutionError)"] * 3 + ["MARS error: bad param"]}
     assert tigge._strikes(job) == 1
+
+
+def test_expired_results_are_resubmitted_and_never_adopted_again(tmp_path):
+    """ECMWF deletes finished results after a while; an adopted job whose results are gone must be resubmitted, not crash the run."""
+    client = FakeClient(delay=0)
+    old = client.submit("tigge-forecasts", reqs()[0])  # an earlier run's job, finished long ago
+    client.jobs[old.request_id]["expired"] = True
+    real_get = client.get_remote
+
+    def get_remote(rid):
+        r = real_get(rid)
+        if client.jobs[rid].get("expired"):
+            def gone(target):
+                raise RuntimeError("404 Client Error: Not Found for url: .../results\\nresults expired")
+            r.download = gone
+        return r
+
+    client.get_remote = get_remote
+    r = None
+    for _ in range(4):
+        r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+        if not r["pending"]:
+            break
+    assert r["pending"] == 0 and len(r["files"]) == 2
+    assert len(client.submitted) == 3  # the old job, plus one resubmission and the second request
