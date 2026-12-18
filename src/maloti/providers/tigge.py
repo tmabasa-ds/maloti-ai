@@ -135,6 +135,20 @@ UNAVAILABLE_MARKERS = ("damaged tape", "data unavailab", "no data", "not availab
 # The Data Store rejects a job when the per-user queue for the dataset is full. That is not a fault of the request:
 # it is resubmitted on a later pass and never counts towards the three-strikes limit.
 QUEUE_FULL_MARKERS = ("maximum number queued requests", "request data sequentially")
+# A dropped connection on our side (Wi-Fi off, DNS down, a laptop asleep) says nothing about the request. The job stays in
+# the ledger with its id and is checked again on the next pass; it never counts towards the three-strikes limit.
+NETWORK_MARKERS = ("max retries exceeded", "nameresolutionerror", "failed to resolve", "getaddrinfo failed",
+                   "temporary failure in name resolution", "connection aborted", "connection reset", "connectionerror",
+                   "read timed out", "connect timeout", "remotedisconnected")
+
+
+def _is_network(message: str) -> bool:
+    return any(m in message.lower() for m in NETWORK_MARKERS)
+
+
+def _strikes(job: dict) -> int:
+    """Failures that are the request's own fault: queue-full rejections and our own network drops are not."""
+    return sum(1 for e in job.get("errors", []) if not _is_network(e) and not any(m in e.lower() for m in QUEUE_FULL_MARKERS))
 
 
 def request_key(req: dict) -> str:
@@ -246,8 +260,15 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                 job["submitted_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
                 ledger.save()
                 print(f"{'adopted' if match else 'submitted'} {req['date']} params {req['param']}", flush=True)
-            remote = client.get_remote(job["request_id"])
-            status = remote.status
+            try:
+                remote = client.get_remote(job["request_id"])
+                status = remote.status
+            except Exception as e:
+                if not _is_network(f"{type(e).__name__} {e}"):
+                    raise
+                print(f"network trouble checking {req['date']}, will check again: {str(e)[:160]}", flush=True)
+                pending += 1
+                continue
             job["status"] = status
             if status == "successful":
                 part = grib.with_suffix(".part")
@@ -263,6 +284,10 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     message = json.dumps(remote.get_results().json)
                 except Exception as e:  # the Data Store returns the error text as an exception
                     message = str(e)
+                if _is_network(message):  # we could not read why it ended; keep the job and look again next pass
+                    print(f"network trouble reading {req['date']}, will check again", flush=True)
+                    pending += 1
+                    continue
                 job.pop("request_id", None)
                 if any(m in message.lower() for m in QUEUE_FULL_MARKERS):
                     job["queue_full_rejections"] = job.get("queue_full_rejections", 0) + 1
@@ -282,7 +307,7 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                         job["state"] = "unavailable"
                         unavailable.add(str(days[0].date()))
                         print(f"unavailable at ECMWF: {req['date']} params {req['param']}", flush=True)
-                elif len(job["errors"]) >= 3:
+                elif _strikes(job) >= 3:
                     ledger.save()
                     raise RuntimeError(f"Request failed three times: {req['date']} params {req['param']}: {message[-500:]}")
                 else:

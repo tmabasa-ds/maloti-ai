@@ -223,3 +223,32 @@ def test_queue_full_rejection_is_resubmitted_not_fatal(tmp_path):
     assert r["pending"] == 0 and len(r["files"]) == 2
     ledger = json.loads((tmp_path / "tigge_jobs.json").read_text())
     assert all(not j.get("errors") for j in ledger.values())
+
+
+def test_network_drop_is_retried_not_a_strike(tmp_path):
+    """A home connection that drops (DNS down) must not end the fetch or use up a request's three strikes."""
+    client = FakeClient(delay=0)
+    real_get = client.get_remote
+    drops = {"left": 5}
+    dns = ("HTTPSConnectionPool(host='ecds.ecmwf.int', port=443): Max retries exceeded with url: /api/retrieve/v1/jobs/x "
+           "(Caused by NameResolutionError(\"Failed to resolve 'ecds.ecmwf.int' ([Errno 11001] getaddrinfo failed)\"))")
+
+    def get_remote(rid):
+        if drops["left"]:
+            drops["left"] -= 1
+            raise ConnectionError(dns)
+        return real_get(rid)
+
+    client.get_remote = get_remote
+    r = None
+    for _ in range(8):
+        r = tigge.collect(reqs(), tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+        if not r["pending"]:
+            break
+    assert r["pending"] == 0 and len(r["files"]) == 2 and len(client.submitted) == 2  # same jobs, never resubmitted
+
+
+def test_old_queue_full_and_network_errors_do_not_count_as_strikes():
+    job = {"errors": ["The job has been rejected\nMaximum number queued requests for this dataset has been reached"] * 2
+           + ["Max retries exceeded with url (Caused by NameResolutionError)"] * 3 + ["MARS error: bad param"]}
+    assert tigge._strikes(job) == 1
