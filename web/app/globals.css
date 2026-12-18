@@ -302,3 +302,30 @@ details>*:not(summary){margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{.top,.tabs,.hero-art{display:none}body{background:#fff;color:#000}}
+
+/* Nine winters (development seasons) */
+.chart-wide{max-width:none}
+.chart-mid{max-width:560px}
+.chart-months{max-width:720px}
+.chart-winters{max-width:860px}
+.chart .t-in{fill:var(--bg)}
+.grid-chart{min-width:600px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--line2);stroke-width:1}
+.chart .need{stroke:var(--glow);stroke-dasharray:3 4;stroke-width:1.2}
+.chart .t-need{font:500 9.5px var(--s);fill:var(--glow)}
+.chart .t-yr{font:400 15px var(--d);fill:var(--ink);font-variant-numeric:lining-nums}
+.chart .bar{fill:var(--ice);fill-opacity:.82}
+.chart .bar-ok{fill:var(--glow);fill-opacity:1}
+.chart .cell{fill:rgba(214,225,236,.05)}
+.chart .cell-on{fill:var(--ice)}
+.chart .cell-done{fill:var(--glow)}
+.chart .cell-wait{fill:none;stroke:var(--line2);stroke-width:1}
+.chart .t-cell{font:500 9.5px var(--s);fill:var(--ink)}
+.chart .t-cell-dark{fill:var(--bg)}
+@media(max-width:600px){.chart .t-yr{font-size:17px}.chart .t-need{font-size:12px}.chart .t-cell{font-size:11px}}
+.stats-4{grid-template-columns:repeat(2,1fr);row-gap:22px}
+.stats-4 div:nth-child(3){padding-left:0;border-left:0}
+@media(min-width:900px){.stats-4{grid-template-columns:repeat(4,1fr);max-width:none}.stats-4 div:nth-child(3){padding-left:14px;border-left:1px solid var(--line)}}
+.section-tight{padding-top:clamp(40px,6vw,72px)}
+.source{margin-top:clamp(32px,4vw,48px);max-width:78ch}
