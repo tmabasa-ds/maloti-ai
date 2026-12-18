@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
 import { Block, PageHead, SkillTable } from "@/components/Ui";
 import { Ridges } from "@/components/Verdict";
+import { Winters } from "@/components/Winters";
 import { label, num, span } from "@/lib/format";
 import { primary, record, robustness } from "@/lib/record";
 
@@ -107,7 +108,7 @@ export default function Evidence() {
 
   if (blocks.length === 0) {
     blocks.push(
-      <Block key="none" title="No results yet" note={<>The test seasons are still sealed, so nothing has been graded.</>}>
+      <Block key="none" title="No forecast scores yet" note={<>The test seasons are still sealed and the practice-year forecasts are still arriving, so no model has been graded yet.</>}>
       </Block>,
     );
   }
@@ -116,6 +117,7 @@ export default function Evidence() {
       <PageHead title={<>Every number, <span className="accent">no spin</span></>}>
         Every comparison is graded on a season the models never saw. We report likely ranges, not single numbers, and the ranges decide the result.
       </PageHead>
+      <Winters />
       <section className="section">{blocks}</section>
     </div>
   );
