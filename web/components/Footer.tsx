@@ -39,7 +39,7 @@ export function Footer() {
         <div className="f2-grid">
           <div className="f2-col f2-about">
             <p className="f2-q">Will there be snow tomorrow?</p>
-            <p>A daily chance of snow lying at fixed sites across the Maloti-Drakensberg, in Lesotho and South Africa, worked out from the weather forecast and the shape of the land and checked against satellite images.</p>
+            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. So far it has been tested on past winters. There is no daily forecast yet.</p>
           </div>
           <nav className="f2-col" aria-label="Footer">
             <h2>Pages</h2>
@@ -48,7 +48,7 @@ export function Footer() {
           <div className="f2-col">
             <h2>Data</h2>
             <ul>
-              <li>Forecasts: ECMWF IFS, via Open-Meteo (CC BY 4.0)</li>
+              <li>Forecasts: NOAA GEFSv12 (open data)</li>
               <li>Snow: NASA MODIS daily snow cover (MOD10A1)</li>
               <li>{DEM_CREDIT.replace("Elevation data: ", "Elevation: ")}</li>
               <li>Border: Natural Earth</li>
@@ -56,7 +56,7 @@ export function Footer() {
           </div>
           <div className="f2-col">
             <h2>Read this first</h2>
-            <p>This is an outlook and a probability, not a weather warning, and not travel or safety advice. Official warnings come from the South African Weather Service and the Lesotho Meteorological Services.</p>
+            <p>This is research. It gives no weather warnings and no travel or safety advice. Official warnings come from the South African Weather Service and the Lesotho Meteorological Services.</p>
           </div>
         </div>
 

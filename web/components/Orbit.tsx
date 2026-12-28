@@ -141,7 +141,7 @@ export function Orbit({ sites, clear }: { sites: Site[]; clear: number }) {
           }
         }
       }
-      if (readout.current) readout.current.textContent = `Morning pass ${d + 1}. ${ok} of ${seen || pos.length} sites clear${seen < pos.length ? " so far" : ""}.`;
+      if (readout.current) readout.current.textContent = `Morning pass ${d + 1}. ${ok} of ${seen || pos.length} sites on this map clear${seen < pos.length ? " so far" : ""}.`;
       if (!still && visible) raf = requestAnimationFrame(frame);
     };
 

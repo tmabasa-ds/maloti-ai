@@ -86,6 +86,14 @@ def site_pixels(src, sites: pd.DataFrame):
     return Window(c0, r0, c1 - c0, r1 - r0), picks
 
 
+def one_per_tile(items):
+    """The archive lists some days twice (a reprocessed granule beside the old one). Keep the newest of each tile, so no pixel counts twice."""
+    best = {}
+    for item in sorted(items, key=lambda i: i.id.rsplit(".", 1)[-1]):  # ids end in the processing time
+        best[item.properties.get("modis:horizontal-tile"), item.properties.get("modis:vertical-tile")] = item
+    return list(best.values())
+
+
 def read_day(items, sites, geometry_cache):
     """Pixel values per site for one acquisition day, merged across tiles. Each pixel belongs to exactly one tile."""
     import planetary_computer
@@ -155,22 +163,30 @@ def main(argv=None) -> int:
             by_day[day].append(item)
     rows, missing, geometry_cache = [], [], {}
     for d in days:
-        items = by_day.get(d, [])
+        items = one_per_tile(by_day.get(d, []))
         if not items:
             missing.append(str(d.date()))
             continue
         vals = read_day(items, sites, geometry_cache)
         for s in sites.itertuples():
             if s.site_id not in vals:
-                raise SystemExit(f"No pixels for {s.site_id} on {d.date()}; check tiles {[i.id for i in items]}")
+                continue  # that day has only the other of the two tiles; counted below, never filled in
             rows.append(dict(site_id=s.site_id, date=str(d.date()), **summarise(vals[s.site_id]), ndsi_threshold=NDSI_SNOW_MIN / 100,
                              source=f"planetary-computer:{COLLECTION}", granules=";".join(sorted(i.id for i in items))))
         print(d.date(), len(items), "granules", flush=True)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(out, index=False)
+    table = pd.DataFrame(rows)
+    # A site needs its whole buffer. On days when one of the two tiles is missing, a buffer on the tile edge is only half seen.
+    never = set(sites.site_id) - set(table.site_id)
+    if never:
+        raise SystemExit(f"No pixels all season for {sorted(never)}")
+    whole = table.n_pixels == table.groupby("site_id").n_pixels.transform("max")
+    dropped = (len(days) - len(missing)) * len(sites) - int(whole.sum())
+    table = table[whole]
+    table.to_csv(out, index=False)
     out.with_suffix(".missing.json").write_text(json.dumps(missing, indent=2), encoding="utf-8")
-    print(f"{len(rows)} rows, {len(missing)} days without a Terra granule -> {out}")
+    print(f"{len(table)} rows, {len(missing)} days without a Terra granule, {dropped} site-days left out because a tile was missing -> {out}")
     return 0
 
 

@@ -135,6 +135,9 @@ UNAVAILABLE_MARKERS = ("damaged tape", "data unavailab", "no data", "not availab
 # The Data Store rejects a job when the per-user queue for the dataset is full. That is not a fault of the request:
 # it is resubmitted on a later pass and never counts towards the three-strikes limit.
 QUEUE_FULL_MARKERS = ("maximum number queued requests", "request data sequentially")
+# The Data Store holds about two queued jobs per user for this dataset and rejects the rest seconds later. Submitting the whole
+# plan on every pass sent roughly 2,000 doomed requests per run (Dec 2026) without moving the queue any faster.
+MAX_IN_FLIGHT = 2
 # A dropped connection on our side (Wi-Fi off, DNS down, a laptop asleep) says nothing about the request. The job stays in
 # the ledger with its id and is checked again on the next pass; it never counts towards the three-strikes limit.
 NETWORK_MARKERS = ("max retries exceeded", "nameresolutionerror", "failed to resolve", "getaddrinfo failed",
@@ -153,6 +156,11 @@ def _strikes(job: dict) -> int:
 
 def request_key(req: dict) -> str:
     return hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:20]
+
+
+def _in_flight(jobs: dict) -> int:
+    """Jobs the Data Store still holds for us: submitted, and not yet seen to finish."""
+    return sum(1 for j in jobs.values() if j.get("request_id") and j.get("status") != "successful")
 
 
 def _same_request(ours: dict, theirs: dict) -> bool:
@@ -216,8 +224,10 @@ def _existing_jobs(client) -> list[tuple[str, dict]]:
     return out
 
 
-def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: float = 300, poll_s: float = 120, client=None) -> dict:
-    """Submit each request once, poll, and download what finishes, until all are settled or `max_wait_min` passes.
+def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: float = 300, poll_s: float = 120, client=None,
+            max_in_flight: int = MAX_IN_FLIGHT) -> dict:
+    """Keep up to `max_in_flight` requests in the ECMWF queue, poll, and download what finishes, until all are settled or
+    `max_wait_min` passes. Jobs an earlier run left in the queue are adopted, whatever the limit.
     A request ECMWF cannot serve because the data is unavailable (for example on a damaged tape) is split into single days;
     a single day it cannot serve is recorded as unavailable at source, never imputed.
     Returns {"files": {request key: path}, "unavailable": [dates], "pending": n}."""
@@ -251,6 +261,9 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     existing = _existing_jobs(client)
                 dead = set(job.get("expired_ids", []))
                 match = next((rid for rid, theirs in existing if theirs and rid not in dead and _same_request(req, theirs)), None)
+                if not match and _in_flight(ledger.jobs) >= max_in_flight:
+                    pending += 1
+                    continue
                 try:
                     job["request_id"] = match or client.submit(DATASET, req).request_id
                 except Exception as e:  # for example a per-user queue limit; try again on the next pass
@@ -258,6 +271,7 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     queue_full = queue_full or any(m in str(e).lower() for m in QUEUE_FULL_MARKERS)
                     pending += 1
                     continue
+                job["status"] = "submitted"
                 job["submitted_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
                 ledger.save()
                 print(f"{'adopted' if match else 'submitted'} {req['date']} params {req['param']}", flush=True)
@@ -376,7 +390,7 @@ def build(proto: Protocol, sites: pd.DataFrame, targets, lead: int, files: list[
 
 def fetch_seasons(proto: Protocol, sites_path, years: list[int], out_dir, cache, lead_days: int | None = None, key: str | None = None,
                   max_wait_min: float = 300, poll_s: float = 120, client=None) -> int:
-    """All seasons in one pass: every request goes into the ECMWF queue at once, and each season's CSV is written once all are in.
+    """All seasons in one pass: requests go into the ECMWF queue a few at a time, and each season's CSV is written once all are in.
     Returns the number of requests still waiting (0 when every season is written)."""
     lead = proto.lead_days_primary if lead_days is None else int(lead_days)
     if lead not in (proto.lead_days_primary, *proto.lead_days_secondary):

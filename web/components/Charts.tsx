@@ -112,7 +112,7 @@ export function SitesMap({ sites }: { sites: Site[] }) {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby="mt md" className="chart map">
       <title id="mt">Sampling sites</title>
-      <desc id="md">Each circle is a site. Darker means higher ground. Larger means more snow days in the practice year.</desc>
+      <desc id="md">Each circle is a site. Darker means higher ground. Larger means more snow days in the development year.</desc>
       {sites.map((s) => {
         const e = s.development_events ?? 0;
         const x = ox + (s.longitude - minLon) * k * sc;
@@ -129,7 +129,7 @@ export function SitesMap({ sites }: { sites: Site[] }) {
         );
       })}
       <text x={pad} y={h - 22} className="t-ax">Darker is higher ground ({Math.round(emin)} to {Math.round(emax)} m).</text>
-      <text x={pad} y={h - 6} className="t-ax">Larger is more snow days in the practice year.</text>
+      <text x={pad} y={h - 6} className="t-ax">Larger is more snow days in the development year.</text>
     </svg>
   );
 }

@@ -277,3 +277,17 @@ def test_expired_results_are_resubmitted_and_never_adopted_again(tmp_path):
             break
     assert r["pending"] == 0 and len(r["files"]) == 2
     assert len(client.submitted) == 3  # the old job, plus one resubmission and the second request
+
+
+def test_never_more_than_the_limit_in_the_ecmwf_queue(tmp_path):
+    """ECMWF rejects jobs past its small per-user limit, so the fetch must wait for a slot instead of submitting the whole plan."""
+    client = FakeClient(delay=1)
+    plan = [r for month in ("2017-05-01", "2017-06-01", "2017-07-01") for r in reqs(start=month)]
+    most, r = 0, None
+    for _ in range(20):
+        r = tigge.collect(plan, tmp_path, None, max_wait_min=0, poll_s=0, client=client)
+        most = max(most, sum(1 for j in client.jobs.values() if j["status"] == "accepted"))
+        if not r["pending"]:
+            break
+    assert r["pending"] == 0 and len(r["files"]) == 6
+    assert len(client.submitted) == 6 and most <= tigge.MAX_IN_FLIGHT

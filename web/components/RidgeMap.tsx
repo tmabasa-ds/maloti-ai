@@ -98,18 +98,19 @@ export function RidgeMap({ sites }: { sites: Site[] }) {
       };
       const top = Math.max(1, ...sites.map((s) => s.development_events ?? 0));
       ctx.font = `500 11px ${sans}`;
+      const few = sites.length <= 30; // names and stems only fit on a sparse map
       const labels: { x: number; y: number; id: string }[] = [];
       for (const s of sites) {
         const x = X(s.longitude), y0 = Yb(s.latitude) - lift(at(s.latitude, s.longitude)), y1 = y0 - 22;
         const k = Math.sqrt((s.development_events ?? 0) / top);
         ctx.strokeStyle = "rgba(242,184,160,.8)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+        if (few) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
         ctx.fillStyle = "#f2b8a0";
-        ctx.beginPath(); ctx.arc(x, y0, 2.5 + k * 3, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : 1.5) + k * 3, 0, 7); ctx.fill();
         labels.push({ x, y: y1 - 8, id: s.site_id });
       }
       ctx.fillStyle = "#eef2f6"; ctx.textAlign = "left";
-      for (const l of labels) {
+      if (few) for (const l of labels) {
         const tw = ctx.measureText(l.id).width;
         if (free(l.x - tw / 2, l.y, tw)) ctx.fillText(l.id, l.x - tw / 2, l.y);
       }

@@ -1,3 +1,4 @@
+import { FIRST, LAST, SITES, practice } from "@/lib/practice";
 import type { MalotiRecord } from "@/lib/types";
 import { Orbit } from "./Orbit";
 
@@ -10,7 +11,8 @@ const when = (utc?: string) => {
 
 /** The protocol's SHA-256, set as an 8 by 8 plate. Changing one comma changes every cell. */
 function HashPlate({ record }: { record: MalotiRecord }) {
-  const h = record.protocol.sha256;
+  const plan = record.lock.frozen_utc ? record.protocol : practice.plan;
+  const h = plan.sha256;
   return (
     <figure className="plate">
       <div className="plate-grid" aria-label={`SHA-256 ${h}`}>
@@ -19,8 +21,8 @@ function HashPlate({ record }: { record: MalotiRecord }) {
         ))}
       </div>
       <figcaption>
-        <span>Study plan v{record.protocol.version}, SHA-256</span>
-        <span>{record.lock.frozen_utc ? `Locked ${when(record.lock.frozen_utc)}` : "Not locked yet"}</span>
+        <span>Study plan v{plan.version}, SHA-256</span>
+        <span>{record.lock.frozen_utc ? `Locked ${when(record.lock.frozen_utc)}` : "Still a draft"}</span>
       </figcaption>
     </figure>
   );
@@ -28,20 +30,19 @@ function HashPlate({ record }: { record: MalotiRecord }) {
 
 /** Each season as a seal on one rail: training is open, test seasons are opened once and logged. */
 function Seasons({ record }: { record: MalotiRecord }) {
-  const train = Math.min(...record.stages.flatMap((s) => s.train_years));
   const rows = [
-    { y: train, role: "Learning season", state: "train", text: "Used to teach the models. Never graded." },
+    { y: `${FIRST}\u2013${String(LAST).slice(2)}`, role: "Development winters", state: "train", text: `${practice.winters.length} winters from ${FIRST} to ${LAST}, used to teach and compare the models.` },
     ...record.stages.map((s) => {
       const opens = record.ledger.filter((e) => e.stage === s.name && e.event === "open");
       const done = record.ledger.find((e) => e.stage === s.name && e.event === "complete");
       return {
         y: s.test_year,
-        role: s.role === "primary" ? "Main test" : "Second test, after a forecast model upgrade",
+        role: "Test winter",
         state: s.state === "opened" ? (opens.length > 1 ? "reopened" : "opened") : "sealed",
         text:
           s.state === "opened"
             ? `Opened ${opens.length === 1 ? "once" : `${opens.length} times`}, ${when(opens[0]?.utc)}.${done ? " Graded and closed." : ""}`
-            : "Sealed. Nobody has looked.",
+            : "Held back. We have not looked at its snow.",
       };
     }),
   ];
@@ -65,23 +66,21 @@ function Seasons({ record }: { record: MalotiRecord }) {
 }
 
 export function Honest({ record }: { record: MalotiRecord }) {
-  const bins = record.audit.forecast_snowfall ?? [];
-  const tot = bins.reduce((a, b) => a + b.rows, 0);
-  const clear = tot ? bins.reduce((a, b) => a + b.rows * (b.eligible_share ?? 0), 0) / tot : 0.55;
+  const clear = practice.clear_share;
   return (
     <section className="honest">
       <div className="wrap">
         <div className="split">
           <h2>Built so the answer can’t be bent</h2>
-          <p className="intro">There are three easy ways to fool yourself with a forecast: change the question after seeing the answer, peek at the test, or mark your own homework. The software blocks all three.</p>
+          <p className="intro">There are three easy ways to fool yourself with a forecast: change the question after seeing the answer, peek at the test, or mark your own homework. The study is built to prevent all three.</p>
         </div>
       </div>
 
       <article className="chapter wrap">
         <div className="chapter-text">
           <span className="n">01</span>
-          <h3>Fixed before testing</h3>
-          <p>The question, the models and the pass mark are written into one study plan before any test season is opened, then fingerprinted. This grid is that fingerprint. Change a single comma in the plan and the whole grid changes, so nobody can quietly move the goalposts.</p>
+          <h3>Written down first</h3>
+          <p>The question, the models and the pass mark go into one written plan, and this grid is its fingerprint. Change a single comma and the whole grid changes. The plan is still a draft. It will be locked before the blind test, so nobody can quietly move the goalposts afterwards.</p>
         </div>
         <HashPlate record={record} />
       </article>
@@ -89,8 +88,8 @@ export function Honest({ record }: { record: MalotiRecord }) {
       <article className="chapter wrap flip">
         <div className="chapter-text">
           <span className="n">02</span>
-          <h3>Opened once</h3>
-          <p>Each test season can be graded only once, and the moment it is opened goes into a log. Open it twice and it no longer counts, so nobody can tweak the model until it passes.</p>
+          <h3>Looked at once</h3>
+          <p>A blind test only works the first time you look. The snow of 2025 and 2026 stays unread until the model is final, and the software logs the moment it is opened, so nobody can tweak the model until it passes.</p>
         </div>
         <Seasons record={record} />
       </article>
@@ -101,7 +100,7 @@ export function Honest({ record }: { record: MalotiRecord }) {
           <h3>Checked from orbit</h3>
           <p>Each forecast is graded against what NASA’s MODIS satellites photograph on their morning pass. Cloud hides the ground, so a site only counts on a clear morning, about {Math.round(clear * 100)}% of the time.</p>
         </div>
-        <Orbit sites={record.sites} clear={clear} />
+        <Orbit sites={SITES} clear={clear} />
       </article>
     </section>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Block, PageHead } from "@/components/Ui";
+import { practice } from "@/lib/practice";
 import { record } from "@/lib/record";
 
 export const metadata: Metadata = { title: "Method" };
@@ -16,12 +17,12 @@ const GATES: Record<string, string> = {
 const STAGES: Record<string, string> = { primary: "Main test", model_upgrade: "Second test" };
 
 export default function RecordPage() {
-  const { lock, protocol } = record;
+  const { lock } = record;
   const hashes = Object.entries(lock.input_sha256 ?? {});
   return (
     <div className="wrap">
-      <PageHead title={<>Written down <span className="accent">before we looked</span></>}>
-        The question, the pass mark and the data were fixed before any test season was opened. This page is the paper trail.
+      <PageHead title={<>Written down <span className="accent">before we look</span></>}>
+        The question, the pass mark and the data go into a written plan before the blind test. The plan is still a draft, and nothing is locked yet. This page is the paper trail.
       </PageHead>
       <section className="section">
       <Block title="The paper trail">
@@ -45,7 +46,7 @@ export default function RecordPage() {
               <thead><tr><th>Time (UTC)</th><th>Event</th><th>Test</th></tr></thead>
               <tbody>
                 {record.ledger.length === 0 ? (
-                  <tr><td colSpan={3}>No test season has been opened.</td></tr>
+                  <tr><td colSpan={3}>The test winters, 2025 and 2026, have not been opened.</td></tr>
                 ) : (
                   record.ledger.map((e, i) => (
                     <tr key={i}><td>{e.utc.replace("T", " ").slice(0, 16)}</td><td>{e.event.replace(/_/g, " ")}</td><td>{STAGES[e.stage] ?? e.stage}</td></tr>
@@ -74,18 +75,18 @@ export default function RecordPage() {
         </details>
         <details>
           <summary>The question and the pass mark</summary>
-          <p>{protocol.question}</p>
-          <p className="sub">{protocol.decision_rule.otherwise ?? ""}</p>
+          <p>Does a model that knows the mountain give a better chance of snow on the ground tomorrow morning than the forecast or the last satellite picture alone?</p>
+          <p className="sub">The draft pass mark: beat both NOAA's own snow forecast and the last clear satellite picture, clearly, over the test winters of 2025 and 2026 together. It can still change until the plan is locked.</p>
         </details>
-        <p className="sub">Study plan v{protocol.version}, fingerprint {protocol.sha256.slice(0, 12)}.</p>
+        <p className="sub">Current study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The draft pass mark is not in it yet.</p>
       </Block>
       <Block title="What this can&apos;t tell you">
         <ul className="plain">
           <li>It grades snow cover seen from space on clear mornings. Not snowfall, not depth, not whether a road is safe.</li>
-          <li>The likely ranges come from resampling one season week by week. A handful of storms drive them, so read them as a guide.</li>
-          <li>The forecasts are re-runs of past weather, not the exact forecasts people saw on the day.</li>
-          <li>{record.sites.length || "A few"} sites in one region say little about other mountains until tested there.</li>
-          <li>This is research. It is not a forecast and gives no travel or safety advice.</li>
+          <li>The likely ranges come from resampling whole winters. A few big storms drive them, so read them as a guide.</li>
+          <li>Forecasts up to 2019 are NOAA's later re-runs of past weather, not the ones people saw on the day. From 2021 they are the real ones.</li>
+          <li>{practice.sites.length} sites in one region say little about other mountains until tested there.</li>
+          <li>This is research. There is no daily forecast yet, and nothing here is travel or safety advice.</li>
         </ul>
       </Block>
       </section>
