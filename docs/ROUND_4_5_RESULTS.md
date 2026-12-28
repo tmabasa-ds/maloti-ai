@@ -8,7 +8,7 @@ Designs, each committed before its scores: `docs/ROUND_4_DESIGN.md`, `docs/ROUND
 
 1. The Terra snow map calls most heavy snow "cloud". Of 582 site-mornings when Sentinel-2 saw snow on more than half the ground, Terra gave a label on 3. Of 247 such mornings seen by Landsat between 2000 and 2019, Terra gave a label on none.
 2. A reader that uses the measurements under the cloud mask recovers most of that snow.
-3. The round 5 model removes 31% [25, 40] of the published model's error on Sentinel-2 and 27% [10, 45] on Landsat.
+3. The round 5 model removes 31% [26, 40] of the published model's error on Sentinel-2 and 27% [10, 45] on Landsat.
 4. **It did not pass the rule set for it in full.** One of the four conditions failed: its average chance is further from Landsat's average, not closer.
 
 ## The snow reader
@@ -32,12 +32,14 @@ Round 5 added the amount of snow at the last reading, the melt and snowfall fore
 
 | Round 5 model against | Repaired label, 24 winters | Sentinel-2, 6 winters | Landsat, 20 winters |
 |---|---|---|---|
-| Published model | 35.9% [31.5, 39.8] | 31.1% [25.4, 40.1] | 27.3% [10.0, 45.3] |
-| NOAA's own snow forecast | 73.6% [66.5, 78.5] | 56.2% [31.6, 68.0] | 49.3% [33.0, 62.3] |
-| Satellites alone | 42.6% [38.6, 46.6] | 45.9% [33.7, 60.3] | 51.6% [31.0, 68.2] |
-| Same model without terrain | 14.6% [12.5, 16.6] | 16.7% [15.0, 19.2] | 18.0% [8.9, 27.7] |
+| Published model | 35.9% [31.5, 39.8] | 31.1% [25.6, 39.6] | 27.3% [9.9, 45.5] |
+| NOAA's own snow forecast | 73.6% [66.8, 78.7] | 56.2% [31.6, 68.1] | 49.3% [34.2, 62.3] |
+| Satellites alone | 42.6% [38.8, 46.8] | 45.9% [33.2, 60.2] | 51.6% [30.1, 68.8] |
+| Same model without terrain | 14.6% [12.3, 16.6] | 16.7% [14.9, 19.0] | 18.0% [8.7, 27.3] |
 
 The first two rivals without terrain and without a forecast had shallower trees than the chosen model, which flattered it (20% and 45% on the repaired label). The table uses rivals refitted with the same trees and the same satellite inputs. The published model was trained on the old label, so its first column mostly shows the change of label; the two outside satellites are the fair test.
+
+At places left out of training, with everything within 15 km: 72.6% [65.8, 77.8] against NOAA's forecast, 41.0% [36.9, 45.3] against satellites alone, 13.0% [10.6, 15.4] from terrain, on the repaired label. The snow reader itself did learn from all sites.
 
 ## Average chance against what was seen
 
