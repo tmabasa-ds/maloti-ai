@@ -100,7 +100,8 @@ def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind
     return dict(snow_mm=total.mean(1), snow_chance=(total >= HEAVY_SNOW_MM).mean(1), snow_spread_mm=total.std(1),
                 precip_mm=site_vals["precip"].sum(2).mean(1), temp_mean_c=t_mean, temp_min_c=tmin.min(2).mean(1),
                 freezing_margin_m=t.min(2).mean(1) / LAPSE_K_PER_M, humidity=rh.mean(axis=(1, 2)), wind_ms=site_vals["wind"].mean(axis=(1, 2)),
-                melt_degree_days=melt.sum(2).mean(1), pack_mm=pack, pack_log=np.log1p(pack),
+                melt_degree_days=melt.sum(2).mean(1), snow_24h_mm=snow_day, snow_last_6h_mm=snow_last, thaw_24h=melt[:, :, :4].sum(2).mean(1), thaw_last_6h=melt[:, :, 4].mean(1),
+                pack_mm=pack, pack_log=np.log1p(pack),
                 **{f"recent_{k}d_log": np.log1p(memory(snow_day, snow_last, k)) for k in MEMORY_DAYS})
 
 

@@ -3,9 +3,6 @@ name: aqua-labels
 # Planetary Computer, no login. Never touches a sealed season: the script refuses every protocol test year and 2025 onwards.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-b2qepi"]
-    paths: [".github/workflows/aqua-labels.yml"]
 permissions:
   contents: read
 concurrency:

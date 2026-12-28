@@ -90,8 +90,9 @@ def looks(obs: pd.DataFrame, lag_days: int, max_age_days: int) -> pd.DataFrame:
     return p
 
 
-def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto: Protocol, share: str = "snow_pixel_share") -> pd.DataFrame:
-    """One row per clear site-day in a development winter that also has a forecast."""
+def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto: Protocol, share: str = "snow_pixel_share",
+          keep_unseen: bool = False) -> pd.DataFrame:
+    """One row per clear site-day in a development winter that also has a forecast. `keep_unseen` keeps cloudy days too, with y missing."""
     ep = proto["endpoint"]
     obs = validate_observations(obs, ep["ndsi_snow_min"])
     sealed = {s.test_year for s in proto.stages}
@@ -108,8 +109,9 @@ def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto:
     d["season_sin"], d["season_cos"] = np.sin(angle), np.cos(angle)
     d["grid_snow_log"], d["site_snow_log"], d["gefs_swe_log"] = np.log1p(d.grid_snow_mm), np.log1p(d.site_snow_mm), np.log1p(d.gefs_swe_mm)
     d["winter"] = d.date.dt.year
-    d = d[d.y.notna()].copy()
-    d["y"] = d.y.astype(int)
+    if not keep_unseen:
+        d = d[d.y.notna()].copy()
+        d["y"] = d.y.astype(int)
     if d[sorted({c for cols in MODELS.values() for c in cols})].isna().any().any():
         raise ContractError("Missing feature values; no imputation")
     return d.sort_values(["date", "site_id"]).reset_index(drop=True)
@@ -122,19 +124,23 @@ def regions(sites: pd.DataFrame, k: int = 5) -> pd.Series:
 
 
 def _fold(args):
-    d_train, d_test, names, proto = args
+    d_train, d_test, names, proto, columns = args
+    d_train = d_train[d_train.y.notna()]
     out = {}
     for name in names:
         m = build(name, proto)
-        m.fit(d_train[MODELS[name]], d_train.y)
-        out[name] = m.predict_proba(d_test[MODELS[name]])[:, 1]
+        m.fit(d_train[columns[name]], d_train.y.astype(int))
+        out[name] = m.predict_proba(d_test[columns[name]])[:, 1]
     return d_test.index, out
 
 
 def predict(d: pd.DataFrame, proto: Protocol, names: Iterable[str] = tuple(MODELS), region: pd.Series | None = None, buffer_km: float = 15,
-            only_past: bool = False, min_past: int = 8, workers: int = 4) -> pd.DataFrame:
+            only_past: bool = False, min_past: int = 8, workers: int = 4, blends: dict[str, list[str]] | None = None) -> pd.DataFrame:
     """Out-of-sample predictions. Each winter is held out in turn. With `region`, that winter's scores for a group of sites come
-    from a model that also never saw those sites or any within `buffer_km`. With `only_past`, only earlier winters train the model."""
+    from a model that also never saw those sites or any within `buffer_km`. With `only_past`, only earlier winters train the model.
+    `blends` adds models to those of round 2: a name and its inputs, each scored as the average of a logistic model and boosted trees."""
+    blends = blends or {}
+    columns = MODELS | {f"{n}_{k}": c for n, c in blends.items() for k in ("logistic", "trees")}
     names = [n for n in names if not (region is not None and n == "weather_site_habit")]
     where = d.drop_duplicates("site_id").set_index("site_id")
     jobs = []
@@ -143,19 +149,19 @@ def predict(d: pd.DataFrame, proto: Protocol, names: Iterable[str] = tuple(MODEL
         if only_past and d.winter[past].nunique() < min_past:
             continue
         if region is None:
-            jobs.append((d[past], d[d.winter == w], names, proto))
+            jobs.append((d[past], d[d.winter == w], names, proto, columns))
             continue
         for r in sorted(region.unique()):
             held = region.index[region == r]
             near = {s for s in where.index if min(km_between(where.latitude[s], where.longitude[s], where.latitude[h], where.longitude[h]) for h in held
                                                   if h in where.index) <= buffer_km}
-            jobs.append((d[past & ~d.site_id.isin(near)], d[(d.winter == w) & d.site_id.isin(held)], names, proto))
+            jobs.append((d[past & ~d.site_id.isin(near)], d[(d.winter == w) & d.site_id.isin(held)], names, proto, columns))
     parts = []
     with ProcessPoolExecutor(workers) as ex:
         for idx, got in ex.map(_fold, [j for j in jobs if len(j[1])]):
             parts.append(pd.DataFrame(got, index=idx))
     p = pd.concat(parts).sort_index()
-    for name in ROUND_2:
+    for name in [*ROUND_2, *blends]:
         if f"{name}_logistic" in p and f"{name}_trees" in p:
             p[name] = (p.pop(f"{name}_logistic") + p.pop(f"{name}_trees")) / 2
     return d.loc[p.index, ["site_id", "date", "winter", "y", "elevation_m"]].join(p)
