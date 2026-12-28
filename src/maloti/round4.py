@@ -116,11 +116,11 @@ def _one(job):
 
 
 def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None = None, names: Iterable[str] = ("raw_forecast",), workers: int = 4, build=practice.build,
-            sites: pd.DataFrame | None = None, buffer_km: float = 15) -> pd.DataFrame:
+            sites: pd.DataFrame | None = None, buffer_km: float = 15, kinds: tuple = ("logistic", "trees")) -> pd.DataFrame:
     """Leave-one-winter-out chances for every row. `tables` holds one table per winter that a reader learned from, and one under None for the rest.
     With `sites`, each chance also comes from a model that never saw that place or any site within `buffer_km`."""
     blends = BLENDS if blends is None else blends
-    fit = [*names, *(f"{n}_{k}" for n in blends for k in ("logistic", "trees"))]
+    fit = [*names, *(f"{n}_{k}" for n in blends for k in kinds)]
     base = tables[None]
     got: dict = {n: np.full(len(base), np.nan) for n in fit}
     y = np.full(len(base), np.nan)
@@ -138,7 +138,7 @@ def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None =
         for rows, name, p in ex.map(_one, [(w, n, *g) for n in fit for w in winters for g in groups]):
             got[name][rows] = p
     p = base[["site_id", "date", "winter", "elevation_m"]].assign(y=y, **{n: got[n] for n in names})
-    return p.assign(**{n: (got[f"{n}_logistic"] + got[f"{n}_trees"]) / 2 for n in blends})
+    return p.assign(**{n: sum(got[f"{n}_{k}"] for k in kinds) / len(kinds) for n in blends})
 
 
 def shifted(p: pd.DataFrame, model: str, sentinel: pd.DataFrame) -> pd.Series:

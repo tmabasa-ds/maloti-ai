@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from maloti import round4, round5
+from maloti import round4, round5, round6
 from maloti.protocol import load_protocol
 from maloti.schemas import ContractError
 
@@ -77,3 +77,11 @@ def test_round5_keeps_the_amount_its_melt_and_the_reading_before():
     assert got.amount[days[5]] == 0.4 and got.amount_before[days[5]] == 0.8 and got.age_before[days[5]] == 4
     assert got.melt_thaw[days[5]] == 2  # the two runs issued since the reading
     assert got.amount_left[days[5]] == pytest.approx(0.4 * np.exp(-2 / 5))
+
+
+def test_round6_days_are_never_newer_than_the_delay_allows():
+    days = pd.date_range("2016-05-01", periods=8)
+    read = pd.DataFrame({"date": np.repeat(days, 3), "site_id": list("ABC") * 8, "cloud": 0.0, "snow": np.repeat(np.arange(8) / 10, 3), "amount": 0.0})
+    got = round6.daily(read, 2).set_index(["site_id", "date"]).loc["B"]
+    assert got.day0_snow[days[6]] == pytest.approx(0.4) and got.day4_snow[days[6]] == pytest.approx(0.0)
+    assert np.isnan(got.day0_snow[days[1]])
