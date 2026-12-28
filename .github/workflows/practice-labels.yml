@@ -3,9 +3,6 @@ name: practice-labels
 # Planetary Computer, no login. Never touches a sealed season: the script refuses every protocol test year and 2025 onwards.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/**"]
-    paths: ["data/practice/sites.csv", "scripts/data/modis_labels_pc.py"]  # labels follow the site list and the label rule
 permissions:
   contents: read
 concurrency:

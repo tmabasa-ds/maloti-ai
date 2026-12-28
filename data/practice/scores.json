@@ -1,0 +1,2423 @@
+{
+ "schema": "maloti.practice/1",
+ "protocol_sha256": "807b17bac7de386dd1872dcbd67ec766b7a47547eac0e731962ef18d633c5a2f",
+ "forecast": "NOAA GEFSv12, 5 members, next day",
+ "label": "MODIS Terra MOD10A1.061, NDSI at least 0.4",
+ "sites": 97,
+ "winters": [
+  {
+   "year": 2000,
+   "clear_site_days": 9844,
+   "snow_site_days": 134,
+   "spells": 6
+  },
+  {
+   "year": 2001,
+   "clear_site_days": 9447,
+   "snow_site_days": 127,
+   "spells": 7
+  },
+  {
+   "year": 2002,
+   "clear_site_days": 9071,
+   "snow_site_days": 177,
+   "spells": 11
+  },
+  {
+   "year": 2003,
+   "clear_site_days": 11147,
+   "snow_site_days": 32,
+   "spells": 4
+  },
+  {
+   "year": 2004,
+   "clear_site_days": 11170,
+   "snow_site_days": 128,
+   "spells": 9
+  },
+  {
+   "year": 2005,
+   "clear_site_days": 12250,
+   "snow_site_days": 23,
+   "spells": 2
+  },
+  {
+   "year": 2006,
+   "clear_site_days": 10076,
+   "snow_site_days": 332,
+   "spells": 7
+  },
+  {
+   "year": 2007,
+   "clear_site_days": 11173,
+   "snow_site_days": 86,
+   "spells": 7
+  },
+  {
+   "year": 2008,
+   "clear_site_days": 10726,
+   "snow_site_days": 109,
+   "spells": 7
+  },
+  {
+   "year": 2009,
+   "clear_site_days": 9513,
+   "snow_site_days": 214,
+   "spells": 9
+  },
+  {
+   "year": 2010,
+   "clear_site_days": 12146,
+   "snow_site_days": 7,
+   "spells": 4
+  },
+  {
+   "year": 2011,
+   "clear_site_days": 9372,
+   "snow_site_days": 254,
+   "spells": 9
+  },
+  {
+   "year": 2012,
+   "clear_site_days": 9065,
+   "snow_site_days": 256,
+   "spells": 7
+  },
+  {
+   "year": 2013,
+   "clear_site_days": 11989,
+   "snow_site_days": 70,
+   "spells": 4
+  },
+  {
+   "year": 2014,
+   "clear_site_days": 12406,
+   "snow_site_days": 4,
+   "spells": 4
+  },
+  {
+   "year": 2015,
+   "clear_site_days": 10509,
+   "snow_site_days": 47,
+   "spells": 8
+  },
+  {
+   "year": 2016,
+   "clear_site_days": 10492,
+   "snow_site_days": 268,
+   "spells": 6
+  },
+  {
+   "year": 2017,
+   "clear_site_days": 11999,
+   "snow_site_days": 133,
+   "spells": 2
+  },
+  {
+   "year": 2018,
+   "clear_site_days": 11339,
+   "snow_site_days": 46,
+   "spells": 6
+  },
+  {
+   "year": 2019,
+   "clear_site_days": 13313,
+   "snow_site_days": 8,
+   "spells": 4
+  },
+  {
+   "year": 2021,
+   "clear_site_days": 11009,
+   "snow_site_days": 53,
+   "spells": 8
+  },
+  {
+   "year": 2022,
+   "clear_site_days": 10926,
+   "snow_site_days": 187,
+   "spells": 7
+  },
+  {
+   "year": 2023,
+   "clear_site_days": 10703,
+   "snow_site_days": 45,
+   "spells": 10
+  },
+  {
+   "year": 2024,
+   "clear_site_days": 11558,
+   "snow_site_days": 78,
+   "spells": 11
+  }
+ ],
+ "unseen_winter": {
+  "scores": {
+   "seasonal": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010668736133107468,
+    "log_loss": 0.05948747579133448,
+    "average_precision": 0.010568692869356779,
+    "roc_auc": 0.5261687600537541
+   },
+   "raw_forecast": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010618299828774288,
+    "log_loss": 0.0582676251580424,
+    "average_precision": 0.02474961815854435,
+    "roc_auc": 0.4701133991718271
+   },
+   "weather_only": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010022926829083423,
+    "log_loss": 0.04662447844653447,
+    "average_precision": 0.11899482104947776,
+    "roc_auc": 0.869616953383537
+   },
+   "terrain_fixed": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009602733959965738,
+    "log_loss": 0.042624814088035694,
+    "average_precision": 0.1824351661716695,
+    "roc_auc": 0.9077263199653576
+   },
+   "mountain": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009575398789815556,
+    "log_loss": 0.04131116220108921,
+    "average_precision": 0.18871256745540507,
+    "roc_auc": 0.9234084620125749
+   },
+   "mountain_trees": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009336656476826478,
+    "log_loss": 0.03972242141497125,
+    "average_precision": 0.22008468190309113,
+    "roc_auc": 0.9326463399889309
+   },
+   "persistence": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009259495889366018,
+    "log_loss": 0.040164234741661364,
+    "average_precision": 0.19978496456898948,
+    "roc_auc": 0.9066538147055994
+   },
+   "weather_site_habit": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.00941270006365413,
+    "log_loss": 0.041051231049755686,
+    "average_precision": 0.20726043412455114,
+    "roc_auc": 0.9188464309889444
+   },
+   "satellite": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.008691055791150685,
+    "log_loss": 0.03599418652978432,
+    "average_precision": 0.2874730601450892,
+    "roc_auc": 0.9405400055050408
+   },
+   "satellite_weather": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.008341660224073068,
+    "log_loss": 0.032641459377780783,
+    "average_precision": 0.3318106801925692,
+    "roc_auc": 0.9665660800916839
+   },
+   "maloti": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.008053532028606382,
+    "log_loss": 0.030967162959225733,
+    "average_precision": 0.3816240506053459,
+    "roc_auc": 0.9704371591490268
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.06053287811852015,
+    "skill_95pct": [
+     0.021711537855448826,
+     0.09525081817870204
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.044650434638441205,
+    "skill_95pct": [
+     0.016291962445025017,
+     0.06796705039998446
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.0028466028804029486,
+    "skill_95pct": [
+     -0.01713893778541844,
+     0.02249382454459149
+    ],
+    "winters_better": 14,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": -0.017285021838703285,
+    "skill_95pct": [
+     -0.046079864144319235,
+     0.01237986159027166
+    ],
+    "winters_better": 7,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.09821732817645601,
+    "skill_95pct": [
+     0.045690333690528356,
+     0.14945079434711425
+    ],
+    "winters_better": 17,
+    "winters": 24
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.06847005510063209,
+    "skill_95pct": [
+     0.03946458230587524,
+     0.0934348142982772
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.07616846383654763,
+    "skill_95pct": [
+     0.003890239085367703,
+     0.13418905512244106
+    ],
+    "winters_better": 11,
+    "winters": 24
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.06138996172223077,
+    "skill_95pct": [
+     0.034314853554877726,
+     0.08892679584379887
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.04020174021128431,
+    "skill_95pct": [
+     0.011671706624709177,
+     0.07073117753847943
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.07335400644803569,
+    "skill_95pct": [
+     0.03545030534346191,
+     0.11695119538524433
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.034540869290645926,
+    "skill_95pct": [
+     0.01705547724660367,
+     0.053791374572878296
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.19648899309156587,
+    "skill_95pct": [
+     0.13781126704209665,
+     0.24659739539362938
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.24154222818399795,
+    "skill_95pct": [
+     0.16566770228291547,
+     0.3072731184089237
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.2451278269396434,
+    "skill_95pct": [
+     0.16795282165661948,
+     0.3103761266982035
+    ],
+    "winters_better": 21,
+    "winters": 24
+   }
+  ]
+ },
+ "unseen_winter_and_place": {
+  "scores": {
+   "seasonal": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010684067501622518,
+    "log_loss": 0.0603102481478114,
+    "average_precision": 0.01054086116563435,
+    "roc_auc": 0.527387122804635
+   },
+   "raw_forecast": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010651649350720827,
+    "log_loss": 0.05916647810999202,
+    "average_precision": 0.021105867199878132,
+    "roc_auc": 0.4838497420464759
+   },
+   "weather_only": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.010142447617032585,
+    "log_loss": 0.04811099800782696,
+    "average_precision": 0.10349660250140207,
+    "roc_auc": 0.8493992605339176
+   },
+   "terrain_fixed": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009888588436134311,
+    "log_loss": 0.044118456241724224,
+    "average_precision": 0.16528804158210686,
+    "roc_auc": 0.898662435745058
+   },
+   "mountain": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009775785431888478,
+    "log_loss": 0.04265196189713225,
+    "average_precision": 0.16338286643830924,
+    "roc_auc": 0.9160074942156905
+   },
+   "mountain_trees": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009742958669513977,
+    "log_loss": 0.04222086071520156,
+    "average_precision": 0.16046383623249516,
+    "roc_auc": 0.9202543043232971
+   },
+   "persistence": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.009404464980629423,
+    "log_loss": 0.04100034565273235,
+    "average_precision": 0.1768705162640932,
+    "roc_auc": 0.900600944068497
+   },
+   "satellite": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.00888422540525232,
+    "log_loss": 0.03679286161338358,
+    "average_precision": 0.2620850530398003,
+    "roc_auc": 0.9372393854430051
+   },
+   "satellite_weather": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.008623960350501022,
+    "log_loss": 0.03394583013878032,
+    "average_precision": 0.2980503051035724,
+    "roc_auc": 0.961508316641873
+   },
+   "maloti": {
+    "n": 261243,
+    "events": 2818,
+    "prevalence": 0.010786891897581944,
+    "brier": 0.008363203847987133,
+    "log_loss": 0.03231127321581651,
+    "average_precision": 0.34077937553175097,
+    "roc_auc": 0.9664053051620982
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.05069416535487792,
+    "skill_95pct": [
+     0.01473677858784768,
+     0.08203955831263263
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.036151252536750555,
+    "skill_95pct": [
+     0.008746777908546974,
+     0.058017004050244216
+    ],
+    "winters_better": 17,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.011407391962399038,
+    "skill_95pct": [
+     -0.01607747271352874,
+     0.04284809944561209
+    ],
+    "winters_better": 13,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.08222800901468585,
+    "skill_95pct": [
+     0.03238648520586431,
+     0.13003884152451506
+    ],
+    "winters_better": 15,
+    "winters": 24
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.03938782457675549,
+    "skill_95pct": [
+     0.01491833059331452,
+     0.057881290080242724
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.07276178929076693,
+    "skill_95pct": [
+     0.0031211004361583724,
+     0.1286279048944221
+    ],
+    "winters_better": 11,
+    "winters": 24
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.05531835957161302,
+    "skill_95pct": [
+     0.03069806642458811,
+     0.08023690815757867
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.029295188142956174,
+    "skill_95pct": [
+     0.0037516182752976774,
+     0.05772619600814983
+    ],
+    "winters_better": 16,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.05864569318076529,
+    "skill_95pct": [
+     0.022635546046794006,
+     0.09918717872926679
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.0302362826260838,
+    "skill_95pct": [
+     0.010290129829223962,
+     0.050653159160315396
+    ],
+    "winters_better": 16,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.17542548270670932,
+    "skill_95pct": [
+     0.12089126601395776,
+     0.22143244065804327
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.2148442393645662,
+    "skill_95pct": [
+     0.1467991433710243,
+     0.27711446526292277
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.21722659963379398,
+    "skill_95pct": [
+     0.1485105164954197,
+     0.2781274667378552
+    ],
+    "winters_better": 20,
+    "winters": 24
+   }
+  ]
+ },
+ "past_winters_only": {
+  "scores": {
+   "seasonal": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.00995612589072275,
+    "log_loss": 0.05678377376647883,
+    "average_precision": 0.012191974118257388,
+    "roc_auc": 0.5819978446595175
+   },
+   "raw_forecast": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.009897466229187793,
+    "log_loss": 0.05497676919644378,
+    "average_precision": 0.024968008850148788,
+    "roc_auc": 0.5753497278104502
+   },
+   "weather_only": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.009282836263921573,
+    "log_loss": 0.044264615382137,
+    "average_precision": 0.13347392681762896,
+    "roc_auc": 0.8637345348144018
+   },
+   "terrain_fixed": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.008892784730271438,
+    "log_loss": 0.040508203421665646,
+    "average_precision": 0.19977938586649738,
+    "roc_auc": 0.9052709983062324
+   },
+   "mountain": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.008847107451920723,
+    "log_loss": 0.03916225317014487,
+    "average_precision": 0.2023581331341718,
+    "roc_auc": 0.9217599103450603
+   },
+   "mountain_trees": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.008698696496419332,
+    "log_loss": 0.037680872999502305,
+    "average_precision": 0.2257210004297632,
+    "roc_auc": 0.930611560015846
+   },
+   "persistence": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.00845549904870027,
+    "log_loss": 0.03782830136914075,
+    "average_precision": 0.23273770578676212,
+    "roc_auc": 0.8948115626621276
+   },
+   "weather_site_habit": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.008786377528900482,
+    "log_loss": 0.03934944117999924,
+    "average_precision": 0.2145270189873452,
+    "roc_auc": 0.9161382200929769
+   },
+   "satellite": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.008037579189144314,
+    "log_loss": 0.03380294127922514,
+    "average_precision": 0.29818484974948956,
+    "roc_auc": 0.93557672585031
+   },
+   "satellite_weather": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.007794661736841218,
+    "log_loss": 0.031101007901308597,
+    "average_precision": 0.3399994533207961,
+    "roc_auc": 0.9640966719598069
+   },
+   "maloti": {
+    "n": 177065,
+    "events": 1779,
+    "prevalence": 0.010047157823398187,
+    "brier": 0.007500411304366132,
+    "log_loss": 0.029625882327594756,
+    "average_precision": 0.3925573187655452,
+    "roc_auc": 0.9654451819933282
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.06762566425848016,
+    "skill_95pct": [
+     0.03726773664705806,
+     0.09620972224281077
+    ],
+    "winters_better": 14,
+    "winters": 16
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.04693918966279109,
+    "skill_95pct": [
+     0.010707282785764062,
+     0.07389300228041212
+    ],
+    "winters_better": 12,
+    "winters": 16
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.005136442603319469,
+    "skill_95pct": [
+     -0.022229052651158286,
+     0.027328171515504828
+    ],
+    "winters_better": 10,
+    "winters": 16
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": -0.006911827180255292,
+    "skill_95pct": [
+     -0.0405391011790618,
+     0.019871739170868204
+    ],
+    "winters_better": 7,
+    "winters": 16
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.10612400718979387,
+    "skill_95pct": [
+     0.048487511416985235,
+     0.15568370515040472
+    ],
+    "winters_better": 12,
+    "winters": 16
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.0629268631800114,
+    "skill_95pct": [
+     0.023008576130151188,
+     0.09182735140372084
+    ],
+    "winters_better": 12,
+    "winters": 16
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.08912547756948064,
+    "skill_95pct": [
+     -0.005648233724136298,
+     0.16512096897643175
+    ],
+    "winters_better": 6,
+    "winters": 16
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.04942580646617101,
+    "skill_95pct": [
+     0.018004780363707763,
+     0.08696930277833079
+    ],
+    "winters_better": 13,
+    "winters": 16
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.030222713404949864,
+    "skill_95pct": [
+     0.002429209950130626,
+     0.06006225318988676
+    ],
+    "winters_better": 12,
+    "winters": 16
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.0668320488218258,
+    "skill_95pct": [
+     0.01944921034158177,
+     0.11282589886839793
+    ],
+    "winters_better": 14,
+    "winters": 16
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.03775025041616886,
+    "skill_95pct": [
+     0.0071025212919308385,
+     0.06269849447947078
+    ],
+    "winters_better": 12,
+    "winters": 16
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.1920129698379972,
+    "skill_95pct": [
+     0.10557533075008138,
+     0.25279553676126815
+    ],
+    "winters_better": 13,
+    "winters": 16
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.24218874500957666,
+    "skill_95pct": [
+     0.14461993831301093,
+     0.30780940131166096
+    ],
+    "winters_better": 13,
+    "winters": 16
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.2466536294649393,
+    "skill_95pct": [
+     0.1506496858704372,
+     0.3100167590647791
+    ],
+    "winters_better": 14,
+    "winters": 16
+   }
+  ]
+ },
+ "core_sites_only": {
+  "scores": {
+   "seasonal": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005978175380916261,
+    "log_loss": 0.037615709079433055,
+    "average_precision": 0.0061044628382358156,
+    "roc_auc": 0.5423106235563295
+   },
+   "raw_forecast": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.00598400058903284,
+    "log_loss": 0.03696803188549203,
+    "average_precision": 0.021057604076579098,
+    "roc_auc": 0.4960985513620424
+   },
+   "weather_only": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.006192347647206592,
+    "log_loss": 0.03286779437750354,
+    "average_precision": 0.0634817733940886,
+    "roc_auc": 0.8297786461264985
+   },
+   "terrain_fixed": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.0054421752960326026,
+    "log_loss": 0.02510333021575178,
+    "average_precision": 0.16495909925436955,
+    "roc_auc": 0.9370196827734036
+   },
+   "mountain": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.0054911720923131345,
+    "log_loss": 0.02550482396021578,
+    "average_precision": 0.1784975266234324,
+    "roc_auc": 0.9337484925277246
+   },
+   "mountain_trees": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005359128684194673,
+    "log_loss": 0.0246795595014047,
+    "average_precision": 0.18272971149164022,
+    "roc_auc": 0.9383574175505294
+   },
+   "persistence": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005394123430543566,
+    "log_loss": 0.025598825607655407,
+    "average_precision": 0.15435369625377388,
+    "roc_auc": 0.9026639059822578
+   },
+   "weather_site_habit": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005452820794117956,
+    "log_loss": 0.024922029858761657,
+    "average_precision": 0.16117923908005993,
+    "roc_auc": 0.9391112903088306
+   },
+   "satellite": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005042665950461586,
+    "log_loss": 0.022713585518426747,
+    "average_precision": 0.24372062486982093,
+    "roc_auc": 0.9452727997462571
+   },
+   "satellite_weather": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.005024382120557253,
+    "log_loss": 0.02144920987427619,
+    "average_precision": 0.2668862849576508,
+    "roc_auc": 0.9650175716017907
+   },
+   "maloti": {
+    "n": 55449,
+    "events": 332,
+    "prevalence": 0.0059874839943010695,
+    "brier": 0.004691578314890589,
+    "log_loss": 0.019093104800649872,
+    "average_precision": 0.35110455220989134,
+    "roc_auc": 0.9755420069158467
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": -0.03582569139306613,
+    "skill_95pct": [
+     -0.10863002588617676,
+     0.02293177648876172
+    ],
+    "winters_better": 12,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.1132325888081821,
+    "skill_95pct": [
+     0.07275886673463411,
+     0.1473196765531217
+    ],
+    "winters_better": 17,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": -0.009003163921649016,
+    "skill_95pct": [
+     -0.036782151459953685,
+     0.018112902347918552
+    ],
+    "winters_better": 11,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": -0.007033295177524934,
+    "skill_95pct": [
+     -0.05123090633061099,
+     0.03344565965389591
+    ],
+    "winters_better": 14,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.08235769522197822,
+    "skill_95pct": [
+     0.02960490749850917,
+     0.12989578523413722
+    ],
+    "winters_better": 15,
+    "winters": 24
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.13455623141374984,
+    "skill_95pct": [
+     0.09475576537719727,
+     0.17260503239159458
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.12890494238047356,
+    "skill_95pct": [
+     0.032358173585086865,
+     0.1981239830079666
+    ],
+    "winters_better": 13,
+    "winters": 24
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.06515562437668632,
+    "skill_95pct": [
+     0.024319210643330418,
+     0.10864936238630125
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.003625826117365616,
+    "skill_95pct": [
+     -0.031014888230538648,
+     0.04087384351173163
+    ],
+    "winters_better": 15,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.06962341725984433,
+    "skill_95pct": [
+     0.017393100357418985,
+     0.13113071078570016
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.06623775773442786,
+    "skill_95pct": [
+     0.0323892683823491,
+     0.10071439470441973
+    ],
+    "winters_better": 15,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.24235870106437085,
+    "skill_95pct": [
+     0.1695502680806409,
+     0.30881209391776787
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.21597963685213073,
+    "skill_95pct": [
+     0.1354551381133745,
+     0.2904123793671387
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.21521567770206107,
+    "skill_95pct": [
+     0.13380787193663504,
+     0.28820059094871914
+    ],
+    "winters_better": 19,
+    "winters": 24
+   }
+  ]
+ },
+ "high_sites_only": {
+  "scores": {
+   "seasonal": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.011932557736984407,
+    "log_loss": 0.0653805902281413,
+    "average_precision": 0.011760291090682778,
+    "roc_auc": 0.5231788740380526
+   },
+   "raw_forecast": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.011866962367742491,
+    "log_loss": 0.06400657355969475,
+    "average_precision": 0.02671016576626765,
+    "roc_auc": 0.466114485912263
+   },
+   "weather_only": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.01105503556430354,
+    "log_loss": 0.050331070353702295,
+    "average_precision": 0.13894862074378042,
+    "roc_auc": 0.8752256008230466
+   },
+   "terrain_fixed": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.010723752149788707,
+    "log_loss": 0.047345791177913286,
+    "average_precision": 0.1856557520157992,
+    "roc_auc": 0.8995609145252407
+   },
+   "mountain": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.010675850144810413,
+    "log_loss": 0.04557001158016826,
+    "average_precision": 0.19258092518605396,
+    "roc_auc": 0.9198557824618621
+   },
+   "mountain_trees": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.010408358949073682,
+    "log_loss": 0.043775560234593565,
+    "average_precision": 0.2260768776957359,
+    "roc_auc": 0.930031365091064
+   },
+   "persistence": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.010300979302241253,
+    "log_loss": 0.04408872899840109,
+    "average_precision": 0.20794489658139803,
+    "roc_auc": 0.9065842388851391
+   },
+   "weather_site_habit": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.010479647329446675,
+    "log_loss": 0.045397072409753686,
+    "average_precision": 0.21473163270473916,
+    "roc_auc": 0.9129150096344516
+   },
+   "satellite": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.009674075550115329,
+    "log_loss": 0.03957250293103395,
+    "average_precision": 0.29455669538475754,
+    "roc_auc": 0.9393278516063537
+   },
+   "satellite_weather": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.009235465454360874,
+    "log_loss": 0.03565709172235753,
+    "average_precision": 0.3440212556602448,
+    "roc_auc": 0.9663442208905729
+   },
+   "maloti": {
+    "n": 205794,
+    "events": 2486,
+    "prevalence": 0.012080041206254798,
+    "brier": 0.008959374625921303,
+    "log_loss": 0.03416650137936856,
+    "average_precision": 0.3871682101460991,
+    "roc_auc": 0.9687323004932054
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.07354015727583918,
+    "skill_95pct": [
+     0.03648119037306972,
+     0.10822094830093075
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.03429979191722443,
+    "skill_95pct": [
+     0.005120172312783888,
+     0.057905667397409544
+    ],
+    "winters_better": 16,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.004466907133734543,
+    "skill_95pct": [
+     -0.015288682934057007,
+     0.023799772697024397
+    ],
+    "winters_better": 15,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": -0.01872227272500182,
+    "skill_95pct": [
+     -0.046317152840757145,
+     0.009818066147859487
+    ],
+    "winters_better": 8,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.10037212439215581,
+    "skill_95pct": [
+     0.047538437779017215,
+     0.15279894340138017
+    ],
+    "winters_better": 17,
+    "winters": 24
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.058496113510296044,
+    "skill_95pct": [
+     0.027568310650710078,
+     0.08429618578492759
+    ],
+    "winters_better": 18,
+    "winters": 24
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.06820930223844024,
+    "skill_95pct": [
+     -0.0021683324599137406,
+     0.12882081206679108
+    ],
+    "winters_better": 12,
+    "winters": 24
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.06085865564155868,
+    "skill_95pct": [
+     0.03362344180502508,
+     0.0879587403528895
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.04533870895283909,
+    "skill_95pct": [
+     0.017370892231488168,
+     0.07531157150204974
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.07387795562393618,
+    "skill_95pct": [
+     0.03710954579698914,
+     0.11520713100804228
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.029894630628411356,
+    "skill_95pct": [
+     0.012386657680527852,
+     0.048034898227868814
+    ],
+    "winters_better": 19,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.18956618693738791,
+    "skill_95pct": [
+     0.12980475761016153,
+     0.23986717391783402
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.2450153334710805,
+    "skill_95pct": [
+     0.16843595097516048,
+     0.309452226629671
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.2491656170116705,
+    "skill_95pct": [
+     0.17130737366073304,
+     0.3132897684660737
+    ],
+    "winters_better": 21,
+    "winters": 24
+   }
+  ]
+ },
+ "reforecast_only": {
+  "scores": {
+   "seasonal": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.011175065655897905,
+    "log_loss": 0.06158840957002372,
+    "average_precision": 0.011469063992372111,
+    "roc_auc": 0.5392021938814558
+   },
+   "raw_forecast": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.011128687217666335,
+    "log_loss": 0.06059709481783783,
+    "average_precision": 0.025777417999411807,
+    "roc_auc": 0.47392683004793107
+   },
+   "weather_only": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.010416280206163904,
+    "log_loss": 0.04704542178955125,
+    "average_precision": 0.13100203785277792,
+    "roc_auc": 0.8876456142719261
+   },
+   "terrain_fixed": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.00989210062868505,
+    "log_loss": 0.042621015999628455,
+    "average_precision": 0.20414640382614707,
+    "roc_auc": 0.9205103794182551
+   },
+   "mountain": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.009907069221598066,
+    "log_loss": 0.041578304990792896,
+    "average_precision": 0.2057708549575051,
+    "roc_auc": 0.9331837866870596
+   },
+   "mountain_trees": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.009650552629818248,
+    "log_loss": 0.04002996917136765,
+    "average_precision": 0.2383801783321194,
+    "roc_auc": 0.9409725567218584
+   },
+   "persistence": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.009533399080401345,
+    "log_loss": 0.04033566896255228,
+    "average_precision": 0.21660264310907548,
+    "roc_auc": 0.9178954222910694
+   },
+   "weather_site_habit": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.009691510236548507,
+    "log_loss": 0.040877162841454054,
+    "average_precision": 0.2289463199104769,
+    "roc_auc": 0.9322285765764069
+   },
+   "satellite": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.008846272728722236,
+    "log_loss": 0.03576473349290424,
+    "average_precision": 0.3150465249115843,
+    "roc_auc": 0.949481304321813
+   },
+   "satellite_weather": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.008463371099569579,
+    "log_loss": 0.03229226650393633,
+    "average_precision": 0.3592180590555468,
+    "roc_auc": 0.9712225536088602
+   },
+   "maloti": {
+    "n": 217047,
+    "events": 2455,
+    "prevalence": 0.011310914225951062,
+    "brier": 0.008141465744881967,
+    "log_loss": 0.03054823189327665,
+    "average_precision": 0.4139395662007147,
+    "roc_auc": 0.9757935904740443
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.06789986502974477,
+    "skill_95pct": [
+     0.021732475852154765,
+     0.10396664239305875
+    ],
+    "winters_better": 17,
+    "winters": 20
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.04888606820163188,
+    "skill_95pct": [
+     0.018256847878348796,
+     0.07377546778000299
+    ],
+    "winters_better": 16,
+    "winters": 20
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": -0.0015131864782702564,
+    "skill_95pct": [
+     -0.02442063656216682,
+     0.023339922689017883
+    ],
+    "winters_better": 11,
+    "winters": 20
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": -0.02224204275579722,
+    "skill_95pct": [
+     -0.05355633086797253,
+     0.015626444177671697
+    ],
+    "winters_better": 6,
+    "winters": 20
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.10977197688951135,
+    "skill_95pct": [
+     0.049766359428429434,
+     0.1607130145549409
+    ],
+    "winters_better": 15,
+    "winters": 20
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.07351257466101291,
+    "skill_95pct": [
+     0.04141989766090189,
+     0.09911133962694425
+    ],
+    "winters_better": 16,
+    "winters": 20
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.08475973267694037,
+    "skill_95pct": [
+     -0.0049189309049257205,
+     0.14823675177202475
+    ],
+    "winters_better": 9,
+    "winters": 20
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": 0.0720756936622633,
+    "skill_95pct": [
+     0.04109325165736122,
+     0.10081293266022184
+    ],
+    "winters_better": 19,
+    "winters": 20
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.04328395030253185,
+    "skill_95pct": [
+     0.010625001988976502,
+     0.07588287242150589
+    ],
+    "winters_better": 15,
+    "winters": 20
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.07967276224164876,
+    "skill_95pct": [
+     0.03296633979640486,
+     0.12735304325266505
+    ],
+    "winters_better": 16,
+    "winters": 20
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.03803512228170913,
+    "skill_95pct": [
+     0.019100293187933694,
+     0.05848885532299821
+    ],
+    "winters_better": 17,
+    "winters": 20
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.21839029060833048,
+    "skill_95pct": [
+     0.14928782347099329,
+     0.2650582983573239
+    ],
+    "winters_better": 18,
+    "winters": 20
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.2684253240617883,
+    "skill_95pct": [
+     0.1774235887177876,
+     0.3293509831589089
+    ],
+    "winters_better": 17,
+    "winters": 20
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.2714614843819628,
+    "skill_95pct": [
+     0.1795003417908135,
+     0.3320590441355114
+    ],
+    "winters_better": 18,
+    "winters": 20
+   }
+  ]
+ },
+ "operational_only": {
+  "scores": {
+   "seasonal": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.008182146760017245,
+    "log_loss": 0.04916976889787892,
+    "average_precision": 0.006994336126458305,
+    "roc_auc": 0.454255190577762
+   },
+   "raw_forecast": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.008111782234493074,
+    "log_loss": 0.046827576256566694,
+    "average_precision": 0.02540253752207529,
+    "roc_auc": 0.4657101373802987
+   },
+   "weather_only": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.008091164442551008,
+    "log_loss": 0.04455722146011573,
+    "average_precision": 0.04584968918169381,
+    "roc_auc": 0.771248802507941
+   },
+   "terrain_fixed": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.008181651342861914,
+    "log_loss": 0.0426434665383599,
+    "average_precision": 0.05987588982274865,
+    "roc_auc": 0.8408830560820656
+   },
+   "mountain": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007946561967318083,
+    "log_loss": 0.039999221277095764,
+    "average_precision": 0.07447205242070258,
+    "roc_auc": 0.864370272369227
+   },
+   "mountain_trees": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007795109316033536,
+    "log_loss": 0.03821205129363524,
+    "average_precision": 0.10114617256132913,
+    "roc_auc": 0.8830481946285108
+   },
+   "persistence": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007914354566516785,
+    "log_loss": 0.0393223195606108,
+    "average_precision": 0.08595742449211513,
+    "roc_auc": 0.8261460241755287
+   },
+   "weather_site_habit": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.00804346050359878,
+    "log_loss": 0.04190608176944174,
+    "average_precision": 0.07493019554683458,
+    "roc_auc": 0.8479461773866362
+   },
+   "satellite": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007928783851402922,
+    "log_loss": 0.03712103269902386,
+    "average_precision": 0.08997707923765505,
+    "roc_auc": 0.8761641904199504
+   },
+   "satellite_weather": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007743936891783022,
+    "log_loss": 0.03435634908927769,
+    "average_precision": 0.1076275600223543,
+    "roc_auc": 0.9384787453054824
+   },
+   "maloti": {
+    "n": 44196,
+    "events": 363,
+    "prevalence": 0.008213412978550095,
+    "brier": 0.007621688664580966,
+    "log_loss": 0.033024537632749366,
+    "average_precision": 0.1365495399639063,
+    "roc_auc": 0.9383971684666678
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.01111961446485299,
+    "skill_95pct": [
+     -0.02155058535421195,
+     0.04930761329972544
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.017871652005052252,
+    "skill_95pct": [
+     -0.04249815598782636,
+     0.04368669500264655
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.028733731821624753,
+    "skill_95pct": [
+     0.004156052845258107,
+     0.040171656952139756
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "mountain",
+    "against": "weather_site_habit",
+    "skill": 0.012046871646518742,
+    "skill_95pct": [
+     -0.03443749223945325,
+     0.0375228112560978
+    ],
+    "winters_better": 1,
+    "winters": 4
+   },
+   {
+    "model": "mountain",
+    "against": "raw_forecast",
+    "skill": 0.020367936712161194,
+    "skill_95pct": [
+     -0.07573218960029715,
+     0.06594266264252158
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "mountain_trees",
+    "against": "weather_only",
+    "skill": 0.03658992826304863,
+    "skill_95pct": [
+     -0.00995000966546522,
+     0.05683410426355817
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "persistence",
+    "against": "weather_only",
+    "skill": 0.021852216363863253,
+    "skill_95pct": [
+     -0.027490030733321236,
+     0.0459914340964076
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "satellite",
+    "against": "persistence",
+    "skill": -0.001823178980024709,
+    "skill_95pct": [
+     -0.03166646818737373,
+     0.017609412666044433
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.0233134063286633,
+    "skill_95pct": [
+     -0.0005752995819270357,
+     0.06059351021248871
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.038731688563765854,
+    "skill_95pct": [
+     -0.0030636472189065067,
+     0.06278379486267138
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.015786315011395602,
+    "skill_95pct": [
+     -0.06081312354262303,
+     0.050401366506048983
+    ],
+    "winters_better": 2,
+    "winters": 4
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.05802326492106513,
+    "skill_95pct": [
+     -0.019227368002018963,
+     0.09533857376048127
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "maloti",
+    "against": "raw_forecast",
+    "skill": 0.060417495902209795,
+    "skill_95pct": [
+     -0.05171954692087066,
+     0.10232480344274941
+    ],
+    "winters_better": 3,
+    "winters": 4
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.06849768305000392,
+    "skill_95pct": [
+     -0.03523700681381503,
+     0.10764856338399187
+    ],
+    "winters_better": 3,
+    "winters": 4
+   }
+  ]
+ },
+ "looser_label_ndsi_0_1": {
+  "scores": {
+   "seasonal": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.05155850986575266,
+    "log_loss": 0.20914666617291572,
+    "average_precision": 0.06143487402147578,
+    "roc_auc": 0.5867240653858594
+   },
+   "weather_only": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.04477351957451656,
+    "log_loss": 0.16671400000106001,
+    "average_precision": 0.28370312659709035,
+    "roc_auc": 0.841172118129089
+   },
+   "terrain_fixed": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.042101626674465896,
+    "log_loss": 0.15474817027868346,
+    "average_precision": 0.35938108661081086,
+    "roc_auc": 0.8722653133605235
+   },
+   "mountain": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.0407523474819784,
+    "log_loss": 0.1462797917725116,
+    "average_precision": 0.38961835091689184,
+    "roc_auc": 0.8944313910214704
+   },
+   "satellite": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.031751006154982664,
+    "log_loss": 0.11884447076335176,
+    "average_precision": 0.5947864245413949,
+    "roc_auc": 0.9197843382676185
+   },
+   "satellite_weather": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.03078584887695221,
+    "log_loss": 0.10908091496654723,
+    "average_precision": 0.6093700591008457,
+    "roc_auc": 0.9466681485826162
+   },
+   "maloti": {
+    "n": 261243,
+    "events": 14321,
+    "prevalence": 0.054818693706625635,
+    "brier": 0.029179482622325385,
+    "log_loss": 0.10311411112860205,
+    "average_precision": 0.6491522406121115,
+    "roc_auc": 0.9512411804712909
+   }
+  },
+  "comparisons": [
+   {
+    "model": "weather_only",
+    "against": "seasonal",
+    "skill": 0.13159787412209478,
+    "skill_95pct": [
+     0.09781228776183387,
+     0.16228400994429715
+    ],
+    "winters_better": 23,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "weather_only",
+    "skill": 0.089811391437426,
+    "skill_95pct": [
+     0.06657374788125293,
+     0.10889092824497328
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "mountain",
+    "against": "terrain_fixed",
+    "skill": 0.032048148707418456,
+    "skill_95pct": [
+     0.004193475108049461,
+     0.05803530679223599
+    ],
+    "winters_better": 16,
+    "winters": 24
+   },
+   {
+    "model": "satellite_weather",
+    "against": "satellite",
+    "skill": 0.030397691125734316,
+    "skill_95pct": [
+     0.01255897920336362,
+     0.04964299599148082
+    ],
+    "winters_better": 20,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite",
+    "skill": 0.08099030059410373,
+    "skill_95pct": [
+     0.05896231178965193,
+     0.105678768927586
+    ],
+    "winters_better": 21,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "satellite_weather",
+    "skill": 0.05217872214754615,
+    "skill_95pct": [
+     0.0408429693523548,
+     0.0640415928400871
+    ],
+    "winters_better": 22,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "weather_only",
+    "skill": 0.34828704779926944,
+    "skill_95pct": [
+     0.29743129942536845,
+     0.3899781290124715
+    ],
+    "winters_better": 23,
+    "winters": 24
+   },
+   {
+    "model": "maloti",
+    "against": "seasonal",
+    "skill": 0.43405108684672,
+    "skill_95pct": [
+     0.3738679778927701,
+     0.4826234139881554
+    ],
+    "winters_better": 24,
+    "winters": 24
+   }
+  ]
+ },
+ "reliability": {
+  "weather_only": [
+   {
+    "from": 0.0,
+    "to": 0.01,
+    "n": 209359,
+    "forecast": 0.002749864253965674,
+    "observed": 0.003018738148348053
+   },
+   {
+    "from": 0.01,
+    "to": 0.02,
+    "n": 22050,
+    "forecast": 0.014140607500799655,
+    "observed": 0.014421768707482994
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 18264,
+    "forecast": 0.0313353889013177,
+    "observed": 0.030989925536574682
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 7036,
+    "forecast": 0.06921438588962849,
+    "observed": 0.0751847640704946
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 3067,
+    "forecast": 0.13704569669335961,
+    "observed": 0.13791979132702967
+   },
+   {
+    "from": 0.2,
+    "to": 0.3,
+    "n": 940,
+    "forecast": 0.24075629269111817,
+    "observed": 0.20851063829787234
+   },
+   {
+    "from": 0.3,
+    "to": 0.5,
+    "n": 462,
+    "forecast": 0.379281108251901,
+    "observed": 0.3116883116883117
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 59,
+    "forecast": 0.5575872524341261,
+    "observed": 0.15254237288135594
+   },
+   {
+    "from": 0.7,
+    "to": 1.0,
+    "n": 6,
+    "forecast": 0.81226274424161,
+    "observed": 0.16666666666666666
+   }
+  ],
+  "satellite": [
+   {
+    "from": 0.0,
+    "to": 0.01,
+    "n": 232577,
+    "forecast": 0.0021406859326693673,
+    "observed": 0.0015994702829600518
+   },
+   {
+    "from": 0.01,
+    "to": 0.02,
+    "n": 7427,
+    "forecast": 0.014662090719367308,
+    "observed": 0.022350881917328664
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 11460,
+    "forecast": 0.02946255766530234,
+    "observed": 0.0343804537521815
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 3321,
+    "forecast": 0.0700963289673942,
+    "observed": 0.07437518819632641
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 3128,
+    "forecast": 0.14544282172747916,
+    "observed": 0.1432225063938619
+   },
+   {
+    "from": 0.2,
+    "to": 0.3,
+    "n": 1597,
+    "forecast": 0.24354152567963927,
+    "observed": 0.27614276768941765
+   },
+   {
+    "from": 0.3,
+    "to": 0.5,
+    "n": 1218,
+    "forecast": 0.39089344188508274,
+    "observed": 0.40804597701149425
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 515,
+    "forecast": 0.5689929900603846,
+    "observed": 0.4912621359223301
+   }
+  ],
+  "maloti": [
+   {
+    "from": 0.0,
+    "to": 0.01,
+    "n": 235978,
+    "forecast": 0.0014653578836497875,
+    "observed": 0.0008644873674664588
+   },
+   {
+    "from": 0.01,
+    "to": 0.02,
+    "n": 7394,
+    "forecast": 0.014076843545292494,
+    "observed": 0.014606437652150393
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 6870,
+    "forecast": 0.032147255003695585,
+    "observed": 0.04512372634643377
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 4032,
+    "forecast": 0.07113724170769332,
+    "observed": 0.0835813492063492
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 3017,
+    "forecast": 0.1429228977698913,
+    "observed": 0.12694729864103413
+   },
+   {
+    "from": 0.2,
+    "to": 0.3,
+    "n": 1606,
+    "forecast": 0.2474828843286812,
+    "observed": 0.25093399750934
+   },
+   {
+    "from": 0.3,
+    "to": 0.5,
+    "n": 1755,
+    "forecast": 0.38381857005538944,
+    "observed": 0.40512820512820513
+   },
+   {
+    "from": 0.5,
+    "to": 0.7,
+    "n": 507,
+    "forecast": 0.5739017237900916,
+    "observed": 0.5996055226824457
+   },
+   {
+    "from": 0.7,
+    "to": 1.0,
+    "n": 84,
+    "forecast": 0.7650305956473337,
+    "observed": 0.6904761904761905
+   }
+  ]
+ },
+ "power": {
+  "mountain_vs_weather_only": [
+   {
+    "test_winters": 1,
+    "clear_yes": 0.345,
+    "clear_no": 0.005,
+    "median_events": 109.0
+   },
+   {
+    "test_winters": 2,
+    "clear_yes": 0.345,
+    "clear_no": 0.015,
+    "median_events": 220.5
+   },
+   {
+    "test_winters": 3,
+    "clear_yes": 0.39,
+    "clear_no": 0.0025,
+    "median_events": 345.5
+   },
+   {
+    "test_winters": 4,
+    "clear_yes": 0.355,
+    "clear_no": 0.0,
+    "median_events": 434.0
+   },
+   {
+    "test_winters": 6,
+    "clear_yes": 0.42,
+    "clear_no": 0.0,
+    "median_events": 685.0
+   }
+  ],
+  "maloti_vs_satellite": [
+   {
+    "test_winters": 1,
+    "clear_yes": 0.525,
+    "clear_no": 0.0,
+    "median_events": 109.0
+   },
+   {
+    "test_winters": 2,
+    "clear_yes": 0.465,
+    "clear_no": 0.0,
+    "median_events": 220.5
+   },
+   {
+    "test_winters": 3,
+    "clear_yes": 0.51,
+    "clear_no": 0.0,
+    "median_events": 345.5
+   },
+   {
+    "test_winters": 4,
+    "clear_yes": 0.5575,
+    "clear_no": 0.0,
+    "median_events": 434.0
+   },
+   {
+    "test_winters": 6,
+    "clear_yes": 0.6725,
+    "clear_no": 0.0,
+    "median_events": 685.0
+   }
+  ],
+  "maloti_vs_satellite_weather": [
+   {
+    "test_winters": 1,
+    "clear_yes": 0.1825,
+    "clear_no": 0.035,
+    "median_events": 109.0
+   },
+   {
+    "test_winters": 2,
+    "clear_yes": 0.32,
+    "clear_no": 0.01,
+    "median_events": 220.5
+   },
+   {
+    "test_winters": 3,
+    "clear_yes": 0.3775,
+    "clear_no": 0.0,
+    "median_events": 345.5
+   },
+   {
+    "test_winters": 4,
+    "clear_yes": 0.3875,
+    "clear_no": 0.0,
+    "median_events": 434.0
+   },
+   {
+    "test_winters": 6,
+    "clear_yes": 0.51,
+    "clear_no": 0.0,
+    "median_events": 685.0
+   }
+  ],
+  "maloti_vs_raw_forecast": [
+   {
+    "test_winters": 1,
+    "clear_yes": 0.6075,
+    "clear_no": 0.0,
+    "median_events": 109.0
+   },
+   {
+    "test_winters": 2,
+    "clear_yes": 0.6625,
+    "clear_no": 0.0,
+    "median_events": 220.5
+   },
+   {
+    "test_winters": 3,
+    "clear_yes": 0.8025,
+    "clear_no": 0.0,
+    "median_events": 345.5
+   },
+   {
+    "test_winters": 4,
+    "clear_yes": 0.89,
+    "clear_no": 0.0,
+    "median_events": 434.0
+   },
+   {
+    "test_winters": 6,
+    "clear_yes": 0.9725,
+    "clear_no": 0.0,
+    "median_events": 685.0
+   }
+  ]
+ }
+}

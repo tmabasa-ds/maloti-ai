@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Practice winters 2000 to 2024 (without 2020) on NOAA GEFSv12 forecasts: download, 97 sites chosen by elevation, MODIS labels, mountain features, scoring and a power calculation. Results in `docs/PRACTICE_RESULTS.md`; a proposed new test plan in `docs/PROTOCOL_2_PROPOSAL.md`. Protocol 1.2.1 is unchanged.
+
 - TIGGE fetch keeps at most two requests in the ECMWF queue. It used to resubmit the whole plan every few minutes; ECMWF rejected all but about two each time (roughly 2,000 rejected requests per run from 18 to 28 December).
 
 ### Protocol 1.2.1: resumable TIGGE fetch
