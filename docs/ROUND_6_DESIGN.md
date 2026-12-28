@@ -4,7 +4,7 @@ Written and committed before any round 6 model was fitted or scored. Development
 
 ## Where round 5 ended
 
-The round 5 model passed three of the four conditions set in round 4. It missed the fourth: on Landsat's mornings its average chance was 4.4%, against 3.3% seen, and the published model's 3.9% was closer. Jack decided on 28 December 2026 not to switch to a model that missed a check. The checks stay exactly as they are.
+The round 5 model passed three of the four conditions set in round 4. It missed the fourth: on Landsat's mornings its average chance was 4.4%, against 3.3% seen, and the published model's 3.9% was closer. The published model stays until a new one meets all four, and the conditions stay exactly as they are.
 
 ## Why the average runs high there
 

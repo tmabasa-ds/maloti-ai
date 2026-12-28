@@ -73,7 +73,8 @@ def main(argv=None) -> int:
     a.out.write_text(json.dumps(rec, indent=1, default=float) + "\n", encoding="utf-8")
     print("chosen", best, choice)
     for k, j in rec["judges"].items():
-        print(k, "seen", round(j["snow"], 4), "said", {m: round(v, 4) for m, v in j["said"].items()}, [(g["against"], round(g["skill"], 3), [round(v, 3) for v in g["skill_95pct"]]) for g in j["gain"]])
+        print(k, "seen", round(j["snow"], 4), "said", {m: round(v, 4) for m, v in j["said"].items()},
+              [(g["against"], round(g["skill"], 3), [round(v, 3) for v in g["skill_95pct"]]) for g in j["gain"]])
     print(rec["conditions"], "accepted:", rec["accepted"])
     return 0
 
