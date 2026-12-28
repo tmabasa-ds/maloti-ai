@@ -119,3 +119,8 @@ def test_sealed_winters_are_refused(proto):
     obs = pd.DataFrame({"site_id": ["A"], "date": ["2025-06-01"], "valid_fraction": [1.0], "snow_pixel_share": [0.0], "ndsi_threshold": [0.4]})
     with pytest.raises(ContractError, match="Sealed"):
         practice.table(pd.DataFrame({"site_id": ["A"]}), obs, pd.DataFrame({"date": pd.to_datetime(["2024-06-01"])}), proto)
+
+
+def test_recent_snow_fades_but_is_remembered():
+    m = mountain.memory(np.array([[10.0], [0], [0], [0]]), np.zeros((4, 1)), 3).ravel()
+    assert m[0] == 10 and m[3] == pytest.approx(10 * np.exp(-1))
