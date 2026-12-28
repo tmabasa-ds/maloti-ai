@@ -20,6 +20,9 @@ CANDIDATES = {"amount": BASE[round4.CHOSEN] + AMOUNT, "amount_melt": BASE[round4
               "amount_melt_trend": BASE[round4.CHOSEN] + AMOUNT + WARMTH + TREND, "amount_melt_trend_deep": BASE[round4.CHOSEN] + AMOUNT + WARMTH + TREND}
 SATELLITE_ONLY, NO_TERRAIN = "satellite_5", "no_terrain_5"
 RIVALS = {SATELLITE_ONLY: BASE[round4.SATELLITE_ONLY] + AMOUNT + TREND, NO_TERRAIN: BASE[round4.NO_TERRAIN] + AMOUNT + GRID_WARMTH + TREND}
+# Added after round 5 was scored: the chosen model has the deeper trees, so like-for-like rivals must have them too.
+CHOSEN = "amount_melt_trend_deep"
+DEEP_RIVALS = {f"{n}_deep": c for n, c in RIVALS.items()}
 DEEP = {"max_iter": 500, "learning_rate": 0.03, "max_leaf_nodes": 31, "min_samples_leaf": 200}
 
 

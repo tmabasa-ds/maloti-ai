@@ -107,16 +107,18 @@ def _share(*shared):
 
 
 def _one(job):
-    w, name = job
+    w, name, held, near = job
     tables, proto, blends, build = _shared["all"]
     d = tables[w if w in tables else None]
     cols = blends[name.rsplit("_", 1)[0]] if name.rsplit("_", 1)[0] in blends else practice.MODELS[name]
-    train, test = d[(d.winter != w) & d.y.notna()], d[d.winter == w]
-    return w, name, build(name, proto).fit(train[cols], train.y.astype(int)).predict_proba(test[cols])[:, 1]
+    train, test = d[(d.winter != w) & d.y.notna() & ~d.site_id.isin(near)], d[(d.winter == w) & (d.site_id.isin(held) if held else True)]
+    return test.index, name, build(name, proto).fit(train[cols], train.y.astype(int)).predict_proba(test[cols])[:, 1]
 
 
-def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None = None, names: Iterable[str] = ("raw_forecast",), workers: int = 4, build=practice.build) -> pd.DataFrame:
-    """Leave-one-winter-out chances for every row. `tables` holds one table per winter that a reader learned from, and one under None for the rest."""
+def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None = None, names: Iterable[str] = ("raw_forecast",), workers: int = 4, build=practice.build,
+            sites: pd.DataFrame | None = None, buffer_km: float = 15) -> pd.DataFrame:
+    """Leave-one-winter-out chances for every row. `tables` holds one table per winter that a reader learned from, and one under None for the rest.
+    With `sites`, each chance also comes from a model that never saw that place or any site within `buffer_km`."""
     blends = BLENDS if blends is None else blends
     fit = [*names, *(f"{n}_{k}" for n in blends for k in ("logistic", "trees"))]
     base = tables[None]
@@ -126,9 +128,15 @@ def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None =
     for w in winters:
         rows = (base.winter == w).to_numpy()
         y[rows] = tables[w if w in tables else None].y.to_numpy()[rows]
+    groups: list = [((), ())]
+    if sites is not None:
+        km, region = pd.DataFrame(round3.distances(sites), index=sites.site_id, columns=sites.site_id), practice.regions(sites)
+        groups = [(tuple(held), tuple(km.index[km[held].min(axis=1) <= buffer_km])) for held in (region.index[region == r] for r in sorted(region.unique()))]
+    if any(not t.index.equals(pd.RangeIndex(len(base))) for t in tables.values()):
+        raise ContractError("Tables must share one plain row order")
     with ProcessPoolExecutor(workers, initializer=_share, initargs=(tables, proto, blends, build)) as ex:
-        for w, name, p in ex.map(_one, [(w, n) for n in fit for w in winters]):
-            got[name][(base.winter == w).to_numpy()] = p
+        for rows, name, p in ex.map(_one, [(w, n, *g) for n in fit for w in winters for g in groups]):
+            got[name][rows] = p
     p = base[["site_id", "date", "winter", "elevation_m"]].assign(y=y, **{n: got[n] for n in names})
     return p.assign(**{n: (got[f"{n}_logistic"] + got[f"{n}_trees"]) / 2 for n in blends})
 
