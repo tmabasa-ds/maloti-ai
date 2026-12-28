@@ -15,7 +15,8 @@ Stored per run date, member and grid cell, as whole numbers so files are small a
     wind    10 m wind speed, m/s x 100, at 6, 12, 18, 24 and 30 h, control member only
 
 GEFS has no snowfall field in the reforecast, so snowfall is derived later from precipitation and temperature, the same way for
-both archives. NOAA data are open; NOAA asks for attribution and does not endorse this work.
+both archives. A few files are absent at NOAA (three in the 2000 to 2024 winters). The run is then listed in `incomplete_runs`: its
+target day is never scored, and the day's snow is carried forward from the members that do exist. NOAA data are open; NOAA asks for attribution and does not endorse this work.
 """
 from __future__ import annotations
 
@@ -158,8 +159,15 @@ def _pack(name: str, values: np.ndarray, hum_kind: str) -> np.ndarray:
 
 
 def _member_job(args):
+    """None when NOAA does not hold one of the files."""
     run, member, hum_kind = args
-    return {k: _pack(k, v, hum_kind) for k, v in fetch_member(run, member).items()}
+    try:
+        return {k: _pack(k, v, hum_kind) for k, v in fetch_member(run, member).items()}
+    except urllib.error.HTTPError as e:  # not picklable, so it must not leave the worker process
+        if e.code == 404:
+            print(f"absent at NOAA: {e.url}", flush=True)
+            return None
+        raise RuntimeError(f"HTTP {e.code} for {e.url}") from None
 
 
 def fetch_season(year: int, months: tuple[int, int], out: Path, workers: int = 8, limit_days: int | None = None) -> dict:
@@ -169,15 +177,26 @@ def fetch_season(year: int, months: tuple[int, int], out: Path, workers: int = 8
     runs = list(pd.date_range(pd.Timestamp(year, months[0], 1), last) - pd.Timedelta(days=1))[:limit_days]
     jobs = [(r, m, hum_kind) for r in runs for m in MEMBERS]
     data = {k: np.zeros((len(runs), 1 if k == "wind" else len(MEMBERS), n, len(LATS), len(LONS)), np.uint16) for k, n in SHAPES.items()}
+    absent = {}
     with ProcessPoolExecutor(workers) as ex:
         for i, got in enumerate(ex.map(_member_job, jobs)):
             r, m = divmod(i, len(MEMBERS))
+            if got is None:
+                absent.setdefault(r, []).append(m)
+                continue
             for k, v in got.items():
                 data[k][r, 0 if k == "wind" else m] = v
             if m == len(MEMBERS) - 1 and r % 10 == 0:
                 print(f"{runs[r]:%Y-%m-%d} done", flush=True)
-    meta = dict(source=archive_for(year), hum_kind=hum_kind, members=MEMBERS, steps=STEPS, swe_steps=SWE_STEPS, lats=LATS.tolist(), lons=LONS.tolist(),
-                runs=[f"{r:%Y-%m-%d}" for r in runs], licence="NOAA open data; attribution requested")
+    for r, gone in absent.items():
+        have = [m for m in range(len(MEMBERS)) if m not in gone]
+        if not have:
+            raise ValueError(f"No member at all for {runs[r]:%Y-%m-%d}")
+        for k in SHAPES:
+            if k != "wind":
+                data[k][r, gone] = data[k][r, have].mean(axis=0).round()
+    meta = dict(source=archive_for(year), incomplete_runs=[f"{runs[r]:%Y-%m-%d}" for r in sorted(absent)], hum_kind=hum_kind, members=MEMBERS, steps=STEPS, swe_steps=SWE_STEPS, lats=LATS.tolist(),
+                lons=LONS.tolist(), runs=[f"{r:%Y-%m-%d}" for r in runs], licence="NOAA open data; attribution requested")
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, meta=json.dumps(meta), **data)
     return meta

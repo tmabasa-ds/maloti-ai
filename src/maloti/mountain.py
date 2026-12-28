@@ -123,4 +123,6 @@ def season_features(path, sites: pd.DataFrame, orography: np.ndarray) -> pd.Data
     out = {"site_id": np.tile(sites.site_id.to_numpy(), len(runs)), "date": np.repeat(runs + pd.Timedelta(days=1), n), "source": meta["source"],
            "model_ground_m": np.tile(ground, len(runs)), "gefs_swe_mm": vals["swe"][:, :, 1].mean(1).ravel()}
     out |= {f"grid_{k}": v.ravel() for k, v in grid.items()} | {f"site_{k}": v.ravel() for k, v in site.items()}
-    return pd.DataFrame(out)
+    d = pd.DataFrame(out)
+    incomplete = pd.to_datetime(meta.get("incomplete_runs", [])) + pd.Timedelta(days=1)
+    return d[~d.date.isin(incomplete)].reset_index(drop=True)

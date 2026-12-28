@@ -143,3 +143,13 @@ def test_the_last_look_never_includes_the_run_day_or_later():
     assert p.look_share["2010-05-05"] == 0  # snow seen on the 4th is only usable from the 6th
     assert p.look_share["2010-05-06"] == pytest.approx(0.4) and p.region_snowy["2010-05-06"] == 1
     assert p.look_share["2010-05-09"] == 0 and p.persist_age_days["2010-05-09"] == 4  # cloudy days repeat the last clear look, with its age
+
+
+def test_a_run_with_a_file_absent_at_noaa_is_kept_for_the_snowpack_but_never_scored(tmp_path, two_sites):
+    path = fake_season(tmp_path / "gefs_2006.npz", year=2006, precip=2.0, temp_c=-3.0)
+    with np.load(path) as z:
+        meta, data = json.loads(str(z["meta"])), {k: z[k] for k in gefs.SHAPES}
+    np.savez_compressed(path, meta=json.dumps(meta | {"incomplete_runs": ["2006-05-03"]}), **data)
+    f = mountain.season_features(path, two_sites, np.full((len(gefs.LATS), len(gefs.LONS)), 2400.0))
+    assert pd.Timestamp("2006-05-04") not in set(f.date) and len(f) == 19 * 2
+    assert f[f.site_id == "HIGH"].site_pack_mm.iloc[-1] == pytest.approx(8 * 20 + 2)
