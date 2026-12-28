@@ -1,5 +1,7 @@
 # Development results: 24 winters on NOAA forecasts
 
+> First scores, on the strict snow rule (NDSI at least 0.4). The main rule and the model have since changed: see `docs/ROUND_3_RESULTS.md`.
+
 28 December 2026. Winters 2000 to 2019 and 2021 to 2024, 97 sites, 261,243 clear site-mornings, 2,818 of them with snow, in 159 separate snow spells. The 2025 and 2026 labels were not read. Full numbers: `data/practice/scores.json`.
 
 Every score is for a winter left out of training. "Error removed" is the share of the rival's Brier error that disappears. Ranges are 95% intervals from resampling whole winters.

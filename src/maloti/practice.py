@@ -123,9 +123,17 @@ def regions(sites: pd.DataFrame, k: int = 5) -> pd.Series:
     return pd.Series(pd.qcut(along.rank(method="first"), k, labels=False).to_numpy(), index=sites.site_id)
 
 
-def _fold(args):
-    d_train, d_test, names, proto, columns = args
-    d_train = d_train[d_train.y.notna()]
+_shared: dict = {}
+
+
+def _share(d, names, proto, columns):
+    """Give each worker one copy of the table, so that a job only carries row numbers."""
+    _shared["all"] = (d, names, proto, columns)
+
+
+def _fold(rows):
+    d, names, proto, columns = _shared["all"]
+    d_train, d_test = d.iloc[rows[0]], d.iloc[rows[1]]
     out = {}
     for name in names:
         m = build(name, proto)
@@ -144,21 +152,28 @@ def predict(d: pd.DataFrame, proto: Protocol, names: Iterable[str] = tuple(MODEL
     names = [n for n in names if not (region is not None and n == "weather_site_habit")]
     where = d.drop_duplicates("site_id").set_index("site_id")
     jobs = []
+    known = d.y.notna()
+
+    def add(train, test):
+        if test.any():
+            jobs.append((np.flatnonzero(train & known), np.flatnonzero(test)))
+
     for w in sorted(d.winter.unique()):
         past = d.winter < w if only_past else d.winter != w
         if only_past and d.winter[past].nunique() < min_past:
             continue
         if region is None:
-            jobs.append((d[past], d[d.winter == w], names, proto, columns))
+            add(past, d.winter == w)
             continue
         for r in sorted(region.unique()):
             held = region.index[region == r]
             near = {s for s in where.index if min(km_between(where.latitude[s], where.longitude[s], where.latitude[h], where.longitude[h]) for h in held
                                                   if h in where.index) <= buffer_km}
-            jobs.append((d[past & ~d.site_id.isin(near)], d[(d.winter == w) & d.site_id.isin(held)], names, proto, columns))
+            add(past & ~d.site_id.isin(near), (d.winter == w) & d.site_id.isin(held))
     parts = []
-    with ProcessPoolExecutor(workers) as ex:
-        for idx, got in ex.map(_fold, [j for j in jobs if len(j[1])]):
+    slim = d[sorted({"y", *(c for n in names for c in columns[n])})]
+    with ProcessPoolExecutor(workers, initializer=_share, initargs=(slim, names, proto, columns)) as ex:
+        for idx, got in ex.map(_fold, jobs):
             parts.append(pd.DataFrame(got, index=idx))
     p = pd.concat(parts).sort_index()
     for name in [*ROUND_2, *blends]:

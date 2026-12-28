@@ -1,8 +1,9 @@
 import raw from "@/data/practice.json";
 import type { Interval, Site } from "./types";
 
-/** Shape of practice.json (schema maloti.practice-site/1), written by scripts/site/practice_summary.py from data/practice. */
-export type Rival = "raw_forecast" | "satellite" | "satellite_weather" | "seasonal";
+/** Shape of practice.json (schema maloti.practice-site/2), written by scripts/site/practice_summary.py from data/practice. */
+export type Rival = "raw_forecast" | "satellite" | "no_terrain" | "seasonal";
+export type Part = "all" | "unseen_places" | "recent" | "sentinel2";
 export interface Gain {
   /** Share of the rival's forecast error (Brier) that the Maloti model removes. */
   removed: number;
@@ -17,24 +18,26 @@ export interface Winter {
   spells: number;
   raw_forecast: number;
   satellite: number;
-  satellite_weather: number;
+  no_terrain: number;
 }
 export interface Practice {
-  schema: "maloti.practice-site/1";
+  schema: "maloti.practice-site/2";
   plan: { version: string; sha256: string };
   label: { ndsi_min: number; snow_fraction_min: number; clear_min: number };
   clear_share: number;
   winters: Winter[];
   months: number[];
   bands: { from_m: number; to_m: number; sites: number; clear: number; snowy: number }[];
-  gain: Record<"all" | "unseen_places" | "recent", Record<Rival, Gain>>;
+  gain: Record<Part, Record<Rival, Gain>>;
+  /** How the model did against Sentinel-2, a sharper satellite it was never trained on. */
+  referee: { mornings: number; snowy: number; said: number; seen: number };
   reliability: { n: number; forecast: number; observed: number }[];
   sites: { site_id: string; latitude: number; longitude: number; elevation_m: number; snowy: number }[];
 }
 
 function load(): Practice {
   const p = raw as unknown as Practice;
-  if (p.schema !== "maloti.practice-site/1") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
+  if (p.schema !== "maloti.practice-site/2") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
   return p;
 }
 

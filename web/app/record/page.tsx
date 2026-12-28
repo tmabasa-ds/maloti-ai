@@ -78,13 +78,14 @@ export default function RecordPage() {
           <p>Does a model that knows the mountain give a better chance of snow on the ground tomorrow morning than the forecast or the last satellite picture alone?</p>
           <p className="sub">The draft pass mark: beat both NOAA's own snow forecast and the last clear satellite picture, clearly, over the test winters of 2025 and 2026 together. It can still change until the plan is locked.</p>
         </details>
-        <p className="sub">Current study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The draft pass mark is not in it yet.</p>
+        <p className="sub">Current study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The draft pass mark and the new rule for what counts as snow are not in it yet.</p>
       </Block>
       <Block title="What this can&apos;t tell you">
         <ul className="plain">
           <li>It grades snow cover seen from space on clear mornings. Not snowfall, not depth, not whether a road is safe.</li>
           <li>The likely ranges come from resampling whole winters. A few big storms drive them, so read them as a guide.</li>
           <li>Forecasts up to 2019 are NOAA's later re-runs of past weather, not the ones people saw on the day. From 2021 they are the real ones.</li>
+          <li>NASA ended new observations from Terra, the satellite behind the snow record, on 1 December 2026. A daily forecast will need a newer satellite, checked against this one.</li>
           <li>{practice.sites.length} sites in one region say little about other mountains until tested there.</li>
           <li>This is research. There is no daily forecast yet, and nothing here is travel or safety advice.</li>
         </ul>

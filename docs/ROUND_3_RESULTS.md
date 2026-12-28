@@ -59,6 +59,18 @@ Snow did lie for less time in these winters. Aqua shows it as well as Terra: und
 
 The 0.1 threshold look adds nothing and can be dropped.
 
+## Added afterwards: rivals that see the same satellites
+
+The design's `satellite_3` rival does not see Aqua and `satellite_weather` lacks all the new inputs, so both comparisons above flatter `maloti_3_aqua`. Two like-for-like rivals were added after round 3 was scored: `satellite_3_aqua` (every satellite input, no forecast) and `no_terrain_3_aqua` (everything, worked out at the forecast model's own ground height, without slope or aspect). On the `wide` rule, from `data/practice/main_scores.json` (`scripts/data/main_scores.py`):
+
+| `maloti_3_aqua` against | 24 winters | Unseen places | 2021 to 2024 | Sentinel-2 |
+|---|---|---|---|---|
+| NOAA's own snow forecast | 47.5% [41.6, 52.6] | 46.9% [40.9, 52.0] | 36.6% [27.7, 41.9] | 40.6% [14.1, 53.8] |
+| Satellites alone, Aqua included | 10.3% [8.2, 12.6] | 9.8% [7.5, 12.2] | 9.6% [7.9, 12.4] | 27.9% [17.7, 39.1] |
+| Same model without terrain | 5.5% [4.5, 6.5] | 5.4% [4.2, 6.6] | 5.8% [3.8, 7.2] | 14.6% [11.7, 17.4] |
+
+These are the numbers on the website. On 28 December 2026 Jack made the `wide` rule the main one.
+
 ## Limits
 
 - The two rules ask different questions, so their percentages are not a before and after. Part of the rise comes from the target being easier: smaller snow covers are more common and last longer.

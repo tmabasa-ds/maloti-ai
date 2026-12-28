@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The fairer snow rule (NDSI at least 0.1) is now the main rule for the development scores, the website and the draft plan. Published scores come from `scripts/data/main_scores.py`, with rivals that see the same satellites as the model. The Results page shows Sentinel-2 as referee and what counts as snow. Protocol 1.2.1 is unchanged.
+
 - Round 3 on the development winters (`docs/ROUND_3_RESULTS.md`): inputs for snowfall and warmth since the last satellite look, nearby looks and MODIS Aqua; a second snow rule (NDSI at least 0.1) scored beside the current one; every model also scored against Sentinel-2. Protocol 1.2.1 is unchanged.
 
 - Website: the winters timeline and the stage-by-stage climb on the Overview page are now one section. The study plan's fingerprint grid is shown only once the plan is locked.
