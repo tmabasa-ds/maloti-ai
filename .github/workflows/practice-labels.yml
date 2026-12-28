@@ -5,9 +5,12 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["data/practice/sites.csv"]  # labels follow the site list
+    paths: ["data/practice/sites.csv", "scripts/data/modis_labels_pc.py"]  # labels follow the site list and the label rule
 permissions:
   contents: read
+concurrency:
+  group: practice-labels-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   labels:
     runs-on: ubuntu-latest
