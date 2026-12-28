@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- TIGGE fetch keeps at most two requests in the ECMWF queue. It used to resubmit the whole plan every few minutes; ECMWF rejected all but about two each time (roughly 2,000 rejected requests per run from 18 to 28 December).
+
 ### Protocol 1.2.1: resumable TIGGE fetch
 
 - `maloti fetch-tigge --years ...` puts every request into the ECMWF Data Store queue once, records the job ids in `cache/tigge_jobs.json`, downloads what has finished, and stops after `--max-wait-min` with exit code 3 while work is still queued. A rerun collects instead of queueing again, and adopts jobs an earlier run left queued.
