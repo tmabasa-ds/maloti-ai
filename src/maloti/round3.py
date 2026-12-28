@@ -37,6 +37,11 @@ CHOSEN, SATELLITE_ONLY, NO_TERRAIN = "maloti_3_aqua", "satellite_3_aqua", "no_te
 FAIR = {CHOSEN: EXTRA[CHOSEN], SATELLITE_ONLY: EXTRA["satellite_3"] + AQUA, NO_TERRAIN: practice.ROUND_2["satellite_weather"] + WIDE + GRID_SINCE + NEAR + AQUA}
 
 
+def distances(sites: pd.DataFrame) -> np.ndarray:
+    lat, lon = sites.latitude.to_numpy(), sites.longitude.to_numpy()
+    return np.array([[km_between(a, b, c, d) for c, d in zip(lat, lon, strict=True)] for a, b in zip(lat, lon, strict=True)])
+
+
 def _grid(obs: pd.DataFrame, column: str, days: pd.DatetimeIndex, sites: pd.Index) -> pd.DataFrame:
     return obs.pivot(index="date", columns="site_id", values=column).reindex(index=days, columns=sites)
 
@@ -84,8 +89,7 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
                 f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float)),
                 f"{prefix}look_left": s0 * left, f"{prefix}wide_left": w0 * left}
 
-    lat, lon = sites.latitude.to_numpy(), sites.longitude.to_numpy()
-    km = np.array([[km_between(a, b, c, d) for c, d in zip(lat, lon, strict=True)] for a, b in zip(lat, lon, strict=True)])
+    km = distances(sites)
     near = np.exp(-km / NEAR_KM) * ~np.eye(len(ids), dtype=bool)
     weight = np.where(has, np.exp(-(age_f - lag) / NEAR_DAYS), 0)
     total = weight @ near
