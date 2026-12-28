@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Round 3 on the development winters (`docs/ROUND_3_RESULTS.md`): inputs for snowfall and warmth since the last satellite look, nearby looks and MODIS Aqua; a second snow rule (NDSI at least 0.1) scored beside the current one; every model also scored against Sentinel-2. Protocol 1.2.1 is unchanged.
+
 - Website: the winters timeline and the stage-by-stage climb on the Overview page are now one section. The study plan's fingerprint grid is shown only once the plan is locked.
 
 - Terra's snow label checked against Sentinel-2 (`scripts/data/sentinel2_check.py`) and the round 3 design written before scoring (`docs/ROUND_3_DESIGN.md`). Workflow `aqua-labels` builds MODIS Aqua snow maps for the development winters.
