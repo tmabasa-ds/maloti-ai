@@ -31,10 +31,12 @@ def features(gefs_dir: Path, sites: pd.DataFrame) -> pd.DataFrame:
 
 def summary(p: pd.DataFrame, proto) -> dict:
     u = proto["uncertainty"]
-    names = [n for n in practice.MODELS if n in p]
-    pairs = [(m, "weather_only") for m in names if m != "weather_only"] + [("mountain", a) for a in ("raw_forecast", "terrain_fixed", "persistence", "weather_site_habit") if a in names]
-    pairs += [("mountain_persistence", "persistence"), ("mountain", "seasonal"), ("weather_only", "seasonal")]
-    return {"scores": practice.scores(p, names), "comparisons": [practice.compare(p, m, a, u["bootstrap_draws"], u["seed"]) for m, a in dict.fromkeys(pairs)]}
+    names = [n for n in (*practice.MODELS, *practice.ROUND_2) if n in p]
+    pairs = [("weather_only", "seasonal"), ("mountain", "weather_only"), ("mountain", "terrain_fixed"), ("mountain", "weather_site_habit"), ("mountain", "raw_forecast"),
+             ("mountain_trees", "weather_only"), ("persistence", "weather_only"), ("satellite", "persistence"), ("satellite_weather", "satellite"),
+             ("maloti", "satellite"), ("maloti", "satellite_weather"), ("maloti", "weather_only"), ("maloti", "raw_forecast"), ("maloti", "seasonal")]
+    pairs = [q for q in pairs if set(q) <= set(names)]
+    return {"scores": practice.scores(p, names), "comparisons": [practice.compare(p, m, a, u["bootstrap_draws"], u["seed"]) for m, a in pairs]}
 
 
 def main(argv=None) -> int:
@@ -54,7 +56,7 @@ def main(argv=None) -> int:
     unseen = practice.predict(d, proto, region=practice.regions(sites))
     past = practice.predict(d, proto, only_past=True)
     loose = practice.table(sites, obs, feats, proto, share="snow_pixel_share_ndsi10")
-    loose_p = practice.predict(loose, proto, names=["seasonal", "weather_only", "terrain_fixed", "mountain"])
+    loose_p = practice.predict(loose, proto, names=["seasonal", "weather_only", "terrain_fixed", "mountain", *(f"{n}_{k}" for n in practice.ROUND_2 for k in ("logistic", "trees"))])
     core = set(sites.site_id[sites.core == 1])
     ev = main_p.groupby("winter").y.agg(["size", "sum"])
     rec = {"schema": "maloti.practice/1", "protocol_sha256": proto.sha256, "forecast": "NOAA GEFSv12, 5 members, next day",
@@ -63,10 +65,10 @@ def main(argv=None) -> int:
            "unseen_winter": summary(main_p, proto), "unseen_winter_and_place": summary(unseen, proto), "past_winters_only": summary(past, proto),
            "core_sites_only": summary(main_p[main_p.site_id.isin(core)], proto), "high_sites_only": summary(main_p[~main_p.site_id.isin(core)], proto),
            "reforecast_only": summary(main_p[main_p.winter <= 2019], proto), "operational_only": summary(main_p[main_p.winter >= 2021], proto),
-           "looser_label_ndsi_0_1": {"scores": practice.scores(loose_p, loose_p.columns.intersection(list(practice.MODELS))),
-                                     "comparisons": [practice.compare(loose_p, "mountain", x, u["bootstrap_draws"], u["seed"]) for x in ("weather_only", "terrain_fixed", "seasonal")]},
-           "reliability": {n: practice.reliability(main_p, n) for n in ("weather_only", "mountain", "mountain_trees")},
-           "power": {f"mountain_vs_{x}": practice.power(main_p, "mountain", x, (1, 2, 3, 4, 6), 1000, u["seed"]) for x in ("weather_only", "raw_forecast")}}
+           "looser_label_ndsi_0_1": summary(loose_p, proto),
+           "reliability": {n: practice.reliability(main_p, n) for n in ("weather_only", "satellite", "maloti")},
+           "power": {f"{m}_vs_{x}": practice.power(main_p, m, x, (1, 2, 3, 4, 6), 1000, u["seed"])
+                     for m, x in (("mountain", "weather_only"), ("maloti", "satellite"), ("maloti", "satellite_weather"), ("maloti", "raw_forecast"))}}
     Path(a.out).write_text(json.dumps(rec, indent=1), encoding="utf-8")
     if a.predictions:
         main_p.to_csv(a.predictions, index=False)

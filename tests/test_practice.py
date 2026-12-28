@@ -133,3 +133,13 @@ def test_a_granule_listed_twice_counts_once():
     item = lambda v, t: N(id=f"MOD10A1.A2022121.h20v{v}.061.{t}", properties={"modis:horizontal-tile": 20, "modis:vertical-tile": v})  # noqa: E731
     kept = one_per_tile([item(11, "2022130"), item(11, "2022123"), item(12, "2022123")])
     assert sorted(i.id[-7:] for i in kept) == ["2022123", "2022130"]
+
+
+def test_the_last_look_never_includes_the_run_day_or_later():
+    days = pd.date_range("2010-05-01", periods=10)
+    y = [0, 0, 0, 1, 0, np.nan, np.nan, 0, 0, 0]
+    obs = pd.concat([pd.DataFrame({"site_id": s, "date": days, "y": y, "share": [v * 0.4 if v == v else 0.9 for v in y]}) for s in ("A", "B")])
+    p = practice.looks(obs, 2, 7).set_index(["site_id", "date"]).loc["A"]
+    assert p.look_share["2010-05-05"] == 0  # snow seen on the 4th is only usable from the 6th
+    assert p.look_share["2010-05-06"] == pytest.approx(0.4) and p.region_snowy["2010-05-06"] == 1
+    assert p.look_share["2010-05-09"] == 0 and p.persist_age_days["2010-05-09"] == 4  # cloudy days repeat the last clear look, with its age

@@ -1,16 +1,25 @@
 """Scores on the practice winters: forecasts from GEFSv12, snow labels from MODIS, every prediction made for a winter the model
 never saw. Sealed test winters are refused on load.
 
-Models, simplest first:
+Two rounds were run, both on practice winters only. Round 1 asked whether terrain helps a forecast that knows nothing of the
+snow already lying there. Round 2 added the last satellite look, after round 1 showed it to be the strongest single input.
+Because the round 2 design was chosen on these winters, only the sealed winters can confirm it.
+
+Round 1, simplest first:
 - seasonal: time of year only.
 - raw_forecast: the forecast's own snowfall and snow on the ground, calibrated.
 - weather_only: every forecast feature, at the height of the forecast model's own ground.
 - terrain_fixed: weather_only plus height, slope and aspect as fixed additions (the design of protocol 1.x).
-- mountain: the same forecast features worked out at the site's real height, plus slope and aspect. This is the candidate.
+- mountain: the same forecast features worked out at the site's real height, plus slope and aspect.
 - mountain_trees: the same inputs in boosted trees.
 - persistence: the newest clear satellite look available before the forecast run, its age, and time of year.
-- mountain_persistence: mountain plus that satellite look.
 - weather_site_habit: weather_only plus a free base rate per site. A control that shows how much is site habit.
+
+Round 2, each an equal average of a logistic model and boosted trees:
+- satellite: the last clear look (snowy or not, share of ground covered, age), how much of the region was snowy in its last looks,
+  and time of year. No forecast. The rival to beat.
+- satellite_weather: satellite plus the forecast at the height of the forecast model's own ground.
+- maloti: satellite plus the forecast worked out at the site's real height, plus slope and aspect. The candidate.
 """
 from __future__ import annotations
 
@@ -34,6 +43,7 @@ from maloti.schemas import ContractError, validate_observations
 SEASON = ["season_sin", "season_cos"]
 SHAPE = ["slope_deg", "aspect_sin", "aspect_cos"]
 PERSIST = ["persist_snow", "persist_age_days", "persist_snow_x_age"]
+LOOK = PERSIST + ["look_share", "look_share_log", "look_share_x_age", "region_snowy"]
 GRID = [f"grid_{f}" for f in FEATURES] + ["grid_snow_log", "gefs_swe_log"]
 SITE = [f"site_{f}" for f in FEATURES] + ["site_snow_log", "gefs_swe_log"]
 MODELS: dict[str, list[str]] = {
@@ -44,21 +54,40 @@ MODELS: dict[str, list[str]] = {
     "mountain": SITE + SEASON + SHAPE,
     "mountain_trees": SITE + SEASON + SHAPE,
     "persistence": PERSIST + SEASON,
-    "mountain_persistence": SITE + SEASON + SHAPE + PERSIST,
     "weather_site_habit": GRID + SEASON + ["site_id"],
 }
-CANDIDATE, REFERENCE = "mountain", "weather_only"
+ROUND_2 = {"satellite": LOOK + SEASON, "satellite_weather": LOOK + GRID + SEASON, "maloti": LOOK + SITE + SEASON + SHAPE}
+for _name, _cols in ROUND_2.items():
+    MODELS[f"{_name}_logistic"] = MODELS[f"{_name}_trees"] = _cols
+CANDIDATE, RIVAL, NO_TERRAIN = "maloti", "satellite", "satellite_weather"
 
 
 def build(name: str, proto: Protocol):
     lg, bo = proto["models"]["logistic"], proto["models"]["boosting"]
     logistic = LogisticRegression(max_iter=lg["max_iter"] * 3, C=lg["C"])
-    if name == "mountain_trees":
+    if name.endswith("_trees"):
         return HistGradientBoostingClassifier(**bo, early_stopping=False)
     if name == "weather_site_habit":
         num = [c for c in MODELS[name] if c != "site_id"]
         return make_pipeline(ColumnTransformer([("num", StandardScaler(), num), ("site", OneHotEncoder(handle_unknown="ignore"), ["site_id"])]), logistic)
     return make_pipeline(StandardScaler(), logistic)
+
+
+def looks(obs: pd.DataFrame, lag_days: int, max_age_days: int) -> pd.DataFrame:
+    """The last clear look at each site before the forecast run, for one winter. `obs` needs `y` and `share` (snow share of clear ground).
+    `region_snowy` is the share of sites whose own last look showed snow, over sites with a look in range."""
+    p = persistence_features(obs, lag_days, max_age_days)
+    days = pd.date_range(obs.date.min(), obs.date.max() + pd.Timedelta(days=lag_days))
+    share = obs.assign(share=obs.share.where(obs.y.notna())).pivot(index="date", columns="site_id", values="share").reindex(days)
+    last = share.ffill(limit=max_age_days - 1).shift(lag_days).rename_axis("date").reset_index().melt("date", var_name="site_id", value_name="look_share")
+    p = p.merge(last, on=["site_id", "date"], how="left", validate="1:1")
+    seen = p.look_share.notna()
+    region = p.persist_snow.where(seen).groupby(p.date).mean()
+    p["region_snowy"] = p.date.map(region).fillna(0)
+    p["look_share"] = p.look_share.fillna(0)
+    p["look_share_log"] = np.log(p.look_share + 0.01)
+    p["look_share_x_age"] = p.look_share * p.persist_age_days
+    return p
 
 
 def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto: Protocol, share: str = "snow_pixel_share") -> pd.DataFrame:
@@ -69,8 +98,9 @@ def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto:
     if obs.date.dt.year.isin(sealed).any() or obs.date.dt.year.max() >= min(sealed) or features.date.dt.year.max() >= min(sealed):
         raise ContractError("Sealed test winters must not be in the practice data")
     obs["y"] = label(obs, share, ep)
+    obs["share"] = obs[share] / obs.valid_fraction.where(obs.valid_fraction > 0)
     lag = proto.image_lag_days(proto.lead_days_primary)
-    parts = [persistence_features(g, lag, proto["persistence"]["max_age_days"]) for _, g in obs.groupby(obs.date.dt.year)]
+    parts = [looks(g, lag, proto["persistence"]["max_age_days"]) for _, g in obs.groupby(obs.date.dt.year)]
     d = (obs[["site_id", "date", "y", "valid_fraction"]].merge(features, on=["site_id", "date"], validate="1:1")
          .merge(pd.concat(parts, ignore_index=True), on=["site_id", "date"], how="left", validate="1:1")
          .merge(sites, on="site_id", validate="m:1"))
@@ -125,6 +155,9 @@ def predict(d: pd.DataFrame, proto: Protocol, names: Iterable[str] = tuple(MODEL
         for idx, got in ex.map(_fold, [j for j in jobs if len(j[1])]):
             parts.append(pd.DataFrame(got, index=idx))
     p = pd.concat(parts).sort_index()
+    for name in ROUND_2:
+        if f"{name}_logistic" in p and f"{name}_trees" in p:
+            p[name] = (p.pop(f"{name}_logistic") + p.pop(f"{name}_trees")) / 2
     return d.loc[p.index, ["site_id", "date", "winter", "y", "elevation_m"]].join(p)
 
 
