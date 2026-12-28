@@ -20,6 +20,9 @@ def main(src: str, dst: str) -> int:
     df = pd.concat([pd.read_csv(f)[COLUMNS] for f in files], ignore_index=True).sort_values(["date", "site_id"])
     if df.duplicated(["site_id", "date"]).any():
         raise SystemExit("Duplicate site-days")
+    per_winter = df.groupby(df.date.str[:4]).size()
+    if per_winter.min() < 0.7 * per_winter.max():
+        raise SystemExit(f"A winter has far fewer site-days than the others, so something went wrong upstream: {per_winter.to_dict()}")
     out = Path(dst)
     df.round(5).to_csv(out / "labels.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     missing = {f.stem.split("_")[1]: json.loads(f.with_suffix(".missing.json").read_text(encoding="utf-8")) for f in files}

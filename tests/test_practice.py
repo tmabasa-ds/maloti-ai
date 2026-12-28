@@ -124,3 +124,12 @@ def test_sealed_winters_are_refused(proto):
 def test_recent_snow_fades_but_is_remembered():
     m = mountain.memory(np.array([[10.0], [0], [0], [0]]), np.zeros((4, 1)), 3).ravel()
     assert m[0] == 10 and m[3] == pytest.approx(10 * np.exp(-1))
+
+
+def test_a_granule_listed_twice_counts_once():
+    from types import SimpleNamespace as N
+
+    from scripts.data.modis_labels_pc import one_per_tile
+    item = lambda v, t: N(id=f"MOD10A1.A2022121.h20v{v}.061.{t}", properties={"modis:horizontal-tile": 20, "modis:vertical-tile": v})  # noqa: E731
+    kept = one_per_tile([item(11, "2022130"), item(11, "2022123"), item(12, "2022123")])
+    assert sorted(i.id[-7:] for i in kept) == ["2022123", "2022130"]

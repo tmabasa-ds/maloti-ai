@@ -86,6 +86,14 @@ def site_pixels(src, sites: pd.DataFrame):
     return Window(c0, r0, c1 - c0, r1 - r0), picks
 
 
+def one_per_tile(items):
+    """The archive lists some days twice (a reprocessed granule beside the old one). Keep the newest of each tile, so no pixel counts twice."""
+    best = {}
+    for item in sorted(items, key=lambda i: i.id.rsplit(".", 1)[-1]):  # ids end in the processing time
+        best[item.properties.get("modis:horizontal-tile"), item.properties.get("modis:vertical-tile")] = item
+    return list(best.values())
+
+
 def read_day(items, sites, geometry_cache):
     """Pixel values per site for one acquisition day, merged across tiles. Each pixel belongs to exactly one tile."""
     import planetary_computer
@@ -155,7 +163,7 @@ def main(argv=None) -> int:
             by_day[day].append(item)
     rows, missing, geometry_cache = [], [], {}
     for d in days:
-        items = by_day.get(d, [])
+        items = one_per_tile(by_day.get(d, []))
         if not items:
             missing.append(str(d.date()))
             continue
