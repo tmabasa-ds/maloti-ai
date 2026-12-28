@@ -136,6 +136,7 @@ def main(argv=None) -> int:
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--sites", default=str(SITES))
+    ap.add_argument("--platform", choices=["terra", "aqua"], default="terra", help="aqua (MYD10A1) is only for checking Terra and for extra looks, never the study label")
     ap.add_argument("--limit-days", type=int, default=None, help="smoke test: first N days only")
     a = ap.parse_args(argv)
     protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
@@ -157,8 +158,8 @@ def main(argv=None) -> int:
         month_end = min(month_start + pd.offsets.MonthEnd(0), days[-1])
         search = catalog.search(collections=[COLLECTION], bbox=bbox, datetime=f"{month_start:%Y-%m-%d}/{month_end:%Y-%m-%d}")
         for item in retry(lambda s=search: list(s.items())):
-            if item.properties.get("platform", "").lower() != "terra":
-                continue  # Aqua (MYD10A1) is a different product; the protocol uses Terra
+            if item.properties.get("platform", "").lower() != a.platform:
+                continue  # Terra (MOD10A1) and Aqua (MYD10A1) share a collection; the study label is Terra
             day = pd.Timestamp(item.properties.get("start_datetime") or item.datetime).tz_localize(None).normalize()
             by_day[day].append(item)
     rows, missing, geometry_cache = [], [], {}
@@ -186,7 +187,7 @@ def main(argv=None) -> int:
     table = table[whole]
     table.to_csv(out, index=False)
     out.with_suffix(".missing.json").write_text(json.dumps(missing, indent=2), encoding="utf-8")
-    print(f"{len(table)} rows, {len(missing)} days without a Terra granule, {dropped} site-days left out because a tile was missing -> {out}")
+    print(f"{len(table)} rows, {len(missing)} days without a {a.platform} granule, {dropped} site-days left out because a tile was missing -> {out}")
     return 0
 
 
