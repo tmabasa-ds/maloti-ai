@@ -239,6 +239,13 @@ h3{font:500 17px/1.35 var(--s);letter-spacing:-.01em;margin:0}
   .ascent .camps{padding:0 var(--pad)}
 }
 
+/* Sentinel-2 picture */
+.snowpic{margin:clamp(24px,3vw,40px) 0 0}
+.snowpic>div{display:grid;gap:2px;overflow:hidden;border-radius:4px}
+.snowpic img{display:block;width:100%;height:auto}
+.snowpic figcaption{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--mute);max-width:78ch}
+@media(min-width:760px){.snowpic>div{grid-template-columns:1fr 1fr}}
+
 /* Map */
 .mapfig{margin:0 0 clamp(48px,7vw,88px)}
 .ridgemap{display:block;width:100%;max-width:1040px;aspect-ratio:288/300;max-height:92vh}

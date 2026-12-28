@@ -49,7 +49,8 @@ export function Footer() {
             <h2>Data</h2>
             <ul>
               <li>Forecasts: NOAA GEFSv12 (open data)</li>
-              <li>Snow: NASA MODIS daily snow cover (MOD10A1)</li>
+              <li>Snow: NASA MODIS daily snow cover (MOD10A1, MYD10A1)</li>
+              <li>Snow check: Copernicus Sentinel-2</li>
               <li>{DEM_CREDIT.replace("Elevation data: ", "Elevation: ")}</li>
               <li>Border: Natural Earth</li>
             </ul>

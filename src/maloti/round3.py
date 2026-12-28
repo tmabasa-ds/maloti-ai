@@ -22,6 +22,7 @@ AQUA_FROM = 2003
 
 WIDE = ["wide_share", "wide_share_log", "wide_share_x_age"]
 SINCE = ["since_snow_log", "since_thaw", "since_snow_days", "look_left", "wide_left"]
+GRID_SINCE = [f"grid_{c}" for c in SINCE]  # the same sums at the height of the forecast model's own ground
 NEAR = ["near_share", "near_wide"]
 AQUA = ["aqua_seen", "aqua_age", "aqua_share", "aqua_wide", "aqua_wide_log"]
 EXTRA = {"maloti_wide_look": practice.ROUND_2["maloti"] + WIDE,
@@ -31,6 +32,9 @@ EXTRA = {"maloti_wide_look": practice.ROUND_2["maloti"] + WIDE,
          "satellite_3": practice.ROUND_2["satellite"] + WIDE + NEAR,
          "maloti_3": practice.ROUND_2["maloti"] + WIDE + SINCE + NEAR,
          "maloti_3_aqua": practice.ROUND_2["maloti"] + WIDE + SINCE + NEAR + AQUA}
+# Like-for-like rivals for the chosen model, added after round 3 was scored: each sees every satellite input that it sees.
+CHOSEN, SATELLITE_ONLY, NO_TERRAIN = "maloti_3_aqua", "satellite_3_aqua", "no_terrain_3_aqua"
+FAIR = {CHOSEN: EXTRA[CHOSEN], SATELLITE_ONLY: EXTRA["satellite_3"] + AQUA, NO_TERRAIN: practice.ROUND_2["satellite_weather"] + WIDE + GRID_SINCE + NEAR + AQUA}
 
 
 def _grid(obs: pd.DataFrame, column: str, days: pd.DatetimeIndex, sites: pd.Index) -> pd.DataFrame:
@@ -63,7 +67,7 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
     wide, _ = _last(_grid(shares, "wide", days, ids), lag, max_age)
     has = ~np.isnan(age)
     age_f = np.where(has, age, none)
-    w = {c: _grid(weather, f"site_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")}
+    s0, w0 = np.nan_to_num(strict), np.nan_to_num(wide)
 
     def since(per_day, final):
         """Sum over runs from the look day to the run behind D, plus that run's last 6 hours. Row t holds the run issued on day t-1."""
@@ -72,9 +76,14 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
         start = np.clip(t - age_f + 1, 0, None).astype(int)  # the run issued on look day L sits in row L+1
         return total[t + 1, np.arange(len(ids))] - np.take_along_axis(total, start, axis=0) + np.nan_to_num(final)
 
-    thaw = since(w["thaw_24h"], w["thaw_last_6h"])
-    left = np.exp(-thaw / FADE_DEGREE_DAYS)
-    s0, w0 = np.nan_to_num(strict), np.nan_to_num(wide)
+    def since_look(height: str, prefix: str = "") -> dict:
+        w = {c: _grid(weather, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")}
+        thaw = since(w["thaw_24h"], w["thaw_last_6h"])
+        left = np.exp(-thaw / FADE_DEGREE_DAYS)
+        return {f"{prefix}since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"])), f"{prefix}since_thaw": thaw,
+                f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float)),
+                f"{prefix}look_left": s0 * left, f"{prefix}wide_left": w0 * left}
+
     lat, lon = sites.latitude.to_numpy(), sites.longitude.to_numpy()
     km = np.array([[km_between(a, b, c, d) for c, d in zip(lat, lon, strict=True)] for a, b in zip(lat, lon, strict=True)])
     near = np.exp(-km / NEAR_KM) * ~np.eye(len(ids), dtype=bool)
@@ -82,9 +91,8 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
     total = weight @ near
     safe = np.where(total > 1e-9, total, 1)
     out = {"wide_share": w0, "wide_share_log": np.log(w0 + 0.01), "wide_share_x_age": w0 * age_f,
-           "since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"])), "since_thaw": thaw,
-           "since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float)),
-           "look_left": s0 * left, "wide_left": w0 * left, "near_share": (s0 * weight) @ near / safe, "near_wide": (w0 * weight) @ near / safe}
+           "near_share": (s0 * weight) @ near / safe, "near_wide": (w0 * weight) @ near / safe,
+           **since_look("site"), **since_look("grid", "grid_")}
     if aqua is None or aqua.empty:
         zero = np.zeros_like(s0)
         out |= {"aqua_seen": zero, "aqua_age": zero + none, "aqua_share": zero, "aqua_wide": zero, "aqua_wide_log": np.log(zero + 0.01)}
@@ -111,7 +119,7 @@ def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto:
              for w, g in shares.groupby(shares.date.dt.year)]
     base = practice.table(sites, obs, features, proto, share=SHARE[rule], keep_unseen=True)
     d = base.merge(pd.concat(parts, ignore_index=True), on=["site_id", "date"], how="left", validate="1:1")
-    if d[sorted({c for cols in EXTRA.values() for c in cols})].isna().any().any():
+    if d[sorted({c for cols in (*EXTRA.values(), *FAIR.values()) for c in cols})].isna().any().any():
         raise ContractError("Missing round 3 inputs; no imputation")
     return d
 
@@ -121,3 +129,17 @@ def referee(p: pd.DataFrame, sentinel: pd.DataFrame, min_clear: float = 0.7, min
     s = sentinel[sentinel.valid_fraction >= min_clear].assign(date=lambda f: pd.to_datetime(f.date))
     m = p.drop(columns="y").merge(s[["site_id", "date", "snow_share"]], on=["site_id", "date"], validate="1:1")
     return m.assign(y=(m.snow_share >= min_share).astype(int)).reset_index(drop=True)
+
+
+def chance_of_yes(p: pd.DataFrame, model: str, rivals: list[str], test_winters: int, draws: int, seed: int, worlds: int = 400, block_days: int = 7) -> float:
+    """How often a test on that many winters would show the model clearly ahead of every rival at once, replayed on the winters in `p`.
+    Same recipe as practice.power: whole-week blocks, all sites together."""
+    rng = np.random.default_rng(seed)
+    err = pd.DataFrame({n: (p[n] - p.y) ** 2 for n in (model, *rivals)}).assign(winter=p.winter, week=p.date.dt.day_of_year // block_days)
+    by = {w: g.groupby("week")[[model, *rivals]].sum().to_numpy() for w, g in err.groupby("winter")}
+    wins = 0
+    for _ in range(worlds):
+        b = np.vstack([by[w] for w in rng.choice(list(by), size=test_winters, replace=False)])
+        s = b[rng.integers(len(b), size=(draws, len(b)))].sum(axis=1)
+        wins += (np.quantile(s[:, 1:] - s[:, :1], 0.025, axis=0) > 0).all()
+    return wins / worlds
