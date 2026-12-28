@@ -102,20 +102,20 @@ def with_reading(d: pd.DataFrame, read: pd.DataFrame, sites: pd.DataFrame, proto
 _shared: dict = {}
 
 
-def _share(tables, proto, blends, names):
-    _shared["all"] = (tables, proto, blends, names)
+def _share(*shared):
+    _shared["all"] = shared
 
 
 def _one(job):
     w, name = job
-    tables, proto, blends, _ = _shared["all"]
+    tables, proto, blends, build = _shared["all"]
     d = tables[w if w in tables else None]
     cols = blends[name.rsplit("_", 1)[0]] if name.rsplit("_", 1)[0] in blends else practice.MODELS[name]
     train, test = d[(d.winter != w) & d.y.notna()], d[d.winter == w]
-    return w, name, practice.build(name, proto).fit(train[cols], train.y.astype(int)).predict_proba(test[cols])[:, 1]
+    return w, name, build(name, proto).fit(train[cols], train.y.astype(int)).predict_proba(test[cols])[:, 1]
 
 
-def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None = None, names: Iterable[str] = ("raw_forecast",), workers: int = 4) -> pd.DataFrame:
+def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None = None, names: Iterable[str] = ("raw_forecast",), workers: int = 4, build=practice.build) -> pd.DataFrame:
     """Leave-one-winter-out chances for every row. `tables` holds one table per winter that a reader learned from, and one under None for the rest."""
     blends = BLENDS if blends is None else blends
     fit = [*names, *(f"{n}_{k}" for n in blends for k in ("logistic", "trees"))]
@@ -126,7 +126,7 @@ def predict(tables: dict, proto: Protocol, blends: dict[str, list[str]] | None =
     for w in winters:
         rows = (base.winter == w).to_numpy()
         y[rows] = tables[w if w in tables else None].y.to_numpy()[rows]
-    with ProcessPoolExecutor(workers, initializer=_share, initargs=(tables, proto, blends, fit)) as ex:
+    with ProcessPoolExecutor(workers, initializer=_share, initargs=(tables, proto, blends, build)) as ex:
         for w, name, p in ex.map(_one, [(w, n) for n in fit for w in winters]):
             got[name][(base.winter == w).to_numpy()] = p
     p = base[["site_id", "date", "winter", "elevation_m"]].assign(y=y, **{n: got[n] for n in names})

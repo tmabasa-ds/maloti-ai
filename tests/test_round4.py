@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from maloti import round4
+from maloti import round4, round5
 from maloti.protocol import load_protocol
 from maloti.schemas import ContractError
 
@@ -61,3 +61,19 @@ def test_shift_raises_chances_that_run_low():
     s = day[round4.KEY].assign(valid_fraction=1.0, snow_share=np.where(y, 0.5, 0.0))
     out = round4.shifted(p, "m", s)
     assert abs(out.mean() - y.mean()) < 0.03 < abs(p.m.mean() - y.mean())
+
+
+def test_round5_keeps_the_amount_its_melt_and_the_reading_before():
+    days = pd.date_range("2016-05-01", periods=9)
+    read = pd.DataFrame({"date": np.repeat(days, 3), "site_id": list("ABC") * 9, "amount": 0.0, "y": 0.0})
+    a = read.site_id == "A"
+    read.loc[a & (read.date == days[1]), ["amount", "y"]] = 0.8, 1
+    read.loc[a & (read.date == days[2]), ["amount", "y"]] = 0.9, np.nan  # cloudy, so never used
+    read.loc[a & (read.date == days[3]), ["amount", "y"]] = 0.4, 1
+    names = ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")
+    weather = read[["date", "site_id"]].assign(**{f"{h}_{c}": 1.0 if c == "thaw_24h" else 0.0 for h in ("site", "grid") for c in names})
+    got = round5.left(read, weather, SITES, 2, 5).set_index(["site_id", "date"]).loc["A"]
+    assert got.amount[days[3]] == 0.8 and got.amount[days[4]] == 0.8  # day 2 was cloudy
+    assert got.amount[days[5]] == 0.4 and got.amount_before[days[5]] == 0.8 and got.age_before[days[5]] == 4
+    assert got.melt_thaw[days[5]] == 2  # the two runs issued since the reading
+    assert got.amount_left[days[5]] == pytest.approx(0.4 * np.exp(-2 / 5))
