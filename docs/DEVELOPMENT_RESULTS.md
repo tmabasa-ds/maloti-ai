@@ -1,4 +1,4 @@
-# Practice results: 24 winters on NOAA forecasts
+# Development results: 24 winters on NOAA forecasts
 
 28 December 2026. Winters 2000 to 2019 and 2021 to 2024, 97 sites, 261,243 clear site-mornings, 2,818 of them with snow, in 159 separate snow spells. The 2025 and 2026 labels were not read. Full numbers: `data/practice/scores.json`.
 

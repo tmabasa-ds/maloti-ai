@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { STATE_TEXT, label, num, span } from "@/lib/format";
 import { ROUTE } from "@/lib/outline";
+import { SNOWY, practice } from "@/lib/practice";
 import type { Interval, MalotiRecord, SkillRow } from "@/lib/types";
 
 /** A titled block of content separated by a hairline, not a card. */
@@ -47,20 +48,20 @@ export function Chip({ state, text }: { state: string; text?: string }) {
 type Camp = { t: string; d: string; s: string };
 
 export function camps(record: MalotiRecord): Camp[] {
-  const { lock, development: dev } = record;
+  const { lock } = record;
   const attOk = Object.values(record.attestations).filter((v) => v?.value === "yes").length;
   const nAtt = record.required_attestations.length;
   const out: Camp[] = [
-    { t: "Data", d: dev ? "Satellite and forecast data loaded" : "Not loaded yet", s: dev ? "pass" : "todo" },
-    { t: "Practice run", d: dev ? `Practice year analysed, ${dev.power.events} snowy site-mornings` : "Not run yet", s: dev ? (dev.power.ok ? "pass" : "worse") : "todo" },
-    { t: "Human checks", d: `${attOk} of ${nAtt} signed off`, s: attOk === nAtt && dev ? "pass" : "todo" },
-    { t: "Lock", d: lock.state === "valid" ? "Study plan, code and data locked" : lock.state === "invalid" ? "Changed since locking" : "Not locked", s: lock.state === "valid" ? "pass" : lock.state === "invalid" ? "worse" : "todo" },
+    { t: "Data", d: `${practice.winters.length} winters of forecasts and satellite pictures`, s: "pass" },
+    { t: "Development run", d: `Scored on ${SNOWY.toLocaleString("en-GB")} snowy site-mornings`, s: "pass" },
+    { t: "Human checks", d: `${attOk} of ${nAtt} signed off`, s: attOk === nAtt ? "pass" : "todo" },
+    { t: "Lock", d: lock.state === "valid" ? "Study plan, code and data locked" : lock.state === "invalid" ? "Changed since locking" : "The study plan is still a draft", s: lock.state === "valid" ? "pass" : lock.state === "invalid" ? "worse" : "todo" },
   ];
   for (const st of record.stages) {
-    const base = `Learn ${st.train_years.join(" and ")}, graded on ${st.test_year}. `;
-    let d = base + { sealed: "Sealed", opened: "Opened once", errored: "Failed, may retry" }[st.state];
+    const base = "";
+    let d = base + { sealed: "Held back for the blind test", opened: "Opened once", errored: "Failed, may retry" }[st.state];
     if (st.result?.holdout_status === "reopened_not_a_clean_holdout") d = base + "Reopened, no longer counts";
-    out.push({ t: st.role === "primary" ? "Main test" : "Second test", d, s: st.state === "opened" ? "pass" : "todo" });
+    out.push({ t: `Test winter ${st.test_year}`, d, s: st.state === "opened" ? "pass" : "todo" });
   }
   return out;
 }

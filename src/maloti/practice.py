@@ -1,7 +1,7 @@
-"""Scores on the practice winters: forecasts from GEFSv12, snow labels from MODIS, every prediction made for a winter the model
+"""Scores on the development winters: forecasts from GEFSv12, snow labels from MODIS, every prediction made for a winter the model
 never saw. Sealed test winters are refused on load.
 
-Two rounds were run, both on practice winters only. Round 1 asked whether terrain helps a forecast that knows nothing of the
+Two rounds were run, both on development winters only. Round 1 asked whether terrain helps a forecast that knows nothing of the
 snow already lying there. Round 2 added the last satellite look, after round 1 showed it to be the strongest single input.
 Because the round 2 design was chosen on these winters, only the sealed winters can confirm it.
 
@@ -91,12 +91,12 @@ def looks(obs: pd.DataFrame, lag_days: int, max_age_days: int) -> pd.DataFrame:
 
 
 def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto: Protocol, share: str = "snow_pixel_share") -> pd.DataFrame:
-    """One row per clear site-day in a practice winter that also has a forecast."""
+    """One row per clear site-day in a development winter that also has a forecast."""
     ep = proto["endpoint"]
     obs = validate_observations(obs, ep["ndsi_snow_min"])
     sealed = {s.test_year for s in proto.stages}
     if obs.date.dt.year.isin(sealed).any() or obs.date.dt.year.max() >= min(sealed) or features.date.dt.year.max() >= min(sealed):
-        raise ContractError("Sealed test winters must not be in the practice data")
+        raise ContractError("Sealed test winters must not be in the development data")
     obs["y"] = label(obs, share, ep)
     obs["share"] = obs[share] / obs.valid_fraction.where(obs.valid_fraction > 0)
     lag = proto.image_lag_days(proto.lead_days_primary)
@@ -194,8 +194,8 @@ def spells(p: pd.DataFrame, gap_days: int = 3) -> pd.Series:
 
 
 def power(p: pd.DataFrame, model: str, against: str, test_winters: Iterable[int], draws: int, seed: int, worlds: int = 400, block_days: int = 7) -> list[dict]:
-    """How often a sealed test on K winters would give a clear answer, if the future looks like the practice winters.
-    Each world draws K practice winters, then runs the planned interval (whole-week blocks, all sites together) on them."""
+    """How often a sealed test on K winters would give a clear answer, if the future looks like the development winters.
+    Each world draws K development winters, then runs the planned interval (whole-week blocks, all sites together) on them."""
     rng = np.random.default_rng(seed)
     z = pd.DataFrame({"winter": p.winter, "week": (p.date.dt.day_of_year // block_days), "a": (p[against] - p.y) ** 2, "m": (p[model] - p.y) ** 2, "y": p.y})
     by = {w: g.groupby("week")[["a", "m", "y"]].sum().to_numpy() for w, g in z.groupby("winter")}

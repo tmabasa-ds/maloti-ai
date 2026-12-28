@@ -28,7 +28,7 @@ export function headline(): { title: string; lede: string } {
     const t = "The test seasons are still sealed";
     return {
       title: t,
-      lede: "Only the practice years have been analysed. No test season has been opened, so there is no result yet.",
+      lede: "Only the development years have been analysed. No test season has been opened, so there is no result yet.",
     };
   }
   const t = TITLES[r.verdict.status] ?? "Result";

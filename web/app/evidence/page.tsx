@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
+import { PracticeScores, PracticeWinters } from "@/components/Practice";
 import { Block, PageHead, SkillTable } from "@/components/Ui";
 import { Ridges } from "@/components/Verdict";
-import { Winters } from "@/components/Winters";
 import { label, num, span } from "@/lib/format";
 import { primary, record, robustness } from "@/lib/record";
 
@@ -98,27 +98,22 @@ export default function Evidence() {
 
   if (cv?.status === "ok" && cv.models) {
     blocks.push(
-      <Block key="dev" title="The practice check" note={<>
-          Practice years only, before any test season was opened. One site and its neighbours are left out per month, with a {cv.gap_days} day gap either side. A deliberately harsh check. {cv.held_out_sites} sites.
+      <Block key="dev" title="The development check" note={<>
+          Development years only, before any test season was opened. One site and its neighbours are left out per month, with a {cv.gap_days} day gap either side. A deliberately harsh check. {cv.held_out_sites} sites.
         </>}>
         <SkillTable models={cv.models} />
       </Block>,
     );
   }
 
-  if (blocks.length === 0) {
-    blocks.push(
-      <Block key="none" title="No forecast scores yet" note={<>The test seasons are still sealed and the practice-year forecasts are still arriving, so no model has been graded yet.</>}>
-      </Block>,
-    );
-  }
   return (
     <div className="wrap">
       <PageHead title={<>Every number, <span className="accent">no spin</span></>}>
-        Every comparison is graded on a season the models never saw. We report likely ranges, not single numbers, and the ranges decide the result.
+        Every comparison is graded on winters the model never saw. We report likely ranges, not single numbers, and the ranges decide the result.
       </PageHead>
-      <Winters />
-      <section className="section">{blocks}</section>
+      {blocks.length > 0 && <section className="section">{blocks}</section>}
+      <PracticeScores />
+      <PracticeWinters />
     </div>
   );
 }

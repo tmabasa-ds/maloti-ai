@@ -1,4 +1,4 @@
-"""Choose the practice sites by a fixed rule that uses elevation only, never snow.
+"""Choose the development sites by a fixed rule that uses elevation only, never snow.
 
 Rule: every point of a regular 0.1 degree lattice over the Maloti-Drakensberg whose 3 km surroundings average at least
 MIN_ELEVATION_M. Neighbouring points are about 10 km apart, so no two 3 km circles overlap. The original 20 protocol sites are

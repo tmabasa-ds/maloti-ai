@@ -1,4 +1,4 @@
-"""Build the features and score every model on the practice winters.
+"""Build the features and score every model on the development winters.
 
     python scripts/data/practice_run.py --gefs-dir /path/to/gefs --out data/practice/scores.json
 
@@ -39,6 +39,12 @@ def summary(p: pd.DataFrame, proto) -> dict:
     return {"scores": practice.scores(p, names), "comparisons": [practice.compare(p, m, a, u["bootstrap_draws"], u["seed"]) for m, a in pairs]}
 
 
+def by_winter(p: pd.DataFrame, rivals=("raw_forecast", "satellite", "satellite_weather")) -> list[dict]:
+    """Share of each rival's Brier error that the candidate removes, one winter at a time."""
+    sq = pd.DataFrame({n: (p[n] - p.y) ** 2 for n in (practice.CANDIDATE, *rivals)}).groupby(p.winter).sum()
+    return [{"year": int(y), **{r: float(1 - row[practice.CANDIDATE] / row[r]) for r in rivals}} for y, row in sq.iterrows()]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--gefs-dir", required=True)
@@ -66,6 +72,7 @@ def main(argv=None) -> int:
            "core_sites_only": summary(main_p[main_p.site_id.isin(core)], proto), "high_sites_only": summary(main_p[~main_p.site_id.isin(core)], proto),
            "reforecast_only": summary(main_p[main_p.winter <= 2019], proto), "operational_only": summary(main_p[main_p.winter >= 2021], proto),
            "looser_label_ndsi_0_1": summary(loose_p, proto),
+           "maloti_error_removed_by_winter": by_winter(main_p),
            "reliability": {n: practice.reliability(main_p, n) for n in ("weather_only", "satellite", "maloti")},
            "power": {f"{m}_vs_{x}": practice.power(main_p, m, x, (1, 2, 3, 4, 6), 1000, u["seed"])
                      for m, x in (("mountain", "weather_only"), ("maloti", "satellite"), ("maloti", "satellite_weather"), ("maloti", "raw_forecast"))}}

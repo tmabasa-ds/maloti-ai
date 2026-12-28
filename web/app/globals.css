@@ -329,3 +329,12 @@ details>*:not(summary){margin-top:14px}
 @media(min-width:900px){.stats-4{grid-template-columns:repeat(4,1fr);max-width:none}.stats-4 div:nth-child(3){padding-left:14px;border-left:1px solid var(--line)}}
 .section-tight{padding-top:clamp(40px,6vw,72px)}
 .source{margin-top:clamp(32px,4vw,48px);max-width:78ch}
+.chart-gains{min-width:820px;max-width:none}
+.chart .bar-down{fill:var(--dim);fill-opacity:.75}
+.chart .t-yr2{font:400 12px var(--s);fill:var(--mute);font-variant-numeric:lining-nums tabular-nums}
+.chart-gains .t-lab{font-size:12.5px}
+.chart-square{max-width:440px}
+.proof-foot{display:grid;gap:14px 56px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.proof-foot p{margin:0;color:var(--soft);font-size:15px;line-height:1.6;max-width:56ch}
+@media(min-width:900px){.proof-foot{grid-template-columns:1fr 1fr}}
+.section-flush{padding-top:0}

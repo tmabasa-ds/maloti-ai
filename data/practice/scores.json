@@ -2100,6 +2100,152 @@
    }
   ]
  },
+ "maloti_error_removed_by_winter": [
+  {
+   "year": 2000,
+   "raw_forecast": 0.32239842182846734,
+   "satellite": 0.273362409342771,
+   "satellite_weather": 0.12653801072138904
+  },
+  {
+   "year": 2001,
+   "raw_forecast": 0.04068945219093556,
+   "satellite": -0.033821473351566045,
+   "satellite_weather": 0.047753217776196455
+  },
+  {
+   "year": 2002,
+   "raw_forecast": 0.11955203351036403,
+   "satellite": -0.00674567787141811,
+   "satellite_weather": -0.006669449665622773
+  },
+  {
+   "year": 2003,
+   "raw_forecast": 0.15748701106265728,
+   "satellite": 0.0985838526626358,
+   "satellite_weather": -0.00853039858696869
+  },
+  {
+   "year": 2004,
+   "raw_forecast": 0.07755889085559886,
+   "satellite": 0.06645862887303278,
+   "satellite_weather": 0.029596102993397433
+  },
+  {
+   "year": 2005,
+   "raw_forecast": 0.06889738259067313,
+   "satellite": 0.14406367674460085,
+   "satellite_weather": 0.05639027524037765
+  },
+  {
+   "year": 2006,
+   "raw_forecast": 0.41634771674149673,
+   "satellite": 0.1036138722213461,
+   "satellite_weather": 0.030221912363771697
+  },
+  {
+   "year": 2007,
+   "raw_forecast": 0.25088264181587905,
+   "satellite": 0.04099744240036518,
+   "satellite_weather": 0.011668661802417435
+  },
+  {
+   "year": 2008,
+   "raw_forecast": 0.0704754965162323,
+   "satellite": 0.04741154505260914,
+   "satellite_weather": 0.011569211941731328
+  },
+  {
+   "year": 2009,
+   "raw_forecast": 0.43868765284794486,
+   "satellite": 0.12624309347833607,
+   "satellite_weather": 0.07233633836793418
+  },
+  {
+   "year": 2010,
+   "raw_forecast": 0.6457368430171051,
+   "satellite": 0.09274298922720414,
+   "satellite_weather": 0.05072715524413207
+  },
+  {
+   "year": 2011,
+   "raw_forecast": 0.29419275798565914,
+   "satellite": -0.030163973942511024,
+   "satellite_weather": 0.0048209260875626825
+  },
+  {
+   "year": 2012,
+   "raw_forecast": 0.2865973091793671,
+   "satellite": 0.1993973024375144,
+   "satellite_weather": 0.09988691491803892
+  },
+  {
+   "year": 2013,
+   "raw_forecast": 0.13644049947333592,
+   "satellite": 0.047183039796079296,
+   "satellite_weather": 0.04207457877949017
+  },
+  {
+   "year": 2014,
+   "raw_forecast": -0.24852588899331685,
+   "satellite": -0.5596164914462629,
+   "satellite_weather": -0.2899185068063266
+  },
+  {
+   "year": 2015,
+   "raw_forecast": -0.00020078639159648581,
+   "satellite": 0.02369172825073429,
+   "satellite_weather": 0.030225067605863076
+  },
+  {
+   "year": 2016,
+   "raw_forecast": 0.39628358026602817,
+   "satellite": 0.035791550493665,
+   "satellite_weather": 0.033284540996158074
+  },
+  {
+   "year": 2017,
+   "raw_forecast": 0.3195329121940752,
+   "satellite": 0.14046144167129926,
+   "satellite_weather": 0.02135601608025195
+  },
+  {
+   "year": 2018,
+   "raw_forecast": -0.02975448945963688,
+   "satellite": 0.05569414391309069,
+   "satellite_weather": 0.007895767996728753
+  },
+  {
+   "year": 2019,
+   "raw_forecast": 0.15060155423457144,
+   "satellite": 0.07486927146936695,
+   "satellite_weather": 0.01982901569387674
+  },
+  {
+   "year": 2021,
+   "raw_forecast": -0.11456615450110874,
+   "satellite": -0.026715432430950647,
+   "satellite_weather": -0.09372711530319666
+  },
+  {
+   "year": 2022,
+   "raw_forecast": 0.0990263327555505,
+   "satellite": 0.048160319467844714,
+   "satellite_weather": 0.05510804383995738
+  },
+  {
+   "year": 2023,
+   "raw_forecast": 0.02199334793575125,
+   "satellite": 0.026900154180422797,
+   "satellite_weather": -0.00612631556708676
+  },
+  {
+   "year": 2024,
+   "raw_forecast": 0.11015752207107399,
+   "satellite": 0.0741833884508506,
+   "satellite_weather": 0.015011108980004906
+  }
+ ],
  "reliability": {
   "weather_only": [
    {

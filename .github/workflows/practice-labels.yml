@@ -1,5 +1,5 @@
 name: practice-labels
-# MODIS (MOD10A1.061) snow labels for the practice winters at the practice sites (data/practice/sites.csv), from Microsoft
+# MODIS (MOD10A1.061) snow labels for the development winters at the development sites (data/practice/sites.csv), from Microsoft
 # Planetary Computer, no login. Never touches a sealed season: the script refuses every protocol test year and 2025 onwards.
 on:
   workflow_dispatch:
@@ -43,5 +43,5 @@ jobs:
           git config user.name "maloti-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/practice/labels.csv.gz data/practice/labels.missing.json
-          git commit -m "MODIS labels for the practice winters, run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git commit -m "MODIS labels for the development winters, run ${{ github.run_id }} [skip ci]" || echo "No change"
           git pull --rebase -q && git push

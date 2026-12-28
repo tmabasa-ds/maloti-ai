@@ -2,7 +2,7 @@
 
     python scripts/data/gefs_season.py --year 2016 --out data/practice/gefs/gefs_2016.npz
 
-Sealed test seasons are refused: practice work never needs them, and leaving them out keeps the line easy to check.
+Sealed test seasons are refused: development work never needs them, and leaving them out keeps the line easy to check.
 """
 from __future__ import annotations
 

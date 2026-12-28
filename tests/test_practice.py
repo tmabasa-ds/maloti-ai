@@ -1,4 +1,4 @@
-"""NOAA forecast reading, mountain features and the practice scoring."""
+"""NOAA forecast reading, mountain features and the development scoring."""
 import json
 
 import numpy as np

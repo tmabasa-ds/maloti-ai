@@ -28,6 +28,14 @@ export function num(x: number | null | undefined, nd = 3, sign = true): string {
   return s.replace("-", MINUS);
 }
 
+/** 0.241 as "+24%", or "24%" without the sign. Shows one decimal below 10%. */
+export function pct(x: number, sign = true): string {
+  const v = Math.abs(x) * 100, body = v < 9.95 && v >= 0.05 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(0);
+  return `${x < 0 && body !== "0" ? MINUS : sign && body !== "0" ? "+" : ""}${body}%`;
+}
+
+export const count = (n: number): string => n.toLocaleString("en-GB");
+
 export function span(iv: Interval | null | undefined, nd = 3): string {
   return iv ? `${num(iv[0], nd)} to ${num(iv[1], nd)}` : "n/a";
 }
