@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { STATE_TEXT, label, num, span } from "@/lib/format";
 import { ROUTE } from "@/lib/outline";
-import { SNOWY, practice } from "@/lib/practice";
+import { FIRST, LAST, SNOWY } from "@/lib/practice";
 import type { Interval, MalotiRecord, SkillRow } from "@/lib/types";
 
 /** A titled block of content separated by a hairline, not a card. */
@@ -45,25 +45,26 @@ export function Chip({ state, text }: { state: string; text?: string }) {
   return <span className={`chip s-${state}`}>{text ?? STATE_TEXT[state] ?? state}</span>;
 }
 
-type Camp = { t: string; d: string; s: string };
+type Camp = { k: string; t: string; d: string; s: string; icon: "peak" | "locked" | "open" };
 
+/** The study's timeline: the winters it learns from, the lock, then the winters it is tested on. */
 export function camps(record: MalotiRecord): Camp[] {
   const { lock } = record;
-  const attOk = Object.values(record.attestations).filter((v) => v?.value === "yes").length;
-  const nAtt = record.required_attestations.length;
-  const out: Camp[] = [
-    { t: "Data", d: `${practice.winters.length} winters of forecasts and satellite pictures`, s: "pass" },
-    { t: "Development run", d: `Scored on ${SNOWY.toLocaleString("en-GB")} snowy site-mornings`, s: "pass" },
-    { t: "Human checks", d: `${attOk} of ${nAtt} signed off`, s: attOk === nAtt ? "pass" : "todo" },
-    { t: "Lock", d: lock.state === "valid" ? "Study plan, code and data locked" : lock.state === "invalid" ? "Changed since locking" : "The study plan is still a draft", s: lock.state === "valid" ? "pass" : lock.state === "invalid" ? "worse" : "todo" },
+  const locked = lock.state === "valid";
+  return [
+    { k: `${FIRST}\u2013${String(LAST).slice(2)}`, t: "Development winters", d: `Used to build and compare the models, on ${SNOWY.toLocaleString("en-GB")} snowy site-mornings.`, s: "pass", icon: "peak" },
+    { k: "Lock", t: "Rules fixed", d: locked ? "The plan, code and data can no longer change." : lock.state === "invalid" ? "Something changed since locking." : "Next. The plan is still a draft.", s: locked ? "pass" : lock.state === "invalid" ? "worse" : "todo", icon: locked ? "locked" : "open" },
+    ...record.stages.map((st): Camp => {
+      const reopened = st.result?.holdout_status === "reopened_not_a_clean_holdout";
+      const d = reopened ? "Reopened, so it no longer counts." : { sealed: "Held back. We have not looked at its snow.", opened: "Opened once and graded.", errored: "Failed, may retry." }[st.state];
+      return { k: String(st.test_year), t: "Test winter", d, s: reopened ? "worse" : st.state === "opened" ? "pass" : "todo", icon: st.state === "opened" ? "open" : "locked" };
+    }),
   ];
-  for (const st of record.stages) {
-    const base = "";
-    let d = base + { sealed: "Held back for the blind test", opened: "Opened once", errored: "Failed, may retry" }[st.state];
-    if (st.result?.holdout_status === "reopened_not_a_clean_holdout") d = base + "Reopened, no longer counts";
-    out.push({ t: `Test winter ${st.test_year}`, d, s: st.state === "opened" ? "pass" : "todo" });
-  }
-  return out;
+}
+
+const SEAL = { peak: "M12 24 L17 17 L21 21 L24 16 L29 24", locked: "M14 19h12v10H14zM16.5 19v-3a3.5 3.5 0 0 1 7 0v3", open: "M14 19h12v10H14zM16.5 19v-3a3.5 3.5 0 0 1 7 0" };
+function Seal({ icon }: { icon: Camp["icon"] }) {
+  return <svg className="seal" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><path d={SEAL[icon]} /></svg>;
 }
 
 const TOPY = Math.min(...ROUTE.map((p) => p[1]));
@@ -77,13 +78,14 @@ const yAt = (x: number) => {
   return PTS[PTS.length - 1]![1];
 };
 
-/** Progress drawn along the Amphitheatre skyline: each stage is a camp on the way to the Sentinel. */
+/** The timeline drawn along the Amphitheatre skyline: each stop is a camp on the way to the Sentinel. */
 export function Ascent({ record }: { record: MalotiRecord }) {
   const cs = camps(record);
   const n = cs.length;
   const summit = PTS.filter((p) => p[1] <= 0.6);
   const peakX = summit.reduce((a, p) => a + p[0], 0) / summit.length;
-  const xs = cs.map((_, i) => 4 + (i / Math.max(1, n - 1)) * (peakX - 4));
+  const START = 13; // leaves room for a walked stretch before the first camp
+  const xs = cs.map((_, i) => START + (i / Math.max(1, n - 1)) * (peakX - START));
   const done = cs.reduce((k, c, i) => (c.s === "pass" ? i : k), -1);
   const cut = done >= 0 ? xs[done]! : 0;
   const walked = [...PTS.filter(([x]) => x <= cut), [cut, yAt(cut)] as [number, number]];
@@ -102,7 +104,7 @@ export function Ascent({ record }: { record: MalotiRecord }) {
           <defs>
             <linearGradient id="asc-fill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#0e2742" />
-              <stop offset=".75" stopColor="#030b17" />
+              <stop offset="1" stopColor="#0e2742" stopOpacity="0" />
             </linearGradient>
             <clipPath id="asc-clip"><path d={body} /></clipPath>
           </defs>
@@ -116,9 +118,10 @@ export function Ascent({ record }: { record: MalotiRecord }) {
         {xs.map((x, i) => {
           const c = cs[i]!, f = Y(yAt(x)) / VH, row = i % 2;
           return (
-            <div key={c.t} className={`camp s-${c.s} row${row}${x > 72 ? " end" : ""}`} style={{ left: `${x}%`, ["--f" as string]: f }}>
+            <div key={c.k} className={`camp s-${c.s} row${row}${x > 72 ? " end" : ""}`} style={{ left: `${x}%`, ["--f" as string]: f }}>
               <div className="camp-label">
-                <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                <Seal icon={c.icon} />
+                <span className="yr">{c.k}</span>
                 <strong>{c.t}</strong>
                 <span className="d">{c.d}</span>
               </div>
@@ -129,10 +132,10 @@ export function Ascent({ record }: { record: MalotiRecord }) {
         })}
       </div>
       <ol className="camps">
-        {cs.map((c, i) => (
-          <li key={c.t} className={`s-${c.s}`}>
-            <span className="n">{String(i + 1).padStart(2, "0")}</span>
-            <div><strong>{c.t}</strong><span className="sub">{c.d}</span></div>
+        {cs.map((c) => (
+          <li key={c.k} className={`s-${c.s}`}>
+            <Seal icon={c.icon} />
+            <div><span className="yr">{c.k}</span><strong>{c.t}</strong><span className="sub">{c.d}</span></div>
           </li>
         ))}
       </ol>
