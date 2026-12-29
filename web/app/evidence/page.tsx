@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
-import { PracticeScores, PracticeWinters } from "@/components/Practice";
+import { PracticeLimits, PracticeProcess, PracticeScores, PracticeWinters } from "@/components/Practice";
 import { Block, PageHead, SkillTable } from "@/components/Ui";
 import { Ridges } from "@/components/Verdict";
 import { label, num, span } from "@/lib/format";
-import { primary, record, robustness } from "@/lib/record";
+import { primary, robustness } from "@/lib/record";
 
 export const metadata: Metadata = { title: "Results" };
 
 export default function Evidence() {
   const pr = primary?.result;
   const mu = robustness?.result;
-  const cv = record.development?.blocked_cv;
   const blocks = [];
 
   if (pr) {
@@ -96,24 +95,16 @@ export default function Evidence() {
     );
   }
 
-  if (cv?.status === "ok" && cv.models) {
-    blocks.push(
-      <Block key="dev" title="The development check" note={<>
-          Development years only, before any test season was opened. One site and its neighbours are left out per month, with a {cv.gap_days} day gap either side. A deliberately harsh check. {cv.held_out_sites} sites.
-        </>}>
-        <SkillTable models={cv.models} />
-      </Block>,
-    );
-  }
-
   return (
     <div className="wrap">
-      <PageHead title={<>Every number, <span className="accent">misses included</span></>}>
-        Every comparison is graded on winters the model never saw. We report likely ranges, not single numbers, and the ranges decide the result.
+      <PageHead title={<>About half <span className="accent">the forecast error</span></>}>
+        Will snow be lying on this mountain tomorrow morning? Our model answers with a chance for each of 97 sites. Judged by satellite, it made about half the error of NOAA&apos;s and ECMWF&apos;s forecasts, even after both were taught the terrain.
       </PageHead>
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />
+      <PracticeProcess />
       <PracticeWinters />
+      <PracticeLimits />
     </div>
   );
 }

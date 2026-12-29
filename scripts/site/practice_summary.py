@@ -45,9 +45,10 @@ def build() -> dict:
     referees = {k: {"mornings": scores[k]["site_mornings"], "snowy": scores[k]["snowy"], "said": round(scores[k]["average_forecast"], 4), "seen": round(scores[k]["how_often"], 4),
                     "snowy_days": scores[k]["snowy_days"], "calls": {n: {q: round(v, 4) for q, v in scores[k]["calls"][n].items()} for n in ("maloti", "noaa_terrain")}}
                 for k in ("sentinel2", "landsat")}
-    live, soon, storms, people = (json.loads((DATA / f).read_text(encoding="utf-8")) for f in ("round8_live.json", "round8_afternoon.json", "snowfall1_dates.json", "review_reports.json"))
+    ecmwf = json.loads((DATA / "ecmwf_rival.json").read_text(encoding="utf-8"))["cover"]["sentinel2"]
+    over = ecmwf["ours_over"][ecmwf["best_rival"]]  # the strongest of six ECMWF versions, all taught the terrain
     return {
-        "schema": "maloti.practice-site/6",
+        "schema": "maloti.practice-site/7",
         "plan": {"version": proto.version, "sha256": proto.sha256},
         "label": {"snow_fraction_min": ep["snow_fraction_min"], "clear_min": ep["valid_fraction_min"]},
         "clear_share": round(len(clear) / len(obs), 4),
@@ -57,12 +58,7 @@ def build() -> dict:
         "gain": gain,
         "exam_winters": scores["exam_winters"],
         "referees": referees,
-        "live": {"winters": live["scored"], "snowy_days": live["judges"]["sentinel2"]["snowy_days"],
-                 "more_error": round(live["judges"]["sentinel2"]["error"]["eyes_viirs"] / live["judges"]["sentinel2"]["error"]["alike"] - 1, 4),
-                 **{k: {"removed": round(g["skill"], 4), "range": [round(v, 4) for v in g["skill_95pct"]]}
-                    for k, g in (("noaa", live["judges"]["sentinel2"]["gain"][0]), ("both", live["judges"]["sentinel2"]["gain"][2]), ("afternoon", soon["judges"]["sentinel2"]["gain"][0]))}},
-        "storms": {"scored": storms["scored"], "found": {n: round(storms["found"]["0.05"][k], 4) for n, k in (("maloti", "blend_days"), ("noaa", "noaa"), ("height", "height_only"))}},
-        "reports": {k: people[k] for k in ("strong", "other", "quiet_days")},
+        "ecmwf": {"removed": round(over["skill"], 4), "range": [round(v, 4) for v in over["skill_95pct"]], "better": over["winters_better"], "winters": over["winters"]},
         "hidden_snow": scores["hidden_snow"],
         "reader": {k: {n: {q: round(x, 4) for q, x in s.items()} for n, s in v.items()} for k, v in scores["reader"].items()},
         "reliability": [{k: round(r[k], 4) for k in ("n", "forecast", "observed")} for r in scores["reliability"]],
