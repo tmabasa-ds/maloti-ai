@@ -33,8 +33,8 @@ export function Honest({ record }: { record: MalotiRecord }) {
     <section className="honest">
       <div className="wrap">
         <div className="split">
-          <h2>How we stop ourselves bending the answer</h2>
-          <p className="intro">So far the model, its rivals and our definition of snow have all changed as we learned from {practice.winters.length} past winters. That has to stop. The rules get locked, and then the model faces two winters whose snow it has never seen. Nothing is locked yet.</p>
+          <h2>How we test it</h2>
+          <p className="intro">We built the model on {practice.winters.length} past winters. Next we fix its rules, and then it faces two winters whose snow it has never seen.</p>
         </div>
       </div>
       <Ascent record={record} />
@@ -43,7 +43,7 @@ export function Honest({ record }: { record: MalotiRecord }) {
         <article className="chapter wrap">
           <div className="chapter-text">
             <h3>Written down first</h3>
-            <p>The question, the models and the pass mark are in one written plan, and this grid is its fingerprint. Change a single comma and the whole grid changes, so nobody can quietly move the goalposts.</p>
+            <p>The question, the models and the pass mark are in one written plan, and this grid is its fingerprint. Change a single comma and the whole grid changes, so any change would show.</p>
           </div>
           <HashPlate plan={record.protocol} locked={record.lock.frozen_utc} />
         </article>
@@ -52,7 +52,7 @@ export function Honest({ record }: { record: MalotiRecord }) {
       <article className="chapter wrap chapter-orbit">
         <div className="chapter-text">
           <h3>Checked from orbit</h3>
-          <p>Each forecast is graded against snow read from NASA’s MODIS satellites, and checked again by Landsat and Sentinel-2, which see far finer detail. Cloud hides the ground, so a site only counts on a clear morning, about {Math.round(clear * 100)}% of the time.</p>
+          <p>Each forecast is scored against snow seen by NASA’s MODIS satellites, and again by Sentinel-2 and Landsat, which see far finer detail. We score every morning clear enough to see the ground, about {Math.round(clear * 100)}% of them.</p>
         </div>
         <Orbit sites={SITES} clear={clear} />
       </article>

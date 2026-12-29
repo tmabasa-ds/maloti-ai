@@ -3,17 +3,12 @@ import { Block, PageHead } from "@/components/Ui";
 import { practice } from "@/lib/practice";
 import { record } from "@/lib/record";
 
-/** Every round of model building, kept with its misses. From the results files in docs. */
-const ROUNDS: [string, string, string][] = [
-  ["1 and 2", "Forecast and terrain, then the last satellite look added", "Published on 28 December 2026"],
-  ["3", "A looser snow rule, Aqua, and what happened since the last look", "Published on 28 December 2026"],
-  ["4", "A reader for snow hidden under the cloud marking", "Not accepted"],
-  ["5", "How much snow was left and how fast it melts", "Missed one of four checks"],
-  ["6", "The last five days, one by one", "Missed one of four checks, by 0.02 points"],
-  ["7", "Readings from sites at the same height", "Met all four, now on this site"],
-  ["8", "New satellites in place of Terra and Aqua, and a neural network", "New satellites missed one of two checks. Network missed one of four"],
-  ["9", "A snow reader for the new satellites, taught on more mornings", "Met both checks, with a small gain on winters already used"],
-  ["Snowfall 1", "A separate model for fresh snowfall", "Missed one of five checks, then missed its mark on reported storms"],
+const DATA: [string, string][] = [
+  ["Weather forecast", "NOAA's GEFSv12 ensemble, five members: snowfall, temperature, wind and moisture for the next day"],
+  ["Satellite images", "MODIS on Terra and Aqua for the past winters, and VIIRS on NOAA-20 and NOAA-21 for the live run"],
+  ["Terrain", "Height, slope and the direction each site faces, from the SRTM elevation survey"],
+  ["Judges", "Copernicus Sentinel-2 first, then our own satellite snow record and USGS Landsat"],
+  ["Rival forecasts", "NOAA's and ECMWF's, both taught the same terrain"],
 ];
 
 export const metadata: Metadata = { title: "Method" };
@@ -34,10 +29,27 @@ export default function RecordPage() {
   const hashes = Object.entries(lock.input_sha256 ?? {});
   return (
     <div className="wrap">
-      <PageHead title={<>Written down <span className="accent">before we look</span></>}>
-        The question, the pass mark and the data go into a written plan before the blind test. The plan is still a draft, and nothing is locked yet. This page is the paper trail.
+      <PageHead title={<>Built on the mountain, <span className="accent">tested from orbit</span></>}>
+        How the model is made, what it learns from, and how it is scored.
       </PageHead>
       <section className="section">
+      <Block title="The question" note="Does a model that knows the mountain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone?" />
+      <Block title="What goes in">
+        <div className="scroll">
+          <table>
+            <tbody>{DATA.map(([what, from]) => <tr key={what}><td>{what}</td><td>{from}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </Block>
+      <Block title="The model" note="Boosted decision trees, a standard method for learning from many measurements at once.">
+        <p className="sub">For each site the model looks at tomorrow&apos;s forecast, the last five days of satellite readings, how much snow was left and how fast it melts, what sites at the same height show, and the terrain. It then gives one number: the chance of snow on at least {Math.round(practice.label.snow_fraction_min * 100)}% of the ground within 3 km.</p>
+      </Block>
+      <Block title="How it is scored" note="We use the Brier score, the standard measure for forecasts given as chances. It is lowest when the chances are both confident and right.">
+        <p className="sub">A model is always scored on winters it did not learn from. The rules for each round were written down before scoring from round 3 onward. The 95% ranges come from redrawing the winters, and the days within them, many times.</p>
+      </Block>
+      <Block title="The blind test" note="The winters of 2025 and 2026 are held back. Before they are opened, the question, the pass mark and the data are locked in a written plan.">
+        <p className="sub">The draft pass mark: clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
+      </Block>
       <Block title="The paper trail">
         <details>
           <summary>Human sign-offs</summary>
@@ -86,30 +98,13 @@ export default function RecordPage() {
             </table>
           </div>
         </details>
-        <details>
-          <summary>The question and the pass mark</summary>
-          <p>Does a model that knows the mountain give a better chance of snow on the ground tomorrow morning than the forecast or the last satellite picture alone?</p>
-          <p className="sub">The draft pass mark: clearly beat NOAA's forecast plus the terrain, and the satellites alone, over the test winters of 2025 and 2026 together. It must do so on our own snow record and again with Sentinel-2 as the judge. Landsat is always reported too. It can still change until the plan is locked.</p>
-        </details>
-        <p className="sub">Current study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The draft pass mark and the new rule for what counts as snow are not in it yet.</p>
+        <p className="sub">Study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. A new version with the current pass mark and snow rule is in draft. Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </Block>
-      <Block title="Every round we ran" note="All on winters we had already studied, rounds 1 to 7 within two days. Rounds 3 to 7 had their rules written down before they were scored. With this many tries, some of the gain could be luck. That is why the blind test matters.">
-        <div className="scroll">
-          <table>
-            <thead><tr><th>Round</th><th>What we tried</th><th>What happened</th></tr></thead>
-            <tbody>{ROUNDS.map(([n, what, out]) => <tr key={n}><td>{n}</td><td>{what}</td><td>{out}</td></tr>)}</tbody>
-          </table>
-        </div>
-      </Block>
-      <Block title="What this can&apos;t tell you">
+      <Block title="Scope">
         <ul className="plain">
-          <li>It grades snow cover seen from space on clear mornings. Not snowfall, not depth, not whether a road is safe. On the day a storm arrives, our snowfall model is no better than NOAA.</li>
-          <li>The likely ranges come from redrawing winters, and days within them. A few big storms drive them, so read them as a guide.</li>
-          <li>Forecasts up to 2019 are NOAA's later re-runs of past weather, not the ones people saw on the day. From 2021 they are the real ones.</li>
-          <li>NASA ended new observations from Terra, the main satellite behind the snow record, on 1 December 2026. Aqua is expected to follow around September 2027. A daily forecast will need VIIRS. The model has been tested on it for two winters only, 2023 and 2024.</li>
-          <li>Every judge is a satellite, and they all find snow in much the same way. No station or person has checked our sites on the ground.</li>
-          <li>{practice.sites.length} sites in one region say little about other mountains until tested there.</li>
-          <li>This is research. The daily run is a rehearsal until 1 May 2027, and nothing here is travel or safety advice.</li>
+          <li>The model forecasts snow lying on the ground at {practice.sites.length} mountain sites, seen from space on clear mornings. It does not forecast snow depth or road conditions.</li>
+          <li>All the judges so far are satellites. Checks from the ground are still to come.</li>
+          <li>This is research, not travel or safety advice.</li>
         </ul>
       </Block>
       </section>

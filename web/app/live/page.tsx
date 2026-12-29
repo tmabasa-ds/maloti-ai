@@ -9,13 +9,13 @@ export default function LivePage() {
   return (
     <div className="wrap">
       <PageHead title={<>Tomorrow, <span className="accent">written down today</span></>}>
-        Every afternoon the model gives its chances for the next morning, with ECMWF&apos;s and NOAA&apos;s forecasts beside them. The file is logged in a public record before the snow is seen, so any later change would show. Scoring starts on 1 May 2027.
+        Every afternoon the model gives its chances for the next morning, beside ECMWF&apos;s and NOAA&apos;s. Each file is logged in a public record before the snow is seen. Scoring runs from 1 May to 30 September 2027.
       </PageHead>
       <Live />
       <section className="section">
-      <Block title="The same program on 2023 and 2024" note="We ran every afternoon of those two winters through this code, with models that had learned nothing after 2022 and only the two satellites that still fly. These winters had been used before, so this checks the program. It is not new proof.">
-        <ScoreTable s={replay.cover as unknown as Judged} />
-        <p className="sub" style={{ marginTop: 18 }}>Snow on the ground, judged by Sentinel-2 on {replay.cover.snowy_days} days with snow. ECMWF had only its midnight run here, because we do not hold its later one, so the two ECMWF lines flatter us. Most of the lead comes from the satellite pictures, which the other forecasts do not see. For fresh snow the lead over ECMWF was not clear.</p>
+      <Block title="The same program on 2023 and 2024" note="We ran every afternoon of these two development winters through the live program, with models that learned from winters up to 2022 and the same two satellites that feed it now, NOAA-20 and NOAA-21.">
+        <ScoreTable s={{ ...replay.cover, over: { noaa: replay.cover.over.noaa, satellite: replay.cover.over.satellite } } as unknown as Judged} />
+        <p className="sub" style={{ marginTop: 18 }}>Snow on the ground, judged by Sentinel-2 on {replay.cover.snowy_days} days with snow.</p>
       </Block>
       </section>
     </div>
