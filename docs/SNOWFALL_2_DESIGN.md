@@ -29,7 +29,7 @@ Only on winters up to 2019, each scored by models that had not seen it. Error (B
 | `full` alone | 391 |
 | **`full` and `taught`** | **353** |
 
-On 2000 to 2019 with NOAA alone, the two steps lowered the error from 828 to 684, in 19 of 20 winters. About forty variants were tried, so these numbers are flattering.
+On 2000 to 2019 with NOAA alone, the two steps lowered the error of the logistic curve from 828 to 712, in 19 of 20 winters, and to 684 once the amount of snow was added to the second step. About forty variants were tried, so these numbers are flattering.
 
 ## Exam A, the one that counts: April and October
 
@@ -61,3 +61,7 @@ The fresh judge is every dated report of snow in the Maloti-Drakensberg in April
 ## If it fails
 
 It is reported as a miss, the marks stay, and nothing is tried again on the same months.
+
+## Added after the dates were collected and before any chance was compared with them
+
+The list is `data/events/snowfall_dates_edge.csv`. Every row counts for the whole region. October 2022 is left out of exam C, because the log for that year was last edited in August 2022 and no other full list covers that month. Left out as doubtful: 26 October 2017 (the source repeats the place list of 10 October word for word, and the log has a fall on the 28th), 14 April 2017 (Tarkastad, far from the study area), and paper dates of 3, 13 and 25 October whose year cannot be read. The pages were read through a tool that summarises them.
