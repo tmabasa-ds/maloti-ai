@@ -16,12 +16,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
-      - run: python scripts/blind/available.py modis
-      - name: Is the original NASA file kept beside the copies? (a 2024 day)
+      - name: Which days of 2025 and 2026 does Microsoft hold as original NASA files? (names only)
         run: |
           python - <<'PY'
-          import planetary_computer, pystac_client
-          c = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
-          i = next(iter(c.search(collections=["modis-10A1-061"], bbox=[28, -30, 29, -29], datetime="2024-07-10/2024-07-11").items()))
-          print("ASSETS", {k: v.href for k, v in i.assets.items()})
+          import re, urllib.request
+          import pandas as pd, planetary_computer
+          base = "https://modiseuwest.blob.core.windows.net/modis-061"
+          sas = planetary_computer.sign(base + "/MOD10A1/20/11/x.hdf").split("?", 1)[1]
+          for p in ("MOD10A1", "MYD10A1"):
+              for v in ("11", "12"):
+                  for y in (2025, 2026):
+                      names, more = [], ""
+                      while True:
+                          t = urllib.request.urlopen(f"{base}?restype=container&comp=list&prefix={p}/20/{v}/{y}{more}&{sas}", timeout=60).read().decode()
+                          names += re.findall(r"<Name>([^<]+\.hdf)</Name>", t)
+                          k = re.search(r"<NextMarker>([^<]+)", t)
+                          if not k:
+                              break
+                          more = "&marker=" + k[1]
+                      have = {n.split("/")[3] for n in names}
+                      gone = [f"{d:%m-%d}" for d in pd.date_range(f"{y}-05-01", f"{y}-09-30") if f"{d:%Y%j}" not in have]
+                      print("ORIGINALS", p, v, y, len(names), "files; season days missing:", len(gone), gone[:3], gone[-3:])
           PY
