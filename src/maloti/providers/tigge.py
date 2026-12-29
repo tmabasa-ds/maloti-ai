@@ -208,6 +208,18 @@ def _dates(req: dict) -> list[pd.Timestamp]:
     return list(pd.date_range(a, b))
 
 
+def smaller(req: dict) -> list[dict]:
+    """The same request in calendar months if it is longer than a month, otherwise in single days."""
+    days = pd.DatetimeIndex(_dates(req))
+    kind = "M" if _long(req) else "D"
+    groups = [days[days.to_period(kind) == m] for m in days.to_period(kind).unique()]
+    return [dict(req, date=f"{g[0]:%Y-%m-%d}/{g[-1]:%Y-%m-%d}") for g in groups]
+
+
+def _long(req: dict) -> bool:
+    return len(_dates(req)) > 31
+
+
 def _existing_jobs(client) -> list[tuple[str, dict]]:
     """Jobs already in the Data Store for this account (queued, running or done), with their requests. Best effort."""
     out = []
@@ -268,7 +280,15 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     job["request_id"] = match or client.submit(DATASET, req).request_id
                 except Exception as e:  # for example a per-user queue limit; try again on the next pass
                     print(f"could not submit {req['date']} yet: {str(e)[:200]}", flush=True)
-                    queue_full = queue_full or any(m in str(e).lower() for m in QUEUE_FULL_MARKERS)
+                    full = any(m in str(e).lower() for m in QUEUE_FULL_MARKERS)
+                    if not full and not _is_network(f"{type(e).__name__} {e}") and _long(req):
+                        # ECMWF may refuse a request for being too large. Months are known to be accepted.
+                        job.update(state="split", parts=smaller(req))
+                        stack.extend(reversed(job["parts"]))
+                        ledger.save()
+                        print(f"asking month by month instead: {req['date']}", flush=True)
+                        continue
+                    queue_full = queue_full or full
                     pending += 1
                     continue
                 job["status"] = "submitted"
@@ -328,11 +348,12 @@ def collect(requests: list[dict], cache: Path, key: str | None, max_wait_min: fl
                     continue
                 job.setdefault("errors", []).append(message[-2000:])
                 days = _dates(req)
-                if any(m in message.lower() for m in UNAVAILABLE_MARKERS):
+                if _long(req) or any(m in message.lower() for m in UNAVAILABLE_MARKERS):
                     if len(days) > 1:
-                        job.update(state="split", parts=[dict(req, date=f"{d:%Y-%m-%d}/{d:%Y-%m-%d}") for d in days])
+                        job.update(state="split", parts=smaller(req))
                         stack.extend(reversed(job["parts"]))
-                        print(f"data unavailable at ECMWF, retrying day by day: {req['date']} params {req['param']}", flush=True)
+                        why = "data unavailable at ECMWF" if any(m in message.lower() for m in UNAVAILABLE_MARKERS) else f"refused ({message[-200:]})"
+                        print(f"{why}, retrying in {len(job['parts'])} parts: {req['date']} params {req['param']}", flush=True)
                     else:
                         job["state"] = "unavailable"
                         unavailable.add(str(days[0].date()))

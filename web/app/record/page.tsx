@@ -11,6 +11,8 @@ const ROUNDS: [string, string, string][] = [
   ["5", "How much snow was left and how fast it melts", "Missed one of four checks"],
   ["6", "The last five days, one by one", "Missed one of four checks, by 0.02 points"],
   ["7", "Readings from sites at the same height", "Met all four, now on this site"],
+  ["8", "New satellites in place of Terra and Aqua, and a neural network", "New satellites missed one of two checks. Network missed one of four"],
+  ["9", "A snow reader for the new satellites, taught on more mornings", "Met both checks, with a small gain on winters already used"],
   ["Snowfall 1", "A separate model for fresh snowfall", "Missed one of five checks, then missed its mark on reported storms"],
 ];
 
@@ -104,10 +106,10 @@ export default function RecordPage() {
           <li>It grades snow cover seen from space on clear mornings. Not snowfall, not depth, not whether a road is safe. On the day a storm arrives, our snowfall model is no better than NOAA.</li>
           <li>The likely ranges come from redrawing winters, and days within them. A few big storms drive them, so read them as a guide.</li>
           <li>Forecasts up to 2019 are NOAA's later re-runs of past weather, not the ones people saw on the day. From 2021 they are the real ones.</li>
-          <li>NASA ended new observations from Terra, the main satellite behind the snow record, on 1 December 2026. Aqua is expected to follow around September 2027. A daily forecast will need VIIRS, and the model has not been tested on it.</li>
+          <li>NASA ended new observations from Terra, the main satellite behind the snow record, on 1 December 2026. Aqua is expected to follow around September 2027. A daily forecast will need VIIRS. The model has been tested on it for two winters only, 2023 and 2024.</li>
           <li>Every judge is a satellite, and they all find snow in much the same way. No station or person has checked our sites on the ground.</li>
           <li>{practice.sites.length} sites in one region say little about other mountains until tested there.</li>
-          <li>This is research. There is no daily forecast yet, and nothing here is travel or safety advice.</li>
+          <li>This is research. The daily run is a rehearsal until 1 May 2027, and nothing here is travel or safety advice.</li>
         </ul>
       </Block>
       </section>

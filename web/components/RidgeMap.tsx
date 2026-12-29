@@ -19,7 +19,7 @@ const COUNTRIES = [
  * The Maloti-Drakensberg as a ridgeline map: each line is an east-west
  * elevation profile from SRTM, stacked north to south. Sites sit on the surface at their coordinates.
  */
-export function RidgeMap({ sites }: { sites: Site[] }) {
+export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that gives the largest dot. Left out, the largest value here. */ max?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!;
@@ -96,7 +96,7 @@ export function RidgeMap({ sites }: { sites: Site[] }) {
         taken.push(r);
         return true;
       };
-      const top = Math.max(1, ...sites.map((s) => s.development_events ?? 0));
+      const top = max ?? Math.max(1, ...sites.map((s) => s.development_events ?? 0));
       ctx.font = `500 11px ${sans}`;
       const few = sites.length <= 30; // names and stems only fit on a sparse map
       const labels: { x: number; y: number; id: string }[] = [];
@@ -135,6 +135,6 @@ export function RidgeMap({ sites }: { sites: Site[] }) {
     const ro = new ResizeObserver(draw);
     fetch(D.file).then((r) => r.arrayBuffer()).then((b) => { if (dead) return; dem = new Uint16Array(b); ro.observe(cv); draw(); }).catch(() => {});
     return () => { dead = true; ro.disconnect(); };
-  }, [sites]);
+  }, [sites, max]);
   return <canvas ref={ref} className="ridgemap" role="img" aria-label={`Ridgeline map of the Maloti-Drakensberg, with the Lesotho and South Africa border and ${sites.length} sampling sites`} />;
 }
