@@ -22,6 +22,15 @@ before any version 3 idea was scored.
 - E. More looks to learn from: Sentinel-2 and Landsat windows, longer windows, ground that was already partly white.
 - F. Several weather models joined: NOAA, ECMWF's main forecast and its ensemble.
 
+Added at 23:35 the same evening, on Jack's suggestion, before any of them was scored:
+- G. Vertical profiles: temperature, humidity and the freezing level at several heights, not only 700 and 500 hPa.
+- H. Orographic lifting: wind direction and speed against the slope and shape of the mountains, times the moisture carried.
+- I. Wet-bulb temperature at the site and through the layer above it, to part rain, sleet and snow.
+- J. Storm types: cold front, cut-off low, and other, from the 500 hPa height, wind and temperature. Rules from textbooks or groups found without
+  looking at snow.
+- K. Physics built into the learner: the snow a physical calculation gives as the starting point, with only corrections learned, and directions that cannot
+  be reversed (more cold snow never lowers the chance).
+
 An idea stays only if it lowers the error on the building winters **in most winters**, not only in total. The number tried is reported.
 
 ## The check, 2025 and 2026
