@@ -1,0 +1,232 @@
+{
+ "schema": "maloti.round8-afternoon/1",
+ "scored": [
+  2023,
+  2024
+ ],
+ "judges": {
+  "sentinel2": {
+   "mornings": 5652,
+   "snowy": 486,
+   "error": {
+    "afternoon": 0.02106067523384681,
+    "noaa_terrain_wide": 0.033065773221175446,
+    "noaa_early_run": 0.03393219779965878,
+    "eyes_viirs_fresh": 0.019882285362838953,
+    "eyes_viirs": 0.02521944692071441,
+    "alike": 0.024601265391263148
+   },
+   "calls": {
+    "afternoon": {
+     "called": 410,
+     "right": 0.9073170731707317,
+     "caught": 0.7654320987654321
+    },
+    "noaa_terrain_wide": {
+     "called": 360,
+     "right": 0.8361111111111111,
+     "caught": 0.6193415637860082
+    }
+   },
+   "gain": [
+    {
+     "model": "afternoon",
+     "against": "noaa_terrain_wide",
+     "skill": 0.3630672087123771,
+     "skill_95pct": [
+      0.03132324168745352,
+      0.6618361233481823
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 116
+    },
+    {
+     "model": "noaa_terrain_wide",
+     "against": "noaa_early_run",
+     "skill": 0.0255339952807907,
+     "skill_95pct": [
+      -0.08521620849837577,
+      0.1406840624004897
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 116
+    },
+    {
+     "model": "afternoon",
+     "against": "alike",
+     "skill": 0.14391902616008245,
+     "skill_95pct": [
+      -0.12327017592421279,
+      0.3931297923791218
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 116
+    },
+    {
+     "model": "afternoon",
+     "against": "eyes_viirs",
+     "skill": 0.16490336603899614,
+     "skill_95pct": [
+      -0.16778493793517069,
+      0.4528914563411999
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 116
+    }
+   ]
+  },
+  "own_record": {
+   "mornings": 20260,
+   "snowy": 1172,
+   "error": {
+    "afternoon": 0.01600078006727535,
+    "noaa_terrain_wide": 0.030742891826440067,
+    "noaa_early_run": 0.03140729521002593,
+    "eyes_viirs_fresh": 0.01583402727332853,
+    "eyes_viirs": 0.020935928788796417,
+    "alike": 0.01828021845228792
+   },
+   "calls": {
+    "afternoon": {
+     "called": 865,
+     "right": 0.9410404624277456,
+     "caught": 0.6945392491467577
+    },
+    "noaa_terrain_wide": {
+     "called": 655,
+     "right": 0.783206106870229,
+     "caught": 0.4377133105802048
+    }
+   },
+   "gain": [
+    {
+     "model": "afternoon",
+     "against": "noaa_terrain_wide",
+     "skill": 0.47952911659683006,
+     "skill_95pct": [
+      0.3455563732490545,
+      0.5962677254442249
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 290
+    },
+    {
+     "model": "noaa_terrain_wide",
+     "against": "noaa_early_run",
+     "skill": 0.021154428585552942,
+     "skill_95pct": [
+      -0.06331096902892214,
+      0.08801646175411892
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 290
+    },
+    {
+     "model": "afternoon",
+     "against": "alike",
+     "skill": 0.12469426396418526,
+     "skill_95pct": [
+      -0.018759900584613083,
+      0.2691638282975058
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 290
+    },
+    {
+     "model": "afternoon",
+     "against": "eyes_viirs",
+     "skill": 0.23572628524424677,
+     "skill_95pct": [
+      0.07539273671542546,
+      0.4106347421080315
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 290
+    }
+   ]
+  },
+  "landsat": {
+   "mornings": 3601,
+   "snowy": 33,
+   "error": {
+    "afternoon": 0.002255854230037156,
+    "noaa_terrain_wide": 0.004775147408413852,
+    "noaa_early_run": 0.004784414542595692,
+    "eyes_viirs_fresh": 0.0023595220770556654,
+    "eyes_viirs": 0.003347134012687477,
+    "alike": 0.003265486803100206
+   },
+   "calls": {
+    "afternoon": {
+     "called": 36,
+     "right": 0.8333333333333334,
+     "caught": 0.9090909090909091
+    },
+    "noaa_terrain_wide": {
+     "called": 33,
+     "right": 0.6666666666666666,
+     "caught": 0.6666666666666666
+    }
+   },
+   "gain": [
+    {
+     "model": "afternoon",
+     "against": "noaa_terrain_wide",
+     "skill": 0.5275843786387995,
+     "skill_95pct": [
+      -0.505210579922751,
+      0.793427141248002
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 77
+    },
+    {
+     "model": "noaa_terrain_wide",
+     "against": "noaa_early_run",
+     "skill": 0.001936942148163534,
+     "skill_95pct": [
+      -0.24937351508760183,
+      0.17909039486914538
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 77
+    },
+    {
+     "model": "afternoon",
+     "against": "alike",
+     "skill": 0.30918286734600187,
+     "skill_95pct": [
+      -0.39217384851556114,
+      0.6604433144548607
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 77
+    },
+    {
+     "model": "afternoon",
+     "against": "eyes_viirs",
+     "skill": 0.3260340872261974,
+     "skill_95pct": [
+      -0.1703979585944406,
+      0.664658654107985
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 77
+    }
+   ]
+  }
+ },
+ "holds": true
+}

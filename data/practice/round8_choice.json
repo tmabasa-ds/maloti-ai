@@ -1,0 +1,63 @@
+{
+ "schema": "maloti.round8-choice/1",
+ "winters": [
+  2000,
+  2019
+ ],
+ "mornings": 186855,
+ "error": {
+  "alike": 0.013916475286596517,
+  "storm": 0.013867110013961792,
+  "storm_alike": 0.01322533859839023
+ },
+ "gain": {
+  "storm": {
+   "model": "storm",
+   "against": "alike",
+   "skill": 0.003547244706274766,
+   "skill_95pct": [
+    -0.05898081122269894,
+    0.06472529389335924
+   ],
+   "winters_better": 10,
+   "winters": 20,
+   "days": 2877
+  },
+  "storm_alike": {
+   "model": "storm_alike",
+   "against": "alike",
+   "skill": 0.04966319947924924,
+   "skill_95pct": [
+    0.022119751000857966,
+    0.07928779016980657
+   ],
+   "winters_better": 16,
+   "winters": 20,
+   "days": 2877
+  }
+ },
+ "gain_without_the_winters_that_set_it_up": {
+  "model": "storm_alike",
+  "against": "alike",
+  "skill": 0.03569408693714493,
+  "skill_95pct": [
+   0.009817451755166805,
+   0.06360975463160672
+  ],
+  "winters_better": 12,
+  "winters": 16,
+  "days": 2325
+ },
+ "settings": {
+  "passes": 8,
+  "rate": 0.002,
+  "decay": 0.05,
+  "batch": 32,
+  "noise": 0.2,
+  "drop": 0.3,
+  "width": 96,
+  "heads": 4,
+  "layers": 1
+ },
+ "chosen": "storm_alike"
+}
