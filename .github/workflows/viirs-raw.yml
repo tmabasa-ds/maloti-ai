@@ -1,0 +1,63 @@
+name: viirs-raw
+# VIIRS measurements at the study sites from NOAA's open buckets on AWS, no login: 2023 and 2024, and the part of 2022 that is there.
+# These satellites carry on after Terra and Aqua. Never touches a test winter.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-b2qepi]
+    paths: [.github/workflows/viirs-raw.yml]
+permissions:
+  contents: read
+concurrency:
+  group: viirs-raw-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sat: [snpp, n20, n21]
+        month: [2022-08, 2022-09, 2023-05, 2023-06, 2023-07, 2023-08, 2023-09, 2024-05, 2024-06, 2024-07, 2024-08, 2024-09]
+        exclude:
+          - { sat: n21, month: 2022-08 }
+          - { sat: n21, month: 2022-09 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy h5py requests
+      - run: python scripts/data/viirs_raw.py --sat ${{ matrix.sat }} --month ${{ matrix.month }} --out out/viirs_${{ matrix.sat }}_${{ matrix.month }}.csv
+      - uses: actions/upload-artifact@v4
+        with: { name: "viirs-${{ matrix.sat }}-${{ matrix.month }}", path: out/ }
+  collect:
+    needs: read
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with: { pattern: "viirs-*", merge-multiple: true, path: out }
+      - name: Pack
+        run: |
+          python - <<'PY'
+          import glob
+          import pandas as pd
+          t = pd.concat([pd.read_csv(f, dtype={"pass_utc": str}) for f in sorted(glob.glob("out/viirs_*.csv"))])
+          if t.date.max() >= "2025":
+              raise SystemExit("test winter")
+          t.sort_values(["date", "sat", "pass_utc", "site_id"]).to_csv("data/practice/viirs_raw.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+          print(t.groupby([t.sat, t.date.str[:7]]).date.nunique())
+          PY
+      - name: Commit to this branch
+        run: |
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/practice
+          git commit -m "VIIRS measurements 2022 to 2024, run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git pull --rebase -q && git push
