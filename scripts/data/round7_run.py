@@ -2,14 +2,17 @@
 
     python scripts/data/round7_run.py choose --gefs-dir /path/to/gefs --work /tmp/round7
     python scripts/data/round7_run.py exam   --gefs-dir /path/to/gefs --work /tmp/round7
+    python scripts/data/round7_run.py rest   --gefs-dir /path/to/gefs --work /tmp/round7
 
-`choose` reads no satellite judge and no winter after 2020, and writes data/practice/round7_choice.json. `exam` needs that file.
+`choose` reads no satellite judge and no winter after 2020, and writes data/practice/round7_choice.json. `exam` needs that file. `rest` runs after the exam and
+decides nothing: the exam again at places left out of training, and all 24 winters with each one held out in turn, for the website.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -30,8 +33,8 @@ def read_all(names: tuple) -> pd.DataFrame:
 
 
 class Data:
-    def __init__(self, gefs_dir: str, proto, last: int):
-        """Everything up to winter `last`. The snow reader is taught by Sentinel-2 up to 2020, whatever `last` is."""
+    def __init__(self, gefs_dir: str, proto, last: int, taught: int = round7.LAST_TAUGHT):
+        """Everything up to winter `last`. The snow reader is taught by Sentinel-2 up to winter `taught`, 2020 unless asked otherwise."""
         def upto(f):
             return f[f.date.astype(str).str[:4].astype(int) <= last].reset_index(drop=True)
         self.proto, self.sites = proto, pd.read_csv(DATA / "sites.csv")
@@ -40,7 +43,7 @@ class Data:
         self.d = round3.table(self.sites, terra, self.weather, proto, "wide", aqua)
         with2020 = [upto(read_all(n)) for n in (("labels", "labels_terra_2020"), ("labels_aqua", "labels_aqua_2020"), ("raw_terra", "raw_terra_2020"), ("raw_aqua", "raw_aqua_2020"))]
         teach = read_all(("sentinel2", "sentinel2_teaching"))
-        teach = teach[teach.date.str[:4].astype(int) <= round7.LAST_TAUGHT]
+        teach = teach[teach.date.str[:4].astype(int) <= taught]
         self.readers = round5.Readers(round4.measured(*with2020, min(s.test_year for s in proto.stages)), teach, proto)
         self.days = round7.past_days(self.weather)
 
@@ -103,15 +106,47 @@ def exam(a, proto) -> None:
     print("\nown record", rec["own_record"], "\n", rec["conditions"], "PASSED" if rec["passed"] else "NOT PASSED")
 
 
+def _far(job) -> tuple[pd.Index, str, np.ndarray]:
+    t, held, near, name, cols, model = job
+    q = t[~t.site_id.isin(near) | (t.site_id.isin(held) & t.winter.isin(round7.EXAM))]
+    at = q[q.winter.isin(round7.EXAM)]
+    p = pd.Series(round7.sit(q, cols, [model]), index=at.index)[at.site_id.isin(held).to_numpy()]
+    return p.index, name, p.to_numpy()
+
+
+def rest(a, proto) -> None:
+    best = json.loads(CHOICE.read_text(encoding="utf-8"))["chosen"]
+    blends = {best: round7.CANDIDATES[best], **round7.rivals(best)}
+    columns = sorted({"elevation_m", *practice.MODELS["raw_forecast"], *(c for v in blends.values() for c in v)})
+    data = Data(a.gefs_dir, proto, max(round7.EXAM))
+    t, _ = data.table(None, columns)
+    km, region = pd.DataFrame(round3.distances(data.sites), index=data.sites.site_id, columns=data.sites.site_id), practice.regions(data.sites)
+    models = {n: round7.build(n, proto) for n in blends} | {"raw_forecast": practice.build("raw_forecast", proto)}
+    groups = [region.index[region == r] for r in sorted(region.unique())]
+    jobs = [(t[["site_id", "winter", "y", *cols]], held, km.index[km[held].min(axis=1) <= 15], n, cols, models[n])
+            for n, cols in {**blends, "raw_forecast": practice.MODELS["raw_forecast"]}.items() for held in groups]
+    far = t.loc[t.winter.isin(round7.EXAM), ["site_id", "date", "winter", "elevation_m", "y"]].copy()
+    with ProcessPoolExecutor(4) as ex:
+        for index, name, p in ex.map(_far, jobs):
+            far.loc[index, name] = p
+            print("far", name, flush=True)
+    far.to_pickle(a.work / "far.pkl")
+    del jobs, t
+    data = Data(a.gefs_dir, proto, max(round7.EXAM), max(round7.EXAM))
+    tables = {w: data.table(w, columns)[0] for w in (None, *(w for w in sorted(data.readers.known) if w != 2020))}
+    round4.predict(tables, proto, blends, build=round7.build, kinds=("trees",)).to_pickle(a.work / "every.pkl")
+    print("done")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("step", choices=["choose", "exam"])
+    ap.add_argument("step", choices=["choose", "exam", "rest"])
     ap.add_argument("--gefs-dir", required=True)
     ap.add_argument("--work", type=Path, required=True)
     a = ap.parse_args(argv)
     a.work.mkdir(parents=True, exist_ok=True)
     np.random.seed(0)
-    {"choose": choose, "exam": exam}[a.step](a, load_protocol(ROOT / "protocol" / "protocol.json"))
+    {"choose": choose, "exam": exam, "rest": rest}[a.step](a, load_protocol(ROOT / "protocol" / "protocol.json"))
     return 0
 
 
