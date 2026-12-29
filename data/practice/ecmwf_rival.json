@@ -1,0 +1,580 @@
+{
+ "schema": "maloti.ecmwf-rival/1",
+ "exam": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "cover": {
+  "sentinel2": {
+   "n": 11791,
+   "snow": 1454,
+   "snow_dates": 106,
+   "error": {
+    "ours": 0.03149046855318309,
+    "noaa_terrain_wide": 0.058265751763607126,
+    "ifs_past_trees": 0.08194313706326592,
+    "ifs_past_blend": 0.07603683652552477,
+    "ifs_most_trees": 0.07158899794881021,
+    "ifs_most_blend": 0.06941020154926043,
+    "ens_most_trees": 0.0766497182684037,
+    "ens_most_blend": 0.07228118389069087
+   },
+   "expected": {
+    "ours": 1243.315088221456,
+    "noaa_terrain_wide": 1008.9779586205391,
+    "ifs_past_trees": 585.4657812358414,
+    "ifs_past_blend": 703.6813254868118,
+    "ifs_most_trees": 843.117538405671,
+    "ifs_most_blend": 940.548195432026,
+    "ens_most_trees": 1025.108372185252,
+    "ens_most_blend": 1073.9273856674522
+   },
+   "best_rival": "ifs_most_blend",
+   "ours_over": {
+    "ifs_past_trees": {
+     "model": "ours",
+     "against": "ifs_past_trees",
+     "skill": 0.6157034050469631,
+     "skill_95pct": [
+      0.48491538407394097,
+      0.6983614515618578
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    },
+    "ifs_past_blend": {
+     "model": "ours",
+     "against": "ifs_past_blend",
+     "skill": 0.5858524631990435,
+     "skill_95pct": [
+      0.43942401798334896,
+      0.680097400353485
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    },
+    "ifs_most_trees": {
+     "model": "ours",
+     "against": "ifs_most_trees",
+     "skill": 0.5601213949704901,
+     "skill_95pct": [
+      0.38669439123339505,
+      0.6640876055514725
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.5463135410889954,
+     "skill_95pct": [
+      0.3571960885838611,
+      0.6568288131790055
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    },
+    "ens_most_trees": {
+     "model": "ours",
+     "against": "ens_most_trees",
+     "skill": 0.5891639360902388,
+     "skill_95pct": [
+      0.33748328442509246,
+      0.7036251922904175
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.5643338022685768,
+     "skill_95pct": [
+      0.28518705640428427,
+      0.6828616894235153
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 232
+    }
+   },
+   "noaa_with_terrain_over_best": {
+    "model": "noaa_terrain_wide",
+    "against": "ifs_most_blend",
+    "skill": 0.16055924830796087,
+    "skill_95pct": [
+     0.07118255247156531,
+     0.2696532009786871
+    ],
+    "winters_better": 4,
+    "winters": 4,
+    "days": 232
+   },
+   "same_winters": null
+  },
+  "own_record": {
+   "n": 35007,
+   "snow": 2409,
+   "snow_dates": 259,
+   "error": {
+    "ours": 0.016455896881200412,
+    "noaa_terrain_wide": 0.03479652454098552,
+    "ifs_past_trees": 0.04818270972530907,
+    "ifs_past_blend": 0.044743546796761735,
+    "ifs_most_trees": 0.04321149134665532,
+    "ifs_most_blend": 0.04137955950932144,
+    "ens_most_trees": 0.04812722886971093,
+    "ens_most_blend": 0.044232790842063115
+   },
+   "expected": {
+    "ours": 2035.4060261648287,
+    "noaa_terrain_wide": 1591.4301019170962,
+    "ifs_past_trees": 966.3728002641469,
+    "ifs_past_blend": 1166.3165928821136,
+    "ifs_most_trees": 1427.5388658667273,
+    "ifs_most_blend": 1625.1901296456458,
+    "ens_most_trees": 1620.8345698289722,
+    "ens_most_blend": 1809.8145737201544
+   },
+   "best_rival": "ifs_most_blend",
+   "ours_over": {
+    "ifs_past_trees": {
+     "model": "ours",
+     "against": "ifs_past_trees",
+     "skill": 0.6584688371613815,
+     "skill_95pct": [
+      0.49001831534187773,
+      0.7414561139520092
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    },
+    "ifs_past_blend": {
+     "model": "ours",
+     "against": "ifs_past_blend",
+     "skill": 0.6322174244266351,
+     "skill_95pct": [
+      0.42092891465432464,
+      0.7218908489852018
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    },
+    "ifs_most_trees": {
+     "model": "ours",
+     "against": "ifs_most_trees",
+     "skill": 0.6191777610916884,
+     "skill_95pct": [
+      0.42958723182407804,
+      0.712150504512839
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.602318220001993,
+     "skill_95pct": [
+      0.39391786124413547,
+      0.7015615418105667
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    },
+    "ens_most_trees": {
+     "model": "ours",
+     "against": "ens_most_trees",
+     "skill": 0.6580751215543805,
+     "skill_95pct": [
+      0.4827006070450026,
+      0.7501010359618442
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.6279706397012664,
+     "skill_95pct": [
+      0.4099828569700721,
+      0.7281869689290863
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 567
+    }
+   },
+   "noaa_with_terrain_over_best": {
+    "model": "noaa_terrain_wide",
+    "against": "ifs_most_blend",
+    "skill": 0.15908905378398241,
+    "skill_95pct": [
+     0.032331209883952834,
+     0.24464524078041458
+    ],
+    "winters_better": 3,
+    "winters": 4,
+    "days": 567
+   },
+   "same_winters": null
+  },
+  "landsat": {
+   "n": 5773,
+   "snow": 138,
+   "snow_dates": 25,
+   "error": {
+    "ours": 0.007725844473384793,
+    "noaa_terrain_wide": 0.009551037456540222,
+    "ifs_past_trees": 0.012304655519351502,
+    "ifs_past_blend": 0.01182713869205424,
+    "ifs_most_trees": 0.014839436311123631,
+    "ifs_most_blend": 0.014448606321590545,
+    "ens_most_trees": 0.021909480605728105,
+    "ens_most_blend": 0.018744011965355925
+   },
+   "expected": {
+    "ours": 176.98679086431406,
+    "noaa_terrain_wide": 187.53749072773235,
+    "ifs_past_trees": 119.49989659443017,
+    "ifs_past_blend": 161.3256729240857,
+    "ifs_most_trees": 182.31900539512026,
+    "ifs_most_blend": 228.44569673119173,
+    "ens_most_trees": 231.44092442072193,
+    "ens_most_blend": 282.1039751716862
+   },
+   "best_rival": "ifs_past_blend",
+   "ours_over": {
+    "ifs_past_trees": {
+     "model": "ours",
+     "against": "ifs_past_trees",
+     "skill": 0.37212021407390306,
+     "skill_95pct": [
+      -0.28378795433730647,
+      0.6471535405463557
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 146
+    },
+    "ifs_past_blend": {
+     "model": "ours",
+     "against": "ifs_past_blend",
+     "skill": 0.34676977462222525,
+     "skill_95pct": [
+      -0.1652316411762237,
+      0.6384350371457154
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 146
+    },
+    "ifs_most_trees": {
+     "model": "ours",
+     "against": "ifs_most_trees",
+     "skill": 0.4793707583357797,
+     "skill_95pct": [
+      0.17367790890927384,
+      0.7403864134826547
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 146
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.4652879107211839,
+     "skill_95pct": [
+      0.19527137522095123,
+      0.7272354482854176
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 146
+    },
+    "ens_most_trees": {
+     "model": "ours",
+     "against": "ens_most_trees",
+     "skill": 0.6473743667220977,
+     "skill_95pct": [
+      0.36352177226236604,
+      0.878484875368724
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 146
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.5878233279159089,
+     "skill_95pct": [
+      0.3127083899176659,
+      0.8470776663588333
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 146
+    }
+   },
+   "noaa_with_terrain_over_best": {
+    "model": "noaa_terrain_wide",
+    "against": "ifs_past_blend",
+    "skill": 0.19244732769077588,
+    "skill_95pct": [
+     -0.5790023126057756,
+     0.5130891646041253
+    ],
+    "winters_better": 3,
+    "winters": 4,
+    "days": 146
+   },
+   "same_winters": null
+  },
+  "survives": true
+ },
+ "snowfall": {
+  "sentinel2": {
+   "n": 9698,
+   "snow": 567,
+   "snow_dates": 34,
+   "error": {
+    "ours": 0.031416057309701415,
+    "ours_same_winters_blend": 0.032437802246343336,
+    "ifs_past_trees": 0.03775242127925238,
+    "ifs_past_blend": 0.03656663229502274,
+    "ifs_most_trees": 0.03415045347990148,
+    "ifs_most_blend": 0.03479929880191516,
+    "ens_most_trees": 0.0339075563717102,
+    "ens_most_blend": 0.03456539786060552
+   },
+   "expected": {
+    "ours": 510.89375908505,
+    "ours_same_winters_blend": 480.13226150224193,
+    "ifs_past_trees": 386.4220025140759,
+    "ifs_past_blend": 388.58210799702533,
+    "ifs_most_trees": 504.5213678476502,
+    "ifs_most_blend": 497.8107692732262,
+    "ens_most_trees": 576.9540373162472,
+    "ens_most_blend": 574.5184040228489
+   },
+   "best_rival": "ens_most_trees",
+   "ours_over": {
+    "ifs_past_trees": {
+     "model": "ours",
+     "against": "ifs_past_trees",
+     "skill": 0.1678399359522207,
+     "skill_95pct": [
+      0.025357294978752047,
+      0.30232057581559774
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 225
+    },
+    "ifs_past_blend": {
+     "model": "ours",
+     "against": "ifs_past_blend",
+     "skill": 0.1408545075676111,
+     "skill_95pct": [
+      -0.03450366867450769,
+      0.28480093957473235
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 225
+    },
+    "ifs_most_trees": {
+     "model": "ours",
+     "against": "ifs_most_trees",
+     "skill": 0.0800691027956435,
+     "skill_95pct": [
+      -0.1308711818792652,
+      0.24503928880232842
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 225
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.09722154206243816,
+     "skill_95pct": [
+      -0.11686406842020959,
+      0.27363426399465574
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 225
+    },
+    "ens_most_trees": {
+     "model": "ours",
+     "against": "ens_most_trees",
+     "skill": 0.07347916891137285,
+     "skill_95pct": [
+      -0.11570836983427535,
+      0.23784470292573714
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 225
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.09111252136037007,
+     "skill_95pct": [
+      -0.0940253324544321,
+      0.2789240691921095
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 225
+    }
+   },
+   "noaa_with_terrain_over_best": null,
+   "same_winters": {
+    "model": "ours_same_winters_blend",
+    "against": "ifs_past_blend",
+    "skill": 0.11291250491343197,
+    "skill_95pct": [
+     -0.03599810643669908,
+     0.25526312265851886
+    ],
+    "winters_better": 4,
+    "winters": 4,
+    "days": 225
+   }
+  },
+  "own_record": {
+   "n": 31963,
+   "snow": 647,
+   "snow_dates": 71,
+   "error": {
+    "ours": 0.011154525911908412,
+    "ours_same_winters_blend": 0.011537624319028357,
+    "ifs_past_trees": 0.012808033088382288,
+    "ifs_past_blend": 0.01250793061392323,
+    "ifs_most_trees": 0.012158575914133966,
+    "ifs_most_blend": 0.012259735239464515,
+    "ens_most_trees": 0.012647318288716462,
+    "ens_most_blend": 0.012189772109032642
+   },
+   "expected": {
+    "ours": 485.46035876234413,
+    "ours_same_winters_blend": 449.04331397168824,
+    "ifs_past_trees": 362.6075227402821,
+    "ifs_past_blend": 371.42758491993607,
+    "ifs_most_trees": 490.5893659553036,
+    "ifs_most_blend": 484.71475787786636,
+    "ens_most_trees": 574.8850878861454,
+    "ens_most_blend": 561.6192625897806
+   },
+   "best_rival": "ifs_most_trees",
+   "ours_over": {
+    "ifs_past_trees": {
+     "model": "ours",
+     "against": "ifs_past_trees",
+     "skill": 0.12909922741952573,
+     "skill_95pct": [
+      0.033842117883340114,
+      0.22480849430553762
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 565
+    },
+    "ifs_past_blend": {
+     "model": "ours",
+     "against": "ifs_past_blend",
+     "skill": 0.10820372640285314,
+     "skill_95pct": [
+      -0.012122083288217138,
+      0.23294033357275215
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 565
+    },
+    "ifs_most_trees": {
+     "model": "ours",
+     "against": "ifs_most_trees",
+     "skill": 0.0825795725845142,
+     "skill_95pct": [
+      -0.04052691863306121,
+      0.21585516662922624
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 565
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.0901495265573431,
+     "skill_95pct": [
+      -0.03514405946708298,
+      0.22914543210752625
+     ],
+     "winters_better": 4,
+     "winters": 4,
+     "days": 565
+    },
+    "ens_most_trees": {
+     "model": "ours",
+     "against": "ens_most_trees",
+     "skill": 0.11803232453949308,
+     "skill_95pct": [
+      -0.06964477450433534,
+      0.3362069827656317
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 565
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.08492744473517344,
+     "skill_95pct": [
+      -0.06491717905095873,
+      0.27053844108741537
+     ],
+     "winters_better": 3,
+     "winters": 4,
+     "days": 565
+    }
+   },
+   "noaa_with_terrain_over_best": null,
+   "same_winters": {
+    "model": "ours_same_winters_blend",
+    "against": "ifs_past_blend",
+    "skill": 0.0775752860201172,
+    "skill_95pct": [
+     -0.031941259765160816,
+     0.1888877259494642
+    ],
+    "winters_better": 3,
+    "winters": 4,
+    "days": 565
+   }
+  },
+  "survives": false
+ }
+}

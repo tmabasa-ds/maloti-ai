@@ -2,7 +2,9 @@
 
 Rules, committed before any of these forecasts was compared with snow: `docs/AI_WEATHER_1_DESIGN.md`. Numbers: `data/practice/ai_weather1.json`. The test winters, 2025 and 2026, were not read. The live site is unchanged and nothing is locked.
 
-**An open AI weather model, used as it comes, was not shown to beat NOAA here. ECMWF did not beat NOAA on snowfall either. Our own models beat both of ECMWF's forecasts clearly, for snow that a satellite can still see.**
+**An open AI weather model, used as it comes, was not shown to beat NOAA here. ECMWF did not beat NOAA on snowfall either. Our own models beat ECMWF as scored here, but the snowfall win did not survive a tougher rival.**
+
+**Corrected the same day: do not quote section 3.** Against ECMWF taught the terrain (`docs/ECMWF_RIVAL_RESULTS.md`), our snowfall lead is 7 to 8% and not clear, and our snow on the ground lead is 55% [36, 66] on Sentinel-2, mostly from satellite images.
 
 2021 to 2024 had already been used to judge our own models, so this is a fair comparison but not a blind test.
 
@@ -32,7 +34,7 @@ On our record it is a tie. On Sentinel-2, which was reported but does not decide
 
 Snow cover from ECMWF's main forecast is the one place a rival source clearly beat the forecast our models use now.
 
-## 3. Our models against ECMWF: clearly better
+## 3. Our models against a simple ECMWF rival (superseded by `docs/ECMWF_RIVAL_RESULTS.md`)
 
 Winters 2021 to 2024. Ours learned from 2000 to 2019 only.
 
@@ -53,7 +55,7 @@ Better in 4 of 4 winters in every row.
 
 ## What this means for a Maloti AI weather model
 
-On the satellite record, the advantage comes from learning these mountains more than from which global forecast is fed in. That supports teaching a model this terrain, but does not prove that fine-tuning an AI weather model would work. That is still untested.
+Once ECMWF's forecast is taught these mountains too, our snowfall lead over it is no longer clear. So learning the terrain matters, whichever global forecast is fed in. That does not prove that fine-tuning an AI weather model would work. That is still untested.
 
 For any such model, the licence matters. GraphCast's weights are for non-commercial use only (CC BY-NC-SA 4.0). ECMWF's AIFS weights are CC BY 4.0.
 
