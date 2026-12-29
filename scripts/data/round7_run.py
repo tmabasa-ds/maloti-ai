@@ -66,7 +66,8 @@ def choose(a, proto) -> None:
     kept.to_pickle(a.work / "choice.pkl")
     own = kept[kept.y.notna()]
     best = min(error, key=error.get)
-    CHOICE.write_text(json.dumps({"schema": "maloti.round7-choice/1", "winters": [int(own.winter.min()), int(own.winter.max())], "mornings": len(own), "error": error, "chosen": best}, indent=1) + "\n", encoding="utf-8")
+    rec = {"schema": "maloti.round7-choice/1", "winters": [int(own.winter.min()), int(own.winter.max())], "mornings": len(own), "error": error, "chosen": best}
+    CHOICE.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print("chosen", best)
 
 
