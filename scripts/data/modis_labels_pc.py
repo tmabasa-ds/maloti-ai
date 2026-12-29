@@ -94,16 +94,16 @@ def one_per_tile(items):
     return list(best.values())
 
 
-def read_day(items, sites, geometry_cache):
+def read_day(items, sites, geometry_cache, bands=BANDS):
     """Pixel values per site for one acquisition day, merged across tiles. Each pixel belongs to exactly one tile."""
     import planetary_computer
     import rasterio
 
-    vals = defaultdict(lambda: {b: [] for b in BANDS})
+    vals = defaultdict(lambda: {b: [] for b in bands})
     for item in items:
         tile = (item.properties.get("modis:horizontal-tile"), item.properties.get("modis:vertical-tile"))
         arrays = {}
-        for band in BANDS:
+        for band in bands:
             href = planetary_computer.sign(item.assets[band].href)
 
             def load(href=href, tile=tile):
@@ -117,7 +117,7 @@ def read_day(items, sites, geometry_cache):
         if window is None:
             continue
         for sid, (r, c) in picks.items():
-            for band in BANDS:
+            for band in bands:
                 vals[sid][band].extend(arrays[band][r, c].tolist())
     return vals
 

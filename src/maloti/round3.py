@@ -37,6 +37,11 @@ CHOSEN, SATELLITE_ONLY, NO_TERRAIN = "maloti_3_aqua", "satellite_3_aqua", "no_te
 FAIR = {CHOSEN: EXTRA[CHOSEN], SATELLITE_ONLY: EXTRA["satellite_3"] + AQUA, NO_TERRAIN: practice.ROUND_2["satellite_weather"] + WIDE + GRID_SINCE + NEAR + AQUA}
 
 
+def distances(sites: pd.DataFrame) -> np.ndarray:
+    lat, lon = sites.latitude.to_numpy(), sites.longitude.to_numpy()
+    return np.array([[km_between(a, b, c, d) for c, d in zip(lat, lon, strict=True)] for a, b in zip(lat, lon, strict=True)])
+
+
 def _grid(obs: pd.DataFrame, column: str, days: pd.DatetimeIndex, sites: pd.Index) -> pd.DataFrame:
     return obs.pivot(index="date", columns="site_id", values=column).reindex(index=days, columns=sites)
 
@@ -58,6 +63,15 @@ def _shares(obs: pd.DataFrame, proto: Protocol) -> pd.DataFrame:
     return o[["site_id", "date"]].assign(**{k: o[c] / ground for k, c in SHARE.items()})
 
 
+def since(per_day: np.ndarray, final: np.ndarray, age: np.ndarray) -> np.ndarray:
+    """Sum over runs from the look day to the run behind D, plus that run's last 6 hours. Row t holds the run issued on day t-1."""
+    n, m = per_day.shape
+    total = np.vstack([np.zeros((1, m)), np.nancumsum(per_day, axis=0)])
+    t = np.arange(n)[:, None]
+    start = np.clip(t - age + 1, 0, None).astype(int)  # the run issued on look day L sits in row L+1
+    return total[t + 1, np.arange(m)] - np.take_along_axis(total, start, axis=0) + np.nan_to_num(final)
+
+
 def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: int, max_age: int, aqua: pd.DataFrame | None) -> pd.DataFrame:
     """Every round 3 input for one winter, for every site and every day that has a forecast."""
     ids = pd.Index(sites.site_id)
@@ -69,23 +83,15 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
     age_f = np.where(has, age, none)
     s0, w0 = np.nan_to_num(strict), np.nan_to_num(wide)
 
-    def since(per_day, final):
-        """Sum over runs from the look day to the run behind D, plus that run's last 6 hours. Row t holds the run issued on day t-1."""
-        total = np.vstack([np.zeros((1, len(ids))), np.nancumsum(per_day, axis=0)])
-        t = np.arange(len(days))[:, None]
-        start = np.clip(t - age_f + 1, 0, None).astype(int)  # the run issued on look day L sits in row L+1
-        return total[t + 1, np.arange(len(ids))] - np.take_along_axis(total, start, axis=0) + np.nan_to_num(final)
-
     def since_look(height: str, prefix: str = "") -> dict:
         w = {c: _grid(weather, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")}
-        thaw = since(w["thaw_24h"], w["thaw_last_6h"])
+        thaw = since(w["thaw_24h"], w["thaw_last_6h"], age_f)
         left = np.exp(-thaw / FADE_DEGREE_DAYS)
-        return {f"{prefix}since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"])), f"{prefix}since_thaw": thaw,
-                f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float)),
+        return {f"{prefix}since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"], age_f)), f"{prefix}since_thaw": thaw,
+                f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float), age_f),
                 f"{prefix}look_left": s0 * left, f"{prefix}wide_left": w0 * left}
 
-    lat, lon = sites.latitude.to_numpy(), sites.longitude.to_numpy()
-    km = np.array([[km_between(a, b, c, d) for c, d in zip(lat, lon, strict=True)] for a, b in zip(lat, lon, strict=True)])
+    km = distances(sites)
     near = np.exp(-km / NEAR_KM) * ~np.eye(len(ids), dtype=bool)
     weight = np.where(has, np.exp(-(age_f - lag) / NEAR_DAYS), 0)
     total = weight @ near

@@ -1,0 +1,15 @@
+{
+ "schema": "maloti.round7-choice/1",
+ "winters": [
+  2000,
+  2019
+ ],
+ "mornings": 189756,
+ "error": {
+  "wide": 0.014151204889170694,
+  "weather": 0.014303114685453262,
+  "alike": 0.014080992658642216,
+  "weather_alike": 0.014220783903077084
+ },
+ "chosen": "alike"
+}

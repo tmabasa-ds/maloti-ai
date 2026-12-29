@@ -1,70 +1,83 @@
-"""The published development scores: the chosen model on the main snow rule (NDSI at least 0.1), against like-for-like rivals.
+"""The published development scores: the round 7 model against like-for-like rivals.
 
-    python scripts/data/main_scores.py --gefs-dir /path/to/gefs
+    python scripts/data/round7_run.py exam --gefs-dir /path/to/gefs --work /tmp/round7   (then the same with rest)
+    python scripts/data/main_scores.py --work /tmp/round7
 
-Writes data/practice/main_scores.json, which scripts/site/practice_summary.py turns into the website's numbers.
+The two sharper satellites, the last four winters and unseen places are scored as in the exam: trained on 2000 to 2019, asked about
+2021 to 2024. The 24 winters are scored with each one held out in turn.
+
+Writes data/practice/main_scores.json, which scripts/site/practice_summary.py turns into the website's numbers, and
+data/practice/snow_reading.csv.gz, the snow reader's own record of every site-morning.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 import pandas as pd
 
-from maloti import practice, round3
+from maloti import practice, round3, round4, round5, round7
 from maloti.evaluation import evaluate
 from maloti.protocol import load_protocol
 
-sys.path.insert(0, str(Path(__file__).parent))
-from practice_run import DATA, ROOT, features  # noqa: E402
-
-RULE = "wide"
-RIVALS = {"raw_forecast": "raw_forecast", "satellite": round3.SATELLITE_ONLY, "no_terrain": round3.NO_TERRAIN, "seasonal": "seasonal"}
-RECENT = 2021
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data" / "practice"
+MODEL = "alike"
+RIVALS = {"raw_forecast": "raw_forecast", "satellite": "satellite_wide", "no_terrain": "no_terrain_wide"}
+HEAVY = 0.5
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--gefs-dir", required=True)
+    ap.add_argument("--work", type=Path, required=True, help="the --work folder of round7_run.py")
     ap.add_argument("--out", type=Path, default=DATA / "main_scores.json")
     a = ap.parse_args(argv)
     proto = load_protocol(ROOT / "protocol" / "protocol.json")
     u = proto["uncertainty"]
-    sites, obs, aqua, sentinel = (pd.read_csv(DATA / f) for f in ("sites.csv", "labels.csv.gz", "labels_aqua.csv.gz", "sentinel2.csv.gz"))
-    d = round3.table(sites, obs, features(Path(a.gefs_dir), sites), proto, RULE, aqua)
-    fit = ["seasonal", "raw_forecast", *(f"{n}_{k}" for n in round3.FAIR for k in ("logistic", "trees"))]
-    every = practice.predict(d, proto, names=fit, blends=round3.FAIR)
-    seen = every[every.y.notna()].astype({"y": int})
-    far = practice.predict(d[d.y.notna()], proto, names=fit, blends=round3.FAIR, region=practice.regions(sites)).astype({"y": int})
-    m = round3.CHOSEN
+    names = ("labels.csv.gz", "labels_aqua.csv.gz", "raw_terra.csv.gz", "raw_aqua.csv.gz", "sentinel2.csv.gz", "landsat.csv.gz", "landsat_exam.csv.gz")
+    terra, aqua, raw_t, raw_a, sentinel, landsat, fresh = (pd.read_csv(DATA / f) for f in names)
+    exam = pd.read_pickle(a.work / "exam.pkl")
+    seen, far, recent = (p[p.y.notna()].astype({"y": int}) for p in (pd.read_pickle(a.work / "every.pkl"), pd.read_pickle(a.work / "far.pkl"), exam))
+    taught = pd.concat([sentinel, pd.read_csv(DATA / "sentinel2_teaching.csv.gz")], ignore_index=True)
+    more = [pd.concat([f, pd.read_csv(DATA / f"{n}_2020.csv.gz")], ignore_index=True) for f, n in ((terra, "labels_terra"), (aqua, "labels_aqua"), (raw_t, "raw_terra"), (raw_a, "raw_aqua"))]
+    read = round5.Readers(round4.measured(*more, min(s.test_year for s in proto.stages)), taught, proto).read()
+    read = read[read.date.dt.year != round7.LAST_TAUGHT]  # 2020 teaches the reader but has no forecasts to grade
+    read.assign(date=read.date.dt.strftime("%Y-%m-%d"), snow=read.y.astype("Int64"))[["site_id", "date", "snow", "amount"]].round(3).to_csv(
+        DATA / "snow_reading.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
 
     def part(p):
-        return {"site_mornings": len(p), "snowy": int(p.y.sum()), "average_forecast": float(p[m].mean()), "how_often": float(p.y.mean()),
-                "scores": {n: evaluate(p.y, p[c]) for n, c in {"maloti": m, **RIVALS}.items()},
-                "gain": {n: practice.compare(p, m, c, u["bootstrap_draws"], u["seed"]) for n, c in RIVALS.items()}}
+        return {"site_mornings": len(p), "snowy": int(p.y.sum()), "average_forecast": float(p[MODEL].mean()), "how_often": float(p.y.mean()),
+                "scores": {n: evaluate(p.y, p[c]) for n, c in {"maloti": MODEL, **RIVALS}.items()},
+                "gain": {n: practice.compare(p, MODEL, c, u["bootstrap_draws"], u["seed"]) for n, c in RIVALS.items()}}
 
-    sq = pd.DataFrame({c: (seen[c] - seen.y) ** 2 for c in (m, *RIVALS.values())}).groupby(seen.winter).sum()
+    def hidden(truth):
+        """Mornings a sharper satellite saw snow on over half the ground, and on how many of them Terra's own snow map gave a reading."""
+        heavy = truth[(truth.valid_fraction >= round4.CLEAR_MIN) & (truth.snow_share > HEAVY)]
+        t = heavy.merge(terra[["site_id", "date", "valid_fraction"]], on=["site_id", "date"], how="left", suffixes=("", "_terra"))
+        return {"mornings": len(t), "terra": int((t.valid_fraction_terra >= round4.CLEAR_MIN).sum())}
+
+    sq = pd.DataFrame({c: (seen[c] - seen.y) ** 2 for c in (MODEL, *RIVALS.values())}).groupby(seen.winter).sum()
     spells = practice.spells(seen)
     count = seen.groupby("winter").y.agg(["size", "sum"])
-    recent = seen[seen.winter >= RECENT]
-    marks = {"forecast": ["raw_forecast"], "forecast_and_satellite": ["raw_forecast", round3.SATELLITE_ONLY],
-             "forecast_satellite_and_no_terrain": ["raw_forecast", round3.SATELLITE_ONLY, round3.NO_TERRAIN]}
-    rec = {"schema": "maloti.main-scores/1", "rule": {"name": RULE, "ndsi_min": 0.1, "column": round3.SHARE[RULE]}, "model": m, "rivals": RIVALS,
-           "all": part(seen), "unseen_places": part(far), "recent": part(recent), "sentinel2": part(round3.referee(every, sentinel)),
+    marks = {"forecast": ["raw_forecast"], "forecast_and_satellite": [RIVALS["raw_forecast"], RIVALS["satellite"]], "forecast_satellite_and_no_terrain": list(RIVALS.values())}
+    agree = json.loads((DATA / "round4.json").read_text(encoding="utf-8"))["reader"]
+    rec = {"schema": "maloti.main-scores/3", "model": MODEL, "rivals": RIVALS, "all": part(seen), "unseen_places": part(far), "recent": part(recent),
+           "sentinel2": part(round3.referee(exam, sentinel[sentinel.date.str[:4].astype(int) >= min(round7.EXAM)])), "landsat": part(round3.referee(exam, fresh)),
+           "hidden_snow": {"sentinel2": hidden(sentinel), "landsat": hidden(landsat)},
+           "reader": {k: {n: {q: v[n][q] for q in ("found", "right_when_snow", "agreement")} for n in ("current", "repaired")} for k, v in agree.items()},
            "winters": [{"year": int(y), "clear": int(count["size"][y]), "snowy": int(count["sum"][y]), "spells": int(spells[y]),
-                        **{n: float(1 - sq[m][y] / sq[c][y]) for n, c in RIVALS.items()}} for y in sq.index],
-           "reliability": practice.reliability(seen, m),
-           "chance_of_yes_two_winters": {k: {"all": round3.chance_of_yes(seen, m, r, 2, 1000, u["seed"]), "recent": round3.chance_of_yes(recent, m, r, 2, 1000, u["seed"])}
+                        **{n: float(1 - sq[MODEL][y] / sq[c][y]) for n, c in RIVALS.items()}} for y in sq.index],
+           "reliability": practice.reliability(seen, MODEL), "exam_winters": list(round7.EXAM),
+           "chance_of_yes_two_winters": {k: {"all": round3.chance_of_yes(seen, MODEL, r, 2, 1000, u["seed"]), "recent": round3.chance_of_yes(recent, MODEL, r, 2, 1000, u["seed"])}
                                          for k, r in marks.items()}}
     a.out.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
-    for name in ("all", "unseen_places", "recent", "sentinel2"):
+    for name in ("all", "unseen_places", "recent", "sentinel2", "landsat"):
         r = rec[name]
         print(f"\n{name}: {r['snowy']}/{r['site_mornings']}, said {r['average_forecast']:.4f}, was {r['how_often']:.4f}, auc", {k: round(v["roc_auc"], 3) for k, v in r["scores"].items()})
         for n, g in r["gain"].items():
             print(f"  against {n}: {g['skill']:+.3f} [{g['skill_95pct'][0]:+.3f}, {g['skill_95pct'][1]:+.3f}] better in {g['winters_better']}/{g['winters']}")
-    print({w["year"]: round(w["raw_forecast"], 3) for w in rec["winters"]})
+    print({w["year"]: round(w["raw_forecast"], 3) for w in rec["winters"]}, rec["hidden_snow"], rec["reader"])
     print([(round(r["forecast"], 3), round(r["observed"], 3), r["n"]) for r in rec["reliability"]], rec["chance_of_yes_two_winters"])
     return 0
 

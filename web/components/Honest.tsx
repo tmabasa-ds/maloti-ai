@@ -52,7 +52,7 @@ export function Honest({ record }: { record: MalotiRecord }) {
       <article className="chapter wrap chapter-orbit">
         <div className="chapter-text">
           <h3>Checked from orbit</h3>
-          <p>Each forecast is graded against what NASA’s MODIS satellite photographs on its morning pass, and checked again by Sentinel-2, which sees far finer detail. Cloud hides the ground, so a site only counts on a clear morning, about {Math.round(clear * 100)}% of the time.</p>
+          <p>Each forecast is graded against snow read from NASA’s MODIS satellites, and checked again by Landsat and Sentinel-2, which see far finer detail. Cloud hides the ground, so a site only counts on a clear morning, about {Math.round(clear * 100)}% of the time.</p>
         </div>
         <Orbit sites={SITES} clear={clear} />
       </article>
