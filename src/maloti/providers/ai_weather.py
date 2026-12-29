@@ -9,14 +9,16 @@
                    2024, but about one file in six is missing from it, so it is not used.
 
 Every one but `ens` is a single forecast. All are kept at 0.25 degree, 00 UTC run, steps 6 to 30 hours, cropped to the grid cells `gefs` keeps. Files hold, per run:
-precip (mm in each 6 hours), temp (2 m, K), wind (10 m, m/s), and moisture as `dew` (2 m dewpoint, K) or, for GraphCast, which has no
+precip (mm in each 6 hours), temp (2 m, K), wind (10 m, m/s; not for ECMWF in 2023), and moisture as `dew` (2 m dewpoint, K) or, for GraphCast, which has no
 moisture near the ground, `q` (specific humidity at `LEVELS`). `ifs` and `ens` have no moisture here.
 """
 from __future__ import annotations
 
 import io
 import json
+import random
 import re
+import time
 import urllib.error
 import zlib
 from concurrent.futures import ProcessPoolExecutor
@@ -110,7 +112,8 @@ def _message(url: str, rows: dict) -> dict:
 
 
 def _finish(f: dict) -> dict:
-    f["wind"] = np.hypot(f.pop("u"), f.pop("v"))
+    if "u" in f:
+        f["wind"] = np.hypot(f.pop("u"), f.pop("v"))
     return f
 
 
@@ -151,23 +154,38 @@ def _ecmwf_crop(message: bytes) -> np.ndarray:
     return field * (1000 if units == "m" else 1)
 
 
+def _busy_get(url: str, first: int | None = None, last: int | None = None) -> bytes:
+    """ECMWF's Amazon copy answers most requests with "slow down". Wait a little and ask again, for as long as it takes."""
+    for _ in range(80):
+        try:
+            return gefs._get(url, first, last, attempts=1)
+        except urllib.error.HTTPError as e:
+            if e.code != 503:
+                raise
+        except OSError:
+            pass
+        time.sleep(random.uniform(1, 3))
+    raise OSError(f"still busy: {url}")
+
+
 def _ecmwf_job(args):
     """One run from ECMWF open data. `ens` is the first members of the ensemble, [member, step, lat, lon]."""
     source, run = args
-    names = {"tp": "total", "2t": "temp", "10u": "u", "10v": "v", **({"2d": "dew"} if source == "aifs" else {})}
+    early = run < pd.Timestamp("2023-07-12")  # there, only what is scored: no wind
+    names = {"tp": "total", "2t": "temp", **({} if run.year == 2023 else {"10u": "u", "10v": "v"}), **({"2d": "dew"} if source == "aifs" else {})}
     folder = "0p4-beta" if run.year == 2023 else f"{'aifs' if source == 'aifs' else 'ifs'}/0p25"
     kind, tail = ("enfo", "enfo-ef") if source == "ens" else ("oper", "oper-fc")
     members = [str(m + 1) for m in range(ENS_MEMBERS)] if source == "ens" else [None]
     got = []
     for h in STEPS:
-        url = f"{ECMWF if run >= pd.Timestamp('2023-07-12') else ECMWF_EARLY}/{run:%Y%m%d}/00z/{folder}/{kind}/{run:%Y%m%d}000000-{h}h-{tail}"
-        index = [json.loads(line) for line in gefs._get(url + ".index", attempts=9).decode().splitlines()]
+        url = f"{ECMWF_EARLY if early else ECMWF}/{run:%Y%m%d}/00z/{folder}/{kind}/{run:%Y%m%d}000000-{h}h-{tail}"
+        index = [json.loads(line) for line in _busy_get(url + ".index").decode().splitlines()]
         rows = {(r.get("number"), names[r["param"]]): r for r in index if r["levtype"] == "sfc" and r["param"] in names}
         step = []
         for m in members:
             if any((m, k) not in rows for k in names.values()):
                 raise ValueError(f"{url}: a field is missing")
-            step.append(_finish({k: _ecmwf_crop(gefs._get(url + ".grib2", rows[m, k]["_offset"], rows[m, k]["_offset"] + rows[m, k]["_length"] - 1, attempts=9)) for k in names.values()}))
+            step.append(_finish({k: _ecmwf_crop(_busy_get(url + ".grib2", rows[m, k]["_offset"], rows[m, k]["_offset"] + rows[m, k]["_length"] - 1)) for k in names.values()}))
         got.append({k: np.stack([s[k] for s in step]) for k in step[0]})
     out = {k: np.stack([g[k] for g in got], axis=1) for k in got[0]}
     out["precip"] = np.diff(out.pop("total"), axis=1, prepend=0)  # counted from the start of the run
