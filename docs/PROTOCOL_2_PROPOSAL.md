@@ -6,13 +6,13 @@ Protocol 1.2.1 stays the authoritative plan until this is accepted, coded and ha
 
 **Proposal.**
 
-1. Snow rule: snow on at least 5% of the ground within 3 km, as read by the snow reader in `src/maloti/round4.py` from Terra and Aqua, on mornings it calls clear. The reader is fitted on Sentinel-2 from 2018 to 2024 and fixed before the test winters are opened. This replaces the Terra rule at NDSI 0.1 that Jack chose earlier on 28 December 2026.
+1. Snow rule: snow on at least 5% of the ground within 3 km, as read by the snow reader in `src/maloti/round4.py` from Terra and Aqua, on mornings it calls clear. The reader is fitted on Sentinel-2 from 2017 to 2024 and fixed before the test winters are opened. This replaces the Terra rule at NDSI 0.1 that Jack chose earlier on 28 December 2026.
 2. Forecast: NOAA GEFSv12, control and four members, for training and test.
 3. Sites: the 97 in `data/practice/sites.csv`, chosen by elevation alone.
 4. Training: 2000 to 2019 and 2021 to 2024. Test: 2025 and 2026 opened together, once, as one test.
-5. Model: `amount_melt_trend_deep` in `src/maloti/round5.py`.
-6. Pass mark (draft): beat both NOAA's own forecast (`raw_forecast`) and the satellites alone (`satellite_5_deep`, which sees every satellite input the model sees). Each 95% interval of the Brier difference, from resampling whole weeks across the two winters, must lie above zero.
-7. Always reported, never part of the verdict: the gain from terrain (`no_terrain_5_deep`), the old Terra label, Sentinel-2 and Landsat as referees, unseen places, and each winter on its own.
+5. Model: `alike` in `src/maloti/round7.py`, which passed the fresh exam in `docs/ROUND_7_RESULTS.md`.
+6. Pass mark (draft): beat both NOAA's own forecast (`raw_forecast`) and the satellites alone (`satellite_wide`, which sees every satellite input the model sees). Each 95% interval of the Brier difference, from resampling whole weeks across the two winters, must lie above zero.
+7. Always reported, never part of the verdict: the gain from terrain (`no_terrain_wide`), the old Terra label, Sentinel-2 and Landsat as referees, unseen places, and each winter on its own.
 8. If the result is inconclusive, winter 2027 is added under a rule written before 2025 and 2026 are opened.
 
 **To settle before locking.** The chances still run a little low against Sentinel-2 on heavy snow. Terra stopped new observations on 1 December 2026 and Aqua's 2026 record may be incomplete, so check that both cover the test winters without reading any snow value.

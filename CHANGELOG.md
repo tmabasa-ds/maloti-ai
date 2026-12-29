@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Round 7 (`docs/ROUND_7_RESULTS.md`): the model `alike` (`src/maloti/round7.py`) passed all four conditions on a fresh exam, trained on 2000 to 2019 and judged once on Landsat and Sentinel-2 from 2021 to 2024. It is now the published development model. Landsat Collection 2 comes from Microsoft Planetary Computer (`scripts/data/landsat_c2.py`). Protocol 1.2.1 is unchanged.
+
 - Round 6 (`docs/ROUND_6_RESULTS.md`): larger trees and the snow reader's view of each of the last five days. Stronger again, but not accepted: one of four conditions missed, so the published model stays.
 
 - Rounds 4 and 5 (`docs/ROUND_4_5_RESULTS.md`): the Terra snow map marks most heavy snow as cloud. A snow reader taught by Sentinel-2 recovers it from the raw measurements of Terra and Aqua (`src/maloti/round4.py`), and the model now knows how much snow was left at the last clear reading, the melt and snowfall since, and the reading before (`src/maloti/round5.py`). Landsat 5, 7 and 8 judge every winter from 2000 to 2019 without teaching anything (`scripts/data/landsat_check.py`). Protocol 1.2.1 is unchanged.
