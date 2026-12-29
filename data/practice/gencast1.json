@@ -1,0 +1,827 @@
+{
+ "schema": "maloti.gencast/1",
+ "winter": 2022,
+ "rival": "WeatherNext 2 (FGN), 32 members",
+ "cover": {
+  "sentinel2": {
+   "n": 2968,
+   "snow": 564,
+   "snow_dates": 39,
+   "error": {
+    "ours": 0.047698657658286764,
+    "ecmwf_taught_trees": 0.11255457111986787,
+    "ecmwf_taught_blend": 0.10863186644733543,
+    "era5_taught_trees": 0.09345195379060063,
+    "era5_taught_blend": 0.09375550559576427,
+    "own_days_trees": 0.11691106928738793,
+    "own_days_blend": 0.10946469346439629,
+    "noaa_terrain_wide": 0.11554423243494907,
+    "ifs_most_blend": 0.13575344200767675,
+    "ens_most_blend": 0.1414782198497929
+   },
+   "expected": {
+    "ours": 414.07553705753764,
+    "ecmwf_taught_trees": 271.7236626260838,
+    "ecmwf_taught_blend": 274.5205175309628,
+    "era5_taught_trees": 369.7046969462251,
+    "era5_taught_blend": 370.17488829772117,
+    "own_days_trees": 242.46028217017135,
+    "own_days_blend": 247.22764875139734,
+    "noaa_terrain_wide": 213.7354187635887,
+    "ifs_most_blend": 162.57038834275914,
+    "ens_most_blend": 135.5621786191071
+   },
+   "best_rival": "era5_taught_trees",
+   "ours_over": {
+    "ecmwf_taught_trees": {
+     "model": "ours",
+     "against": "ecmwf_taught_trees",
+     "skill": 0.5762174989100277,
+     "skill_95pct_weeks": [
+      0.456626198784416,
+      0.6786774188618523
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.554424876987629
+    },
+    "ecmwf_taught_blend": {
+     "model": "ours",
+     "against": "ecmwf_taught_blend",
+     "skill": 0.560914681684025,
+     "skill_95pct_weeks": [
+      0.4426513148296793,
+      0.6640343221787484
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.5420850873007727
+    },
+    "era5_taught_trees": {
+     "model": "ours",
+     "against": "era5_taught_trees",
+     "skill": 0.4895916487185924,
+     "skill_95pct_weeks": [
+      0.3374645789665699,
+      0.6198119745961304
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.4706300951156782
+    },
+    "era5_taught_blend": {
+     "model": "ours",
+     "against": "era5_taught_blend",
+     "skill": 0.49124419568548816,
+     "skill_95pct_weeks": [
+      0.35946308634959845,
+      0.6094721048573792
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.4737251126368809
+    },
+    "own_days_trees": {
+     "model": "ours",
+     "against": "own_days_trees",
+     "skill": 0.5920090548394945,
+     "skill_95pct_weeks": [
+      0.40839515515534264,
+      0.7275551131255484
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.5411613399403907
+    },
+    "own_days_blend": {
+     "model": "ours",
+     "against": "own_days_blend",
+     "skill": 0.5642553215224515,
+     "skill_95pct_weeks": [
+      0.4161080678536012,
+      0.682597308542869
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.5410023355846729
+    }
+   },
+   "best_rival_over": {
+    "noaa_terrain_wide": {
+     "model": "era5_taught_trees",
+     "against": "noaa_terrain_wide",
+     "skill": 0.19120191617341264,
+     "skill_95pct_weeks": [
+      0.08478745500729033,
+      0.29384105834622726
+     ],
+     "weeks_better": 13,
+     "weeks": 22,
+     "without_best_week": 0.14395701397143457
+    },
+    "ifs_most_blend": {
+     "model": "era5_taught_trees",
+     "against": "ifs_most_blend",
+     "skill": 0.31160527196565646,
+     "skill_95pct_weeks": [
+      0.22217938690289502,
+      0.3796702975647881
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.28754487372309
+    },
+    "ens_most_blend": {
+     "model": "era5_taught_trees",
+     "against": "ens_most_blend",
+     "skill": 0.33946049158790415,
+     "skill_95pct_weeks": [
+      0.24868297559225935,
+      0.4089533193964321
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.3191871364106055
+    }
+   },
+   "ours_over_others": {
+    "noaa_terrain_wide": {
+     "model": "ours",
+     "against": "noaa_terrain_wide",
+     "skill": 0.5871827035145099,
+     "skill_95pct_weeks": [
+      0.46882102954095317,
+      0.6919262535370786
+     ],
+     "weeks_better": 16,
+     "weeks": 22,
+     "without_best_week": 0.5983688463535541
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.6486375818331778,
+     "skill_95pct_weeks": [
+      0.5366505183052656,
+      0.7428405862149796
+     ],
+     "weeks_better": 21,
+     "weeks": 22,
+     "without_best_week": 0.6249781640089698
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.6628551185551507,
+     "skill_95pct_weeks": [
+      0.5497761281940515,
+      0.7578170226180995
+     ],
+     "weeks_better": 18,
+     "weeks": 22,
+     "without_best_week": 0.6509227484626858
+    }
+   }
+  },
+  "own_record": {
+   "n": 8913,
+   "snow": 1106,
+   "snow_dates": 87,
+   "error": {
+    "ours": 0.026838453050971114,
+    "ecmwf_taught_trees": 0.07037563575729033,
+    "ecmwf_taught_blend": 0.06713179281004476,
+    "era5_taught_trees": 0.06123408294141831,
+    "era5_taught_blend": 0.059962862010284564,
+    "own_days_trees": 0.07552466582091531,
+    "own_days_blend": 0.0690299309800691,
+    "noaa_terrain_wide": 0.06996013044002967,
+    "ifs_most_blend": 0.08601553528189441,
+    "ens_most_blend": 0.0883358571611764
+   },
+   "expected": {
+    "ours": 909.6867947340957,
+    "ecmwf_taught_trees": 646.1927146682082,
+    "ecmwf_taught_blend": 666.0857769017034,
+    "era5_taught_trees": 912.9831135063756,
+    "era5_taught_blend": 916.1295712765836,
+    "own_days_trees": 520.8278205644108,
+    "own_days_blend": 576.8103953854248,
+    "noaa_terrain_wide": 497.18448601398245,
+    "ifs_most_blend": 385.5263761820163,
+    "ens_most_blend": 334.7810296426716
+   },
+   "best_rival": "era5_taught_blend",
+   "ours_over": {
+    "ecmwf_taught_trees": {
+     "model": "ours",
+     "against": "ecmwf_taught_trees",
+     "skill": 0.6186399914946292,
+     "skill_95pct_weeks": [
+      0.4397853095669416,
+      0.7414564996750076
+     ],
+     "weeks_better": 18,
+     "weeks": 22,
+     "without_best_week": 0.5783033389649435
+    },
+    "ecmwf_taught_blend": {
+     "model": "ours",
+     "against": "ecmwf_taught_blend",
+     "skill": 0.6002124786550412,
+     "skill_95pct_weeks": [
+      0.4196813223861862,
+      0.7256893507440925
+     ],
+     "weeks_better": 18,
+     "weeks": 22,
+     "without_best_week": 0.5608040643216756
+    },
+    "era5_taught_trees": {
+     "model": "ours",
+     "against": "era5_taught_trees",
+     "skill": 0.5617072753968236,
+     "skill_95pct_weeks": [
+      0.38514038513810017,
+      0.6924089716995367
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.5325955862498255
+    },
+    "era5_taught_blend": {
+     "model": "ours",
+     "against": "era5_taught_blend",
+     "skill": 0.5524154092850353,
+     "skill_95pct_weeks": [
+      0.3702419691003367,
+      0.6846088927362083
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.5194098826570177
+    },
+    "own_days_trees": {
+     "model": "ours",
+     "against": "own_days_trees",
+     "skill": 0.6446398966582564,
+     "skill_95pct_weeks": [
+      0.4242623377066249,
+      0.7735415260466469
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.6013928156476944
+    },
+    "own_days_blend": {
+     "model": "ours",
+     "against": "own_days_blend",
+     "skill": 0.6112055644569578,
+     "skill_95pct_weeks": [
+      0.4110110901210388,
+      0.740865846680816
+     ],
+     "weeks_better": 20,
+     "weeks": 22,
+     "without_best_week": 0.569708624704691
+    }
+   },
+   "best_rival_over": {
+    "noaa_terrain_wide": {
+     "model": "era5_taught_blend",
+     "against": "noaa_terrain_wide",
+     "skill": 0.14289951100526987,
+     "skill_95pct_weeks": [
+      0.03715823640395128,
+      0.24664865209742853
+     ],
+     "weeks_better": 11,
+     "weeks": 22,
+     "without_best_week": 0.1081535666921224
+    },
+    "ifs_most_blend": {
+     "model": "era5_taught_blend",
+     "against": "ifs_most_blend",
+     "skill": 0.3028833475979511,
+     "skill_95pct_weeks": [
+      0.19939841939058683,
+      0.37147822923374274
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.27630146964129587
+    },
+    "ens_most_blend": {
+     "model": "era5_taught_blend",
+     "against": "ens_most_blend",
+     "skill": 0.32119454163582606,
+     "skill_95pct_weeks": [
+      0.2113716822750079,
+      0.3911669493544917
+     ],
+     "weeks_better": 12,
+     "weeks": 22,
+     "without_best_week": 0.29484598561358466
+    }
+   },
+   "ours_over_others": {
+    "noaa_terrain_wide": {
+     "model": "ours",
+     "against": "noaa_terrain_wide",
+     "skill": 0.6163750284316976,
+     "skill_95pct_weeks": [
+      0.44952915846923663,
+      0.7309853625033864
+     ],
+     "weeks_better": 16,
+     "weeks": 22,
+     "without_best_week": 0.5960241535271353
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.6879813284540426,
+     "skill_95pct_weeks": [
+      0.5271004628235856,
+      0.7916805922230684
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.655497295079917
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.6961771367429872,
+     "skill_95pct_weeks": [
+      0.5254349994813361,
+      0.798799835340037
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.6673311853930468
+    }
+   }
+  },
+  "landsat": {
+   "n": 1148,
+   "snow": 66,
+   "snow_dates": 10,
+   "error": {
+    "ours": 0.01883772104666744,
+    "ecmwf_taught_trees": 0.042887054742938205,
+    "ecmwf_taught_blend": 0.03663211187026632,
+    "era5_taught_trees": 0.04782496743003732,
+    "era5_taught_blend": 0.04365168769684778,
+    "own_days_trees": 0.03513779967165617,
+    "own_days_blend": 0.03285627428615108,
+    "noaa_terrain_wide": 0.02057733776431101,
+    "ifs_most_blend": 0.03200227780656532,
+    "ens_most_blend": 0.03180281199348601
+   },
+   "expected": {
+    "ours": 78.00727395423613,
+    "ecmwf_taught_trees": 96.132666857806,
+    "ecmwf_taught_blend": 101.4035238834804,
+    "era5_taught_trees": 136.25936967444432,
+    "era5_taught_blend": 134.6811404901369,
+    "own_days_trees": 83.0057989189509,
+    "own_days_blend": 96.85919375759174,
+    "noaa_terrain_wide": 59.591754530709366,
+    "ifs_most_blend": 55.45408771464554,
+    "ens_most_blend": 64.38062343503528
+   },
+   "best_rival": "own_days_blend",
+   "ours_over": {
+    "ecmwf_taught_trees": {
+     "model": "ours",
+     "against": "ecmwf_taught_trees",
+     "skill": 0.56075974068214,
+     "skill_95pct_weeks": [
+      0.13424870967239744,
+      0.8069992977722246
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.4399297270963948
+    },
+    "ecmwf_taught_blend": {
+     "model": "ours",
+     "against": "ecmwf_taught_blend",
+     "skill": 0.4857593492457718,
+     "skill_95pct_weeks": [
+      -0.07066421885909765,
+      0.7745953918950547
+     ],
+     "weeks_better": 17,
+     "weeks": 22,
+     "without_best_week": 0.34354922713572444
+    },
+    "era5_taught_trees": {
+     "model": "ours",
+     "against": "era5_taught_trees",
+     "skill": 0.6061111578544207,
+     "skill_95pct_weeks": [
+      0.04019150877589758,
+      0.8450049951110024
+     ],
+     "weeks_better": 18,
+     "weeks": 22,
+     "without_best_week": 0.458568621519425
+    },
+    "era5_taught_blend": {
+     "model": "ours",
+     "against": "era5_taught_blend",
+     "skill": 0.5684537748576497,
+     "skill_95pct_weeks": [
+      -0.07874365535337224,
+      0.8303740490866665
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.4183033914717531
+    },
+    "own_days_trees": {
+     "model": "ours",
+     "against": "own_days_trees",
+     "skill": 0.46389013476382124,
+     "skill_95pct_weeks": [
+      -0.05337468907635471,
+      0.7663429848380289
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.3389835680458687
+    },
+    "own_days_blend": {
+     "model": "ours",
+     "against": "own_days_blend",
+     "skill": 0.42666289906742305,
+     "skill_95pct_weeks": [
+      -0.2204480681015361,
+      0.7522282067337355
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.2416111803531139
+    }
+   },
+   "best_rival_over": {
+    "noaa_terrain_wide": {
+     "model": "own_days_blend",
+     "against": "noaa_terrain_wide",
+     "skill": -0.5967213379340288,
+     "skill_95pct_weeks": [
+      -1.77924001590507,
+      -0.006246250379584002
+     ],
+     "weeks_better": 12,
+     "weeks": 22,
+     "without_best_week": -0.635858066266566
+    },
+    "ifs_most_blend": {
+     "model": "own_days_blend",
+     "against": "ifs_most_blend",
+     "skill": -0.026685490475011564,
+     "skill_95pct_weeks": [
+      -0.31275178626647593,
+      0.224316727842307
+     ],
+     "weeks_better": 13,
+     "weeks": 22,
+     "without_best_week": -0.1263635185796117
+    },
+    "ens_most_blend": {
+     "model": "own_days_blend",
+     "against": "ens_most_blend",
+     "skill": -0.03312481590875804,
+     "skill_95pct_weeks": [
+      -0.2518319890687407,
+      0.11887200897908959
+     ],
+     "weeks_better": 11,
+     "weeks": 22,
+     "without_best_week": -0.06932933261798913
+    }
+   },
+   "ours_over_others": {
+    "noaa_terrain_wide": {
+     "model": "ours",
+     "against": "noaa_terrain_wide",
+     "skill": 0.08454041711171856,
+     "skill_95pct_weeks": [
+      -0.5646023555371826,
+      0.5492839685732519
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": -0.06808517920837431
+    },
+    "ifs_most_blend": {
+     "model": "ours",
+     "against": "ifs_most_blend",
+     "skill": 0.4113631173215161,
+     "skill_95pct_weeks": [
+      -0.003293302379668555,
+      0.711592774284372
+     ],
+     "weeks_better": 16,
+     "weeks": 22,
+     "without_best_week": 0.25548809114811966
+    },
+    "ens_most_blend": {
+     "model": "ours",
+     "against": "ens_most_blend",
+     "skill": 0.40767121314537036,
+     "skill_95pct_weeks": [
+      -0.22173402258445554,
+      0.7339904809282038
+     ],
+     "weeks_better": 15,
+     "weeks": 22,
+     "without_best_week": 0.2259369721197262
+    }
+   }
+  },
+  "ahead_in_2022": true
+ },
+ "snowfall": {
+  "sentinel2": {
+   "n": 2257,
+   "snow": 117,
+   "snow_dates": 12,
+   "error": {
+    "ours": 0.025910083268105847,
+    "fgn_ecmwf_taught": 0.02831256078848318,
+    "fgn_era5_taught": 0.027770398720639473,
+    "fgn_ens_taught": 0.028844788685529053,
+    "noaa": 0.025154834763075857,
+    "ifs_taught": 0.03196552157676365,
+    "ens_own": 0.02842090849406494
+   },
+   "expected": {
+    "ours": 95.77012258275326,
+    "fgn_ecmwf_taught": 89.8637626926282,
+    "fgn_era5_taught": 131.61722166568393,
+    "fgn_ens_taught": 91.17420248660594,
+    "noaa": 90.99307858846147,
+    "ifs_taught": 107.41259256841724,
+    "ens_own": 76.20958202048864
+   },
+   "best_rival": "fgn_era5_taught",
+   "ours_over": {
+    "fgn_ecmwf_taught": {
+     "model": "ours",
+     "against": "fgn_ecmwf_taught",
+     "skill": 0.0848555359695542,
+     "skill_95pct_weeks": [
+      -0.0720114451826844,
+      0.2072824028036174
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.034117069125218724
+    },
+    "fgn_era5_taught": {
+     "model": "ours",
+     "against": "fgn_era5_taught",
+     "skill": 0.06698915169521846,
+     "skill_95pct_weeks": [
+      -0.10209434330098242,
+      0.2578762486241903
+     ],
+     "weeks_better": 16,
+     "weeks": 22,
+     "without_best_week": -0.023361655315873087
+    },
+    "fgn_ens_taught": {
+     "model": "ours",
+     "against": "fgn_ens_taught",
+     "skill": 0.10174126943406925,
+     "skill_95pct_weeks": [
+      -0.06596280959430624,
+      0.25206022382796434
+     ],
+     "weeks_better": 15,
+     "weeks": 22,
+     "without_best_week": 0.03593958031251976
+    }
+   },
+   "best_rival_over": {
+    "noaa": {
+     "model": "fgn_era5_taught",
+     "against": "noaa",
+     "skill": -0.10397857836072677,
+     "skill_95pct_weeks": [
+      -0.4374202434904733,
+      0.09418266701160735
+     ],
+     "weeks_better": 6,
+     "weeks": 22,
+     "without_best_week": -0.2062443858302987
+    },
+    "ifs_taught": {
+     "model": "fgn_era5_taught",
+     "against": "ifs_taught",
+     "skill": 0.13123899280197215,
+     "skill_95pct_weeks": [
+      -0.19272695305564325,
+      0.3825043390922489
+     ],
+     "weeks_better": 7,
+     "weeks": 22,
+     "without_best_week": -0.012037918303138717
+    },
+    "ens_own": {
+     "model": "fgn_era5_taught",
+     "against": "ens_own",
+     "skill": 0.02288842292150195,
+     "skill_95pct_weeks": [
+      -0.19402179209301926,
+      0.1763595207128883
+     ],
+     "weeks_better": 7,
+     "weeks": 22,
+     "without_best_week": -0.027523154204358802
+    }
+   },
+   "ours_over_others": {
+    "noaa": {
+     "model": "ours",
+     "against": "noaa",
+     "skill": -0.03002398990664834,
+     "skill_95pct_weeks": [
+      -0.20388698049220974,
+      0.05767459363459131
+     ],
+     "weeks_better": 6,
+     "weeks": 22,
+     "without_best_week": -0.0657170633248445
+    },
+    "ifs_taught": {
+     "model": "ours",
+     "against": "ifs_taught",
+     "skill": 0.18943655570005158,
+     "skill_95pct_weeks": [
+      0.013730211926689032,
+      0.3699111167785693
+     ],
+     "weeks_better": 19,
+     "weeks": 22,
+     "without_best_week": 0.08968398197638006
+    },
+    "ens_own": {
+     "model": "ours",
+     "against": "ens_own",
+     "skill": 0.08834429858156767,
+     "skill_95pct_weeks": [
+      -0.04708609167725962,
+      0.2213495845916637
+     ],
+     "weeks_better": 13,
+     "weeks": 22,
+     "without_best_week": 0.030399097344184667
+    }
+   }
+  },
+  "own_record": {
+   "n": 7594,
+   "snow": 211,
+   "snow_dates": 25,
+   "error": {
+    "ours": 0.014085858227159957,
+    "fgn_ecmwf_taught": 0.015116455409791224,
+    "fgn_era5_taught": 0.014861896656348178,
+    "fgn_ens_taught": 0.015520707755232026,
+    "noaa": 0.014566180366183835,
+    "ifs_taught": 0.015997296169994034,
+    "ens_own": 0.01632656313785353
+   },
+   "expected": {
+    "ours": 140.1605791550301,
+    "fgn_ecmwf_taught": 156.27653611816805,
+    "fgn_era5_taught": 220.69213125255393,
+    "fgn_ens_taught": 165.02381814109566,
+    "noaa": 127.26294182454856,
+    "ifs_taught": 165.38542906210776,
+    "ens_own": 148.80028458338637
+   },
+   "best_rival": "fgn_era5_taught",
+   "ours_over": {
+    "fgn_ecmwf_taught": {
+     "model": "ours",
+     "against": "fgn_ecmwf_taught",
+     "skill": 0.06817717214074692,
+     "skill_95pct_weeks": [
+      0.005450935269859245,
+      0.13309621283814574
+     ],
+     "weeks_better": 15,
+     "weeks": 22,
+     "without_best_week": 0.05668412187892935
+    },
+    "fgn_era5_taught": {
+     "model": "ours",
+     "against": "fgn_era5_taught",
+     "skill": 0.05221664819319927,
+     "skill_95pct_weeks": [
+      -0.03479269956712894,
+      0.1989707937206019
+     ],
+     "weeks_better": 15,
+     "weeks": 22,
+     "without_best_week": -0.0028045646600749485
+    },
+    "fgn_ens_taught": {
+     "model": "ours",
+     "against": "fgn_ens_taught",
+     "skill": 0.09244742898972369,
+     "skill_95pct_weeks": [
+      -0.0007849591345378158,
+      0.24012608651684483
+     ],
+     "weeks_better": 11,
+     "weeks": 22,
+     "without_best_week": 0.037308222646209366
+    }
+   },
+   "best_rival_over": {
+    "noaa": {
+     "model": "fgn_era5_taught",
+     "against": "noaa",
+     "skill": -0.020301567242079877,
+     "skill_95pct_weeks": [
+      -0.246767692108952,
+      0.09191117629417896
+     ],
+     "weeks_better": 9,
+     "weeks": 22,
+     "without_best_week": -0.063070628015228
+    },
+    "ifs_taught": {
+     "model": "fgn_era5_taught",
+     "against": "ifs_taught",
+     "skill": 0.07097446353312575,
+     "skill_95pct_weeks": [
+      -0.12202255313418905,
+      0.21551310423396844
+     ],
+     "weeks_better": 10,
+     "weeks": 22,
+     "without_best_week": 0.0275186724456985
+    },
+    "ens_own": {
+     "model": "fgn_era5_taught",
+     "against": "ens_own",
+     "skill": 0.08971064327123979,
+     "skill_95pct_weeks": [
+      -0.027873515355179734,
+      0.1961920253212112
+     ],
+     "weeks_better": 10,
+     "weeks": 22,
+     "without_best_week": 0.05670259718659709
+    }
+   },
+   "ours_over_others": {
+    "noaa": {
+     "model": "ours",
+     "against": "noaa",
+     "skill": 0.03297516074556972,
+     "skill_95pct_weeks": [
+      -0.07637648366496327,
+      0.09892401409940049
+     ],
+     "weeks_better": 10,
+     "weeks": 22,
+     "without_best_week": 0.0060934178355902535
+    },
+    "ifs_taught": {
+     "model": "ours",
+     "against": "ifs_taught",
+     "skill": 0.11948506313331475,
+     "skill_95pct_weeks": [
+      0.03930675282842071,
+      0.21684090370762255
+     ],
+     "weeks_better": 18,
+     "weeks": 22,
+     "without_best_week": 0.09299992025703652
+    },
+    "ens_own": {
+     "model": "ours",
+     "against": "ens_own",
+     "skill": 0.13724290236555914,
+     "skill_95pct_weeks": [
+      0.009361158708987738,
+      0.26883396835218115
+     ],
+     "weeks_better": 14,
+     "weeks": 22,
+     "without_best_week": 0.09963273017350971
+    }
+   }
+  },
+  "ahead_in_2022": false
+ }
+}
