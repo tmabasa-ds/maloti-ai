@@ -45,7 +45,7 @@ def build() -> dict:
     referees = {k: {"mornings": scores[k]["site_mornings"], "snowy": scores[k]["snowy"], "said": round(scores[k]["average_forecast"], 4), "seen": round(scores[k]["how_often"], 4)}
                 for k in ("sentinel2", "landsat")}
     return {
-        "schema": "maloti.practice-site/3",
+        "schema": "maloti.practice-site/4",
         "plan": {"version": proto.version, "sha256": proto.sha256},
         "label": {"snow_fraction_min": ep["snow_fraction_min"], "clear_min": ep["valid_fraction_min"]},
         "clear_share": round(len(clear) / len(obs), 4),
@@ -53,6 +53,7 @@ def build() -> dict:
         "months": [int((snow.date.dt.month == m).sum()) for m in range(lo, hi + 1)],
         "bands": bands,
         "gain": gain,
+        "exam_winters": scores["exam_winters"],
         "referees": referees,
         "hidden_snow": scores["hidden_snow"],
         "reader": {k: {n: {q: round(x, 4) for q, x in s.items()} for n, s in v.items()} for k, v in scores["reader"].items()},

@@ -1,5 +1,5 @@
 {
- "schema": "maloti.practice-site/3",
+ "schema": "maloti.practice-site/4",
  "plan": {
   "version": "1.2.1",
   "sha256": "807b17bac7de386dd1872dcbd67ec766b7a47547eac0e731962ef18d633c5a2f"
@@ -8,352 +8,352 @@
   "snow_fraction_min": 0.05,
   "clear_min": 0.7
  },
- "clear_share": 0.7266,
+ "clear_share": 0.7201,
  "winters": [
   {
    "year": 2000,
-   "clear": 9744,
-   "snowy": 294,
+   "clear": 9716,
+   "snowy": 441,
    "spells": 9,
-   "raw_forecast": 0.5231,
-   "satellite": 0.5561,
-   "no_terrain": 0.1752
+   "raw_forecast": 0.6015,
+   "satellite": 0.5713,
+   "no_terrain": 0.2602
   },
   {
    "year": 2001,
-   "clear": 9025,
-   "snowy": 359,
-   "spells": 6,
-   "raw_forecast": 0.495,
-   "satellite": 0.5965,
-   "no_terrain": 0.215
+   "clear": 9166,
+   "snowy": 531,
+   "spells": 7,
+   "raw_forecast": 0.5225,
+   "satellite": 0.5039,
+   "no_terrain": 0.0318
   },
   {
    "year": 2002,
-   "clear": 8311,
-   "snowy": 891,
-   "spells": 7,
-   "raw_forecast": 0.6129,
-   "satellite": 0.3175,
-   "no_terrain": 0.0739
+   "clear": 8961,
+   "snowy": 1504,
+   "spells": 5,
+   "raw_forecast": 0.754,
+   "satellite": 0.4637,
+   "no_terrain": 0.1695
   },
   {
    "year": 2003,
-   "clear": 10498,
-   "snowy": 344,
-   "spells": 6,
-   "raw_forecast": 0.6147,
-   "satellite": 0.3667,
-   "no_terrain": 0.0746
+   "clear": 10312,
+   "snowy": 337,
+   "spells": 5,
+   "raw_forecast": 0.66,
+   "satellite": 0.2986,
+   "no_terrain": 0.0857
   },
   {
    "year": 2004,
-   "clear": 11066,
-   "snowy": 1107,
+   "clear": 10943,
+   "snowy": 1095,
    "spells": 6,
-   "raw_forecast": 0.6877,
-   "satellite": 0.5433,
-   "no_terrain": 0.1251
+   "raw_forecast": 0.7146,
+   "satellite": 0.5531,
+   "no_terrain": 0.0557
   },
   {
    "year": 2005,
-   "clear": 11970,
-   "snowy": 150,
-   "spells": 9,
-   "raw_forecast": 0.5746,
-   "satellite": 0.4611,
-   "no_terrain": 0.3299
+   "clear": 11874,
+   "snowy": 145,
+   "spells": 8,
+   "raw_forecast": 0.6461,
+   "satellite": 0.4295,
+   "no_terrain": 0.3297
   },
   {
    "year": 2006,
-   "clear": 10686,
-   "snowy": 2089,
+   "clear": 10527,
+   "snowy": 2020,
    "spells": 9,
-   "raw_forecast": 0.8033,
-   "satellite": 0.4037,
-   "no_terrain": 0.0955
+   "raw_forecast": 0.8158,
+   "satellite": 0.4056,
+   "no_terrain": 0.1128
   },
   {
    "year": 2007,
-   "clear": 11443,
-   "snowy": 1660,
+   "clear": 11346,
+   "snowy": 1630,
    "spells": 4,
-   "raw_forecast": 0.835,
-   "satellite": 0.5084,
-   "no_terrain": 0.1919
+   "raw_forecast": 0.8575,
+   "satellite": 0.4652,
+   "no_terrain": 0.1619
   },
   {
    "year": 2008,
-   "clear": 10567,
-   "snowy": 1341,
-   "spells": 7,
-   "raw_forecast": 0.6681,
-   "satellite": 0.3105,
-   "no_terrain": 0.1095
+   "clear": 10444,
+   "snowy": 1307,
+   "spells": 6,
+   "raw_forecast": 0.7088,
+   "satellite": 0.3649,
+   "no_terrain": 0.0372
   },
   {
    "year": 2009,
-   "clear": 9586,
-   "snowy": 1689,
-   "spells": 5,
-   "raw_forecast": 0.7861,
-   "satellite": 0.3601,
-   "no_terrain": 0.1336
+   "clear": 9434,
+   "snowy": 1646,
+   "spells": 4,
+   "raw_forecast": 0.7918,
+   "satellite": 0.261,
+   "no_terrain": 0.0663
   },
   {
    "year": 2010,
-   "clear": 11808,
-   "snowy": 206,
-   "spells": 4,
-   "raw_forecast": 0.7864,
-   "satellite": 0.1962,
-   "no_terrain": 0.0183
+   "clear": 11702,
+   "snowy": 198,
+   "spells": 5,
+   "raw_forecast": 0.7887,
+   "satellite": 0.2279,
+   "no_terrain": 0.0234
   },
   {
    "year": 2011,
-   "clear": 10451,
-   "snowy": 2976,
+   "clear": 10317,
+   "snowy": 2936,
    "spells": 4,
-   "raw_forecast": 0.8741,
-   "satellite": 0.4665,
-   "no_terrain": 0.1728
+   "raw_forecast": 0.8846,
+   "satellite": 0.4299,
+   "no_terrain": 0.1498
   },
   {
    "year": 2012,
-   "clear": 9883,
-   "snowy": 2616,
-   "spells": 5,
-   "raw_forecast": 0.8705,
-   "satellite": 0.5598,
-   "no_terrain": 0.1979
+   "clear": 9760,
+   "snowy": 2587,
+   "spells": 6,
+   "raw_forecast": 0.8911,
+   "satellite": 0.519,
+   "no_terrain": 0.1644
   },
   {
    "year": 2013,
-   "clear": 11437,
-   "snowy": 470,
+   "clear": 11401,
+   "snowy": 457,
    "spells": 6,
-   "raw_forecast": 0.4492,
-   "satellite": 0.3295,
-   "no_terrain": 0.0829
+   "raw_forecast": 0.4498,
+   "satellite": 0.3831,
+   "no_terrain": 0.0784
   },
   {
    "year": 2014,
-   "clear": 11878,
-   "snowy": 104,
-   "spells": 6,
+   "clear": 11700,
+   "snowy": 97,
+   "spells": 7,
    "raw_forecast": 0.4279,
-   "satellite": 0.1734,
-   "no_terrain": 0.0922
+   "satellite": 0.0966,
+   "no_terrain": -0.0096
   },
   {
    "year": 2015,
-   "clear": 9806,
-   "snowy": 957,
-   "spells": 5,
-   "raw_forecast": 0.6421,
-   "satellite": 0.4201,
-   "no_terrain": 0.1692
+   "clear": 9531,
+   "snowy": 940,
+   "spells": 7,
+   "raw_forecast": 0.618,
+   "satellite": 0.4222,
+   "no_terrain": 0.1059
   },
   {
    "year": 2016,
-   "clear": 10457,
-   "snowy": 1522,
-   "spells": 8,
-   "raw_forecast": 0.8461,
-   "satellite": 0.3427,
-   "no_terrain": 0.1246
+   "clear": 10324,
+   "snowy": 1500,
+   "spells": 9,
+   "raw_forecast": 0.8628,
+   "satellite": 0.2868,
+   "no_terrain": 0.1306
   },
   {
    "year": 2017,
-   "clear": 11437,
-   "snowy": 581,
-   "spells": 2,
-   "raw_forecast": 0.7355,
-   "satellite": 0.4587,
-   "no_terrain": 0.1092
+   "clear": 11422,
+   "snowy": 582,
+   "spells": 4,
+   "raw_forecast": 0.7813,
+   "satellite": 0.3818,
+   "no_terrain": 0.0521
   },
   {
    "year": 2018,
-   "clear": 11069,
-   "snowy": 770,
+   "clear": 10866,
+   "snowy": 749,
    "spells": 8,
-   "raw_forecast": 0.4587,
-   "satellite": 0.4678,
-   "no_terrain": 0.2263
+   "raw_forecast": 0.5645,
+   "satellite": 0.5116,
+   "no_terrain": 0.2232
   },
   {
    "year": 2019,
-   "clear": 12782,
-   "snowy": 56,
-   "spells": 7,
-   "raw_forecast": 0.6485,
-   "satellite": 0.3473,
-   "no_terrain": 0.1129
+   "clear": 12669,
+   "snowy": 51,
+   "spells": 8,
+   "raw_forecast": 0.6496,
+   "satellite": 0.3062,
+   "no_terrain": 0.0044
   },
   {
    "year": 2021,
-   "clear": 10965,
-   "snowy": 897,
-   "spells": 7,
-   "raw_forecast": 0.7575,
-   "satellite": 0.5315,
-   "no_terrain": 0.1229
+   "clear": 10859,
+   "snowy": 909,
+   "spells": 6,
+   "raw_forecast": 0.7956,
+   "satellite": 0.4546,
+   "no_terrain": 0.1626
   },
   {
    "year": 2022,
-   "clear": 10588,
-   "snowy": 1422,
+   "clear": 10453,
+   "snowy": 1455,
    "spells": 4,
-   "raw_forecast": 0.6707,
-   "satellite": 0.339,
-   "no_terrain": 0.1698
+   "raw_forecast": 0.7186,
+   "satellite": 0.3241,
+   "no_terrain": 0.1882
   },
   {
    "year": 2023,
-   "clear": 9836,
-   "snowy": 705,
+   "clear": 9502,
+   "snowy": 676,
    "spells": 6,
-   "raw_forecast": 0.4681,
-   "satellite": 0.3219,
-   "no_terrain": 0.1544
+   "raw_forecast": 0.5947,
+   "satellite": 0.3887,
+   "no_terrain": 0.143
   },
   {
    "year": 2024,
-   "clear": 11003,
-   "snowy": 529,
-   "spells": 6,
-   "raw_forecast": 0.6264,
-   "satellite": 0.4783,
-   "no_terrain": 0.0989
+   "clear": 10758,
+   "snowy": 496,
+   "spells": 7,
+   "raw_forecast": 0.6519,
+   "satellite": 0.4158,
+   "no_terrain": 0.1151
   }
  ],
  "months": [
-  2156,
-  6086,
-  6478,
-  7202,
-  1867
+  2264,
+  6340,
+  6610,
+  7165,
+  1963
  ],
  "bands": [
   {
    "from_m": 0,
    "to_m": 2000,
    "sites": 7,
-   "clear": 19174,
-   "snowy": 120
+   "clear": 18994,
+   "snowy": 124
   },
   {
    "from_m": 2000,
    "to_m": 2500,
    "sites": 4,
-   "clear": 11206,
-   "snowy": 189
+   "clear": 11085,
+   "snowy": 198
   },
   {
    "from_m": 2500,
    "to_m": 2750,
    "sites": 45,
-   "clear": 117011,
-   "snowy": 9108
+   "clear": 115763,
+   "snowy": 9244
   },
   {
    "from_m": 2750,
    "to_m": 3000,
    "sites": 29,
-   "clear": 77458,
-   "snowy": 8896
+   "clear": 76909,
+   "snowy": 9146
   },
   {
    "from_m": 3000,
    "to_m": 9000,
    "sites": 12,
-   "clear": 31542,
-   "snowy": 5476
+   "clear": 31331,
+   "snowy": 5630
   }
  ],
  "gain": {
   "all": {
    "raw_forecast": {
-    "removed": 0.7356,
+    "removed": 0.7621,
     "range": [
-     0.6685,
-     0.7866
+     0.7048,
+     0.8058
     ],
     "better": 24,
     "winters": 24
    },
    "satellite": {
-    "removed": 0.4261,
+    "removed": 0.4211,
     "range": [
-     0.3876,
-     0.4679
+     0.3835,
+     0.4579
     ],
     "better": 24,
     "winters": 24
    },
    "no_terrain": {
-    "removed": 0.1456,
+    "removed": 0.1296,
     "range": [
-     0.1234,
-     0.1664
+     0.1018,
+     0.1567
     ],
-    "better": 24,
+    "better": 23,
     "winters": 24
    }
   },
   "unseen_places": {
    "raw_forecast": {
-    "removed": 0.7264,
+    "removed": 0.7059,
     "range": [
-     0.6584,
-     0.7782
+     0.5716,
+     0.7754
     ],
-    "better": 24,
-    "winters": 24
+    "better": 4,
+    "winters": 4
    },
    "satellite": {
-    "removed": 0.4096,
+    "removed": 0.2451,
     "range": [
-     0.3694,
-     0.4525
+     0.177,
+     0.378
     ],
-    "better": 24,
-    "winters": 24
+    "better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "removed": 0.1303,
+    "removed": 0.1039,
     "range": [
-     0.1057,
-     0.1545
+     0.0689,
+     0.1338
     ],
-    "better": 24,
-    "winters": 24
+    "better": 4,
+    "winters": 4
    }
   },
   "recent": {
    "raw_forecast": {
-    "removed": 0.6432,
+    "removed": 0.7273,
     "range": [
-     0.532,
-     0.7258
+     0.5981,
+     0.8006
     ],
     "better": 4,
     "winters": 4
    },
    "satellite": {
-    "removed": 0.3982,
+    "removed": 0.296,
     "range": [
-     0.3314,
-     0.5076
+     0.2234,
+     0.4358
     ],
     "better": 4,
     "winters": 4
    },
    "no_terrain": {
-    "removed": 0.1477,
+    "removed": 0.1397,
     "range": [
-     0.1117,
-     0.1642
+     0.105,
+     0.1649
     ],
     "better": 4,
     "winters": 4
@@ -361,75 +361,81 @@
   },
   "sentinel2": {
    "raw_forecast": {
-    "removed": 0.5619,
+    "removed": 0.6679,
     "range": [
-     0.3156,
-     0.6812
+     0.5032,
+     0.7399
     ],
-    "better": 6,
-    "winters": 6
+    "better": 4,
+    "winters": 4
    },
    "satellite": {
-    "removed": 0.4592,
+    "removed": 0.4309,
     "range": [
-     0.3316,
-     0.6016
+     0.2199,
+     0.6277
     ],
-    "better": 6,
-    "winters": 6
+    "better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "removed": 0.1673,
+    "removed": 0.1391,
     "range": [
-     0.1486,
-     0.1896
+     0.1211,
+     0.154
     ],
-    "better": 6,
-    "winters": 6
+    "better": 4,
+    "winters": 4
    }
   },
   "landsat": {
    "raw_forecast": {
-    "removed": 0.4926,
+    "removed": 0.5519,
     "range": [
-     0.3418,
-     0.6231
+     0.4663,
+     0.7196
     ],
-    "better": 19,
-    "winters": 20
+    "better": 4,
+    "winters": 4
    },
    "satellite": {
-    "removed": 0.5162,
+    "removed": 0.6015,
     "range": [
-     0.3005,
-     0.6879
+     0.4462,
+     0.6812
     ],
-    "better": 16,
-    "winters": 20
+    "better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "removed": 0.18,
+    "removed": 0.3031,
     "range": [
-     0.087,
-     0.2726
+     0.0585,
+     0.5444
     ],
-    "better": 16,
-    "winters": 20
+    "better": 4,
+    "winters": 4
    }
   }
  },
+ "exam_winters": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
  "referees": {
   "sentinel2": {
-   "mornings": 17575,
-   "snowy": 1671,
-   "said": 0.0848,
-   "seen": 0.0951
+   "mornings": 11867,
+   "snowy": 1454,
+   "said": 0.1048,
+   "seen": 0.1225
   },
   "landsat": {
-   "mornings": 13157,
-   "snowy": 430,
-   "said": 0.0442,
-   "seen": 0.0327
+   "mornings": 5916,
+   "snowy": 142,
+   "said": 0.031,
+   "seen": 0.024
   }
  },
  "hidden_snow": {
@@ -470,49 +476,49 @@
  },
  "reliability": [
   {
-   "n": 198383,
-   "forecast": 0.002,
-   "observed": 0.0011
+   "n": 207658,
+   "forecast": 0.0007,
+   "observed": 0.0015
   },
   {
-   "n": 9759,
-   "forecast": 0.014,
-   "observed": 0.0165
+   "n": 5567,
+   "forecast": 0.0143,
+   "observed": 0.0331
   },
   {
-   "n": 8668,
-   "forecast": 0.0318,
-   "observed": 0.0393
+   "n": 5942,
+   "forecast": 0.0324,
+   "observed": 0.0633
   },
   {
-   "n": 5397,
-   "forecast": 0.0719,
-   "observed": 0.085
+   "n": 3761,
+   "forecast": 0.0716,
+   "observed": 0.1127
   },
   {
-   "n": 4824,
-   "forecast": 0.1428,
-   "observed": 0.147
+   "n": 3424,
+   "forecast": 0.1435,
+   "observed": 0.2021
   },
   {
-   "n": 2938,
-   "forecast": 0.247,
-   "observed": 0.2355
+   "n": 1966,
+   "forecast": 0.2473,
+   "observed": 0.2899
   },
   {
-   "n": 4073,
-   "forecast": 0.3959,
-   "observed": 0.3769
+   "n": 2742,
+   "forecast": 0.3944,
+   "observed": 0.415
   },
   {
-   "n": 3832,
-   "forecast": 0.6005,
-   "observed": 0.6159
+   "n": 2480,
+   "forecast": 0.6023,
+   "observed": 0.5762
   },
   {
-   "n": 18422,
-   "forecast": 0.9286,
-   "observed": 0.9374
+   "n": 20447,
+   "forecast": 0.9537,
+   "observed": 0.9376
   }
  ],
  "sites": [
@@ -521,21 +527,21 @@
    "latitude": -28.8,
    "longitude": 28.4,
    "elevation_m": 1861,
-   "snowy": 1
+   "snowy": 2
   },
   {
    "site_id": "M01",
    "latitude": -28.8,
    "longitude": 28.7,
    "elevation_m": 3093,
-   "snowy": 530
+   "snowy": 547
   },
   {
    "site_id": "M02",
    "latitude": -28.8,
    "longitude": 29.0,
    "elevation_m": 1802,
-   "snowy": 13
+   "snowy": 10
   },
   {
    "site_id": "M03",
@@ -549,35 +555,35 @@
    "latitude": -29.1,
    "longitude": 28.4,
    "elevation_m": 2911,
-   "snowy": 478
+   "snowy": 491
   },
   {
    "site_id": "M11",
    "latitude": -29.1,
    "longitude": 28.7,
    "elevation_m": 2721,
-   "snowy": 203
+   "snowy": 215
   },
   {
    "site_id": "M12",
    "latitude": -29.1,
    "longitude": 29.0,
    "elevation_m": 2633,
-   "snowy": 97
+   "snowy": 96
   },
   {
    "site_id": "M13",
    "latitude": -29.1,
    "longitude": 29.3,
    "elevation_m": 3077,
-   "snowy": 433
+   "snowy": 451
   },
   {
    "site_id": "M20",
    "latitude": -29.4,
    "longitude": 28.4,
    "elevation_m": 2623,
-   "snowy": 107
+   "snowy": 101
   },
   {
    "site_id": "M21",
@@ -591,70 +597,70 @@
    "latitude": -29.4,
    "longitude": 29.0,
    "elevation_m": 2811,
-   "snowy": 168
+   "snowy": 175
   },
   {
    "site_id": "M23",
    "latitude": -29.4,
    "longitude": 29.3,
    "elevation_m": 2770,
-   "snowy": 153
+   "snowy": 164
   },
   {
    "site_id": "M30",
    "latitude": -29.7,
    "longitude": 28.4,
    "elevation_m": 2304,
-   "snowy": 41
+   "snowy": 44
   },
   {
    "site_id": "M31",
    "latitude": -29.7,
    "longitude": 28.7,
    "elevation_m": 2085,
-   "snowy": 19
+   "snowy": 20
   },
   {
    "site_id": "M32",
    "latitude": -29.7,
    "longitude": 29.0,
    "elevation_m": 2861,
-   "snowy": 285
+   "snowy": 303
   },
   {
    "site_id": "M33",
    "latitude": -29.7,
    "longitude": 29.3,
    "elevation_m": 1900,
-   "snowy": 26
+   "snowy": 25
   },
   {
    "site_id": "M40",
    "latitude": -30.0,
    "longitude": 28.4,
    "elevation_m": 1902,
-   "snowy": 34
+   "snowy": 38
   },
   {
    "site_id": "M41",
    "latitude": -30.0,
    "longitude": 28.7,
    "elevation_m": 1869,
-   "snowy": 22
+   "snowy": 24
   },
   {
    "site_id": "M42",
    "latitude": -30.0,
    "longitude": 29.0,
    "elevation_m": 2266,
-   "snowy": 80
+   "snowy": 85
   },
   {
    "site_id": "M43",
    "latitude": -30.0,
    "longitude": 29.3,
    "elevation_m": 1770,
-   "snowy": 24
+   "snowy": 25
   },
   {
    "site_id": "H287286",
@@ -668,245 +674,245 @@
    "latitude": -28.7,
    "longitude": 28.7,
    "elevation_m": 2919,
-   "snowy": 285
+   "snowy": 288
   },
   {
    "site_id": "H287288",
    "latitude": -28.7,
    "longitude": 28.8,
    "elevation_m": 2550,
-   "snowy": 169
+   "snowy": 166
   },
   {
    "site_id": "H288286",
    "latitude": -28.8,
    "longitude": 28.6,
    "elevation_m": 2715,
-   "snowy": 232
+   "snowy": 229
   },
   {
    "site_id": "H288288",
    "latitude": -28.8,
    "longitude": 28.8,
    "elevation_m": 3161,
-   "snowy": 430
+   "snowy": 441
   },
   {
    "site_id": "H288289",
    "latitude": -28.8,
    "longitude": 28.9,
    "elevation_m": 3018,
-   "snowy": 275
+   "snowy": 276
   },
   {
    "site_id": "H289285",
    "latitude": -28.9,
    "longitude": 28.5,
    "elevation_m": 2879,
-   "snowy": 362
+   "snowy": 364
   },
   {
    "site_id": "H289286",
    "latitude": -28.9,
    "longitude": 28.6,
    "elevation_m": 2770,
-   "snowy": 242
+   "snowy": 254
   },
   {
    "site_id": "H289287",
    "latitude": -28.9,
    "longitude": 28.7,
    "elevation_m": 2968,
-   "snowy": 455
+   "snowy": 468
   },
   {
    "site_id": "H289288",
    "latitude": -28.9,
    "longitude": 28.8,
    "elevation_m": 3199,
-   "snowy": 417
+   "snowy": 421
   },
   {
    "site_id": "H289289",
    "latitude": -28.9,
    "longitude": 28.9,
    "elevation_m": 2830,
-   "snowy": 202
+   "snowy": 206
   },
   {
    "site_id": "H289290",
    "latitude": -28.9,
    "longitude": 29.0,
    "elevation_m": 2836,
-   "snowy": 320
+   "snowy": 319
   },
   {
    "site_id": "H290284",
    "latitude": -29.0,
    "longitude": 28.4,
    "elevation_m": 2671,
-   "snowy": 341
+   "snowy": 340
   },
   {
    "site_id": "H290285",
    "latitude": -29.0,
    "longitude": 28.5,
    "elevation_m": 2680,
-   "snowy": 209
+   "snowy": 211
   },
   {
    "site_id": "H290286",
    "latitude": -29.0,
    "longitude": 28.6,
    "elevation_m": 2536,
-   "snowy": 106
+   "snowy": 105
   },
   {
    "site_id": "H290287",
    "latitude": -29.0,
    "longitude": 28.7,
    "elevation_m": 3067,
-   "snowy": 402
+   "snowy": 406
   },
   {
    "site_id": "H290288",
    "latitude": -29.0,
    "longitude": 28.8,
    "elevation_m": 2994,
-   "snowy": 259
+   "snowy": 262
   },
   {
    "site_id": "H290289",
    "latitude": -29.0,
    "longitude": 28.9,
    "elevation_m": 2818,
-   "snowy": 220
+   "snowy": 223
   },
   {
    "site_id": "H290290",
    "latitude": -29.0,
    "longitude": 29.0,
    "elevation_m": 2908,
-   "snowy": 265
+   "snowy": 274
   },
   {
    "site_id": "H290291",
    "latitude": -29.0,
    "longitude": 29.1,
    "elevation_m": 2895,
-   "snowy": 276
+   "snowy": 289
   },
   {
    "site_id": "H291283",
    "latitude": -29.1,
    "longitude": 28.3,
    "elevation_m": 2713,
-   "snowy": 306
+   "snowy": 323
   },
   {
    "site_id": "H291286",
    "latitude": -29.1,
    "longitude": 28.6,
    "elevation_m": 2817,
-   "snowy": 289
+   "snowy": 286
   },
   {
    "site_id": "H291288",
    "latitude": -29.1,
    "longitude": 28.8,
    "elevation_m": 2985,
-   "snowy": 292
+   "snowy": 298
   },
   {
    "site_id": "H291289",
    "latitude": -29.1,
    "longitude": 28.9,
    "elevation_m": 2747,
-   "snowy": 137
+   "snowy": 144
   },
   {
    "site_id": "H291291",
    "latitude": -29.1,
    "longitude": 29.1,
    "elevation_m": 2705,
-   "snowy": 139
+   "snowy": 144
   },
   {
    "site_id": "H291292",
    "latitude": -29.1,
    "longitude": 29.2,
    "elevation_m": 2926,
-   "snowy": 356
+   "snowy": 369
   },
   {
    "site_id": "H292282",
    "latitude": -29.2,
    "longitude": 28.2,
    "elevation_m": 2524,
-   "snowy": 204
+   "snowy": 201
   },
   {
    "site_id": "H292283",
    "latitude": -29.2,
    "longitude": 28.3,
    "elevation_m": 2802,
-   "snowy": 268
+   "snowy": 274
   },
   {
    "site_id": "H292284",
    "latitude": -29.2,
    "longitude": 28.4,
    "elevation_m": 2711,
-   "snowy": 198
+   "snowy": 195
   },
   {
    "site_id": "H292287",
    "latitude": -29.2,
    "longitude": 28.7,
    "elevation_m": 2833,
-   "snowy": 203
+   "snowy": 213
   },
   {
    "site_id": "H292288",
    "latitude": -29.2,
    "longitude": 28.8,
    "elevation_m": 2634,
-   "snowy": 129
+   "snowy": 128
   },
   {
    "site_id": "H292292",
    "latitude": -29.2,
    "longitude": 29.2,
    "elevation_m": 2848,
-   "snowy": 253
+   "snowy": 264
   },
   {
    "site_id": "H292293",
    "latitude": -29.2,
    "longitude": 29.3,
    "elevation_m": 3273,
-   "snowy": 519
+   "snowy": 532
   },
   {
    "site_id": "H292294",
    "latitude": -29.2,
    "longitude": 29.4,
    "elevation_m": 2616,
-   "snowy": 338
+   "snowy": 350
   },
   {
    "site_id": "H293282",
    "latitude": -29.3,
    "longitude": 28.2,
    "elevation_m": 2528,
-   "snowy": 133
+   "snowy": 136
   },
   {
    "site_id": "H293283",
    "latitude": -29.3,
    "longitude": 28.3,
    "elevation_m": 2648,
-   "snowy": 127
+   "snowy": 122
   },
   {
    "site_id": "H293287",
@@ -920,56 +926,56 @@
    "latitude": -29.3,
    "longitude": 29.2,
    "elevation_m": 2564,
-   "snowy": 154
+   "snowy": 158
   },
   {
    "site_id": "H293293",
    "latitude": -29.3,
    "longitude": 29.3,
    "elevation_m": 2704,
-   "snowy": 259
+   "snowy": 283
   },
   {
    "site_id": "H293294",
    "latitude": -29.3,
    "longitude": 29.4,
    "elevation_m": 2976,
-   "snowy": 292
+   "snowy": 290
   },
   {
    "site_id": "H294283",
    "latitude": -29.4,
    "longitude": 28.3,
    "elevation_m": 2708,
-   "snowy": 132
+   "snowy": 122
   },
   {
    "site_id": "H294289",
    "latitude": -29.4,
    "longitude": 28.9,
    "elevation_m": 2554,
-   "snowy": 79
+   "snowy": 83
   },
   {
    "site_id": "H294292",
    "latitude": -29.4,
    "longitude": 29.2,
    "elevation_m": 2999,
-   "snowy": 331
+   "snowy": 340
   },
   {
    "site_id": "H294294",
    "latitude": -29.4,
    "longitude": 29.4,
    "elevation_m": 3046,
-   "snowy": 380
+   "snowy": 381
   },
   {
    "site_id": "H295280",
    "latitude": -29.5,
    "longitude": 28.0,
    "elevation_m": 2599,
-   "snowy": 198
+   "snowy": 195
   },
   {
    "site_id": "H295284",
@@ -990,49 +996,49 @@
    "latitude": -29.5,
    "longitude": 29.0,
    "elevation_m": 2749,
-   "snowy": 219
+   "snowy": 224
   },
   {
    "site_id": "H295291",
    "latitude": -29.5,
    "longitude": 29.1,
    "elevation_m": 3106,
-   "snowy": 452
+   "snowy": 453
   },
   {
    "site_id": "H295292",
    "latitude": -29.5,
    "longitude": 29.2,
    "elevation_m": 3124,
-   "snowy": 455
+   "snowy": 471
   },
   {
    "site_id": "H295293",
    "latitude": -29.5,
    "longitude": 29.3,
    "elevation_m": 3029,
-   "snowy": 587
+   "snowy": 615
   },
   {
    "site_id": "H296284",
    "latitude": -29.6,
    "longitude": 28.4,
    "elevation_m": 2724,
-   "snowy": 185
+   "snowy": 186
   },
   {
    "site_id": "H296285",
    "latitude": -29.6,
    "longitude": 28.5,
    "elevation_m": 2879,
-   "snowy": 280
+   "snowy": 284
   },
   {
    "site_id": "H296286",
    "latitude": -29.6,
    "longitude": 28.6,
    "elevation_m": 2565,
-   "snowy": 83
+   "snowy": 81
   },
   {
    "site_id": "H296290",
@@ -1046,154 +1052,154 @@
    "latitude": -29.6,
    "longitude": 29.1,
    "elevation_m": 2654,
-   "snowy": 149
+   "snowy": 150
   },
   {
    "site_id": "H296292",
    "latitude": -29.6,
    "longitude": 29.2,
    "elevation_m": 2898,
-   "snowy": 337
+   "snowy": 344
   },
   {
    "site_id": "H296293",
    "latitude": -29.6,
    "longitude": 29.3,
    "elevation_m": 2730,
-   "snowy": 270
+   "snowy": 282
   },
   {
    "site_id": "H297280",
    "latitude": -29.7,
    "longitude": 28.0,
    "elevation_m": 2548,
-   "snowy": 202
+   "snowy": 201
   },
   {
    "site_id": "H297286",
    "latitude": -29.7,
    "longitude": 28.6,
    "elevation_m": 2855,
-   "snowy": 316
+   "snowy": 313
   },
   {
    "site_id": "H297289",
    "latitude": -29.7,
    "longitude": 28.9,
    "elevation_m": 2557,
-   "snowy": 144
+   "snowy": 146
   },
   {
    "site_id": "H297291",
    "latitude": -29.7,
    "longitude": 29.1,
    "elevation_m": 3057,
-   "snowy": 596
+   "snowy": 636
   },
   {
    "site_id": "H298284",
    "latitude": -29.8,
    "longitude": 28.4,
    "elevation_m": 2615,
-   "snowy": 190
+   "snowy": 203
   },
   {
    "site_id": "H298285",
    "latitude": -29.8,
    "longitude": 28.5,
    "elevation_m": 2851,
-   "snowy": 419
+   "snowy": 447
   },
   {
    "site_id": "H298286",
    "latitude": -29.8,
    "longitude": 28.6,
    "elevation_m": 2789,
-   "snowy": 364
+   "snowy": 383
   },
   {
    "site_id": "H298290",
    "latitude": -29.8,
    "longitude": 29.0,
    "elevation_m": 2797,
-   "snowy": 466
+   "snowy": 492
   },
   {
    "site_id": "H298291",
    "latitude": -29.8,
    "longitude": 29.1,
    "elevation_m": 2697,
-   "snowy": 309
+   "snowy": 322
   },
   {
    "site_id": "H299289",
    "latitude": -29.9,
    "longitude": 28.9,
    "elevation_m": 2894,
-   "snowy": 460
+   "snowy": 469
   },
   {
    "site_id": "H303282",
    "latitude": -30.3,
    "longitude": 28.2,
    "elevation_m": 2569,
-   "snowy": 226
+   "snowy": 222
   },
   {
    "site_id": "H304281",
    "latitude": -30.4,
    "longitude": 28.1,
    "elevation_m": 2584,
-   "snowy": 229
+   "snowy": 232
   },
   {
    "site_id": "H304282",
    "latitude": -30.4,
    "longitude": 28.2,
    "elevation_m": 2614,
-   "snowy": 219
+   "snowy": 221
   },
   {
    "site_id": "H305279",
    "latitude": -30.5,
    "longitude": 27.9,
    "elevation_m": 2583,
-   "snowy": 411
+   "snowy": 424
   },
   {
    "site_id": "H306279",
    "latitude": -30.6,
    "longitude": 27.9,
    "elevation_m": 2708,
-   "snowy": 615
+   "snowy": 626
   },
   {
    "site_id": "H306281",
    "latitude": -30.6,
    "longitude": 28.1,
    "elevation_m": 2642,
-   "snowy": 398
+   "snowy": 403
   },
   {
    "site_id": "H307279",
    "latitude": -30.7,
    "longitude": 27.9,
    "elevation_m": 2536,
-   "snowy": 251
+   "snowy": 257
   },
   {
    "site_id": "H307281",
    "latitude": -30.7,
    "longitude": 28.1,
    "elevation_m": 2596,
-   "snowy": 179
+   "snowy": 186
   },
   {
    "site_id": "H308281",
    "latitude": -30.8,
    "longitude": 28.1,
    "elevation_m": 2529,
-   "snowy": 183
+   "snowy": 182
   }
  ]
 }
