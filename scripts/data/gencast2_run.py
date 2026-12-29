@@ -129,6 +129,9 @@ def score(a) -> None:
     for target, tables, forms, others in (("cover", judges, ("_trees", "_blend"), [review.TERRAIN_RIVAL, "ifs_most_blend"]), ("snowfall", fresh, ("",), ["noaa", "ifs_taught"])):
         for rival, kinds in (("gencast", ("gencast_00", "gencast_06")), ("weathernext2", ("fgn",))):
             rivals = [f"{k}_{r}{f}" for k in kinds if k in held(a) for r in RECIPES for f in forms]
+            if not rivals:
+                print(f"\n{target}: no {rival} files, not scored")
+                continue
             for period, winters in (("decide", DECIDE), *((("2021", (2021,)),) if rival == "gencast" else ())):
                 got = {k: judge(q[q.winter.isin(winters)], rivals, others, u) for k, q in tables.items()}
                 clear = all(got[k]["ours_over"][got[k]["best_rival"]]["skill_95pct"][0] > 0 for k in ("sentinel2", "own_record"))
