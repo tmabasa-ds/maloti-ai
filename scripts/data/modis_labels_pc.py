@@ -63,7 +63,7 @@ def site_pixels(src, sites: pd.DataFrame):
     to_tile = Transformer.from_crs("EPSG:4326", src.crs, always_xy=True)
     to_geo = Transformer.from_crs(src.crs, "EPSG:4326", always_xy=True)
     xs, ys = to_tile.transform(sites.longitude.to_numpy(), sites.latitude.to_numpy())
-    pad = BUFFER_M * 1.6  # sinusoidal x is stretched away from the central meridian
+    pad = BUFFER_M * 3  # sinusoidal x is stretched away from the central meridian
     inv = ~src.transform
     cols, rows = [], []
     for x, y in zip(xs, ys, strict=True):

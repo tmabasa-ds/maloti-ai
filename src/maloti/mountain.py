@@ -29,14 +29,14 @@ FEATURES = ["snow_mm", "snow_chance", "snow_spread_mm", "precip_mm", "temp_mean_
             "melt_degree_days", "pack_mm", "pack_log", "recent_3d_log", "recent_10d_log"]
 
 
-def bilinear(sites: pd.DataFrame) -> np.ndarray:
+def bilinear(sites: pd.DataFrame, lats=gefs.LATS, lons=gefs.LONS) -> np.ndarray:
     """Weights[site, lat, lon] onto the kept grid."""
-    w = np.zeros((len(sites), len(gefs.LATS), len(gefs.LONS)))
-    y = (gefs.LATS[0] - sites.latitude.to_numpy()) / 0.25
-    x = (sites.longitude.to_numpy() - gefs.LONS[0]) / 0.25
-    if y.min() < 0 or x.min() < 0 or y.max() > len(gefs.LATS) - 1 or x.max() > len(gefs.LONS) - 1:
+    w = np.zeros((len(sites), len(lats), len(lons)))
+    y = (lats[0] - sites.latitude.to_numpy()) / 0.25
+    x = (sites.longitude.to_numpy() - lons[0]) / 0.25
+    if y.min() < 0 or x.min() < 0 or y.max() > len(lats) - 1 or x.max() > len(lons) - 1:
         raise ValueError("Site outside the kept forecast grid")
-    i, j = np.minimum(y.astype(int), len(gefs.LATS) - 2), np.minimum(x.astype(int), len(gefs.LONS) - 2)
+    i, j = np.minimum(y.astype(int), len(lats) - 2), np.minimum(x.astype(int), len(lons) - 2)
     fy, fx, n = y - i, x - j, np.arange(len(sites))
     w[n, i, j], w[n, i + 1, j], w[n, i, j + 1], w[n, i + 1, j + 1] = (1 - fy) * (1 - fx), fy * (1 - fx), (1 - fy) * fx, fy * fx
     return w
@@ -108,7 +108,7 @@ def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind
 def season_features(path, sites: pd.DataFrame, orography: np.ndarray) -> pd.DataFrame:
     """One row per site and target day. Columns prefixed `grid_` use the forecast model's ground, `site_` the real height."""
     meta, data = gefs.load_season(path)
-    w = bilinear(sites)
+    w = bilinear(sites, meta["lats"], meta["lons"])
     ground = np.einsum("sij,ij->s", w, orography)
     # Interpolate temperature and dewpoint reduced to sea level, so a steep model slope between grid cells is not smeared into the site.
     sea = LAPSE_K_PER_M * orography
