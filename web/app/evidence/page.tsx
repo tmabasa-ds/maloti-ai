@@ -98,7 +98,7 @@ export default function Evidence() {
   return (
     <div className="wrap">
       <PageHead title={<>About half <span className="accent">the forecast error</span></>}>
-        Will snow be lying on this mountain tomorrow morning? Our model answers with a chance for each of 97 sites. Judged by satellite, it made about half the error of NOAA&apos;s and ECMWF&apos;s forecasts, even after both were taught the terrain.
+        Will snow be lying on this mountain tomorrow morning? Our model answers with a chance for each of 97 sites. In a blind test on the winters of 2025 and 2026, it made about half the error of NOAA&apos;s and ECMWF&apos;s forecasts, even after both were taught the terrain.
       </PageHead>
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />

@@ -1,17 +1,12 @@
+import { blind, utc } from "@/lib/blind";
 import { SITES, practice } from "@/lib/practice";
 import type { MalotiRecord } from "@/lib/types";
 import { Orbit } from "./Orbit";
 import { Ascent } from "./Ui";
 
-const when = (utc: string) => {
-  const d = new Date(utc);
-  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  return `${day}, ${utc.slice(11, 16)} UTC`;
-};
-
-/** The locked plan's SHA-256, set as an 8 by 8 plate. Changing one comma changes every cell. Means nothing before the lock, so it is not shown until then. */
-function HashPlate({ plan, locked }: { plan: MalotiRecord["protocol"]; locked: string }) {
-  const h = plan.sha256;
+/** The frozen models' SHA-256, set as an 8 by 8 plate. Changing anything in them changes every cell. */
+function HashPlate() {
+  const h = blind.model_sha256;
   return (
     <figure className="plate">
       <div className="plate-grid" aria-label={`SHA-256 ${h}`}>
@@ -20,8 +15,8 @@ function HashPlate({ plan, locked }: { plan: MalotiRecord["protocol"]; locked: s
         ))}
       </div>
       <figcaption>
-        <span>Study plan v{plan.version}, SHA-256</span>
-        <span>Locked {when(locked)}</span>
+        <span>The frozen model, SHA-256</span>
+        <span>Frozen {utc(blind.frozen.utc)}</span>
       </figcaption>
     </figure>
   );
@@ -34,20 +29,18 @@ export function Honest({ record }: { record: MalotiRecord }) {
       <div className="wrap">
         <div className="split">
           <h2>How we test it</h2>
-          <p className="intro">We built the model on {practice.winters.length} past winters. Next we fix its rules, and then it faces two winters whose snow it has never seen.</p>
+          <p className="intro">We built the model on {practice.winters.length} past winters. Then we froze it, and it faced two winters whose snow it had never seen. It passed.</p>
         </div>
       </div>
       <Ascent record={record} />
 
-      {record.lock.state === "valid" && record.lock.frozen_utc && (
-        <article className="chapter wrap">
-          <div className="chapter-text">
-            <h3>Written down first</h3>
-            <p>The question, the models and the pass mark are in one written plan, and this grid is its fingerprint. Change a single comma and the whole grid changes, so any change would show.</p>
-          </div>
-          <HashPlate plan={record.protocol} locked={record.lock.frozen_utc} />
-        </article>
-      )}
+      <article className="chapter wrap">
+        <div className="chapter-text">
+          <h3>Frozen first</h3>
+          <p>This grid is the fingerprint of the model that sat the blind test. Change anything in the model and the whole grid changes. We put it in a <a className="textlink" href={blind.frozen.log}>public log</a> with the rules and the pass mark, before opening either winter.</p>
+        </div>
+        <HashPlate />
+      </article>
 
       <article className="chapter wrap chapter-orbit">
         <div className="chapter-text">

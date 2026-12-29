@@ -1,4 +1,6 @@
-# Draft protocol 2.0 (not in force, nothing locked)
+# Draft protocol 2.0
+
+**Accepted on 29 December 2026 and replaced by `docs/BLIND_TEST.md`, which is what counts. The text below is the draft as it stood.**
 
 Protocol 1.2.1 stays the authoritative plan until this is accepted, coded and hashed. The labels of the test winters, 2025 and 2026, have not been read. On 28 December 2026 Jack chose the pass mark below and asked that nothing be locked yet, so everything here can still change.
 

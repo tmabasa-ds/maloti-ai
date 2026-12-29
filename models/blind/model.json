@@ -1,0 +1,12 @@
+{
+ "schema": "maloti.blind-model/1",
+ "sha256": "4ed3c549df7f4c6a6514dbeb9606bb33217449ef5eb4b56baf7bd9a4417ab2d3",
+ "winters_to": 2024,
+ "made_with": {
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.1"
+ }
+}

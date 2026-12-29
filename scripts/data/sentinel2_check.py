@@ -19,6 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from maloti import blind
+
 ROOT = Path(__file__).resolve().parents[2]
 BUCKET = "https://sentinel-cogs.s3.us-west-2.amazonaws.com"
 HALF_M, CELLS = 3000, 12
@@ -102,8 +104,8 @@ def main(argv=None) -> int:
     ap.add_argument("--months", type=int, nargs="+", default=[5, 6, 7, 8, 9])
     ap.add_argument("--workers", type=int, default=24)
     a = ap.parse_args(argv)
-    if max(a.years) >= 2025:
-        raise SystemExit("2025 and later are test winters. This script never reads them.")
+    if not all(blind.may_read(y) for y in a.years):
+        raise SystemExit("2025 and later are test winters. Only the one planned run may read them (docs/BLIND_TEST.md).")
     sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")
     e, n = Transformer.from_crs(4326, 32735, always_xy=True).transform(sites.longitude, sites.latitude)
     by_tile: dict[str, list] = {}

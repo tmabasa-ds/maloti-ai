@@ -6,20 +6,20 @@ See it live: [maloti.akilitech.co.za](https://maloti.akilitech.co.za)
 
 ## Results
 
-For snow on the ground, tested on the winters of 2021 to 2024 after learning from winters up to 2019, and judged by the Sentinel-2 satellite:
+**The model passed its blind test.** The model, the rules and the pass mark were frozen and publicly logged on 29 December 2026. Then the winters of 2025 and 2026 were opened and scored once. For snow on the ground, judged by the Sentinel-2 satellite:
 
 | Compared with | Less forecast error | 95% range |
 |---|---|---|
-| NOAA's forecast, taught the terrain | 46% | 22 to 59% |
-| ECMWF's forecast, taught the terrain | 55% | 36 to 66% |
-| Satellite images alone | 43% | 19 to 67% |
+| NOAA's forecast, taught the terrain | 54% | 36 to 65% |
+| ECMWF's forecast, taught the terrain | 44% | 24 to 57% |
+| Satellite images alone | 38% | 25 to 50% |
 
-- On our own satellite snow record the model was ahead of NOAA's forecast with the terrain in all 24 winters.
-- When it gave snow a chance of 50% or more, snow was there 89% of the time.
-- At sites left out of training it made 57% less error than NOAA's forecast with the terrain, on our own snow record.
+- On our own satellite snow record the model was ahead of NOAA's forecast with the terrain in all 26 winters.
+- When it gave snow a chance of 50% or more, snow was there 84% of the time, and it found 90% of the snowy mornings. NOAA's forecast with the terrain found 49%.
+- At sites left out of training it made 57% less error than NOAA's forecast with the terrain, on our own snow record (winters 2021 to 2024).
 - Its snow reader finds 65% of the snowy mornings Landsat sees. NASA's daily snow map finds 14%.
 
-These are development winters, and much of the lead comes from adding satellite images, which the two forecasts do not use. The scores are for snow on the ground, not for how much snow falls. The blind test on 2025 and 2026 is still to come. Sources: `docs/HOSTILE_REVIEW.md`, `docs/ECMWF_RIVAL_RESULTS.md` and `docs/ROUND_7_RESULTS.md`.
+Much of the lead comes from adding satellite images, which the two forecasts do not use. The scores are for snow on the ground, not for how much snow falls. Rules and full results: `docs/BLIND_TEST.md` and `docs/BLIND_TEST_RESULTS.md`. Earlier winters: `docs/HOSTILE_REVIEW.md`, `docs/ECMWF_RIVAL_RESULTS.md` and `docs/ROUND_7_RESULTS.md`.
 
 ## The live run
 

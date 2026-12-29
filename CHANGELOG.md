@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The blind test (`docs/BLIND_TEST.md`, `docs/BLIND_TEST_RESULTS.md`): the model, rules and pass mark were frozen and publicly logged, then the winters of 2025 and 2026 were opened and scored once. **Passed.** Error on Sentinel-2 is 54% below NOAA's forecast with the terrain and 38% below the satellites alone. The website and README now lead with it. Those winters are used and can never be a blind test again. Protocol 1.2.1 is unchanged.
+
 - Round 9 (`docs/ROUND_9_RESULTS.md`): the VIIRS snow reader also learns from the MODIS reader. It finds 55% of Sentinel-2's snowy mornings instead of 50%, and VIIRS alone is now level with Terra and Aqua on Sentinel-2. A small gain on two winters already used.
 
 - Round 8 (`docs/ROUND_8_RESULTS.md`): the outlook on VIIRS alone, the satellites that carry on after Terra and Aqua, from NOAA's open archive with no login (`scripts/data/viirs_raw.py`, `src/maloti/round8.py`). It comes within 3% of today's model but misses one of two conditions. An afternoon outlook with the same day's image keeps its lead over NOAA's forecast with the terrain, and `scripts/data/outlook_run.py` makes one from raw files in about 30 seconds. A neural network (`src/maloti/storm.py`, needs the `net` extra) was not accepted. The published model and protocol 1.2.1 are unchanged.
