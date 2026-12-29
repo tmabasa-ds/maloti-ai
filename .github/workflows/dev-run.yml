@@ -5,6 +5,7 @@ name: dev-run
 # and downloaded files in the Actions cache, and stops after about 5 hours. While anything is still queued, the marker file
 # .github/dev-run-pending sits on main and this workflow resumes by itself every 2 hours. When everything is in, it analyses,
 # publishes the record to maloti.akilitech.co.za and removes the marker, which stops the schedule.
+# Since 29 December 2026 the forecasts for 2007 to 2015 (scripts/data/ecmwf_earlier.py) go first. The development seasons follow when they are in.
 on:
   workflow_dispatch:
   schedule:
@@ -40,15 +41,39 @@ jobs:
           path: cache
           key: tigge-v2-${{ github.run_id }}
           restore-keys: tigge-v2-
+      - name: First in the queue, ECMWF forecasts for 2007 to 2015 (snowfall comparison)
+        id: earlier
+        if: steps.gate.outputs.go == 'true'
+        env:
+          ECMWF_DATASTORES_KEY: ${{ secrets.ECMWF_DATASTORES_KEY }}
+        run: |
+          set +e
+          python scripts/data/ecmwf_earlier.py --cache cache --out-dir ecmwf_earlier --max-wait-min 280
+          code=$?
+          set -e
+          if [ $code -eq 0 ]; then echo "complete=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "complete=false" >> "$GITHUB_OUTPUT"
+          [ $code -eq 3 ] || exit $code
+      - name: Keep the finished months of 2007 to 2015 on their own branch
+        continue-on-error: true  # the files are safe in the cache either way
+        if: steps.earlier.outputs.complete != '' && github.ref == 'refs/heads/main'
+        run: |
+          [ -d ecmwf_earlier ] || exit 0
+          url=$(git remote get-url origin); auth=$(git config --get http.https://github.com/.extraheader)
+          cd ecmwf_earlier && git init -q -b ecmwf-earlier-data
+          git config user.name "maloti-bot"; git config user.email "actions@users.noreply.github.com"
+          git config http.https://github.com/.extraheader "$auth"
+          git add . && git commit -qm "ECMWF control forecasts 2007 to 2015 from TIGGE (CC BY 4.0), finished months [skip ci]"
+          git push -qf "$url" ecmwf-earlier-data
       - name: Fetch TIGGE control forecasts, all seasons (lead 1)
         id: fetch
-        if: steps.gate.outputs.go == 'true'
+        if: steps.earlier.outputs.complete == 'true'
         env:
           ECMWF_DATASTORES_KEY: ${{ secrets.ECMWF_DATASTORES_KEY }}
         run: |
           test -n "$ECMWF_DATASTORES_KEY" || { echo "::error::Add the repository secret ECMWF_DATASTORES_KEY first"; exit 1; }
           set +e
-          maloti fetch-tigge --sites data/dev2024/maloti_sites.csv --years $YEARS --lead-days 1 --out-dir weather --max-wait-min 290
+          maloti fetch-tigge --sites data/dev2024/maloti_sites.csv --years $YEARS --lead-days 1 --out-dir weather --max-wait-min 40
           code=$?
           set -e
           if [ $code -eq 0 ]; then echo "complete=true" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -65,7 +90,7 @@ jobs:
           path: cache
           key: tigge-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Mark the fetch as pending on main, so the schedule picks it up
-        if: steps.fetch.outputs.complete == 'false' && github.ref == 'refs/heads/main'
+        if: (steps.earlier.outputs.complete == 'false' || steps.fetch.outputs.complete == 'false') && github.ref == 'refs/heads/main'
         run: |
           if [ ! -f .github/dev-run-pending ]; then
             date -u +%FT%TZ > .github/dev-run-pending
