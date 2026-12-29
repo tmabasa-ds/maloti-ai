@@ -1,12 +1,10 @@
 {
  "schema": "maloti.live-scores/1",
- "made_at": "2026-12-29T13:40:09Z",
+ "made_at": "2026-12-29T13:57:28Z",
  "finished": false,
  "rehearsal": {
   "days": 0,
-  "missed": [
-   "2026-12-29"
-  ]
+  "missed": []
  },
  "live": {
   "days": 0,
