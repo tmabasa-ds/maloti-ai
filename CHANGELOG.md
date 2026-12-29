@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Radar test (`docs/RADAR_1_RESULTS.md`): free Sentinel-1 radar images (`scripts/data/sentinel1_boxes.py`, `src/maloti/radar.py`) do not show Maloti snow under cloud well enough, and improve neither the daily snow map nor the forecast. All three conditions were missed. Nothing in the product changes.
+
 - Round 9 (`docs/ROUND_9_RESULTS.md`): the VIIRS snow reader also learns from the MODIS reader. It finds 55% of Sentinel-2's snowy mornings instead of 50%, and VIIRS alone is now level with Terra and Aqua on Sentinel-2. A small gain on two winters already used.
 
 - Round 8 (`docs/ROUND_8_RESULTS.md`): the outlook on VIIRS alone, the satellites that carry on after Terra and Aqua, from NOAA's open archive with no login (`scripts/data/viirs_raw.py`, `src/maloti/round8.py`). It comes within 3% of today's model but misses one of two conditions. An afternoon outlook with the same day's image keeps its lead over NOAA's forecast with the terrain, and `scripts/data/outlook_run.py` makes one from raw files in about 30 seconds. A neural network (`src/maloti/storm.py`, needs the `net` extra) was not accepted. The published model and protocol 1.2.1 are unchanged.

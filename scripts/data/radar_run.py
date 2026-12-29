@@ -116,6 +116,10 @@ def main(argv=None) -> int:
     cases = {"pass_that_day": d[d.radar_age == 0], "pass_within_3_days": d[d.radar_age.notna()], "every_hidden_day": d}
     rec["gate2"] = {k: {**review.compare(g, "with", "without", u["bootstrap_draws"], u["seed"]), "mornings": len(g), "snowy": int(g.y.sum())} for k, g in cases.items()}
     rec["gate2"]["by_winter"] = {str(w): float(1 - ((g["with"] - g.y) ** 2).sum() / ((g["without"] - g.y) ** 2).sum()) for w, g in cases["pass_that_day"].groupby("winter")}
+    # Added after the result was seen: what a radar that was never wrong could do, on the days it passed. It decides nothing.
+    wrong = (d["without"] - d.y) ** 2
+    eras = {"two_satellites_2018_2019": d.winter <= 2019, "one_satellite_2022_2024": d.winter >= 2022}
+    rec["gate2"]["afterthought_perfect_radar"] = {n: float(wrong[g & (d.radar_age == 0)].sum() / wrong[g].sum()) for n, g in eras.items()}
     rec["gate2"]["pass"] = rec["gate2"]["pass_that_day"]["skill_95pct"][0] > 0
     print(json.dumps(rec["gate2"], indent=1), flush=True)
 
@@ -137,6 +141,17 @@ def main(argv=None) -> int:
     s = rec["gate3"]["sentinel2"]
     rec["gate3"]["pass"] = s["skill"] >= 0.02 and s["skill_95pct"][0] > 0
     print(json.dumps(rec["gate3"], indent=1), flush=True)
+
+    # Added after the result was seen: how radar brightness moves with the snow that Sentinel-2 saw later the same day or the next morning
+    s2 = pd.read_csv(DATA / "sentinel2.csv.gz", parse_dates=["date"]).query("valid_fraction >= 0.7")
+    change = {}
+    for days_later in (0, 1):
+        m = f.merge(s2.assign(date=s2.date - pd.Timedelta(days=days_later))[[*KEY, "snow_share"]], on=KEY)
+        groups = m.groupby(pd.cut(m.snow_share, [-1, 0, 0.05, 0.3, 0.6, 1], labels=["none", "under 5%", "5 to 30%", "30 to 60%", "over 60%"]), observed=True)
+        change[f"seen_{days_later}_days_later"] = {k: {"passes": len(g), "days": int(g.date.nunique()), "vv_db": round(float(g.vv_mean.mean()), 2), "vh_db": round(float(g.vh_mean.mean()), 2),
+                                                      "cells_2db_darker": round(float(g.vv_drop2.mean()), 3)} for k, g in groups}
+    rec["afterthought_brightness"] = change
+    print(json.dumps(change, indent=1), flush=True)
     (DATA / "radar1.json").write_text(json.dumps(rec, indent=1, default=float) + "\n", encoding="utf-8")
     return 0
 
