@@ -20,6 +20,7 @@ import random
 import re
 import time
 import urllib.error
+import urllib.request
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -78,10 +79,74 @@ def _graphcast_job(job):
     return crop(unshuffle(body, (13, 721, 1440)))
 
 
+class Remote(io.RawIOBase):
+    """A file on the web, read in 1 MB pieces, so that h5py can open it without downloading it."""
+    PIECE = 1 << 20
+
+    def __init__(self, url: str):
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": gefs.USER_AGENT}), timeout=60) as r:
+            self.size = int(r.headers["Content-Length"])
+        self.url, self.at, self.held = url, 0, {}
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.at
+
+    def seek(self, to, whence=0):
+        self.at = to + (0, self.at, self.size)[whence]
+        return self.at
+
+    def readinto(self, into):
+        first, last = self.at, min(self.at + len(into), self.size) - 1
+        if last < first:
+            return 0
+        if last - first >= self.PIECE:
+            body = gefs._get(self.url, first, last)
+        else:
+            body = b""
+            for k in range(first // self.PIECE, last // self.PIECE + 1):
+                if k not in self.held:
+                    self.held[k] = gefs._get(self.url, k * self.PIECE, min((k + 1) * self.PIECE, self.size) - 1)
+                body += self.held[k]
+            skip = first % self.PIECE
+            body = body[skip:skip + last - first + 1]
+        into[:len(body)] = body
+        self.at += len(body)
+        return len(body)
+
+
+def _whole_file_job(args) -> dict | None:
+    """One GraphCast run straight from its file, for runs the archive's index leaves out. None if there is no such file."""
+    import h5py
+
+    source, run, names = args
+    url = f"{MLWP}/{GRAPHCAST[source]}/{run:%Y}/{run:%m%d}/{GRAPHCAST[source]}_{run:%Y%m%d}00_f000_f240_06.nc"
+    try:
+        remote = Remote(url)
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise RuntimeError(f"HTTP {e.code} for {url}") from None
+    with h5py.File(remote, "r") as f:
+        if f["latitude"][0] != 90 or f["longitude"][0] != 0:
+            raise ValueError(f"Unexpected grid in {url}")
+        out = {}
+        for n in names:
+            v, scale, add = f[n], *(float(np.ravel(f[n].attrs.get(k, d))[0]) for k, d in (("scale_factor", 1), ("add_offset", 0)))
+            out[n] = np.stack([crop(v[h // 6]) for h in STEPS]) * scale + add
+        return out
+
+
 def fetch_graphcast(source: str, year: int, runs: pd.DatetimeIndex, workers: int) -> tuple[dict, list]:
     levels = [1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50]
     out, absent = {}, set()
-    for name in ("apcp", "t2", "u10", "v10", *(("q",) if source == "graphcast_gfs" else ())):  # moisture is 38 MB a step, so only where it is used
+    names = ("apcp", "t2", "u10", "v10", *(("q",) if source == "graphcast_gfs" else ()))  # moisture is 38 MB a step, so only where it is used
+    for name in names:
         _, steps, ref = references(source, name)
         ref = ref.assign(step=np.arange(len(ref)) % steps)
         # The folder holds at least one file made from the other start, so the name of the file decides, not the folder.
@@ -103,6 +168,13 @@ def fetch_graphcast(source: str, year: int, runs: pd.DatetimeIndex, workers: int
                 got[i, j] = v
         out[name] = got
         print(source, year, name, "done", flush=True)
+    again = sorted(absent)
+    with ProcessPoolExecutor(min(workers, 6)) as ex:
+        for i, got in zip(again, ex.map(_whole_file_job, [(source, runs[i], names) for i in again]), strict=True):
+            if got is not None:
+                absent.discard(i)
+                for n in names:
+                    out[n][i] = got[n]
     q = {"q": out["q"][:, :, [levels.index(v) for v in LEVELS]]} if "q" in out else {}
     return {"precip": out["apcp"] * 1000, "temp": out["t2"], "wind": np.hypot(out["u10"], out["v10"]), **q}, sorted(absent)
 

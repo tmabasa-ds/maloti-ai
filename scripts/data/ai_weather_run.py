@@ -95,6 +95,8 @@ def score(a, proto) -> None:
     rec["q1_sentinel2"] = windows(["graphcast_gfs", "gfs", "gefs"], main, RECENT, judge=s2)
     rec["q1_wet_bulb"] = windows(["graphcast_gfs", "gfs", "gefs"], main, RECENT, wet=True)
     rec["q1_snow_cover"] = mornings(["graphcast_gfs", "gfs", "gefs"], main, RECENT)
+    if a.only_q1:  # ECMWF's 2023 winter was still downloading when question 1 was ready
+        return show(rec)
     rec["q2"] = {}
     for s in ("ifs", "ens"):
         w = chosen[s]["winters"]
@@ -151,6 +153,7 @@ def main(argv=None) -> int:
     ap.add_argument("--archive", type=Path, required=True)
     ap.add_argument("--gefs-dir", type=Path, required=True)
     ap.add_argument("--work", type=Path, required=True)
+    ap.add_argument("--only-q1", action="store_true")
     a = ap.parse_args(argv)
     {"grounds": grounds, "ours": ours, "score": score}[a.step](a, load_protocol(ROOT / "protocol" / "protocol.json"))
     return 0
