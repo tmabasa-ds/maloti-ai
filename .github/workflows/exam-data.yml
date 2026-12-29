@@ -1,6 +1,7 @@
 name: exam-data
 # Data for the round 7 exam, from Microsoft Planetary Computer, no login: Landsat for 2021 to 2024 (and 2018, 2019 to compare the two
 # archives), and MODIS for 2020, a winter used only to teach the snow reader. Never touches a test winter.
+# A scene damaged in the archive is left out by name (see docs/ROUND_7_DESIGN.md).
 on:
   workflow_dispatch:
   push:

@@ -23,6 +23,8 @@ from modis_labels_pc import STAC, retry  # noqa: E402
 COLLECTION, SCALE = "landsat-c2-l2", (0.0000275, -0.2)
 PLATFORMS = ("landsat-5", "landsat-7", "landsat-8", "landsat-9")
 
+MOST_UNREADABLE = 0.01  # a damaged file in the archive is left out by name; more than this share means the download is at fault
+
 
 def usable(qa: np.ndarray, cirrus: bool) -> np.ndarray:
     """The Collection 1 choice in Collection 2 bits: drop cloud, its edge and its shadow, unless the pixel is snow with high confidence."""
@@ -60,18 +62,25 @@ def main(argv=None) -> int:
                 e, n = Transformer.from_crs(4326, q.crs, always_xy=True).transform(sites.longitude.to_numpy(), sites.latitude.to_numpy())
                 platform = item.properties["platform"]
                 return read_sites(sites, e, n, q, ((g, SCALE), (s, SCALE)), lambda x: usable(x, platform in PLATFORMS[2:]), 1.0, {"date": f"{item.datetime:%Y-%m-%d}", "sensor": platform})
-        return retry(read)
+        try:
+            return retry(read)
+        except rasterio.errors.RasterioIOError as e:
+            unreadable.append(item.id)
+            print("unreadable after five tries, left out:", item.id, str(e)[-60:], flush=True)
+            return []
 
-    rows = []
+    rows, unreadable = [], []
     with ThreadPoolExecutor(a.workers) as ex:
         for i, got in enumerate(ex.map(one, [items[k] for k in sorted(items)])):
             rows += got
             if i % 50 == 0:
                 print(i, "of", len(items), len(rows), flush=True)
+    if len(unreadable) > MOST_UNREADABLE * len(items):
+        raise SystemExit(f"{len(unreadable)} of {len(items)} scenes could not be read; that is a fault, not a damaged file")
     d = pd.DataFrame(rows).sort_values("valid_fraction").drop_duplicates(["site_id", "date"], keep="last").sort_values(["date", "site_id"])
     a.out.parent.mkdir(parents=True, exist_ok=True)
     d.round(4).to_csv(a.out, index=False)
-    print(len(items), "scenes,", len(d), "site-mornings,", int((d.valid_fraction >= 0.7).sum()), "clear, by satellite", d.sensor.value_counts().to_dict())
+    print(len(items), "scenes,", len(unreadable), "unreadable,", len(d), "site-mornings,", int((d.valid_fraction >= 0.7).sum()), "clear, by satellite", d.sensor.value_counts().to_dict())
     return 0
 
 
