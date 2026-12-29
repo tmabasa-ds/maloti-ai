@@ -24,9 +24,7 @@ def test_test_winters_are_refused(tmp_path):
 
 
 def test_a_winter_has_the_shared_layout(tmp_path, monkeypatch):
-    from numcodecs import Blosc
-
-    monkeypatch.setattr(gefs, "_get", lambda *a, **k: Blosc().encode(np.array([90, 89.75], "<f4")))
+    monkeypatch.setattr(era5, "_starts_in_the_north", lambda: True)
     monkeypatch.setattr(aw, "blosc_part", lambda url, first, count: np.full(count, 280 if "temperature" in url else 0.002, "<f4"))
     era5.fetch(2007, tmp_path / "era5_2007.npz", 2)
     f = aw_read.load(tmp_path / "era5_2007.npz")

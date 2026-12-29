@@ -31,13 +31,16 @@ def ground() -> np.ndarray:
     return _field(f"{STORE}/geopotential_at_surface/0.0") / 9.80665
 
 
+def _starts_in_the_north() -> bool:
+    from numcodecs import Blosc
+
+    return np.frombuffer(Blosc().decode(gefs._get(f"{STORE}/latitude/0")), "<f4")[0] == 90
+
+
 def fetch(year: int, out: Path, workers: int = 32) -> None:
     if year not in WINTERS:
         raise ValueError(f"ERA5 {year} is a sealed test season, later, or not used")
-    from numcodecs import Blosc
-
-    lat = np.frombuffer(Blosc().decode(gefs._get(f"{STORE}/latitude/0")), "<f4")
-    if lat[0] != 90:
+    if not _starts_in_the_north():
         raise ValueError("Unexpected ERA5 grid")
     runs, data = pd.date_range(f"{year}-04-30", f"{year}-09-29"), {}
     with ThreadPoolExecutor(workers) as ex:
