@@ -54,6 +54,18 @@ def test_viirs_reader_never_learns_from_the_winter_it_reads():
     pd.testing.assert_frame_equal(a, round8.ViirsReader(p, lies, PROTO).read(2023))
 
 
+def test_lessons_from_modis_count_less_and_never_come_from_the_winter_read():
+    p, s, kind = passes([2022, 2023])
+    few = s[s.date.str[8:] == "01"]
+    m = s.assign(date=pd.to_datetime(s.date), cloud=0.1, amount=s.snow_share, y=np.where(kind == 0, np.nan, kind == 2).astype(float))
+    r = round8.ViirsReader(p, few, PROTO, m)
+    assert len(r.taught) == len(p) and set(r.taught.weight) == {1.0, round8.MODIS_WEIGHT}
+    assert (r.taught.weight == 1).sum() == 2 * len(few)
+    a = r.read(2023)
+    wrong = m.assign(y=np.where(m.date.dt.year == 2023, 1 - m.y, m.y))
+    pd.testing.assert_frame_equal(a, round8.ViirsReader(p, few, PROTO, wrong).read(2023))
+
+
 def test_viirs_test_winters_are_refused():
     p, s, _ = passes([2022])
     with pytest.raises(ContractError):

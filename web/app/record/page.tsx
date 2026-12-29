@@ -12,6 +12,7 @@ const ROUNDS: [string, string, string][] = [
   ["6", "The last five days, one by one", "Missed one of four checks, by 0.02 points"],
   ["7", "Readings from sites at the same height", "Met all four, now on this site"],
   ["8", "New satellites in place of Terra and Aqua, and a neural network", "New satellites missed one of two checks. Network missed one of four"],
+  ["9", "A snow reader for the new satellites, taught on more mornings", "Met both checks, with a small gain on winters already used"],
   ["Snowfall 1", "A separate model for fresh snowfall", "Missed one of five checks, then missed its mark on reported storms"],
 ];
 

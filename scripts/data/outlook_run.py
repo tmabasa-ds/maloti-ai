@@ -37,6 +37,10 @@ def train(a) -> None:
     t = t[t.y.notna()]
     with open(a.model, "wb") as f:
         pickle.dump({"eyes": round7.build("eyes", PROTO).fit(t[round8.EYES], t.y.astype(int)), "trained_to": int(t.winter.max())}, f)
+    everything = Data(a.gefs_dir, PROTO, max(round8.SCORED), max(round8.SCORED)).readers
+    for w in round8.SCORED:  # what the MODIS reader made of the other winters, to teach the VIIRS reader (docs/ROUND_9_DESIGN.md)
+        r = everything.read(w)
+        r[r.date.dt.year.ge(2022) & (r.date.dt.year != w)].to_pickle(a.model.with_suffix(f".lessons_{w}.pkl"))
     print(len(t), "mornings, winters up to", t.winter.max())
 
 
@@ -67,7 +71,7 @@ def day(a) -> None:
         weather = mountain.season_features(cut(a.later, eve, Path(tmp) / "gefs.npz"), sites, pd.read_csv(DATA / "gefs_orography.csv", index_col=0).to_numpy())
     # other winters teach the reader; this winter gives only what was measured before that afternoon
     past = seen[(seen.date.str[:4] != a.day[:4]) | (seen.date < f"{eve:%Y-%m-%d}")]
-    reader = round8.ViirsReader(pd.concat([past, *new], ignore_index=True), read_all(("sentinel2", "sentinel2_teaching")), PROTO)
+    reader = round8.ViirsReader(pd.concat([past, *new], ignore_index=True), read_all(("sentinel2", "sentinel2_teaching")), PROTO, pd.read_pickle(a.model.with_suffix(f".lessons_{day.year}.pkl")))
     read = reader.read(day.year)
     q = round8.inputs(round8.first_rows(weather, sites), read, weather, round7.past_days(weather), sites, PROTO, round8.EYES)
     q = q[q.date == day]
