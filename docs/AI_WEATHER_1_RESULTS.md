@@ -57,7 +57,7 @@ On the satellite record, the advantage comes from learning these mountains more 
 
 For any such model, the licence matters. GraphCast's weights are for non-commercial use only (CC BY-NC-SA 4.0). ECMWF's AIFS weights are CC BY 4.0.
 
-A cheap next step that needs no computing budget: add ECMWF's main forecast as an input beside NOAA's, designed on 2016 to 2019. Its snow cover result suggests there is something to gain.
+The next step suggested here, ECMWF's forecast as an input beside NOAA's, was tried the same day and brought no gain: `docs/ECMWF_INPUT_1_RESULTS.md`.
 
 ## The data
 
