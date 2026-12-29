@@ -152,8 +152,9 @@ def score(a) -> None:
     rec["cover"] = {k: judge(q, "ours", COVER, others, u) for k, q in judges.items()}
 
     t = pd.read_pickle(a.work / "used.pkl")[0]
-    t = t[t.winter == YEAR].merge(got["snowfall"], on=["site_id", "winter", "opened", "closed", "fell", "date"], validate="1:1")
-    mixes = {"ours": ["full", "taught"], "noaa": ["full"], "ifs_taught": ["ifs_taught"], "ens_own": ["ens_own"], **{f"fgn_{r}": [r] for r in SNOWFALL}}
+    f = got["snowfall"].rename(columns={f"{r}_{c}": f"fgn_{r}_{c}" for r in SNOWFALL for c in ("fell", "lasted")})  # the older ECMWF rivals share some names
+    t = t[t.winter == YEAR].merge(f, on=["site_id", "winter", "opened", "closed", "fell", "date"], validate="1:1")
+    mixes = {"ours": ["full", "taught"], "noaa": ["full"], "ifs_taught": ["ifs_taught"], "ens_own": ["ens_own"], **{f"fgn_{r}": [f"fgn_{r}"] for r in SNOWFALL}}
     w = snowfall2.windows_from_days(t, mixes)
     s2 = snowfall.windows(snowfall.looks_sentinel(read_all(("sentinel2",))), snowfall.SENTINEL_MAX_DAYS)
     on = ["site_id", "opened", "closed", "fell"]
