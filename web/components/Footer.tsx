@@ -38,7 +38,7 @@ export function Footer() {
 
         <div className="f2-grid">
           <div className="f2-col f2-about">
-            <p className="f2-q">Will there be snow tomorrow?</p>
+            <p className="f2-q">Will snow be lying tomorrow?</p>
             <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. So far it has been tested on past winters. There is no daily forecast yet.</p>
           </div>
           <nav className="f2-col" aria-label="Footer">

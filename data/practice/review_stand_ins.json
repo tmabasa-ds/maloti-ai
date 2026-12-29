@@ -1,0 +1,96 @@
+{
+ "schema": "maloti.review-stand-ins/1",
+ "against": "noaa_terrain_wide",
+ "sentinel2": {
+  "mornings": 11787,
+  "snowy": 1454,
+  "full": {
+   "model": "alike",
+   "against": "noaa_terrain_wide",
+   "skill": 0.4595118001090557,
+   "skill_95pct": [
+    0.23146117123840565,
+    0.5894194455024991
+   ],
+   "winters_better": 4,
+   "winters": 4,
+   "days": 232
+  },
+  "day_late": {
+   "more_error": 0.19171759500538887,
+   "gain": {
+    "model": "day_late",
+    "against": "noaa_terrain_wide",
+    "skill": 0.355890702297172,
+    "skill_95pct": [
+     0.07684396523192424,
+     0.5168588139224095
+    ],
+    "winters_better": 4,
+    "winters": 4,
+    "days": 232
+   }
+  },
+  "aqua_alone": {
+   "more_error": 0.1921288840535902,
+   "gain": {
+    "model": "aqua_alone",
+    "against": "noaa_terrain_wide",
+    "skill": 0.35566840541987454,
+    "skill_95pct": [
+     0.06190511351143346,
+     0.5249019247765501
+    ],
+    "winters_better": 4,
+    "winters": 4,
+    "days": 232
+   }
+  }
+ },
+ "landsat": {
+  "mornings": 5916,
+  "snowy": 142,
+  "full": {
+   "model": "alike",
+   "against": "noaa_terrain_wide",
+   "skill": 0.20172097962190672,
+   "skill_95pct": [
+    -0.08588711370299146,
+    0.4200386091476369
+   ],
+   "winters_better": 4,
+   "winters": 4,
+   "days": 149
+  },
+  "day_late": {
+   "more_error": 0.14166098967489393,
+   "gain": {
+    "model": "day_late",
+    "against": "noaa_terrain_wide",
+    "skill": 0.08863598355844104,
+    "skill_95pct": [
+     -0.2439968079749943,
+     0.32692713374044585
+    ],
+    "winters_better": 3,
+    "winters": 4,
+    "days": 149
+   }
+  },
+  "aqua_alone": {
+   "more_error": 0.09588333116315106,
+   "gain": {
+    "model": "aqua_alone",
+    "against": "noaa_terrain_wide",
+    "skill": 0.1251793279503981,
+    "skill_95pct": [
+     -0.14836797385308984,
+     0.33194634075957447
+    ],
+    "winters_better": 3,
+    "winters": 4,
+    "days": 149
+   }
+  }
+ }
+}

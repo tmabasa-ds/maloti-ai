@@ -11,7 +11,7 @@ export function Hero() {
       <div className="hero-stage">
         <div className="wrap">
           <h1 className="hl">
-            <span className="hl-sky">Will there be snow tomorrow?</span>
+            <span className="hl-sky">Will snow be lying tomorrow?</span>
             <span className="hl-rock"><span className="rk-m">Ask the mountain,</span> <span className="rk-s">not just the sky.</span></span>
           </h1>
         </div>

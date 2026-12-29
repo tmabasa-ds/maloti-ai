@@ -1,8 +1,8 @@
 import raw from "@/data/practice.json";
 import type { Interval, Site } from "./types";
 
-/** Shape of practice.json (schema maloti.practice-site/4), written by scripts/site/practice_summary.py from data/practice. */
-export type Rival = "raw_forecast" | "satellite" | "no_terrain";
+/** Shape of practice.json (schema maloti.practice-site/5), written by scripts/site/practice_summary.py from data/practice. */
+export type Rival = "noaa_terrain" | "raw_forecast" | "satellite" | "no_terrain";
 export type Part = "all" | "unseen_places" | "recent" | "sentinel2" | "landsat";
 export type Referee = "sentinel2" | "landsat";
 export interface Gain {
@@ -17,12 +17,13 @@ export interface Winter {
   clear: number;
   snowy: number;
   spells: number;
+  noaa_terrain: number;
   raw_forecast: number;
   satellite: number;
   no_terrain: number;
 }
 export interface Practice {
-  schema: "maloti.practice-site/4";
+  schema: "maloti.practice-site/5";
   plan: { version: string; sha256: string };
   label: { snow_fraction_min: number; clear_min: number };
   clear_share: number;
@@ -33,7 +34,13 @@ export interface Practice {
   /** The winters of the exam: nothing from them trained the models scored in every part but `all`. */
   exam_winters: number[];
   /** Two sharper satellites. Sentinel-2 taught the snow reader on other winters. Landsat taught nothing. */
-  referees: Record<Referee, { mornings: number; snowy: number; said: number; seen: number }>;
+  referees: Record<Referee, { mornings: number; snowy: number; said: number; seen: number; snowy_days: number; calls: Record<"maloti" | "noaa_terrain", { called: number; right: number; caught: number }> }>;
+  /** The model taught again with worse images, against the NOAA and terrain rival, judged by Sentinel-2. */
+  stand_ins: Record<"day_late" | "aqua_alone", { more_error: number; removed: number }>;
+  /** Storms people reported, and the share that fell in each forecast's highest 5% of days. A separate snowfall model, not the one scored above. */
+  storms: { scored: number; found: Record<"maloti" | "noaa" | "height", number> };
+  /** The snow record against storms people wrote down: days, and the share followed by snow at five or more sites. */
+  reports: Record<"strong" | "other" | "quiet_days", { days: number; shown: number }>;
   /** Mornings with snow on over half the ground, and on how many of them NASA's Terra snow map gave a reading. */
   hidden_snow: Record<Referee, { mornings: number; terra: number }>;
   /** How well NASA's snow map and our snow reader match each sharper satellite. */
@@ -44,7 +51,7 @@ export interface Practice {
 
 function load(): Practice {
   const p = raw as unknown as Practice;
-  if (p.schema !== "maloti.practice-site/4") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
+  if (p.schema !== "maloti.practice-site/5") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
   return p;
 }
 
