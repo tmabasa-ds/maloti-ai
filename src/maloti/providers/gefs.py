@@ -20,6 +20,7 @@ target day is never scored, and the day's snow is carried forward from the membe
 """
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import time
@@ -66,7 +67,7 @@ def _get(url: str, first: int | None = None, last: int | None = None, attempts: 
         except urllib.error.HTTPError as e:
             if e.code == 404 or i == attempts - 1:
                 raise
-        except OSError:
+        except (OSError, http.client.HTTPException):  # a transfer cut short is not an OSError
             if i == attempts - 1:
                 raise
         time.sleep(2**i)
