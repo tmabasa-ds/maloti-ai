@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from maloti import round4, round5, round6
+from maloti import round4, round5, round6, round7
 from maloti.protocol import load_protocol
 from maloti.schemas import ContractError
 
@@ -85,3 +85,32 @@ def test_round6_days_are_never_newer_than_the_delay_allows():
     got = round6.daily(read, 2).set_index(["site_id", "date"]).loc["B"]
     assert got.day0_snow[days[6]] == pytest.approx(0.4) and got.day4_snow[days[6]] == pytest.approx(0.0)
     assert np.isnan(got.day0_snow[days[1]])
+
+
+def test_round7_never_trains_on_an_exam_winter():
+    seen = {}
+
+    class Spy:
+        def fit(self, x, y):
+            seen["winters"] = set(x.w)
+            return self
+
+        def predict_proba(self, x):
+            seen["asked"] = set(x.w)
+            return np.zeros((len(x), 2))
+    w = np.repeat([2018, 2019, 2021, 2024], 3)
+    round7.sit(pd.DataFrame({"winter": w, "w": w, "y": 1.0}), ["w"], [Spy()])
+    assert seen == {"winters": {2018, 2019}, "asked": {2021, 2024}}
+
+
+def test_round7_inputs_come_from_earlier_days_and_similar_heights():
+    days = pd.date_range("2016-05-01", periods=6)
+    base = pd.DataFrame({"date": np.repeat(days, 3), "site_id": list("ABC") * 6})
+    weather = base.assign(**{f"{h}_{c}": np.repeat(np.arange(6.0), 3) for h in ("site", "grid") for c in round7.WEATHER})
+    got = round7.past_days(weather).set_index(["site_id", "date"]).loc["A"]
+    assert got.past1_site_snow_mm[days[4]] == 3 and got.past3_grid_humidity[days[4]] == 1 and np.isnan(got.past1_site_snow_mm[days[0]])
+    read = base.assign(snow=0.0, amount=0.0, y=0.0)
+    read.loc[(read.site_id == "C") & (read.date == days[1]), ["snow", "amount", "y"]] = 1.0, 0.8, 1.0
+    a = round7.alike(read, SITES.assign(latitude=[-29.0, -29.1, -29.05]), 2, 5).set_index(["site_id", "date"])
+    assert a.alike_snow["B", days[2]] == 0
+    assert a.alike_snow["B", days[3]] > a.alike_snow["A", days[3]] > 0  # C is as near to A, but closer in height to B
