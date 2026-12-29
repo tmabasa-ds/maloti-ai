@@ -17,12 +17,12 @@ Protocol 1.2.1 stays the authoritative plan until this is accepted, coded and ha
 
 **To settle before locking.** The chances still run a little low against Sentinel-2 on heavy snow. Terra stopped new observations on 1 December 2026 and Aqua's 2026 record may be incomplete, so check that both cover the test winters without reading any snow value.
 
-**Chance of a clear yes on two test winters** (400 replays; the last column draws from only four winters, which gives just six possible pairs, so read it as rough):
+**Chance of a clear yes on two test winters** (1,000 replays; the last column draws from only four winters, which gives just six possible pairs, so read it as rough):
 
 | Pass mark | From all 24 winters | From the last 4 |
 |---|---|---|
 | Beat NOAA's own forecast | 100% | 100% |
-| **Beat NOAA's forecast and the satellites alone (draft choice)** | 94% | 100% |
-| Beat both, and the same model without terrain | 87% | 98% |
+| **Beat NOAA's forecast and the satellites alone (draft choice)** | 93% | 100% |
+| Beat both, and the same model without terrain | 74% | 100% |
 
-With these odds the pass mark could be made stricter by adding the terrain comparison, which is the project's original question. That is Jack's choice and is not made here.
+The pass mark could be made stricter by adding the terrain comparison, which is the project's original question, but the odds of a clear yes would drop to about 74%. That is Jack's choice and is not made here.
