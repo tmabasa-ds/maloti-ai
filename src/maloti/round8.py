@@ -39,24 +39,34 @@ class ViirsReader:
             self.taught = pd.concat([self.taught, self.passes.merge(m, on=KEY, validate="m:1")], ignore_index=True)
         self.settings = proto["models"]["boosting"]
 
-    def read_passes(self, winter: int, sats: tuple[str, ...] | None = None) -> pd.DataFrame:
-        t = self.taught[self.taught.date.dt.year != winter]
-        rows = self.passes[self.passes.date.dt.year == winter]
-        rows = rows if sats is None else rows[rows.sat.isin(sats)]
-        p = HistGradientBoostingClassifier(**self.settings, early_stopping=False).fit(t[self.inputs], t.kind, t.weight).predict_proba(rows[self.inputs])
+    def models(self, without: int | None = None) -> tuple:
+        """(what the view was, how much ground was white), taught on every winter but `without`."""
+        t = self.taught if without is None else self.taught[self.taught.date.dt.year != without]
         clear = t[t.kind != CLOUDY]
-        amount = HistGradientBoostingRegressor(**self.settings, early_stopping=False).fit(clear[self.inputs], clear.snow_share, clear.weight).predict(rows[self.inputs])
-        return rows[[*KEY, "sat", "pass_utc", "angle"]].assign(cloud=p[:, CLOUDY], snow=p[:, SNOW] / np.maximum(p[:, SNOW] + p[:, BARE], 1e-9), amount=np.clip(amount, 0, 1))
+        return (HistGradientBoostingClassifier(**self.settings, early_stopping=False).fit(t[self.inputs], t.kind, t.weight),
+                HistGradientBoostingRegressor(**self.settings, early_stopping=False).fit(clear[self.inputs], clear.snow_share, clear.weight))
+
+    def read_passes(self, winter: int, sats: tuple[str, ...] | None = None) -> pd.DataFrame:
+        rows = self.passes[self.passes.date.dt.year == winter]
+        return measure(self.models(winter), rows if sats is None else rows[rows.sat.isin(sats)], self.inputs)
 
     def read(self, winter: int, sats: tuple[str, ...] | None = None) -> pd.DataFrame:
         """One reading per site and day, for every day of the season. A day without a pass stays missing."""
-        r = self.read_passes(winter, sats)
-        w = (1 - r.cloud).clip(lower=1e-6)
-        g = r[KEY].assign(cloud=r.cloud, w=w, snow=r.snow * w, amount=r.amount * w).groupby(KEY)
-        day = pd.DataFrame({"cloud": g.cloud.mean(), "snow": g.snow.sum() / g.w.sum(), "amount": g.amount.sum() / g.w.sum()})
-        days = pd.date_range(f"{winter}-05-01", f"{winter}-09-30")
-        day = day.reindex(pd.MultiIndex.from_product([sorted(self.passes.site_id.unique()), days], names=KEY)).reset_index()
-        return day.assign(y=np.where(day.cloud < 0.5, (day.snow >= 0.5).astype(float), np.nan))
+        return by_day(self.read_passes(winter, sats), sorted(self.passes.site_id.unique()), pd.date_range(f"{winter}-05-01", f"{winter}-09-30"))
+
+
+def measure(models: tuple, rows: pd.DataFrame, inputs: list[str]) -> pd.DataFrame:
+    p, amount = models[0].predict_proba(rows[inputs]), models[1].predict(rows[inputs])
+    return rows[[*KEY, "sat", "pass_utc", "angle"]].assign(cloud=p[:, CLOUDY], snow=p[:, SNOW] / np.maximum(p[:, SNOW] + p[:, BARE], 1e-9), amount=np.clip(amount, 0, 1))
+
+
+def by_day(r: pd.DataFrame, sites: list[str], days: pd.DatetimeIndex) -> pd.DataFrame:
+    """The passes of a day joined into one reading per site, the clearest counting most."""
+    w = (1 - r.cloud).clip(lower=1e-6)
+    g = r[KEY].assign(cloud=r.cloud, w=w, snow=r.snow * w, amount=r.amount * w).groupby(KEY)
+    day = pd.DataFrame({"cloud": g.cloud.mean(), "snow": g.snow.sum() / g.w.sum(), "amount": g.amount.sum() / g.w.sum()})
+    day = day.reindex(pd.MultiIndex.from_product([sites, days], names=KEY)).reset_index()
+    return day.assign(y=np.where(day.cloud < 0.5, (day.snow >= 0.5).astype(float), np.nan))
 
 
 def inputs(d: pd.DataFrame, read: pd.DataFrame, weather: pd.DataFrame, past: pd.DataFrame, sites: pd.DataFrame, proto: Protocol, columns: list[str]) -> pd.DataFrame:
