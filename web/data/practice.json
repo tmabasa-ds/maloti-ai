@@ -1,5 +1,5 @@
 {
- "schema": "maloti.practice-site/6",
+ "schema": "maloti.practice-site/7",
  "plan": {
   "version": "1.2.1",
   "sha256": "807b17bac7de386dd1872dcbd67ec766b7a47547eac0e731962ef18d633c5a2f"
@@ -533,56 +533,14 @@
    }
   }
  },
- "live": {
-  "winters": [
-   2023,
-   2024
+ "ecmwf": {
+  "removed": 0.5463,
+  "range": [
+   0.3572,
+   0.6568
   ],
-  "snowy_days": 38,
-  "more_error": 0.0251,
-  "noaa": {
-   "removed": 0.2568,
-   "range": [
-    0.0548,
-    0.4988
-   ]
-  },
-  "both": {
-   "removed": 0.2173,
-   "range": [
-    -0.0377,
-    0.5554
-   ]
-  },
-  "afternoon": {
-   "removed": 0.3631,
-   "range": [
-    0.0313,
-    0.6618
-   ]
-  }
- },
- "storms": {
-  "scored": 130,
-  "found": {
-   "maloti": 0.3769,
-   "noaa": 0.3692,
-   "height": 0.4077
-  }
- },
- "reports": {
-  "strong": {
-   "days": 28,
-   "shown": 1.0
-  },
-  "other": {
-   "days": 129,
-   "shown": 0.6589
-  },
-  "quiet_days": {
-   "days": 747,
-   "shown": 0.1807
-  }
+  "better": 4,
+  "winters": 4
  },
  "hidden_snow": {
   "sentinel2": {
