@@ -1,242 +1,242 @@
 {
- "schema": "maloti.main-scores/2",
- "model": "amount_melt_trend_deep",
+ "schema": "maloti.main-scores/3",
+ "model": "alike",
  "rivals": {
   "raw_forecast": "raw_forecast",
-  "satellite": "satellite_5_deep",
-  "no_terrain": "no_terrain_5_deep"
+  "satellite": "satellite_wide",
+  "no_terrain": "no_terrain_wide"
  },
  "all": {
-  "site_mornings": 256296,
-  "snowy": 23735,
-  "average_forecast": 0.092235382279896,
-  "how_often": 0.09260776602053875,
+  "site_mornings": 253987,
+  "snowy": 24289,
+  "average_forecast": 0.09344167249754938,
+  "how_often": 0.09563087874576258,
   "scores": {
    "maloti": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.0197232497181316,
-    "log_loss": 0.06893177163266308,
-    "average_precision": 0.9332125681517085,
-    "roc_auc": 0.9890639330095161
+    "n": 253987,
+    "events": 24289,
+    "prevalence": 0.09563087874576258,
+    "brier": 0.017700230879413865,
+    "log_loss": 0.062160840040795626,
+    "average_precision": 0.9494042736289573,
+    "roc_auc": 0.9920744416108759
    },
    "raw_forecast": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.07460420281898568,
-    "log_loss": 0.27585164514925137,
-    "average_precision": 0.31262512134793624,
-    "roc_auc": 0.5965619699957952
+    "n": 253987,
+    "events": 24289,
+    "prevalence": 0.09563087874576258,
+    "brier": 0.07438663663243761,
+    "log_loss": 0.2733297048985364,
+    "average_precision": 0.34415443497824344,
+    "roc_auc": 0.6550979853717896
    },
    "satellite": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.03436943092326635,
-    "log_loss": 0.13186463007321073,
-    "average_precision": 0.8084165461148813,
-    "roc_auc": 0.9406064261697763
+    "n": 253987,
+    "events": 24289,
+    "prevalence": 0.09563087874576258,
+    "brier": 0.03057761915097727,
+    "log_loss": 0.12418680897837026,
+    "average_precision": 0.8454662268402713,
+    "roc_auc": 0.9494820004276642
    },
    "no_terrain": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.023083810307409372,
-    "log_loss": 0.08031098380930209,
-    "average_precision": 0.9118916845474995,
-    "roc_auc": 0.985697778428385
+    "n": 253987,
+    "events": 24289,
+    "prevalence": 0.09563087874576258,
+    "brier": 0.020335236909574637,
+    "log_loss": 0.07097963793264155,
+    "average_precision": 0.9349479416030556,
+    "roc_auc": 0.9896875483624503
    }
   },
   "gain": {
    "raw_forecast": {
-    "model": "amount_melt_trend_deep",
+    "model": "alike",
     "against": "raw_forecast",
-    "skill": 0.735628168750939,
+    "skill": 0.7620509317167411,
     "skill_95pct": [
-     0.6684937659310235,
-     0.7865766497200647
+     0.704789372035324,
+     0.8057946534904633
     ],
     "winters_better": 24,
     "winters": 24
    },
    "satellite": {
-    "model": "amount_melt_trend_deep",
-    "against": "satellite_5_deep",
-    "skill": 0.42613976465988057,
+    "model": "alike",
+    "against": "satellite_wide",
+    "skill": 0.42113770231688696,
     "skill_95pct": [
-     0.3875990977074131,
-     0.4678524174777923
+     0.38345796288418765,
+     0.4578901802200807
     ],
     "winters_better": 24,
     "winters": 24
    },
    "no_terrain": {
-    "model": "amount_melt_trend_deep",
-    "against": "no_terrain_5_deep",
-    "skill": 0.14558084408617322,
+    "model": "alike",
+    "against": "no_terrain_wide",
+    "skill": 0.12957832957038773,
     "skill_95pct": [
-     0.1233631343987484,
-     0.1664203597085469
+     0.10180053518055408,
+     0.15666989095953215
     ],
-    "winters_better": 24,
+    "winters_better": 23,
     "winters": 24
    }
   }
  },
  "unseen_places": {
-  "site_mornings": 256296,
-  "snowy": 23735,
-  "average_forecast": 0.09200187683298795,
-  "how_often": 0.09260776602053875,
+  "site_mornings": 35276,
+  "snowy": 2429,
+  "average_forecast": 0.056455229506583174,
+  "how_often": 0.06885701326681029,
   "scores": {
    "maloti": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.020461988064128467,
-    "log_loss": 0.07127667364599212,
-    "average_precision": 0.9285437419624856,
-    "roc_auc": 0.9883553558939636
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.017715974049892724,
+    "log_loss": 0.06981748958246231,
+    "average_precision": 0.9213336090937227,
+    "roc_auc": 0.9912904450907869
    },
    "raw_forecast": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.0747879617867815,
-    "log_loss": 0.2767406451693177,
-    "average_precision": 0.31295106977301995,
-    "roc_auc": 0.6219097861005305
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.06023978069424629,
+    "log_loss": 0.23579657077789307,
+    "average_precision": 0.2261721244352424,
+    "roc_auc": 0.6066218687254704
    },
    "satellite": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.034656269345795,
-    "log_loss": 0.1329497455330076,
-    "average_precision": 0.8054198356212998,
-    "roc_auc": 0.9400436630959752
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.02346798811796489,
+    "log_loss": 0.09410683384052061,
+    "average_precision": 0.8379728488112932,
+    "roc_auc": 0.9641147587434051
    },
    "no_terrain": {
-    "n": 256296,
-    "events": 23735,
-    "prevalence": 0.09260776602053875,
-    "brier": 0.023528684669265866,
-    "log_loss": 0.08190611274326504,
-    "average_precision": 0.908345022926391,
-    "roc_auc": 0.9849095215808644
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.01977012734964237,
+    "log_loss": 0.07666518278714372,
+    "average_precision": 0.9015108562841255,
+    "roc_auc": 0.9882493359088934
    }
   },
   "gain": {
    "raw_forecast": {
-    "model": "amount_melt_trend_deep",
+    "model": "alike",
     "against": "raw_forecast",
-    "skill": 0.7263999770114734,
+    "skill": 0.705909081268745,
     "skill_95pct": [
-     0.6584404005733101,
-     0.778215261693103
+     0.5715883453147964,
+     0.7753507667367112
     ],
-    "winters_better": 24,
-    "winters": 24
+    "winters_better": 4,
+    "winters": 4
    },
    "satellite": {
-    "model": "amount_melt_trend_deep",
-    "against": "satellite_5_deep",
-    "skill": 0.40957326191224286,
+    "model": "alike",
+    "against": "satellite_wide",
+    "skill": 0.24510043379768753,
     "skill_95pct": [
-     0.3693546437540766,
-     0.4525433882171525
+     0.1770284076597396,
+     0.37801927497460275
     ],
-    "winters_better": 24,
-    "winters": 24
+    "winters_better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "model": "amount_melt_trend_deep",
-    "against": "no_terrain_5_deep",
-    "skill": 0.1303386333849441,
+    "model": "alike",
+    "against": "no_terrain_wide",
+    "skill": 0.10390187495614733,
     "skill_95pct": [
-     0.10573014359895848,
-     0.15446520829921176
+     0.06890621326479685,
+     0.13380746009111022
     ],
-    "winters_better": 24,
-    "winters": 24
+    "winters_better": 4,
+    "winters": 4
    }
   }
  },
  "recent": {
-  "site_mornings": 42392,
-  "snowy": 3553,
-  "average_forecast": 0.07538035618001875,
-  "how_often": 0.08381298358180789,
+  "site_mornings": 35276,
+  "snowy": 2429,
+  "average_forecast": 0.05829076338867068,
+  "how_often": 0.06885701326681029,
   "scores": {
    "maloti": {
-    "n": 42392,
-    "events": 3553,
-    "prevalence": 0.08381298358180789,
-    "brier": 0.024914672925865453,
-    "log_loss": 0.08856533100450598,
-    "average_precision": 0.8810069874682814,
-    "roc_auc": 0.9804640411269493
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.016410887735664136,
+    "log_loss": 0.061781602763981626,
+    "average_precision": 0.9285970273440313,
+    "roc_auc": 0.99210112010144
    },
    "raw_forecast": {
-    "n": 42392,
-    "events": 3553,
-    "prevalence": 0.08381298358180789,
-    "brier": 0.0698329341964294,
-    "log_loss": 0.26569901412365304,
-    "average_precision": 0.2669793647850208,
-    "roc_auc": 0.5452706474432505
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.060172393918037415,
+    "log_loss": 0.23533429205417633,
+    "average_precision": 0.22946157043015378,
+    "roc_auc": 0.6424858404166188
    },
    "satellite": {
-    "n": 42392,
-    "events": 3553,
-    "prevalence": 0.08381298358180789,
-    "brier": 0.041398044615294505,
-    "log_loss": 0.15459803103233516,
-    "average_precision": 0.7075161215765918,
-    "roc_auc": 0.9160196726595109
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.02331219048738858,
+    "log_loss": 0.0928202369508445,
+    "average_precision": 0.837840949888191,
+    "roc_auc": 0.9640898230919874
    },
    "no_terrain": {
-    "n": 42392,
-    "events": 3553,
-    "prevalence": 0.08381298358180789,
-    "brier": 0.029231714387328044,
-    "log_loss": 0.09968983518033035,
-    "average_precision": 0.8472816316914297,
-    "roc_auc": 0.9772186546484699
+    "n": 35276,
+    "events": 2429,
+    "prevalence": 0.06885701326681029,
+    "brier": 0.019074821331794937,
+    "log_loss": 0.07201555501707425,
+    "average_precision": 0.9049087761837287,
+    "roc_auc": 0.9887647061278646
    }
   },
   "gain": {
    "raw_forecast": {
-    "model": "amount_melt_trend_deep",
+    "model": "alike",
     "against": "raw_forecast",
-    "skill": 0.6432246015070157,
+    "skill": 0.7272688150161365,
     "skill_95pct": [
-     0.5320207124305851,
-     0.7258485824473158
+     0.5981395948162291,
+     0.8006342907835866
     ],
     "winters_better": 4,
     "winters": 4
    },
    "satellite": {
-    "model": "amount_melt_trend_deep",
-    "against": "satellite_5_deep",
-    "skill": 0.39816788069597053,
+    "model": "alike",
+    "against": "satellite_wide",
+    "skill": 0.296038364797075,
     "skill_95pct": [
-     0.3314298519371516,
-     0.5076472003042678
+     0.22339112571655195,
+     0.43582902970757353
     ],
     "winters_better": 4,
     "winters": 4
    },
    "no_terrain": {
-    "model": "amount_melt_trend_deep",
-    "against": "no_terrain_5_deep",
-    "skill": 0.14768348528111064,
+    "model": "alike",
+    "against": "no_terrain_wide",
+    "skill": 0.13965706675796796,
     "skill_95pct": [
-     0.1116550577055544,
-     0.16419151190643144
+     0.10503315053113527,
+     0.16489781695105887
     ],
     "winters_better": 4,
     "winters": 4
@@ -244,160 +244,160 @@
   }
  },
  "sentinel2": {
-  "site_mornings": 17575,
-  "snowy": 1671,
-  "average_forecast": 0.08481216661005364,
-  "how_often": 0.09507823613086772,
+  "site_mornings": 11867,
+  "snowy": 1454,
+  "average_forecast": 0.10479140410574644,
+  "how_often": 0.12252464818403977,
   "scores": {
    "maloti": {
-    "n": 17575,
-    "events": 1671,
-    "prevalence": 0.09507823613086772,
-    "brier": 0.03171811740263474,
-    "log_loss": 0.10478647115031578,
-    "average_precision": 0.8580407603687801,
-    "roc_auc": 0.979372795721065
+    "n": 11867,
+    "events": 1454,
+    "prevalence": 0.12252464818403977,
+    "brier": 0.03129050752080997,
+    "log_loss": 0.11344339719758516,
+    "average_precision": 0.9230404603395469,
+    "roc_auc": 0.9862764788116009
    },
    "raw_forecast": {
-    "n": 17575,
-    "events": 1671,
-    "prevalence": 0.09507823613086772,
-    "brier": 0.07240718622721255,
-    "log_loss": 0.27292729477046324,
-    "average_precision": 0.3624614917712763,
-    "roc_auc": 0.5456040777880931
+    "n": 11867,
+    "events": 1454,
+    "prevalence": 0.12252464818403977,
+    "brier": 0.09421734511852264,
+    "log_loss": 0.33982348442077637,
+    "average_precision": 0.4131066406172568,
+    "roc_auc": 0.6976035206758667
    },
    "satellite": {
-    "n": 17575,
-    "events": 1671,
-    "prevalence": 0.09507823613086772,
-    "brier": 0.05865545334759418,
-    "log_loss": 0.22032952544313875,
-    "average_precision": 0.5737885844924391,
-    "roc_auc": 0.8737442985260455
+    "n": 11867,
+    "events": 1454,
+    "prevalence": 0.12252464818403977,
+    "brier": 0.05498518692562702,
+    "log_loss": 0.23146111203449493,
+    "average_precision": 0.7678659034418241,
+    "roc_auc": 0.9196497910042877
    },
    "no_terrain": {
-    "n": 17575,
-    "events": 1671,
-    "prevalence": 0.09507823613086772,
-    "brier": 0.038088912688656724,
-    "log_loss": 0.12543711612288497,
-    "average_precision": 0.8084550210371704,
-    "roc_auc": 0.9720750445220697
+    "n": 11867,
+    "events": 1454,
+    "prevalence": 0.12252464818403977,
+    "brier": 0.03634513973577495,
+    "log_loss": 0.13215067059520075,
+    "average_precision": 0.9027466657699191,
+    "roc_auc": 0.9817981596647192
    }
   },
   "gain": {
    "raw_forecast": {
-    "model": "amount_melt_trend_deep",
+    "model": "alike",
     "against": "raw_forecast",
-    "skill": 0.5619479356219725,
+    "skill": 0.6678901770593806,
     "skill_95pct": [
-     0.3155922941537561,
-     0.6812356921478722
+     0.5031659362721168,
+     0.7399154862832953
     ],
-    "winters_better": 6,
-    "winters": 6
+    "winters_better": 4,
+    "winters": 4
    },
    "satellite": {
-    "model": "amount_melt_trend_deep",
-    "against": "satellite_5_deep",
-    "skill": 0.4592469140989822,
+    "model": "alike",
+    "against": "satellite_wide",
+    "skill": 0.43092841417210204,
     "skill_95pct": [
-     0.331572759261877,
-     0.6016463573131438
+     0.21987865447761412,
+     0.6277263604589076
     ],
-    "winters_better": 6,
-    "winters": 6
+    "winters_better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "model": "amount_melt_trend_deep",
-    "against": "no_terrain_5_deep",
-    "skill": 0.16726114862079744,
+    "model": "alike",
+    "against": "no_terrain_wide",
+    "skill": 0.13907312646784642,
     "skill_95pct": [
-     0.1486247365730049,
-     0.1895733931339194
+     0.12114832155892785,
+     0.1540350708198438
     ],
-    "winters_better": 6,
-    "winters": 6
+    "winters_better": 4,
+    "winters": 4
    }
   }
  },
  "landsat": {
-  "site_mornings": 13157,
-  "snowy": 430,
-  "average_forecast": 0.044173809801333085,
-  "how_often": 0.032682222391122596,
+  "site_mornings": 5916,
+  "snowy": 142,
+  "average_forecast": 0.030983290658230318,
+  "how_often": 0.024002704530087897,
   "scores": {
    "maloti": {
-    "n": 13157,
-    "events": 430,
-    "prevalence": 0.032682222391122596,
-    "brier": 0.013069266087970271,
-    "log_loss": 0.04418240273336488,
-    "average_precision": 0.8410966988549127,
-    "roc_auc": 0.9911658239852648
+    "n": 5916,
+    "events": 142,
+    "prevalence": 0.024002704530087897,
+    "brier": 0.007774922782982009,
+    "log_loss": 0.030738351181769718,
+    "average_precision": 0.8779475449045062,
+    "roc_auc": 0.9922283963566644
    },
    "raw_forecast": {
-    "n": 13157,
-    "events": 430,
-    "prevalence": 0.032682222391122596,
-    "brier": 0.025755469444070048,
-    "log_loss": 0.13248116982746852,
-    "average_precision": 0.48591290099732876,
-    "roc_auc": 0.7556244643780572
+    "n": 5916,
+    "events": 142,
+    "prevalence": 0.024002704530087897,
+    "brier": 0.017349613830447197,
+    "log_loss": 0.09785884618759155,
+    "average_precision": 0.5128057464804399,
+    "roc_auc": 0.7879298653019606
    },
    "satellite": {
-    "n": 13157,
-    "events": 430,
-    "prevalence": 0.032682222391122596,
-    "brier": 0.02701237855680849,
-    "log_loss": 0.11373932858391285,
-    "average_precision": 0.38652024545612085,
-    "roc_auc": 0.8265315818229328
+    "n": 5916,
+    "events": 142,
+    "prevalence": 0.024002704530087897,
+    "brier": 0.01951155463586003,
+    "log_loss": 0.07829715905258529,
+    "average_precision": 0.49119359996961226,
+    "roc_auc": 0.9091385862804119
    },
    "no_terrain": {
-    "n": 13157,
-    "events": 430,
-    "prevalence": 0.032682222391122596,
-    "brier": 0.015939065088469623,
-    "log_loss": 0.05338029507648101,
-    "average_precision": 0.7781303543441401,
-    "roc_auc": 0.9876081065524493
+    "n": 5916,
+    "events": 142,
+    "prevalence": 0.024002704530087897,
+    "brier": 0.011155821703625394,
+    "log_loss": 0.039458347709595526,
+    "average_precision": 0.7650748618889462,
+    "roc_auc": 0.9884291896163959
    }
   },
   "gain": {
    "raw_forecast": {
-    "model": "amount_melt_trend_deep",
+    "model": "alike",
     "against": "raw_forecast",
-    "skill": 0.49256346826249187,
+    "skill": 0.5518676963256834,
     "skill_95pct": [
-     0.3418034543840342,
-     0.6230887969578254
+     0.4663449497299146,
+     0.7196201862812284
     ],
-    "winters_better": 19,
-    "winters": 20
+    "winters_better": 4,
+    "winters": 4
    },
    "satellite": {
-    "model": "amount_melt_trend_deep",
-    "against": "satellite_5_deep",
-    "skill": 0.5161749247484853,
+    "model": "alike",
+    "against": "satellite_wide",
+    "skill": 0.6015221273709999,
     "skill_95pct": [
-     0.30051725623001896,
-     0.6878683363860203
+     0.4462037570707089,
+     0.6812384746684316
     ],
-    "winters_better": 16,
-    "winters": 20
+    "winters_better": 4,
+    "winters": 4
    },
    "no_terrain": {
-    "model": "amount_melt_trend_deep",
-    "against": "no_terrain_5_deep",
-    "skill": 0.1800481386185805,
+    "model": "alike",
+    "against": "no_terrain_wide",
+    "skill": 0.3030613979376048,
     "skill_95pct": [
-     0.08695060743804642,
-     0.2726492124226929
+     0.05852731509569897,
+     0.5444386687326335
     ],
-    "winters_better": 16,
-    "winters": 20
+    "winters_better": 4,
+    "winters": 4
    }
   }
  },
@@ -440,285 +440,291 @@
  "winters": [
   {
    "year": 2000,
-   "clear": 9744,
-   "snowy": 294,
+   "clear": 9716,
+   "snowy": 441,
    "spells": 9,
-   "raw_forecast": 0.5230684247949686,
-   "satellite": 0.5561454034329669,
-   "no_terrain": 0.17519466181169996
+   "raw_forecast": 0.6014925835497154,
+   "satellite": 0.5712578770246244,
+   "no_terrain": 0.2601982530217918
   },
   {
    "year": 2001,
-   "clear": 9025,
-   "snowy": 359,
-   "spells": 6,
-   "raw_forecast": 0.49499179868943044,
-   "satellite": 0.5965012500216188,
-   "no_terrain": 0.21495197667843147
+   "clear": 9166,
+   "snowy": 531,
+   "spells": 7,
+   "raw_forecast": 0.5225263900162759,
+   "satellite": 0.5038707132158013,
+   "no_terrain": 0.03180201525045623
   },
   {
    "year": 2002,
-   "clear": 8311,
-   "snowy": 891,
-   "spells": 7,
-   "raw_forecast": 0.612933299853512,
-   "satellite": 0.3174648768913306,
-   "no_terrain": 0.07390780355532856
+   "clear": 8961,
+   "snowy": 1504,
+   "spells": 5,
+   "raw_forecast": 0.754025046008336,
+   "satellite": 0.46370978465165924,
+   "no_terrain": 0.16945674862025029
   },
   {
    "year": 2003,
-   "clear": 10498,
-   "snowy": 344,
-   "spells": 6,
-   "raw_forecast": 0.6147226922255664,
-   "satellite": 0.3666852286768507,
-   "no_terrain": 0.07464497752366195
+   "clear": 10312,
+   "snowy": 337,
+   "spells": 5,
+   "raw_forecast": 0.6600100911207345,
+   "satellite": 0.29857080675852354,
+   "no_terrain": 0.08572012333955348
   },
   {
    "year": 2004,
-   "clear": 11066,
-   "snowy": 1107,
+   "clear": 10943,
+   "snowy": 1095,
    "spells": 6,
-   "raw_forecast": 0.6876510710767477,
-   "satellite": 0.5432743754470997,
-   "no_terrain": 0.12510087922215163
+   "raw_forecast": 0.714576000216109,
+   "satellite": 0.5531397789508722,
+   "no_terrain": 0.05569815902686759
   },
   {
    "year": 2005,
-   "clear": 11970,
-   "snowy": 150,
-   "spells": 9,
-   "raw_forecast": 0.5745837613161193,
-   "satellite": 0.4611291820050225,
-   "no_terrain": 0.3299089308922021
+   "clear": 11874,
+   "snowy": 145,
+   "spells": 8,
+   "raw_forecast": 0.6461127484222434,
+   "satellite": 0.4294868714258345,
+   "no_terrain": 0.32972754765610857
   },
   {
    "year": 2006,
-   "clear": 10686,
-   "snowy": 2089,
+   "clear": 10527,
+   "snowy": 2020,
    "spells": 9,
-   "raw_forecast": 0.8032715785588651,
-   "satellite": 0.4037009902755804,
-   "no_terrain": 0.09551263205463989
+   "raw_forecast": 0.8157666777481092,
+   "satellite": 0.4056378395479521,
+   "no_terrain": 0.11275206681064298
   },
   {
    "year": 2007,
-   "clear": 11443,
-   "snowy": 1660,
+   "clear": 11346,
+   "snowy": 1630,
    "spells": 4,
-   "raw_forecast": 0.8350052575599782,
-   "satellite": 0.5084258717951009,
-   "no_terrain": 0.19189117138566159
+   "raw_forecast": 0.857546984586971,
+   "satellite": 0.4652057137738296,
+   "no_terrain": 0.161926666451492
   },
   {
    "year": 2008,
-   "clear": 10567,
-   "snowy": 1341,
-   "spells": 7,
-   "raw_forecast": 0.6681082090600159,
-   "satellite": 0.31052557337730036,
-   "no_terrain": 0.10946413170661595
+   "clear": 10444,
+   "snowy": 1307,
+   "spells": 6,
+   "raw_forecast": 0.7088491753359849,
+   "satellite": 0.3649147533331427,
+   "no_terrain": 0.037249788224509084
   },
   {
    "year": 2009,
-   "clear": 9586,
-   "snowy": 1689,
-   "spells": 5,
-   "raw_forecast": 0.7861403681837182,
-   "satellite": 0.3601158072825189,
-   "no_terrain": 0.13357037307724684
+   "clear": 9434,
+   "snowy": 1646,
+   "spells": 4,
+   "raw_forecast": 0.7917844028059045,
+   "satellite": 0.26103182615426923,
+   "no_terrain": 0.06628720841545288
   },
   {
    "year": 2010,
-   "clear": 11808,
-   "snowy": 206,
-   "spells": 4,
-   "raw_forecast": 0.7863950667952109,
-   "satellite": 0.19617460201507575,
-   "no_terrain": 0.018264892007371802
+   "clear": 11702,
+   "snowy": 198,
+   "spells": 5,
+   "raw_forecast": 0.7886650804947309,
+   "satellite": 0.22791981506704317,
+   "no_terrain": 0.023384334942291307
   },
   {
    "year": 2011,
-   "clear": 10451,
-   "snowy": 2976,
+   "clear": 10317,
+   "snowy": 2936,
    "spells": 4,
-   "raw_forecast": 0.8741265479184518,
-   "satellite": 0.4665103810528686,
-   "no_terrain": 0.17281319587326183
+   "raw_forecast": 0.8845644855615621,
+   "satellite": 0.4298962718518923,
+   "no_terrain": 0.14980558601619431
   },
   {
    "year": 2012,
-   "clear": 9883,
-   "snowy": 2616,
-   "spells": 5,
-   "raw_forecast": 0.8704581372991044,
-   "satellite": 0.5597904499627182,
-   "no_terrain": 0.19793557744642376
+   "clear": 9760,
+   "snowy": 2587,
+   "spells": 6,
+   "raw_forecast": 0.8910814555533252,
+   "satellite": 0.5190289207009705,
+   "no_terrain": 0.16435520143080773
   },
   {
    "year": 2013,
-   "clear": 11437,
-   "snowy": 470,
+   "clear": 11401,
+   "snowy": 457,
    "spells": 6,
-   "raw_forecast": 0.44922772741830685,
-   "satellite": 0.3294642007832663,
-   "no_terrain": 0.08294103636381545
+   "raw_forecast": 0.44975023408554726,
+   "satellite": 0.38305158860716426,
+   "no_terrain": 0.07842285280150363
   },
   {
    "year": 2014,
-   "clear": 11878,
-   "snowy": 104,
-   "spells": 6,
-   "raw_forecast": 0.4279006839635956,
-   "satellite": 0.17339559867523868,
-   "no_terrain": 0.09221749471439644
+   "clear": 11700,
+   "snowy": 97,
+   "spells": 7,
+   "raw_forecast": 0.42790407918228646,
+   "satellite": 0.09662382547179926,
+   "no_terrain": -0.009578836147609904
   },
   {
    "year": 2015,
-   "clear": 9806,
-   "snowy": 957,
-   "spells": 5,
-   "raw_forecast": 0.6420723834596701,
-   "satellite": 0.4201266203729699,
-   "no_terrain": 0.16921487467324015
+   "clear": 9531,
+   "snowy": 940,
+   "spells": 7,
+   "raw_forecast": 0.6179786948505932,
+   "satellite": 0.42215305273492687,
+   "no_terrain": 0.10590715092378422
   },
   {
    "year": 2016,
-   "clear": 10457,
-   "snowy": 1522,
-   "spells": 8,
-   "raw_forecast": 0.8460991347079063,
-   "satellite": 0.34272960181669265,
-   "no_terrain": 0.12457698786602844
+   "clear": 10324,
+   "snowy": 1500,
+   "spells": 9,
+   "raw_forecast": 0.8628365700595023,
+   "satellite": 0.28677895333375814,
+   "no_terrain": 0.13063271405954557
   },
   {
    "year": 2017,
-   "clear": 11437,
-   "snowy": 581,
-   "spells": 2,
-   "raw_forecast": 0.7355379506533055,
-   "satellite": 0.4586576360794249,
-   "no_terrain": 0.1091855893963134
+   "clear": 11422,
+   "snowy": 582,
+   "spells": 4,
+   "raw_forecast": 0.7812987698161753,
+   "satellite": 0.3818217675249864,
+   "no_terrain": 0.052131848669711656
   },
   {
    "year": 2018,
-   "clear": 11069,
-   "snowy": 770,
+   "clear": 10866,
+   "snowy": 749,
    "spells": 8,
-   "raw_forecast": 0.45872181525376554,
-   "satellite": 0.46782534608980963,
-   "no_terrain": 0.22628358117450298
+   "raw_forecast": 0.5645397478392385,
+   "satellite": 0.5116247168539899,
+   "no_terrain": 0.22319217071569764
   },
   {
    "year": 2019,
-   "clear": 12782,
-   "snowy": 56,
-   "spells": 7,
-   "raw_forecast": 0.6484899129036119,
-   "satellite": 0.34733296103728817,
-   "no_terrain": 0.11289290764335813
+   "clear": 12669,
+   "snowy": 51,
+   "spells": 8,
+   "raw_forecast": 0.6496073198190631,
+   "satellite": 0.30622730630628736,
+   "no_terrain": 0.004429549491960505
   },
   {
    "year": 2021,
-   "clear": 10965,
-   "snowy": 897,
-   "spells": 7,
-   "raw_forecast": 0.757548237578193,
-   "satellite": 0.5314968527900703,
-   "no_terrain": 0.12289466675041727
+   "clear": 10859,
+   "snowy": 909,
+   "spells": 6,
+   "raw_forecast": 0.7956020299583871,
+   "satellite": 0.4545969281730058,
+   "no_terrain": 0.1625952500775576
   },
   {
    "year": 2022,
-   "clear": 10588,
-   "snowy": 1422,
+   "clear": 10453,
+   "snowy": 1455,
    "spells": 4,
-   "raw_forecast": 0.6706709593429069,
-   "satellite": 0.3389594368613885,
-   "no_terrain": 0.1697573608478713
+   "raw_forecast": 0.7186322707703252,
+   "satellite": 0.32414098619864495,
+   "no_terrain": 0.18824405586787973
   },
   {
    "year": 2023,
-   "clear": 9836,
-   "snowy": 705,
+   "clear": 9502,
+   "snowy": 676,
    "spells": 6,
-   "raw_forecast": 0.4681129438734103,
-   "satellite": 0.3219182692932099,
-   "no_terrain": 0.15435267799025887
+   "raw_forecast": 0.5946577980334413,
+   "satellite": 0.3886823148195617,
+   "no_terrain": 0.14297013950573634
   },
   {
    "year": 2024,
-   "clear": 11003,
-   "snowy": 529,
-   "spells": 6,
-   "raw_forecast": 0.6263831859240215,
-   "satellite": 0.47828046697191495,
-   "no_terrain": 0.098886914358432
+   "clear": 10758,
+   "snowy": 496,
+   "spells": 7,
+   "raw_forecast": 0.6518723508164841,
+   "satellite": 0.4157807904735459,
+   "no_terrain": 0.11509208585877251
   }
  ],
  "reliability": [
   {
    "from": 0.0,
    "to": 0.01,
-   "n": 198383,
-   "forecast": 0.002044448450550439,
-   "observed": 0.0010585584450280518
+   "n": 207658,
+   "forecast": 0.000670866816957827,
+   "observed": 0.0014639455258164866
   },
   {
    "from": 0.01,
    "to": 0.02,
-   "n": 9759,
-   "forecast": 0.01402498733928613,
-   "observed": 0.016497591966389998
+   "n": 5567,
+   "forecast": 0.014282334603173668,
+   "observed": 0.033051913059098256
   },
   {
    "from": 0.02,
    "to": 0.05,
-   "n": 8668,
-   "forecast": 0.03177436492210859,
-   "observed": 0.03934010152284264
+   "n": 5942,
+   "forecast": 0.03244918666900943,
+   "observed": 0.06327835745540222
   },
   {
    "from": 0.05,
    "to": 0.1,
-   "n": 5397,
-   "forecast": 0.0718533606102069,
-   "observed": 0.08504724847137299
+   "n": 3761,
+   "forecast": 0.07155663177742254,
+   "observed": 0.1127359744748737
   },
   {
    "from": 0.1,
    "to": 0.2,
-   "n": 4824,
-   "forecast": 0.14283356845491754,
-   "observed": 0.14697346600331676
+   "n": 3424,
+   "forecast": 0.14350435438458495,
+   "observed": 0.20210280373831777
   },
   {
    "from": 0.2,
    "to": 0.3,
-   "n": 2938,
-   "forecast": 0.24695116636277156,
-   "observed": 0.2355343771272975
+   "n": 1966,
+   "forecast": 0.24730084993563042,
+   "observed": 0.28992878942014244
   },
   {
    "from": 0.3,
    "to": 0.5,
-   "n": 4073,
-   "forecast": 0.3958661794095088,
-   "observed": 0.37687208445863
+   "n": 2742,
+   "forecast": 0.39436069193416873,
+   "observed": 0.4150255288110868
   },
   {
    "from": 0.5,
    "to": 0.7,
-   "n": 3832,
-   "forecast": 0.600472724683884,
-   "observed": 0.615866388308977
+   "n": 2480,
+   "forecast": 0.6023338626091429,
+   "observed": 0.5762096774193548
   },
   {
    "from": 0.7,
    "to": 1.0,
-   "n": 18422,
-   "forecast": 0.9285607966190718,
-   "observed": 0.9373575073281946
+   "n": 20447,
+   "forecast": 0.9536623718971393,
+   "observed": 0.937643664107204
   }
+ ],
+ "exam_winters": [
+  2021,
+  2022,
+  2023,
+  2024
  ],
  "chance_of_yes_two_winters": {
   "forecast": {
@@ -726,12 +732,12 @@
    "recent": 1.0
   },
   "forecast_and_satellite": {
-   "all": 0.9375,
+   "all": 0.93,
    "recent": 1.0
   },
   "forecast_satellite_and_no_terrain": {
-   "all": 0.8675,
-   "recent": 0.9825
+   "all": 0.735,
+   "recent": 1.0
   }
  }
 }

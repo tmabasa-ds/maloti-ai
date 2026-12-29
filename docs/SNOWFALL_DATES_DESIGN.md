@@ -27,3 +27,13 @@ Each winter's chances come from a model that never saw that winter: held out for
 ## What this cannot show
 
 News reports lean towards big storms, roads, towns and recent years. So the list says nothing about small falls, and a high chance on an unreported day is not proof of a false alarm. It cannot test whether the model expects the right number of snowfalls.
+
+## Added after the search and before any chance was read
+
+The search found more than news. The hikers' forum Vertical Endeavour keeps a yearly Drakensberg snow log that sets out to list **every** fall, small ones included, and a paper by Marinaki and Fitchett (2024) lists Lesotho snowfall days for 2017 to 2022. So one more measure is possible, for the winters with a full log that could be read (2013 to 2019 and 2021 to 2024):
+
+4. **Days called.** Take the forecast's highest days over the whole study area, as many as there are reported days in those winters. Report how many fall on a reported day or the day beside one, for the model, `noaa` and `season`, and by chance. A called day away from every report is a possible false alarm, or a fall nobody wrote down.
+
+Limits known now: some log entries rest partly on satellite pictures and most do not say, so the log is not fully independent of satellites. Entries that name only a satellite picture are marked `satellite` and left out. The logs were read through a tool that summarises web pages, and entries were cross-checked only where two sources cover the same storm. In the paper's table the year of some dates could not be read with certainty; those dates are left out. The logs for 2010 and most of 2011 could not be opened.
+
+Left out as doubtful: 15 September 2012 (the log gives no words with it), 25 June 2009 (a newspaper photo, place unclear), 29 June 2001 and 13 June 2002 (dates inferred by a source from later satellite images), about 17 to 22 July 2002 beyond the two days given, late June 2023 near Bilanjil ("last week"), and every entry that gives only a month.
