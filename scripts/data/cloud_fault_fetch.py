@@ -237,10 +237,10 @@ def fetch_modis(name: str, winter: int, out: Path, workers: int) -> None:
 
 
 def fetch_scenes(kind: str, name: str, winter: int, out: Path, workers: int) -> None:
-    """Landsat or Sentinel-2 at every site. A scene that cannot be read is left out by name; more than 1% of them stops the download."""
+    """Landsat or Sentinel-2 at every site. A scene that cannot be read is left out by name; more than 2% of them stops the download."""
     import planetary_computer
     import rasterio
-    from landsat_c2 import GDAL, MOST_UNREADABLE, PLATFORMS, SCALE, usable
+    from landsat_c2 import GDAL, PLATFORMS, SCALE, usable
     from landsat_check import read_sites
     from modis_labels_pc import retry
     from pyproj import Transformer
@@ -273,7 +273,7 @@ def fetch_scenes(kind: str, name: str, winter: int, out: Path, workers: int) -> 
             rows += got
             if i % 200 == 0:
                 print(i, "of", len(items), len(rows), flush=True)
-    if len(lost) > max(2, MOST_UNREADABLE * len(items)):
+    if len(lost) > 0.02 * len(items):
         raise SystemExit(f"{len(lost)} of {len(items)} scenes could not be read")
     d = pd.DataFrame(rows).sort_values("valid_fraction").drop_duplicates(["site_id", "date"], keep="last").sort_values(["date", "site_id"])
     d.round(4).to_csv(out / f"{name}_{kind}_{winter}.csv.gz", **GZ)

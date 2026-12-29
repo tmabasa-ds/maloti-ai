@@ -75,3 +75,8 @@ Because of that, one more number is reported and **does not change any verdict**
 - The reader is taught by five or six winters since 2017 in each range.
 - Trees in the Great Basin hide snow from every satellite here. A station is one point in a 3 km circle.
 - Where snow lies all winter, a missing look matters less, so a range can have the fault and not be hurt by it.
+
+## Changes made after the data was fetched and before any score
+
+- Three Landsat scenes over the Atlas (6 and 8 November 2022) are refused by the archive every time, 3 of 225 that winter. They are left out by name. The download was set to stop above 1% unreadable; that limit is now 2%. No other scene limit was reached.
+- NOAA lacks one file for each of two forecast runs (24 November 2004, 13 January 2006). The mornings they forecast are not scored.

@@ -108,7 +108,7 @@ def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind
 def season_features(path, sites: pd.DataFrame, orography: np.ndarray) -> pd.DataFrame:
     """One row per site and target day. Columns prefixed `grid_` use the forecast model's ground, `site_` the real height."""
     meta, data = gefs.load_season(path)
-    w = bilinear(sites, meta["lats"], meta["lons"])
+    w = bilinear(sites, meta.get("lats", gefs.LATS), meta.get("lons", gefs.LONS))
     ground = np.einsum("sij,ij->s", w, orography)
     # Interpolate temperature and dewpoint reduced to sea level, so a steep model slope between grid cells is not smeared into the site.
     sea = LAPSE_K_PER_M * orography
