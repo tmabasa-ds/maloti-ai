@@ -116,3 +116,4 @@ Limits: both winters had been used before. ECMWF had only its 00 UTC run here, s
 
 - 29 December 2026: the model file is kept in `models/live/` on the main branch, not beside the results. Its content and the rules are the same.
 - 29 December 2026: summer days show chances near 1%, with a few higher. The models learned from May to September only, so rehearsal chances outside those months mean little. The website says so.
+- 29 December 2026: the run waits until 17:00 UTC for late files, not 15:15. On the first day ECMWF's 06 UTC ensemble reached the open store at 13:45 UTC, 40 minutes later than the time noted above. Waiting longer means the fallback to the 00 UTC runs is used less often. The deadline is the same.

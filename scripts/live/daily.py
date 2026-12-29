@@ -3,7 +3,7 @@
     python scripts/live/daily.py --store live --models models/live
 
 The store is a checkout of the branch `live`: forecasts/DAY.npz (cropped runs), viirs/DAY.csv, outlooks/DAY.json. Nothing in outlooks/ is ever written
-twice. Before 15:15 UTC the script stops quietly if a file is still on its way. After that it uses what is there and says so. From 20:00 UTC it writes nothing.
+twice. Before 17:00 UTC the script stops quietly if a file is still on its way. After that it uses what is there and says so. From 20:00 UTC it writes nothing.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from maloti.providers import ai_weather, gefs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "practice"
-PATIENCE = pd.Timedelta(hours=15, minutes=15)
+PATIENCE = pd.Timedelta(hours=17)  # leaves the last two starts of the day to use what is there
 LAST_PASS = "125"  # every early afternoon pass over the sites has begun by 12:50 UTC
 GROUNDS = {"noaa": "gefs", "ecmwf": "gfs", "ecmwf_ens": "gefs"}  # the ground each forecast was found to follow, data/practice/ai_weather1_grounds.json
 
