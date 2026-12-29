@@ -1,0 +1,77 @@
+name: exam-data
+# Data for the round 7 exam, from Microsoft Planetary Computer, no login: Landsat for 2021 to 2024 (and 2018, 2019 to compare the two
+# archives), and MODIS for 2020, a winter used only to teach the snow reader. Never touches a test winter.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-b2qepi]
+    paths: [.github/workflows/exam-data.yml]
+permissions:
+  contents: read
+concurrency:
+  group: exam-data-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  landsat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2018, 2019, 2021, 2022, 2023, 2024]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
+      - run: python scripts/data/landsat_c2.py --year ${{ matrix.year }} --out out/landsat_${{ matrix.year }}.csv
+      - uses: actions/upload-artifact@v4
+        with: { name: "exam-landsat-${{ matrix.year }}", path: out/ }
+  modis2020:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [terra, aqua]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
+      - run: python scripts/data/modis_raw_ndsi.py --year 2020 --platform ${{ matrix.platform }} --out out/raw_${{ matrix.platform }}_2020.csv
+      - run: python scripts/data/modis_labels_pc.py --year 2020 --sites data/practice/sites.csv --platform ${{ matrix.platform }} --out out/labels_${{ matrix.platform }}_2020.csv
+      - uses: actions/upload-artifact@v4
+        with: { name: "exam-modis-${{ matrix.platform }}", path: out/ }
+  collect:
+    needs: [landsat, modis2020]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy
+      - uses: actions/download-artifact@v4
+        with: { pattern: "exam-*", merge-multiple: true, path: out }
+      - name: Pack
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          z = {"index": False, "compression": {"method": "gzip", "mtime": 0}}
+          both = pd.concat([pd.read_csv(f"out/landsat_{y}.csv") for y in (2018, 2019)])
+          exam = pd.concat([pd.read_csv(f"out/landsat_{y}.csv") for y in (2021, 2022, 2023, 2024)])
+          both.to_csv("data/practice/landsat_c2_2018_2019.csv.gz", **z)
+          exam.to_csv("data/practice/landsat_exam.csv.gz", **z)
+          for p in ("terra", "aqua"):
+              pd.read_csv(f"out/raw_{p}_2020.csv").drop(columns="n").to_csv(f"data/practice/raw_{p}_2020.csv.gz", **z)
+              pd.read_csv(f"out/labels_{p}_2020.csv")[["site_id", "date", "valid_fraction", "snow_pixel_share", "snow_pixel_share_ndsi10"]].round(5).to_csv(f"data/practice/labels_{p}_2020.csv.gz", **z)
+          PY
+      - name: Commit to this branch
+        run: |
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/practice
+          git commit -m "Landsat exam images and MODIS 2020, run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git pull --rebase -q && git push

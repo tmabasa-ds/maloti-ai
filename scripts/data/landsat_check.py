@@ -52,10 +52,49 @@ def usable(qa: np.ndarray, landsat8: bool) -> np.ndarray:
     return (qa & 1 == 0) & (qa > 0) & ~(cloud & ~snow)
 
 
+def meta_scale(meta: dict, band: int) -> tuple[float, float]:
+    return float(meta[f"REFLECTANCE_MULT_BAND_{band}"]), float(meta[f"REFLECTANCE_ADD_BAND_{band}"])
+
+
+def read_sites(sites: pd.DataFrame, east, north, qa_src, bands, keep, sun: float, extra: dict) -> list[dict]:
+    """Snow share of every site that lies wholly inside one scene. `keep` turns the quality band into usable pixels."""
+    from rasterio.windows import from_bounds
+
+    b, px = qa_src.bounds, int(2 * HALF_M / 30)
+    cell = (np.arange(px) * CELLS // px)
+    idx = (cell[:, None] * CELLS + cell[None, :]).ravel()
+    mid = (np.arange(CELLS) + 0.5) * 2 * HALF_M / CELLS - HALF_M
+    circle = (np.hypot(*np.meshgrid(mid, mid)) <= HALF_M).ravel()
+    size = np.bincount(idx, minlength=CELLS**2)
+    rows = []
+    for sid, x, y in zip(sites.site_id, east, north, strict=True):
+        if not (b.left < x - HALF_M and x + HALF_M < b.right and b.bottom < y - HALF_M and y + HALF_M < b.top):
+            continue
+        win = from_bounds(x - HALF_M, y - HALF_M, x + HALF_M, y + HALF_M, qa_src.transform).round_offsets().round_lengths()
+        qa = qa_src.read(1, window=win, out_shape=(px, px))
+        ok = keep(qa)
+        row = {"site_id": sid, **extra, "valid_fraction": 0.0, "snow_share": np.nan}
+        if ok.mean() > 0.2:
+            refl = []
+            for src, (mult, add) in bands:
+                dn = src.read(1, window=win, out_shape=(px, px)).astype(float)
+                ok &= dn > 0
+                refl.append((dn * mult + add) / sun)
+            many = np.bincount(idx, ok.ravel(), CELLS**2)
+            g, s = (np.bincount(idx, np.where(ok, r, 0).ravel(), CELLS**2) / np.maximum(many, 1) for r in refl)
+            see = (many / size >= SEEN_MIN) & circle
+            row["valid_fraction"] = see.sum() / circle.sum()
+            if see.any():
+                snow = ((g - s) / np.maximum(g + s, 1e-6) >= SNOW_NDSI) & (g >= SNOW_GREEN)
+                row["snow_share"] = (snow & see).sum() / circle.sum()
+        if ok.any() or row["valid_fraction"] > 0 or (qa != 1).mean() > 0.9:
+            rows.append(row)
+    return rows
+
+
 def scene(args) -> list[dict]:
     import rasterio
     from pyproj import Transformer
-    from rasterio.windows import from_bounds
 
     prefix, sites = args
     name = prefix.rstrip("/").split("/")[-1]
@@ -64,38 +103,12 @@ def scene(args) -> list[dict]:
     try:
         meta = dict(re.findall(r"^\s*(\w+) = (\S+)\s*$", get(f"https://storage.googleapis.com/{BUCKET}/{prefix}{name}_MTL.txt").decode(), re.M))
         sun = np.sin(np.radians(float(meta["SUN_ELEVATION"])))
-        rows = []
         with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="5", GDAL_HTTP_RETRY_DELAY="2"):
             url = f"/vsicurl/https://storage.googleapis.com/{BUCKET}/{prefix}{name}"
             with rasterio.open(f"{url}_BQA.TIF") as qa_src, rasterio.open(f"{url}_B{green_band}.TIF") as g_src, rasterio.open(f"{url}_B{swir_band}.TIF") as s_src:
                 e, n = Transformer.from_crs(4326, qa_src.crs, always_xy=True).transform(sites.longitude.to_numpy(), sites.latitude.to_numpy())
-                b, px = qa_src.bounds, int(2 * HALF_M / 30)
-                cell = (np.arange(px) * CELLS // px)
-                idx = cell[:, None] * CELLS + cell[None, :]
-                mid = (np.arange(CELLS) + 0.5) * 2 * HALF_M / CELLS - HALF_M
-                circle = (np.hypot(*np.meshgrid(mid, mid)) <= HALF_M).ravel()
-                size = np.bincount(idx.ravel(), minlength=CELLS**2)
-                for sid, x, y in zip(sites.site_id, e, n, strict=True):
-                    if not (b.left < x - HALF_M and x + HALF_M < b.right and b.bottom < y - HALF_M and y + HALF_M < b.top):
-                        continue
-                    win = from_bounds(x - HALF_M, y - HALF_M, x + HALF_M, y + HALF_M, qa_src.transform).round_offsets().round_lengths()
-                    ok = usable(qa_src.read(1, window=win, out_shape=(px, px)), sensor == "LC08")
-                    row = {"site_id": sid, "date": date, "sensor": sensor, "valid_fraction": 0.0, "snow_share": np.nan}
-                    if ok.mean() > 0.2:
-                        refl = []
-                        for src, k in ((g_src, green_band), (s_src, swir_band)):
-                            dn = src.read(1, window=win, out_shape=(px, px)).astype(float)
-                            ok &= dn > 0
-                            refl.append((dn * float(meta[f"REFLECTANCE_MULT_BAND_{k}"]) + float(meta[f"REFLECTANCE_ADD_BAND_{k}"])) / sun)
-                        many = np.bincount(idx.ravel(), ok.ravel(), CELLS**2)
-                        g, s = (np.bincount(idx.ravel(), np.where(ok, r, 0).ravel(), CELLS**2) / np.maximum(many, 1) for r in refl)
-                        see = (many / size >= SEEN_MIN) & circle
-                        row["valid_fraction"] = see.sum() / circle.sum()
-                        if see.any():
-                            snow = ((g - s) / np.maximum(g + s, 1e-6) >= SNOW_NDSI) & (g >= SNOW_GREEN)
-                            row["snow_share"] = (snow & see).sum() / circle.sum()
-                    if ok.any() or row["valid_fraction"] > 0 or (qa_src.read(1, window=win) != 1).mean() > 0.9:
-                        rows.append(row)
+                bands = (g_src, meta_scale(meta, green_band)), (s_src, meta_scale(meta, swir_band))
+                rows = read_sites(sites, e, n, qa_src, bands, lambda qa: usable(qa, sensor == "LC08"), sun, {"date": date, "sensor": sensor})
         return rows
     except Exception as e:  # one unreadable scene is reported and left out, never filled in
         print("left out", name, type(e).__name__, str(e)[:120], flush=True)
