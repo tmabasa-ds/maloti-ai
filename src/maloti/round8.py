@@ -1,0 +1,68 @@
+"""Round 8, part A, as written down in docs/ROUND_8_DESIGN.md before any VIIRS value was compared with snow: a reader for the satellites
+that carry on after Terra and Aqua, and a model that takes its readings from any satellite that has a reader."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+
+from maloti import practice, round3, round4, round5, round6, round7
+from maloti.protocol import Protocol
+from maloti.round4 import BARE, CLOUDY, KEY, SNOW
+from maloti.schemas import ContractError
+
+LAST_TRAINED, SCORED = 2022, (2023, 2024)
+NOT_MEASURED = [*KEY, "sat", "pass_utc", "kind", "snow_share"]
+MODIS_MAPS = [*practice.LOOK, *round3.WIDE, *round3.SINCE, *round3.NEAR, *round3.AQUA]  # straight from NASA's MODIS snow maps, so no other satellite can fill them
+EYES = [c for c in round7.CANDIDATES["alike"] if c not in MODIS_MAPS]
+SATELLITE = [*round4.READ, *round4.NEAR_READ, *round5.AMOUNT, *round5.TREND, *round6.DAILY, *round7.ALIKE, *practice.SEASON]
+
+
+class ViirsReader:
+    """Taught by Sentinel-2, one pass at a time, on every winter it has but the one it reads."""
+
+    def __init__(self, passes: pd.DataFrame, sentinel: pd.DataFrame, proto: Protocol):
+        self.passes = passes.assign(date=pd.to_datetime(passes.date))
+        if self.passes.date.dt.year.max() >= min(s.test_year for s in proto.stages):
+            raise ContractError("Test winters must not be in the development data")
+        self.inputs = [c for c in passes if c not in NOT_MEASURED]
+        share = sentinel.assign(date=pd.to_datetime(sentinel.date))[[*KEY, "snow_share"]]
+        self.taught = self.passes.merge(round4.seen_by(sentinel), on=KEY, validate="m:1").merge(share, on=KEY, validate="m:1")
+        self.settings = proto["models"]["boosting"]
+
+    def read_passes(self, winter: int, sats: tuple[str, ...] | None = None) -> pd.DataFrame:
+        t = self.taught[self.taught.date.dt.year != winter]
+        rows = self.passes[self.passes.date.dt.year == winter]
+        rows = rows if sats is None else rows[rows.sat.isin(sats)]
+        p = HistGradientBoostingClassifier(**self.settings, early_stopping=False).fit(t[self.inputs], t.kind).predict_proba(rows[self.inputs])
+        clear = t[t.kind != CLOUDY]
+        amount = HistGradientBoostingRegressor(**self.settings, early_stopping=False).fit(clear[self.inputs], clear.snow_share).predict(rows[self.inputs])
+        return rows[[*KEY, "sat", "pass_utc", "angle"]].assign(cloud=p[:, CLOUDY], snow=p[:, SNOW] / np.maximum(p[:, SNOW] + p[:, BARE], 1e-9), amount=np.clip(amount, 0, 1))
+
+    def read(self, winter: int, sats: tuple[str, ...] | None = None) -> pd.DataFrame:
+        """One reading per site and day, for every day of the season. A day without a pass stays missing."""
+        r = self.read_passes(winter, sats)
+        w = (1 - r.cloud).clip(lower=1e-6)
+        g = r[KEY].assign(cloud=r.cloud, w=w, snow=r.snow * w, amount=r.amount * w).groupby(KEY)
+        day = pd.DataFrame({"cloud": g.cloud.mean(), "snow": g.snow.sum() / g.w.sum(), "amount": g.amount.sum() / g.w.sum()})
+        days = pd.date_range(f"{winter}-05-01", f"{winter}-09-30")
+        day = day.reindex(pd.MultiIndex.from_product([sorted(self.passes.site_id.unique()), days], names=KEY)).reset_index()
+        return day.assign(y=np.where(day.cloud < 0.5, (day.snow >= 0.5).astype(float), np.nan))
+
+
+def inputs(d: pd.DataFrame, read: pd.DataFrame, weather: pd.DataFrame, past: pd.DataFrame, sites: pd.DataFrame, proto: Protocol, columns: list[str]) -> pd.DataFrame:
+    """The model's inputs for the winters in `read`, with every satellite value taken from `read` and nothing else."""
+    winters = read.date.dt.year.unique()
+    base = d[d.winter.isin(winters)].drop(columns=MODIS_MAPS).reset_index(drop=True)
+    t = round5.with_amount(round4.with_reading(base, read, sites, proto), read, weather, sites, proto)
+    t = round7.with_more(round6.with_days(t, read, proto), read, past, sites, proto)
+    return t[[*KEY, "winter", *columns]]
+
+
+def found(read: pd.DataFrame, sentinel: pd.DataFrame) -> dict:
+    """What a reader makes of the mornings Sentinel-2 saw clearly."""
+    m = read.merge(round4.seen_by(sentinel), on=KEY, validate="1:1")
+    m = m[m.kind != CLOUDY]
+    snow, bare = m[m.kind == SNOW], m[m.kind == BARE]
+    return {"snowy": len(snow), "snowy_read_as_snow": float((snow.y == 1).mean()), "snowy_called_cloud": float(snow.y.isna().mean()), "bare": len(bare),
+            "bare_read_as_snow": float((bare.y == 1).mean()), "right_when_snow": float((m[m.y == 1].kind == SNOW).mean())}
