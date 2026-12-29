@@ -1,7 +1,7 @@
 import raw from "@/data/practice.json";
 import type { Interval, Site } from "./types";
 
-/** Shape of practice.json (schema maloti.practice-site/4), written by scripts/site/practice_summary.py from data/practice. */
+/** Shape of practice.json (schema maloti.practice-site/3), written by scripts/site/practice_summary.py from data/practice. */
 export type Rival = "raw_forecast" | "satellite" | "no_terrain";
 export type Part = "all" | "unseen_places" | "recent" | "sentinel2" | "landsat";
 export type Referee = "sentinel2" | "landsat";
@@ -22,7 +22,7 @@ export interface Winter {
   no_terrain: number;
 }
 export interface Practice {
-  schema: "maloti.practice-site/4";
+  schema: "maloti.practice-site/3";
   plan: { version: string; sha256: string };
   label: { snow_fraction_min: number; clear_min: number };
   clear_share: number;
@@ -30,8 +30,6 @@ export interface Practice {
   months: number[];
   bands: { from_m: number; to_m: number; sites: number; clear: number; snowy: number }[];
   gain: Record<Part, Record<Rival, Gain>>;
-  /** The winters of the exam: nothing from them trained the models scored in every part but `all`. */
-  exam_winters: number[];
   /** Two sharper satellites. Sentinel-2 taught the snow reader on other winters. Landsat taught nothing. */
   referees: Record<Referee, { mornings: number; snowy: number; said: number; seen: number }>;
   /** Mornings with snow on over half the ground, and on how many of them NASA's Terra snow map gave a reading. */
@@ -44,7 +42,7 @@ export interface Practice {
 
 function load(): Practice {
   const p = raw as unknown as Practice;
-  if (p.schema !== "maloti.practice-site/4") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
+  if (p.schema !== "maloti.practice-site/3") throw new Error(`Unsupported practice schema ${String(p.schema)}.`);
   return p;
 }
 
