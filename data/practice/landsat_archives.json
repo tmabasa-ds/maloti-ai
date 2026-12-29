@@ -1,0 +1,12 @@
+{
+ "shared_mornings": 5136,
+ "clear_in_both": 2335,
+ "clear_old_only": 59,
+ "clear_new_only": 9,
+ "snow_both": 18,
+ "snow_old_only": 1,
+ "snow_new_only": 0,
+ "agree": 0.9995717344753747,
+ "needed": 0.98,
+ "holds": true
+}
