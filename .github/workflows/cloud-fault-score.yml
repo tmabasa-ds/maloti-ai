@@ -1,0 +1,82 @@
+name: cloud-fault-score
+# Scores the cloud-fault test once, as docs/CLOUD_FAULT_DESIGN.md says, from the files of the cloud-fault-data run named in .github/cloud-fault-run.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-kjk9ht]
+    paths: [.github/cloud-fault-run]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cloud-fault-score-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy
+      - run: echo "RUN=$(cat .github/cloud-fault-run)" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with: { run-id: "${{ env.RUN }}", github-token: "${{ github.token }}", pattern: "cf-*", merge-multiple: true, path: pieces }
+      - uses: actions/download-artifact@v4
+        with: { run-id: "${{ env.RUN }}", github-token: "${{ github.token }}", pattern: "cfgefs-*", merge-multiple: true, path: gefs }
+      - run: cp pieces/basin_sites.csv.gz pieces/basin_stations.csv.gz data/cloudfault/ && python scripts/data/cloud_fault_pack.py --pieces pieces
+      - run: ls gefs | wc -l && test "$(ls gefs/*.npz | wc -l)" = 63
+      - uses: actions/upload-artifact@v4
+        with: { name: packed, path: data/cloudfault/ }
+      - uses: actions/upload-artifact@v4
+        with: { name: gefs, path: gefs/ }
+  chances:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        range: [atlas, zagros, basin]
+        fold: [0, 1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy scipy scikit-learn==1.7.2 && python -m pip install -e . --no-deps
+      - uses: actions/download-artifact@v4
+        with: { name: packed, path: data/cloudfault }
+      - uses: actions/download-artifact@v4
+        with: { name: gefs, path: gefs }
+      - run: python scripts/data/cloud_fault_run.py chances --range ${{ matrix.range }} --data gefs --work work --fold ${{ matrix.fold }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "chances-${{ matrix.range }}-${{ matrix.fold }}", path: work/ }
+  score:
+    needs: chances
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m pip install pandas numpy scipy scikit-learn==1.7.2 && python -m pip install -e . --no-deps
+      - uses: actions/download-artifact@v4
+        with: { name: packed, path: data/cloudfault }
+      - uses: actions/download-artifact@v4
+        with: { name: gefs, path: gefs }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chances-*", merge-multiple: true, path: work }
+      - run: |
+          for r in atlas zagros basin; do python scripts/data/cloud_fault_run.py score --range $r --data gefs --work work --out data/cloudfault/$r.json; done
+      - uses: actions/upload-artifact@v4
+        with: { name: all-chances, path: work/ }
+      - name: Commit the scores and the packed satellite files to this branch
+        run: |
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          du -sh data/cloudfault
+          git add data/cloudfault
+          git commit -m "Cloud-fault test: scores and satellite data, run ${{ github.run_id }} [skip ci]" || echo "No change"
+          git pull --rebase -q && git push
