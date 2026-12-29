@@ -128,6 +128,14 @@ def q3(a, proto, chosen, table, record, s2, read) -> dict:
         judged[name] = aw.report(snowfall.score_windows(w[w.winter.isin(round7.EXAM)], d, d[["ours", "ifs", "ens"]]), pairs, proto, ranks=False)
     m = alike[alike.y.notna()][[*snowfall.KEY, "winter", "y", "alike"]].rename(columns={"alike": "ours"}).merge(covers, on=snowfall.KEY).astype({"y": int})
     judged["snow_cover"] = aw.report(m, pairs, proto, ranks=False)
+    # Added after the scores were seen, decides nothing: ECMWF's curves fitted on the exam winters themselves, so its level is right by construction.
+    told = aw.daily({s: table(s, round7.EXAM) for s in ("ifs", "ens")}).merge(ours_daily[[*snowfall.KEY, "ours"]], on=snowfall.KEY).sort_values(snowfall.KEY, ignore_index=True)
+    w, row, which = snowfall.days_of(record[record.winter.isin(round7.EXAM)], told)
+    for s in ("ifs", "ens"):
+        x = told[[f"{s}_snow_log"]].to_numpy("float32")
+        told[s] = snowfall.fit(x[row], which, w.fell.to_numpy(), "linear", proto).predict_proba(x)[:, 1]
+    for name, w in {"told_snowfall": record, "told_snowfall_sentinel2": s2}.items():
+        judged[name] = aw.report(snowfall.score_windows(w[w.winter.isin(round7.EXAM)], told, told[["ours", "ifs", "ens"]]), pairs, proto, ranks=False)
     for k in ("snowfall", "snow_cover"):
         judged[f"{k}_beats_ecmwf"] = all(g["clear"] for g in judged[k]["gain"])
     return judged

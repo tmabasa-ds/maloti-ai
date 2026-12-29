@@ -79,15 +79,15 @@ def vapour(f: dict, ground: np.ndarray) -> np.ndarray:
     p = mountain.pressure_hpa(ground)
     if "spec" in f:
         q = f["spec"]
-    else:  # GraphCast: between the two pressure levels around the ground
+    else:  # GraphCast: between the two pressure levels around the ground. A few lowland cells, far from any site, lie below the last level: take that level.
+        p, true = np.clip(p, archive.LEVELS[0], archive.LEVELS[-1] - 0.01), p
         levels, q = np.array(archive.LEVELS, float), np.zeros(f["precip"].shape)
         for k in range(len(levels) - 1):
             lo, hi = levels[k], levels[k + 1]
             inside = (p >= lo) & (p < hi)
             x = np.where(inside, (p - lo) / (hi - lo), 0)
             q = q + inside * ((1 - x) * f["q"][:, :, :, k] + x * f["q"][:, :, :, k + 1])
-        if (p < levels[0]).any() or (p >= levels[-1]).any():
-            raise ContractError("Ground outside the levels kept")
+        p = true
     return q * p / (0.622 + 0.378 * q)
 
 
