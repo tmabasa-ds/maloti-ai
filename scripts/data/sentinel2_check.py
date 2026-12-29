@@ -99,6 +99,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--years", type=int, nargs="+", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--months", type=int, nargs="+", default=[5, 6, 7, 8, 9])
     ap.add_argument("--workers", type=int, default=24)
     a = ap.parse_args(argv)
     if max(a.years) >= 2025:
@@ -108,7 +109,7 @@ def main(argv=None) -> int:
     by_tile: dict[str, list] = {}
     for sid, x, y in zip(sites.site_id, e, n, strict=True):
         by_tile.setdefault(tile_of(x - HALF_M, y + HALF_M), []).append((sid, x, y))
-    jobs = [(p, s) for t, s in by_tile.items() for y in a.years for m in range(5, 10) for p in listing(f"sentinel-s2-l2a-cogs/35/J/{t}/{y}/{m}/")]
+    jobs = [(p, s) for t, s in by_tile.items() for y in a.years for m in a.months for p in listing(f"sentinel-s2-l2a-cogs/35/J/{t}/{y}/{m}/")]
     print({t: len(s) for t, s in by_tile.items()}, len(jobs), "scenes", flush=True)
     rows = []
     with ProcessPoolExecutor(a.workers) as ex:

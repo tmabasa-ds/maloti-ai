@@ -20,3 +20,4 @@ data/raw/
 data/interim/
 data/logs/
 *.grib2
+ecmwf_earlier/
