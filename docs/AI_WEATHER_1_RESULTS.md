@@ -2,7 +2,7 @@
 
 Rules, committed before any of these forecasts was compared with snow: `docs/AI_WEATHER_1_DESIGN.md`. Numbers: `data/practice/ai_weather1.json`. The test winters, 2025 and 2026, were not read. The live site is unchanged and nothing is locked.
 
-**An open AI weather model, used as it comes, was not shown to beat NOAA here. ECMWF did not beat NOAA on snowfall either. Our own models beat both of ECMWF's forecasts clearly.**
+**An open AI weather model, used as it comes, was not shown to beat NOAA here. ECMWF did not beat NOAA on snowfall either. Our own models beat both of ECMWF's forecasts clearly, for snow that a satellite can still see.**
 
 2021 to 2024 had already been used to judge our own models, so this is a fair comparison but not a blind test.
 
@@ -47,12 +47,13 @@ Better in 4 of 4 winters in every row.
 **What must be said with it:**
 - "ECMWF" here is its forecast turned into a chance by one simple curve, after moving it to each site's real height. It is not ECMWF's own snowfall product, and the ensemble is 5 of its 50 members.
 - ECMWF's curves had only two to four earlier winters to learn from, and ours had 20. So ECMWF's level came out too low (413 and 405 snowfalls expected, 647 seen; ours 485). **Check added after seeing the scores:** with ECMWF's curves fitted on the exam winters themselves, which is more than fair to it, ours still has 15.1% [8.9, 25.0] and 14.0% [5.9, 26.4] less error, and 19.3% and 16.8% on Sentinel-2, all clear.
+- **"Snowfall" here is fresh snow still lying at the next clear satellite look.** Against 131 storms reported by people (`docs/SNOWFALL_DATES_RESULTS.md`), our model showed no gain over NOAA. ECMWF has not been scored on those storms, so the win above must not be stated as "we forecast storms better than ECMWF".
 - Our snowfall model still expects too few snowfalls, the condition it missed in Snowfall 1.
 - The snow cover gap is mostly because ours sees the latest satellite look and ECMWF's forecast does not. It shows what the system adds, not a better weather model.
 
 ## What this means for a Maloti AI weather model
 
-The advantage so far comes from learning these mountains, not from which global forecast is fed in: the global forecasts tie on snowfall, and ours beats them. That supports teaching a model this terrain, but does not prove that fine-tuning an AI weather model would work. That is still untested.
+On the satellite record, the advantage comes from learning these mountains more than from which global forecast is fed in. That supports teaching a model this terrain, but does not prove that fine-tuning an AI weather model would work. That is still untested.
 
 For any such model, the licence matters. GraphCast's weights are for non-commercial use only (CC BY-NC-SA 4.0). ECMWF's AIFS weights are CC BY 4.0.
 
