@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Block, PageHead } from "@/components/Ui";
+import { blind, REPO, utc } from "@/lib/blind";
 import { practice } from "@/lib/practice";
 import { record } from "@/lib/record";
 
@@ -47,8 +48,8 @@ export default function RecordPage() {
       <Block title="How it is scored" note="We use the Brier score, the standard measure for forecasts given as chances. It is lowest when the chances are both confident and right.">
         <p className="sub">A model is always scored on winters it did not learn from. The rules for each round were written down before scoring from round 3 onward. The 95% ranges come from redrawing the winters, and the days within them, many times.</p>
       </Block>
-      <Block title="The blind test" note="The winters of 2025 and 2026 are held back. Before they are opened, the question, the pass mark and the data are locked in a written plan.">
-        <p className="sub">The draft pass mark: clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
+      <Block title="The blind test" note={<>The winters of 2025 and 2026 were held back until the end. The question, the pass mark, the model and the code were <a className="textlink" href={`${REPO}/blob/main/docs/BLIND_TEST.md`}>written down and frozen</a> first, and <a className="textlink" href={blind.frozen.log}>logged in a public record</a>. Then both winters were opened and scored once. The model passed.</>}>
+        <p className="sub">The pass mark: clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
       </Block>
       <Block title="The paper trail">
         <details>
@@ -71,7 +72,10 @@ export default function RecordPage() {
               <thead><tr><th>Time (UTC)</th><th>Event</th><th>Test</th></tr></thead>
               <tbody>
                 {record.ledger.length === 0 ? (
-                  <tr><td colSpan={3}>The test winters, 2025 and 2026, have not been opened.</td></tr>
+                  <>
+                    <tr><td>{utc(blind.frozen.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>Model, rules and code frozen</a></td><td>Winters 2025 and 2026</td></tr>
+                    <tr><td>{utc(blind.opened.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.opened.commit}`}>Opened and scored once</a></td><td>Winters 2025 and 2026</td></tr>
+                  </>
                 ) : (
                   record.ledger.map((e, i) => (
                     <tr key={i}><td>{e.utc.replace("T", " ").slice(0, 16)}</td><td>{e.event.replace(/_/g, " ")}</td><td>{STAGES[e.stage] ?? e.stage}</td></tr>
@@ -88,7 +92,7 @@ export default function RecordPage() {
               <thead><tr><th>File</th><th>Fingerprint (SHA-256)</th></tr></thead>
               <tbody>
                 {hashes.length === 0 ? (
-                  <tr><td colSpan={2}>Not locked yet.</td></tr>
+                  <tr><td>Models of the blind test</td><td className="mono">{blind.model_sha256.slice(0, 16)}</td></tr>
                 ) : (
                   hashes.map(([p, h]) => (
                     <tr key={p}><td>{p}</td><td className="mono">{h.slice(0, 16)}</td></tr>
@@ -98,7 +102,7 @@ export default function RecordPage() {
             </table>
           </div>
         </details>
-        <p className="sub">Study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. A new version with the current pass mark and snow rule is in draft. Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
+        <p className="sub">Study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The blind test has its own rules, linked above. Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </Block>
       <Block title="Scope">
         <ul className="plain">

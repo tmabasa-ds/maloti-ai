@@ -1,4 +1,6 @@
+import importlib.util
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -9,6 +11,7 @@ from maloti.protocol import load_protocol
 from maloti.schemas import ContractError
 
 PROTO = load_protocol("protocol/protocol.json")
+ROOT = Path(__file__).resolve().parents[1]
 U = {"bootstrap_draws": 400, "seed": 1}
 
 
@@ -57,3 +60,14 @@ def test_rivals_see_what_they_should():
     assert {c for c in satellite if c not in ours} == set()
     assert not [c for c in satellite if c.startswith(("site_", "grid_", "gefs"))]
     assert not [c for c in noaa if c.startswith(("look", "persist", "read_", "amount", "near", "alike", "aqua", "wide", "region", "day"))]
+
+
+def test_the_website_shows_the_committed_blind_test():
+    spec = importlib.util.spec_from_file_location("blind_summary", ROOT / "scripts" / "site" / "blind_summary.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rec = mod.build()
+    assert rec == json.loads((ROOT / "web" / "data" / "blind.json").read_text(encoding="utf-8"))  # rerun the script if this fails
+    result = json.loads((ROOT / "data" / "practice" / "blind_test.json").read_text(encoding="utf-8"))
+    assert rec["verdict"] == blind.verdict(result["judges"]["own_record"], result["judges"]["sentinel2"])
+    assert rec["model_sha256"] == blind.sha256(blind.FROZEN / "model.pkl.xz")

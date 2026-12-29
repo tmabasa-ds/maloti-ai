@@ -50,14 +50,13 @@ type Camp = { k: string; t: string; d: string; s: string; icon: "peak" | "locked
 /** The study's timeline: the winters it learns from, the lock, then the winters it is tested on. */
 export function camps(record: MalotiRecord): Camp[] {
   const { lock } = record;
-  const locked = lock.state === "valid";
   return [
     { k: `${FIRST}\u2013${String(LAST).slice(2)}`, t: "Development winters", d: `Used to build and compare the models, on ${SNOWY.toLocaleString("en-GB")} snowy site-mornings.`, s: "pass", icon: "peak" },
-    { k: "Lock", t: "Rules fixed", d: locked ? "The plan, code and data can no longer change." : lock.state === "invalid" ? "Something changed since locking." : "The next step.", s: locked ? "pass" : lock.state === "invalid" ? "worse" : "todo", icon: locked ? "locked" : "open" },
+    { k: "Lock", t: "Rules fixed", d: lock.state === "invalid" ? "Something changed since locking." : "Model, rules and code frozen in public.", s: lock.state === "invalid" ? "worse" : "pass", icon: "locked" },
     ...record.stages.map((st): Camp => {
       const reopened = st.result?.holdout_status === "reopened_not_a_clean_holdout";
-      const d = reopened ? "Reopened, so it no longer counts." : { sealed: "Held back for the blind test.", opened: "Opened once and graded.", errored: "Failed, may retry." }[st.state];
-      return { k: String(st.test_year), t: "Test winter", d, s: reopened ? "worse" : st.state === "opened" ? "pass" : "todo", icon: st.state === "opened" ? "open" : "locked" };
+      const d = reopened ? "Reopened, so it no longer counts." : { sealed: "Opened once, in the blind test. Passed.", opened: "Opened once and graded.", errored: "Failed, may retry." }[st.state];
+      return { k: String(st.test_year), t: "Test winter", d, s: reopened ? "worse" : st.state === "errored" ? "todo" : "pass", icon: st.state === "errored" ? "locked" : "open" };
     }),
   ];
 }
