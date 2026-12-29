@@ -2,7 +2,7 @@
 
 An independent, local-first research project. First question: does terrain-aware post-processing improve next-day snow-cover prediction in the Maloti-Drakensberg beyond what a weather forecast already tells us?
 
-Version 0.2.0. Status: scored on 24 development winters (`docs/ROUND_3_RESULTS.md`). The blind test on 2025 and 2026 has not been run and the plan is not locked, so nothing here is a confirmed result. `maloti demo` uses synthetic data and labels it as such.
+Version 0.2.0. Status: scored on 24 development winters (`docs/ROUND_7_RESULTS.md`, judged harder in `docs/HOSTILE_REVIEW.md`). The blind test on 2025 and 2026 has not been run and the plan is not locked, so nothing here is a confirmed result. `maloti demo` uses synthetic data and labels it as such.
 
 ## What this repository is built to prevent
 

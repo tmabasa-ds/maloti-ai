@@ -1,0 +1,1383 @@
+{
+ "schema": "maloti.snowfall1-dates/1",
+ "rows": 287,
+ "storms": 131,
+ "scored": 130,
+ "places_without_sites": [
+  "elliot"
+ ],
+ "found": {
+  "0.02": {
+   "blend_days": 0.23076923076923078,
+   "noaa": 0.23076923076923078,
+   "season": 0.023076923076923078,
+   "height_only": 0.23076923076923078
+  },
+  "0.05": {
+   "blend_days": 0.3769230769230769,
+   "noaa": 0.36923076923076925,
+   "season": 0.05384615384615385,
+   "height_only": 0.4076923076923077
+  },
+  "0.1": {
+   "blend_days": 0.5461538461538461,
+   "noaa": 0.5692307692307692,
+   "season": 0.1,
+   "height_only": 0.6153846153846154
+  }
+ },
+ "by_chance": {
+  "0.02": {
+   "mean": 0.031726923076923076,
+   "95pct": [
+    0.007692307692307693,
+    0.06153846153846154
+   ]
+  },
+  "0.05": {
+   "mean": 0.07372307692307692,
+   "95pct": [
+    0.03076923076923077,
+    0.12307692307692308
+   ]
+  },
+  "0.1": {
+   "mean": 0.13921923076923076,
+   "95pct": [
+    0.08461538461538462,
+    0.2
+   ]
+  }
+ },
+ "over_noaa": {
+  "0.02": {
+   "difference": 0.0,
+   "95pct": [
+    -0.046153846153846156,
+    0.038461538461538464
+   ]
+  },
+  "0.05": {
+   "difference": 0.007692307692307693,
+   "95pct": [
+    -0.05384615384615385,
+    0.06923076923076923
+   ]
+  },
+  "0.1": {
+   "difference": -0.023076923076923078,
+   "95pct": [
+    -0.08461538461538462,
+    0.038461538461538464
+   ]
+  }
+ },
+ "over_season": {
+  "0.02": {
+   "difference": 0.2076923076923077,
+   "95pct": [
+    0.13076923076923078,
+    0.2846153846153846
+   ]
+  },
+  "0.05": {
+   "difference": 0.3230769230769231,
+   "95pct": [
+    0.2230769230769231,
+    0.4153846153846154
+   ]
+  },
+  "0.1": {
+   "difference": 0.4461538461538462,
+   "95pct": [
+    0.3384615384615385,
+    0.5461538461538461
+   ]
+  }
+ },
+ "over_height_only": {
+  "0.02": {
+   "difference": 0.0,
+   "95pct": [
+    -0.03076923076923077,
+    0.03076923076923077
+   ]
+  },
+  "0.05": {
+   "difference": -0.03076923076923077,
+   "95pct": [
+    -0.07692307692307693,
+    0.007692307692307693
+   ]
+  },
+  "0.1": {
+   "difference": -0.06923076923076923,
+   "95pct": [
+    -0.12307692307692308,
+    -0.023076923076923078
+   ]
+  }
+ },
+ "days_called": {
+  "reported_days": 160,
+  "days": 1672,
+  "by_chance": 0.21830143540669855,
+  "on_or_beside": {
+   "blend_days": 0.76875,
+   "noaa": 0.74375,
+   "season": 0.225,
+   "height_only": 0.775
+  },
+  "of_top_half": {
+   "blend_days": 0.8625,
+   "noaa": 0.8375,
+   "season": 0.25,
+   "height_only": 0.85
+  }
+ },
+ "periods": {
+  "2000-2012": {
+   "storms": 20,
+   "found": {
+    "0.02": {
+     "blend_days": 0.75,
+     "noaa": 0.75,
+     "season": 0.0,
+     "height_only": 0.75
+    },
+    "0.05": {
+     "blend_days": 0.85,
+     "noaa": 0.8,
+     "season": 0.0,
+     "height_only": 0.85
+    },
+    "0.1": {
+     "blend_days": 0.85,
+     "noaa": 0.9,
+     "season": 0.0,
+     "height_only": 0.9
+    }
+   }
+  },
+  "2013-2019": {
+   "storms": 71,
+   "found": {
+    "0.02": {
+     "blend_days": 0.1267605633802817,
+     "noaa": 0.14084507042253522,
+     "season": 0.04225352112676056,
+     "height_only": 0.11267605633802817
+    },
+    "0.05": {
+     "blend_days": 0.29577464788732394,
+     "noaa": 0.30985915492957744,
+     "season": 0.09859154929577464,
+     "height_only": 0.3380281690140845
+    },
+    "0.1": {
+     "blend_days": 0.5633802816901409,
+     "noaa": 0.5352112676056338,
+     "season": 0.14084507042253522,
+     "height_only": 0.6197183098591549
+    }
+   }
+  },
+  "2021-2024": {
+   "storms": 39,
+   "found": {
+    "0.02": {
+     "blend_days": 0.15384615384615385,
+     "noaa": 0.1282051282051282,
+     "season": 0.0,
+     "height_only": 0.1794871794871795
+    },
+    "0.05": {
+     "blend_days": 0.28205128205128205,
+     "noaa": 0.2564102564102564,
+     "season": 0.0,
+     "height_only": 0.3076923076923077
+    },
+    "0.1": {
+     "blend_days": 0.358974358974359,
+     "noaa": 0.46153846153846156,
+     "season": 0.07692307692307693,
+     "height_only": 0.46153846153846156
+    }
+   }
+  }
+ },
+ "kinds": {
+  "in_news_or_compilation": {
+   "storms": 41,
+   "found": {
+    "0.02": {
+     "blend_days": 0.4146341463414634,
+     "noaa": 0.43902439024390244,
+     "season": 0.0,
+     "height_only": 0.4146341463414634
+    },
+    "0.05": {
+     "blend_days": 0.5609756097560976,
+     "noaa": 0.5121951219512195,
+     "season": 0.0,
+     "height_only": 0.5853658536585366
+    },
+    "0.1": {
+     "blend_days": 0.7317073170731707,
+     "noaa": 0.6585365853658537,
+     "season": 0.04878048780487805,
+     "height_only": 0.7317073170731707
+    }
+   }
+  },
+  "only_log_or_paper": {
+   "storms": 89,
+   "found": {
+    "0.02": {
+     "blend_days": 0.14606741573033707,
+     "noaa": 0.1348314606741573,
+     "season": 0.033707865168539325,
+     "height_only": 0.14606741573033707
+    },
+    "0.05": {
+     "blend_days": 0.29213483146067415,
+     "noaa": 0.30337078651685395,
+     "season": 0.07865168539325842,
+     "height_only": 0.3258426966292135
+    },
+    "0.1": {
+     "blend_days": 0.4606741573033708,
+     "noaa": 0.5280898876404494,
+     "season": 0.12359550561797752,
+     "height_only": 0.5617977528089888
+    }
+   }
+  }
+ },
+ "missed_at_5pct": [
+  {
+   "first": "2011-08-15",
+   "places": [
+    "van_reenen"
+   ],
+   "rank": {
+    "blend_days": 0.898,
+    "noaa": 0.514,
+    "season": 0.413,
+    "height_only": 0.548
+   },
+   "note": "N3 closed at Van Reenen's Pass"
+  },
+  {
+   "first": "2011-08-24",
+   "places": [
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.839,
+    "noaa": 0.271,
+    "season": 0.423,
+    "height_only": 0.872
+   },
+   "note": "good snowfall in the Eastern Cape Berg"
+  },
+  {
+   "first": "2012-05-15",
+   "places": [
+    "afriski",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.889,
+    "noaa": 0.901,
+    "season": 0.307,
+    "height_only": 0.902
+   },
+   "note": "season log no. 3"
+  },
+  {
+   "first": "2013-05-27",
+   "places": [
+    "afriski"
+   ],
+   "rank": {
+    "blend_days": 0.829,
+    "noaa": 0.856,
+    "season": 0.437,
+    "height_only": 0.863
+   },
+   "note": "webcam"
+  },
+  {
+   "first": "2013-06-09",
+   "places": [
+    "tiffindell",
+    "witsieshoek"
+   ],
+   "rank": {
+    "blend_days": 0.918,
+    "noaa": 0.964,
+    "season": 0.62,
+    "height_only": 0.946
+   },
+   "note": "Eastern Cape high ground to Witsieshoek"
+  },
+  {
+   "first": "2013-06-27",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.911,
+    "noaa": 0.931,
+    "season": 0.914,
+    "height_only": 0.928
+   },
+   "note": "narrow band across most of the KZN escarpment"
+  },
+  {
+   "first": "2013-09-12",
+   "places": [
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.688,
+    "noaa": 0.589,
+    "season": 0.208,
+    "height_only": 0.78
+   },
+   "note": "light"
+  },
+  {
+   "first": "2013-09-21",
+   "places": [
+    "amphitheatre",
+    "bushmansnek",
+    "giants"
+   ],
+   "rank": {
+    "blend_days": 0.677,
+    "noaa": 0.82,
+    "season": 0.082,
+    "height_only": 0.831
+   },
+   "note": "light"
+  },
+  {
+   "first": "2013-09-29",
+   "places": [
+    "cathedral",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.876,
+    "noaa": 0.934,
+    "season": 0.023,
+    "height_only": 0.922
+   },
+   "note": "Bushman's Nek to Cathedral Peak, light"
+  },
+  {
+   "first": "2014-05-21",
+   "places": [
+    "afriski",
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.792,
+    "noaa": 0.819,
+    "season": 0.426,
+    "height_only": 0.842
+   },
+   "note": "light, high peaks"
+  },
+  {
+   "first": "2014-06-26",
+   "places": [
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.875,
+    "noaa": 0.895,
+    "season": 0.957,
+    "height_only": 0.888
+   },
+   "note": "very isolated"
+  },
+  {
+   "first": "2014-06-29",
+   "places": [
+    "afriski"
+   ],
+   "rank": {
+    "blend_days": 0.81,
+    "noaa": 0.889,
+    "season": 0.976,
+    "height_only": 0.859
+   },
+   "note": "webcam, overnight dusting"
+  },
+  {
+   "first": "2014-07-07",
+   "places": [
+    "sani",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.897,
+    "noaa": 0.942,
+    "season": 0.993,
+    "height_only": 0.908
+   },
+   "note": "light, most mountains south of Mnweni"
+  },
+  {
+   "first": "2014-07-12",
+   "places": [
+    "afriski",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.857,
+    "noaa": 0.928,
+    "season": 0.994,
+    "height_only": 0.89
+   },
+   "note": "good falls Eastern Cape, very light Afriski"
+  },
+  {
+   "first": "2014-08-06",
+   "places": [
+    "afriski",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.749,
+    "noaa": 0.874,
+    "season": 0.783,
+    "height_only": 0.892
+   },
+   "note": "snow reported"
+  },
+  {
+   "first": "2014-08-09",
+   "places": [
+    "afriski",
+    "amphitheatre",
+    "mafadi",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.946,
+    "noaa": 0.946,
+    "season": 0.731,
+    "height_only": 0.954
+   },
+   "note": "very light"
+  },
+  {
+   "first": "2014-08-29",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.912,
+    "noaa": 0.961,
+    "season": 0.426,
+    "height_only": 0.94
+   },
+   "note": "light in many regions, good in the Eastern Cape"
+  },
+  {
+   "first": "2015-05-10",
+   "places": [
+    "letseng",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.93,
+    "noaa": 0.904,
+    "season": 0.242,
+    "height_only": 0.93
+   },
+   "note": "light"
+  },
+  {
+   "first": "2015-06-29",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.864,
+    "noaa": 0.803,
+    "season": 0.776,
+    "height_only": 0.743
+   },
+   "note": "light across the escarpment"
+  },
+  {
+   "first": "2015-07-13",
+   "places": [
+    "afriski",
+    "bushmansnek",
+    "letseng",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.95,
+    "noaa": 0.908,
+    "season": 0.832,
+    "height_only": 0.953
+   },
+   "note": "snow reported"
+  },
+  {
+   "first": "2015-09-03",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.707,
+    "noaa": 0.883,
+    "season": 0.356,
+    "height_only": 0.852
+   },
+   "note": "light across most of the range"
+  },
+  {
+   "first": "2015-09-18",
+   "places": [
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.593,
+    "noaa": 0.646,
+    "season": 0.178,
+    "height_only": 0.832
+   },
+   "note": "very light"
+  },
+  {
+   "first": "2015-09-22",
+   "places": [
+    "afriski",
+    "letseng",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.621,
+    "noaa": 0.527,
+    "season": 0.131,
+    "height_only": 0.446
+   },
+   "note": "light dustings"
+  },
+  {
+   "first": "2016-05-07",
+   "places": [
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.922,
+    "noaa": 0.51,
+    "season": 0.234,
+    "height_only": 0.925
+   },
+   "note": "snow"
+  },
+  {
+   "first": "2016-05-14",
+   "places": [
+    "afriski",
+    "southern_berg",
+    "witsieshoek"
+   ],
+   "rank": {
+    "blend_days": 0.927,
+    "noaa": 0.858,
+    "season": 0.312,
+    "height_only": 0.918
+   },
+   "note": "light"
+  },
+  {
+   "first": "2016-05-25",
+   "places": [
+    "bushmansnek",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.9,
+    "noaa": 0.875,
+    "season": 0.46,
+    "height_only": 0.925
+   },
+   "note": "light"
+  },
+  {
+   "first": "2016-07-02",
+   "places": [
+    "all",
+    "barkly_east",
+    "underberg"
+   ],
+   "rank": {
+    "blend_days": 0.842,
+    "noaa": 0.929,
+    "season": 0.905,
+    "height_only": 0.887
+   },
+   "note": "light across most of the range"
+  },
+  {
+   "first": "2016-07-16",
+   "places": [
+    "amphitheatre",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.907,
+    "noaa": 0.938,
+    "season": 0.896,
+    "height_only": 0.941
+   },
+   "note": "isolated"
+  },
+  {
+   "first": "2016-08-01",
+   "places": [
+    "all",
+    "golden_gate",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.948,
+    "noaa": 0.848,
+    "season": 0.728,
+    "height_only": 0.716
+   },
+   "note": "about 5 cm across most of the escarpment"
+  },
+  {
+   "first": "2016-08-16",
+   "places": [
+    "afriski",
+    "all",
+    "letseng"
+   ],
+   "rank": {
+    "blend_days": 0.831,
+    "noaa": 0.477,
+    "season": 0.532,
+    "height_only": 0.89
+   },
+   "note": "Maluti Mountains"
+  },
+  {
+   "first": "2017-06-28",
+   "places": [
+    "afriski",
+    "letseng",
+    "mafadi",
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.935,
+    "noaa": 0.927,
+    "season": 0.817,
+    "height_only": 0.937
+   },
+   "note": "light"
+  },
+  {
+   "first": "2017-07-01",
+   "places": [
+    "afriski",
+    "cathedral",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.86,
+    "noaa": 0.869,
+    "season": 0.86,
+    "height_only": 0.876
+   },
+   "note": "unexpected, light"
+  },
+  {
+   "first": "2017-07-14",
+   "places": [
+    "afriski",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.916,
+    "noaa": 0.897,
+    "season": 0.938,
+    "height_only": 0.929
+   },
+   "note": "snow"
+  },
+  {
+   "first": "2017-08-14",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.062,
+    "noaa": 0.732,
+    "season": 0.647,
+    "height_only": 0.747
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2017-08-26",
+   "places": [
+    "all",
+    "northern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.791,
+    "noaa": 0.894,
+    "season": 0.488,
+    "height_only": 0.88
+   },
+   "note": "Maluti Mountains"
+  },
+  {
+   "first": "2017-09-15",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.033,
+    "noaa": 0.678,
+    "season": 0.212,
+    "height_only": 0.718
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2018-05-03",
+   "places": [
+    "afriski",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.69,
+    "noaa": 0.037,
+    "season": 0.004,
+    "height_only": 0.036
+   },
+   "note": "snow"
+  },
+  {
+   "first": "2018-05-29",
+   "places": [
+    "afriski",
+    "sani"
+   ],
+   "rank": {
+    "blend_days": 0.947,
+    "noaa": 0.954,
+    "season": 0.08,
+    "height_only": 0.947
+   },
+   "note": "light"
+  },
+  {
+   "first": "2018-06-07",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.448,
+    "noaa": 0.024,
+    "season": 0.161,
+    "height_only": 0.018
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2018-06-14",
+   "places": [
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.755,
+    "noaa": 0.037,
+    "season": 0.22,
+    "height_only": 0.034
+   },
+   "note": "snow"
+  },
+  {
+   "first": "2018-07-09",
+   "places": [
+    "northern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.9,
+    "noaa": 0.935,
+    "season": 0.368,
+    "height_only": 0.934
+   },
+   "note": "light dusting seen from Witsieshoek"
+  },
+  {
+   "first": "2018-07-13",
+   "places": [
+    "afriski",
+    "all",
+    "sani",
+    "southern_berg",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.944,
+    "noaa": 0.946,
+    "season": 0.369,
+    "height_only": 0.963
+   },
+   "note": "snow"
+  },
+  {
+   "first": "2018-08-17",
+   "places": [
+    "all",
+    "golden_gate",
+    "letseng",
+    "sani",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.935,
+    "noaa": 0.978,
+    "season": 0.162,
+    "height_only": 0.963
+   },
+   "note": "light across the range"
+  },
+  {
+   "first": "2018-09-08",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.867,
+    "noaa": 0.944,
+    "season": 0.013,
+    "height_only": 0.914
+   },
+   "note": "most of the escarpment"
+  },
+  {
+   "first": "2019-05-08",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.934,
+    "noaa": 0.844,
+    "season": 0.196,
+    "height_only": 0.944
+   },
+   "note": "unexpected, light, across the escarpment"
+  },
+  {
+   "first": "2019-05-28",
+   "places": [
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.838,
+    "noaa": 0.842,
+    "season": 0.502,
+    "height_only": 0.908
+   },
+   "note": "light"
+  },
+  {
+   "first": "2019-06-25",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.408,
+    "noaa": 0.807,
+    "season": 0.96,
+    "height_only": 0.71
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2019-06-27",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.669,
+    "noaa": 0.832,
+    "season": 0.975,
+    "height_only": 0.781
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2019-07-01",
+   "places": [
+    "all",
+    "central_lesotho",
+    "southern_berg",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.948,
+    "noaa": 0.953,
+    "season": 0.995,
+    "height_only": 0.932
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2019-08-05",
+   "places": [
+    "cathedral"
+   ],
+   "rank": {
+    "blend_days": 0.34,
+    "noaa": 0.783,
+    "season": 0.833,
+    "height_only": 0.737
+   },
+   "note": "light sprinkling at Didima"
+  },
+  {
+   "first": "2019-09-05",
+   "places": [
+    "afriski",
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.947,
+    "noaa": 0.963,
+    "season": 0.321,
+    "height_only": 0.972
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2019-09-25",
+   "places": [
+    "central_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.034,
+    "noaa": 0.847,
+    "season": 0.051,
+    "height_only": 0.766
+   },
+   "note": "light"
+  },
+  {
+   "first": "2019-09-29",
+   "places": [
+    "afriski",
+    "all",
+    "sani",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.342,
+    "noaa": 0.816,
+    "season": 0.026,
+    "height_only": 0.85
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2021-05-01",
+   "places": [
+    "afriski",
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.932,
+    "noaa": 0.905,
+    "season": 0.101,
+    "height_only": 0.952
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2021-05-07",
+   "places": [
+    "afriski"
+   ],
+   "rank": {
+    "blend_days": 0.814,
+    "noaa": 0.409,
+    "season": 0.164,
+    "height_only": 0.852
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2021-05-21",
+   "places": [
+    "afriski",
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.761,
+    "noaa": 0.788,
+    "season": 0.373,
+    "height_only": 0.803
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2021-08-07",
+   "places": [
+    "southern_berg",
+    "tiffindell"
+   ],
+   "rank": {
+    "blend_days": 0.022,
+    "noaa": 0.36,
+    "season": 0.675,
+    "height_only": 0.244
+   },
+   "note": "light to medium"
+  },
+  {
+   "first": "2021-09-17",
+   "places": [
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.761,
+    "noaa": 0.867,
+    "season": 0.128,
+    "height_only": 0.829
+   },
+   "note": "light"
+  },
+  {
+   "first": "2022-05-09",
+   "places": [
+    "northern_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.725,
+    "noaa": 0.402,
+    "season": 0.191,
+    "height_only": 0.471
+   },
+   "note": "light"
+  },
+  {
+   "first": "2022-05-19",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.571,
+    "noaa": 0.396,
+    "season": 0.328,
+    "height_only": 0.414
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2022-06-08",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.356,
+    "noaa": 0.324,
+    "season": 0.59,
+    "height_only": 0.226
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2022-06-10",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.351,
+    "noaa": 0.324,
+    "season": 0.616,
+    "height_only": 0.226
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2022-06-15",
+   "places": [
+    "afriski",
+    "central_lesotho"
+   ],
+   "rank": {
+    "blend_days": 0.852,
+    "noaa": 0.883,
+    "season": 0.685,
+    "height_only": 0.843
+   },
+   "note": "light"
+  },
+  {
+   "first": "2022-06-20",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.717,
+    "noaa": 0.383,
+    "season": 0.755,
+    "height_only": 0.332
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2022-06-25",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.887,
+    "noaa": 0.447,
+    "season": 0.821,
+    "height_only": 0.395
+   },
+   "note": "Table 1, Lesotho snowfall day"
+  },
+  {
+   "first": "2022-07-11",
+   "places": [
+    "northern_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.191,
+    "noaa": 0.405,
+    "season": 0.93,
+    "height_only": 0.299
+   },
+   "note": "light dusting"
+  },
+  {
+   "first": "2022-07-25",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.393,
+    "noaa": 0.324,
+    "season": 0.851,
+    "height_only": 0.226
+   },
+   "note": "light across most of the escarpment"
+  },
+  {
+   "first": "2022-07-27",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.883,
+    "noaa": 0.695,
+    "season": 0.824,
+    "height_only": 0.925
+   },
+   "note": "light to medium across the escarpment"
+  },
+  {
+   "first": "2022-07-30",
+   "places": [
+    "northern_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.901,
+    "noaa": 0.899,
+    "season": 0.783,
+    "height_only": 0.922
+   },
+   "note": "light"
+  },
+  {
+   "first": "2022-08-08",
+   "places": [
+    "northern_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.778,
+    "noaa": 0.887,
+    "season": 0.66,
+    "height_only": 0.872
+   },
+   "note": "light"
+  },
+  {
+   "first": "2023-05-07",
+   "places": [
+    "afriski"
+   ],
+   "rank": {
+    "blend_days": 0.881,
+    "noaa": 0.337,
+    "season": 0.164,
+    "height_only": 0.903
+   },
+   "note": "light"
+  },
+  {
+   "first": "2023-05-09",
+   "places": [
+    "central_berg"
+   ],
+   "rank": {
+    "blend_days": 0.713,
+    "noaa": 0.389,
+    "season": 0.19,
+    "height_only": 0.779
+   },
+   "note": "light, seen from Champagne Valley"
+  },
+  {
+   "first": "2023-05-14",
+   "places": [
+    "afriski",
+    "letseng"
+   ],
+   "rank": {
+    "blend_days": 0.875,
+    "noaa": 0.809,
+    "season": 0.258,
+    "height_only": 0.92
+   },
+   "note": "light"
+  },
+  {
+   "first": "2023-05-31",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.896,
+    "noaa": 0.918,
+    "season": 0.501,
+    "height_only": 0.911
+   },
+   "note": "light along the escarpment and central Lesotho"
+  },
+  {
+   "first": "2023-06-12",
+   "places": [
+    "northern_berg",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.885,
+    "noaa": 0.935,
+    "season": 0.643,
+    "height_only": 0.896
+   },
+   "note": "light dusting"
+  },
+  {
+   "first": "2023-07-10",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.94,
+    "noaa": 0.959,
+    "season": 0.927,
+    "height_only": 0.937
+   },
+   "note": "light over the Drakensberg, major front"
+  },
+  {
+   "first": "2023-09-12",
+   "places": [
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.815,
+    "noaa": 0.924,
+    "season": 0.193,
+    "height_only": 0.881
+   },
+   "note": "light"
+  },
+  {
+   "first": "2024-06-08",
+   "places": [
+    "bushmansnek"
+   ],
+   "rank": {
+    "blend_days": 0.844,
+    "noaa": 0.621,
+    "season": 0.603,
+    "height_only": 0.46
+   },
+   "note": "dusting"
+  },
+  {
+   "first": "2024-08-29",
+   "places": [
+    "central_berg",
+    "sani",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.803,
+    "noaa": 0.919,
+    "season": 0.377,
+    "height_only": 0.897
+   },
+   "note": "snow on the Drakensberg and at Sani Pass"
+  },
+  {
+   "first": "2024-09-09",
+   "places": [
+    "sani",
+    "southern_berg"
+   ],
+   "rank": {
+    "blend_days": 0.839,
+    "noaa": 0.909,
+    "season": 0.221,
+    "height_only": 0.895
+   },
+   "note": "Sani Pass covered in snow again"
+  },
+  {
+   "first": "2024-09-17",
+   "places": [
+    "all"
+   ],
+   "rank": {
+    "blend_days": 0.575,
+    "noaa": 0.324,
+    "season": 0.115,
+    "height_only": 0.296
+   },
+   "note": "most of the escarpment"
+  }
+ ]
+}

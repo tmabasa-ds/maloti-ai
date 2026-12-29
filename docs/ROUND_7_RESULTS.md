@@ -2,6 +2,8 @@
 
 Rules, committed before any exam image was opened: `docs/ROUND_7_DESIGN.md`. Choice, committed before the exam: `data/practice/round7_choice.json`. Numbers: `data/practice/round7.json`. The test winters, 2025 and 2026, were not read, and nothing is locked.
 
+Added later on 29 December: `docs/HOSTILE_REVIEW.md` judges this result against a tougher NOAA rival, with wider ranges. Use its numbers for any public claim.
+
 **Accepted.** The model `alike` met all four conditions on the first and only look.
 
 ## The choice

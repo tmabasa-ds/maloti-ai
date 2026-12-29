@@ -1,0 +1,19 @@
+{
+ "schema": "maloti.review-reports/1",
+ "strong": {
+  "days": 28,
+  "shown": 1.0
+ },
+ "other": {
+  "days": 129,
+  "shown": 0.6589
+ },
+ "all_days": {
+  "days": 3615,
+  "shown": 0.3878
+ },
+ "quiet_days": {
+  "days": 747,
+  "shown": 0.1807
+ }
+}

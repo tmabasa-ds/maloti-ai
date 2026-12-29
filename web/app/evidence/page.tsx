@@ -108,7 +108,7 @@ export default function Evidence() {
 
   return (
     <div className="wrap">
-      <PageHead title={<>Every number, <span className="accent">no spin</span></>}>
+      <PageHead title={<>Every number, <span className="accent">misses included</span></>}>
         Every comparison is graded on winters the model never saw. We report likely ranges, not single numbers, and the ranges decide the result.
       </PageHead>
       {blocks.length > 0 && <section className="section">{blocks}</section>}
