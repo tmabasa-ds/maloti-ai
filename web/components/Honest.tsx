@@ -33,8 +33,8 @@ export function Honest({ record }: { record: MalotiRecord }) {
     <section className="honest">
       <div className="wrap">
         <div className="split">
-          <h2>Built so the answer can’t be bent</h2>
-          <p className="intro">The model learns from {practice.winters.length} past winters. Then the rules are locked, and it faces two winters whose snow it has never seen. Each stop lights up once it is done.</p>
+          <h2>How we stop ourselves bending the answer</h2>
+          <p className="intro">So far the model, its rivals and our definition of snow have all changed as we learned from {practice.winters.length} past winters. That has to stop. The rules get locked, and then the model faces two winters whose snow it has never seen. Nothing is locked yet.</p>
         </div>
       </div>
       <Ascent record={record} />

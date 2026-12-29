@@ -6,23 +6,24 @@ import { CLEAR, FIRST, LAST, MONTHS, SNOWY, SPELLS, practice as d, type Part, ty
 const EXAM = `${d.exam_winters[0]} to ${d.exam_winters[d.exam_winters.length - 1]}`;
 
 const RIVALS: { id: Rival; name: string }[] = [
-  { id: "raw_forecast", name: "NOAA's own snow forecast" },
+  { id: "noaa_terrain", name: "NOAA's forecast plus the terrain" },
+  { id: "raw_forecast", name: "NOAA's snow forecast as it comes" },
   { id: "satellite", name: "The satellites alone, no forecast" },
   { id: "no_terrain", name: "The same model without the terrain" },
 ];
 
-/** One bar per winter: up when the Maloti model had less error than NOAA's forecast, down when it had more. */
+/** One bar per winter: up when the Maloti model had less error than NOAA's forecast with the terrain, down when it had more. */
 export function WinterGains() {
-  const down = d.winters.some((x) => x.raw_forecast < 0);
-  const w = 1000, l = 4, base = 226, top = 34, h = down ? 352 : 264, max = Math.max(...d.winters.map((x) => x.raw_forecast));
+  const down = d.winters.some((x) => x.noaa_terrain < 0);
+  const w = 1000, l = 4, base = 226, top = 34, h = down ? 352 : 264, max = Math.max(...d.winters.map((x) => x.noaa_terrain));
   const bw = (w - 2 * l) / d.winters.length, k = (base - top) / max;
   return (
     <div className="scroll">
       <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby="wg wgd" className="chart chart-wide chart-gains">
-        <title id="wg">Forecast error removed compared with NOAA&apos;s forecast, winter by winter</title>
-        <desc id="wgd">{d.winters.map((x) => `${x.year}: ${pct(x.raw_forecast)}`).join(", ")}</desc>
+        <title id="wg">Forecast error removed compared with NOAA&apos;s forecast plus the terrain, winter by winter</title>
+        <desc id="wgd">{d.winters.map((x) => `${x.year}: ${pct(x.noaa_terrain)}`).join(", ")}</desc>
         {d.winters.map((x, i) => {
-          const v = x.raw_forecast, x0 = l + i * bw + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
+          const v = x.noaa_terrain, x0 = l + i * bw + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
           return (
             <g key={x.year}>
               <rect x={x0} y={up ? base - len : base} width={bw * 0.68} height={len} className={up ? "bar bar-ok" : "bar bar-down"}>
@@ -41,13 +42,14 @@ export function WinterGains() {
 
 /** The Overview's result: the score from the outside judge first, then our own grading winter by winter. */
 export function PracticeResult() {
-  const { all, landsat, sentinel2 } = d.gain, g = landsat.raw_forecast;
+  const { all, landsat, sentinel2 } = d.gain, g = sentinel2.noaa_terrain, l = landsat.noaa_terrain;
   return (
-    <Section title={<>It removes <span className="accent">{pct(g.removed, false)}</span> of the error in NOAA&apos;s snow forecast</>}
-      intro={<>We trained the model on winters up to 2019, then asked it about {EXAM}. Landsat, a satellite it never learned from, was the judge. The likely range is {pct(g.range[0], false)} to {pct(g.range[1], false)}. Sentinel-2, a second sharp satellite, puts it at {pct(sentinel2.raw_forecast.removed, false)}.</>}>
+    <Section title={<>It removes <span className="accent">{pct(g.removed, false)}</span> of the error left after NOAA&apos;s forecast learns the mountain</>}
+      intro={<>The rival is NOAA&apos;s forecast, taught the height and shape of every site. Both learned from winters up to 2019 and were asked about {EXAM}. Sentinel-2, a sharp satellite, was the judge. The likely range is {pct(g.range[0], false)} to {pct(g.range[1], false)}. {l.range[0] > 0 ? <>Landsat, a second judge, puts it at {pct(l.removed, false)}.</> : <>Landsat, a second judge with far fewer snowy mornings, says {pct(l.removed, false)}, which is too uncertain to call.</>}</>}>
       <WinterGains />
       <div className="proof-foot">
-        <p>Each bar is one winter at {d.sites.length} sites, graded by a model that had never seen it. The bars use our own snow record, which is kinder to the model than Landsat is. It did better than NOAA&apos;s forecast in {all.raw_forecast.better} of {all.raw_forecast.winters}.</p>
+        <p>Each bar is one winter at {d.sites.length} sites, graded by a model that had never seen it. The bars use our own snow record, which is kinder to the model than the outside judges. It did better than NOAA&apos;s forecast with the terrain in {all.noaa_terrain.better} of {all.noaa_terrain.winters}.</p>
+        <p>Snowy means snow on at least {Math.round(d.label.snow_fraction_min * 100)}% of the ground within 3 km, on a morning clear enough to see it. It does not mean a storm, or a white landscape.</p>
         <p>These are development scores, not proof. The test winters, 2025 and 2026, are held back for a blind test.</p>
         <p><Link href="/evidence/" className="hero-down">See all the scores<span aria-hidden="true">{"\u2192"}</span></Link></p>
       </div>
@@ -58,7 +60,7 @@ export function PracticeResult() {
 /** How much of each rival's error the model removes, with likely ranges, on one shared scale. */
 function GainChart({ part }: { part: Part }) {
   const g = d.gain[part];
-  const lo = -0.04, hi = 0.85, x0 = 6, x1 = 350, rh = 66;
+  const lo = Math.min(-0.04, ...RIVALS.map((r) => g[r.id].range[0] - 0.02)), hi = 0.85, x0 = 6, x1 = 350, rh = 66;
   const X = (v: number) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
   return (
     <svg viewBox={`0 0 360 ${rh * RIVALS.length + 24}`} role="img" aria-labelledby={`g-${part}`} className="chart">
@@ -105,6 +107,24 @@ function PracticeReliability() {
   );
 }
 
+/** Saying snow at 50% or more: how often that was right, and how much of the snow it caught. */
+function Calls() {
+  const rows = ([["sentinel2", "Sentinel-2"], ["landsat", "Landsat"]] as const).flatMap(([id, judge]) =>
+    ([["maloti", "Maloti"], ["noaa_terrain", "NOAA plus terrain"]] as const).map(([m, name]) => ({ key: id + m, judge, name, ...d.referees[id].calls[m] })));
+  return (
+    <div className="scroll">
+      <table>
+        <thead><tr><th>Judge</th><th>Model</th><th className="num">Times it said snow</th><th className="num">Right</th><th className="num">Snowy mornings caught</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.key}><td>{r.judge}</td><td>{r.name}</td><td className="num">{count(r.called)}</td><td className="num">{pct(r.right, false)}</td><td className="num">{pct(r.caught, false)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /** Two mornings of deep snow that NASA's Terra snow map marked as cloud. */
 function SnowPicture() {
   return (
@@ -126,30 +146,45 @@ export function PracticeScores() {
   return (
     <>
       <Section title={<>First scores, <span className="accent">{d.winters.length} winters</span></>}
-        intro={<>How much forecast error the Maloti model removes compared with three rivals. First comes an exam: trained on winters up to 2019, asked about {EXAM}. An earlier version fell short of our checks on older Landsat images, so we wrote the rules down first and used images no model had been judged on. These are still development winters, so only a blind test can confirm the scores.</>} />
+        intro={<>How much forecast error the Maloti model removes compared with four rivals. The toughest gets NOAA&apos;s forecast and the terrain, but no satellite pictures. First comes an exam: trained on winters up to 2019, asked about {EXAM}. The Landsat images were fresh. Sentinel-2 had already judged earlier versions on these winters, so its score is not a fresh one. Only a blind test can confirm either.</>} />
       <section className="section section-flush">
-        <Block title="Judged by Landsat" note={<>Landsat sees the ground in 30 m squares. Nothing in the model learned from it, so it is the strictest judge we have: {count(ref.landsat.mornings)} clear site-mornings over the {landsat.raw_forecast.winters} exam winters, {count(ref.landsat.snowy)} of them with snow.</>}>
-          <GainChart part="landsat" />
-          <p className="sub">The model said {pct(ref.landsat.said, false)} on average and Landsat saw snow {pct(ref.landsat.seen, false)} of the time. Landsat also drops many snowy mornings as cloud, which likely explains part of the gap. Four winters are few, so read these ranges as rough.</p>
-        </Block>
-        <Block title="Judged by Sentinel-2" note={<>Sentinel-2 sees the ground in 10 to 20 m squares. It taught our snow reader, but only with images from before the exam: {count(ref.sentinel2.mornings)} clear site-mornings over the same {sentinel2.raw_forecast.winters} winters.</>}>
+        <Block title="Judged by Sentinel-2" note={<>Sentinel-2 sees the ground in 10 to 20 m squares. It taught our snow reader, but only with images from before the exam: {count(ref.sentinel2.mornings)} clear site-mornings over {sentinel2.raw_forecast.winters} winters, {count(ref.sentinel2.snowy)} of them with snow, on {ref.sentinel2.snowy_days} days.</>}>
           <GainChart part="sentinel2" />
           <p className="sub">The model said {pct(ref.sentinel2.said, false)} on average and Sentinel-2 saw snow {pct(ref.sentinel2.seen, false)} of the time. The chances are still a little low.</p>
         </Block>
+        <Block title="Judged by Landsat" note={<>Landsat sees the ground in 30 m squares, and nothing in the model learned from it. But it is thin evidence: {count(ref.landsat.mornings)} clear site-mornings over {landsat.raw_forecast.winters} winters, only {count(ref.landsat.snowy)} of them with snow, on {ref.landsat.snowy_days} days.</>}>
+          <GainChart part="landsat" />
+          <p className="sub">The model said {pct(ref.landsat.said, false)} on average and Landsat saw snow {pct(ref.landsat.seen, false)} of the time. Landsat drops most snowy mornings as cloud, so it judges only a small and unusual part of the snow.</p>
+        </Block>
         <Block title="On our own snow record" note={<>The largest test: {count(CLEAR)} site-mornings across all {d.winters.length} winters, each graded by a model trained on the others, against the snow record described below. The model learns from the same kind of record, so expect higher scores here.</>}>
           <GainChart part="all" />
-          <p className="sub">The model did better in {all.raw_forecast.better}, {all.satellite.better} and {all.no_terrain.better} of {all.satellite.winters} winters, in the same order.</p>
+          <p className="sub">The model did better in {all.noaa_terrain.better}, {all.raw_forecast.better}, {all.satellite.better} and {all.no_terrain.better} of {all.satellite.winters} winters, in the same order.</p>
         </Block>
         <Block title="The exam on our own record" note={<>The same exam winters, {EXAM}, against our own snow record. The snow in these winters came and went faster, which makes them harder.</>}>
           <GainChart part="recent" />
-          <p className="sub">The model did better than NOAA&apos;s forecast in {recent.raw_forecast.better} of the {recent.raw_forecast.winters}.</p>
+          <p className="sub">The model did better than NOAA&apos;s forecast with the terrain in {recent.noaa_terrain.better} of the {recent.noaa_terrain.winters}.</p>
         </Block>
         <Block title="Places it never saw" note={<>The same exam again, but the sites were left out of training too, with everything within 15 km of them. This checks that the model isn&apos;t just memorising places.</>}>
           <GainChart part="unseen_places" />
-          <p className="sub">Error removed against NOAA&apos;s forecast: {pct(far.raw_forecast.removed, false)}, compared with {pct(recent.raw_forecast.removed, false)} at known sites.</p>
+          <p className="sub">Error removed against NOAA&apos;s forecast with the terrain: {pct(far.noaa_terrain.removed, false)}, compared with {pct(recent.noaa_terrain.removed, false)} at known sites.</p>
         </Block>
         <Block title="Does 30% mean 30%?" note={<>When the model says 30%, does our record show snow about 30% of the time? Points on the dashed line mean yes. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
           <PracticeReliability />
+        </Block>
+        <Block title="When it says snow" note={<>Take every morning when the model gave snow a chance of 50% or more. How often was snow there, and how many of the snowy mornings did that catch? The rival is NOAA&apos;s forecast plus the terrain.</>}>
+          <Calls />
+        </Block>
+      </section>
+      <Section title={<>What these scores <span className="accent">don&apos;t show</span></>} />
+      <section className="section section-flush">
+        <Block title="The day a storm arrives" note={<>Everything above is about snow already lying on a clear morning. We built a separate model for fresh snowfall and checked it against {count(d.storms.scored)} storms that people reported.</>}>
+          <p className="sub">It is no better than NOAA at this. {pct(d.storms.found.maloti, false)} of the storms fell among its highest 5% of days, against {pct(d.storms.found.noaa, false)} for NOAA and {pct(d.storms.found.height, false)} for NOAA with a simple height correction. We had set the bar at 80%.</p>
+        </Block>
+        <Block title="Running live" note={<>Terra, the main satellite behind these scores, stopped on 1 December 2026. The model has not been tested on VIIRS, the sensor that replaces it. So we taught it again with worse pictures and let Sentinel-2 judge.</>}>
+          <p className="sub">With Aqua alone, its error rose by {pct(d.stand_ins.aqua_alone.more_error, false)}, but it still removed {pct(d.stand_ins.aqua_alone.removed, false)} of the error of NOAA&apos;s forecast with the terrain. With every picture a day older, the figures were {pct(d.stand_ins.day_late.more_error, false)} and {pct(d.stand_ins.day_late.removed, false)}. This hints that it can cope. It does not replace a test on VIIRS.</p>
+        </Block>
+        <Block title="What people saw" note={<>No one stood at our sites to check. The nearest thing we have is storms that hikers, newspapers and researchers wrote down, set against our satellite snow record.</>}>
+          <p className="sub">After {d.reports.strong.shown === 1 ? "all" : `${pct(d.reports.strong.shown, false)} of the`} {d.reports.strong.days} storms described as heavy or disruptive, our record shows snow at five or more sites within three days. After the {d.reports.other.days} other reports, {pct(d.reports.other.shown, false)}. On days far from any report, {pct(d.reports.quiet_days.shown, false)}. Some of those reports may lean on satellite pictures too, so this is a first check, not proof.</p>
         </Block>
       </section>
       <Section title={<>The snow the standard map <span className="accent">calls cloud</span></>}

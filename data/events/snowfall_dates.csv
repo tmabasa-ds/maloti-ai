@@ -1,0 +1,300 @@
+first,last,place,latitude,longitude,kind,source,note
+2001-09-13,2001-09-13,sani,-29.59,29.29,news,https://iol.co.za/news/south-africa/2001-09-13-snow-floods-seal-off-kwazulu-natal/,"heavy snowfalls closed main roads, Sani Pass and Underberg named"
+2001-09-13,2001-09-13,underberg,-29.79,29.5,news,https://iol.co.za/news/south-africa/2001-09-13-snow-floods-seal-off-kwazulu-natal/,"heavy snowfalls closed main roads, Sani Pass and Underberg named"
+2001-09-13,2001-09-13,van_reenen,-28.37,29.38,news,https://iol.co.za/news/south-africa/2001-09-13-snow-floods-seal-off-kwazulu-natal/,"heavy snowfalls closed main roads, Sani Pass and Underberg named"
+2002-07-19,2002-07-20,all,,,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"snow in KZN Drakensberg, Eastern Cape and midlands"
+2002-09-10,2002-09-11,all,,,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy in the Eastern Cape, light in the Drakensberg"
+2004-06-07,2004-06-08,barkly_east,-30.97,27.6,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,first snow of the season on peaks around Barkly East
+2004-06-08,2004-06-08,all,,,satellite,https://science.nasa.gov/earth/earth-observatory/snow-in-southern-africa-13295/,first snow of the winter over South Africa and Lesotho highlands
+2004-07-13,2004-07-13,underberg,-29.79,29.5,news,https://iol.co.za/news/south-africa/2004-07-13-brrr-break-out-the-blankets/,"snow at Underberg, Himeville and Bulwer"
+2004-07-27,2004-07-27,underberg,-29.79,29.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,cars stuck at Underberg
+2004-09-06,2004-09-07,matatiele,-30.35,28.8,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,heavy snow in high KZN areas
+2004-09-06,2004-09-07,underberg,-29.79,29.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,heavy snow in high KZN areas
+2006-08-02,2006-08-02,caledonspoort,-28.7,28.23,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,Caledonspoort closed by snow
+2006-08-15,2006-08-15,barkly_east,-30.97,27.6,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"deaths at Mount Fletcher, roads closed"
+2006-08-15,2006-08-15,matatiele,-30.35,28.8,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"deaths at Mount Fletcher, roads closed"
+2006-08-15,2006-08-15,mount_fletcher,-30.69,28.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"deaths at Mount Fletcher, roads closed"
+2007-06-26,2007-06-27,barkly_east,-30.97,27.6,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,KZN and Eastern Cape roads closed by snow
+2007-06-26,2007-06-27,underberg,-29.79,29.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,KZN and Eastern Cape roads closed by snow
+2008-09-19,2008-09-21,underberg,-29.79,29.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy snow, roads closed"
+2009-05-14,2009-05-16,all,,,satellite,https://www.vertical-endeavour.com/forum/snow-watch/445-first-snowfall-for-2009-season.html,snow seen after cloud of 14 to 16 May
+2009-06-22,2009-06-22,all,,,satellite,https://www.vertical-endeavour.com/forum/snow-watch/445-first-snowfall-for-2009-season.html,"good snowfall over the main range and Lesotho, satellite image"
+2009-06-25,2009-06-26,underberg,-29.79,29.5,satellite,https://www.vertical-endeavour.com/forum/snow-watch/445-first-snowfall-for-2009-season.html,"fresh dusting overnight, image"
+2011-07-25,2011-07-26,matatiele,-30.35,28.8,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy snow, N3 closed"
+2011-07-25,2011-07-26,underberg,-29.79,29.5,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy snow, N3 closed"
+2011-07-25,2011-07-26,van_reenen,-28.37,29.38,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy snow, N3 closed"
+2011-07-26,2011-07-26,all,,,news,https://mg.co.za/news/south-africa/2011-07-26-snowfall-brings-sa-to-a-standstill/,"heavy snow Lesotho, Free State, KZN, Eastern Cape"
+2011-08-06,2011-08-06,cathedral,-28.95,29.2,log,https://www.vertical-endeavour.com/forum/snow-watch/2138-snow-watch-2011.html?start=190,"significant snowfall, photos on 7 August"
+2011-08-06,2011-08-06,champagne,-29.1,29.35,log,https://www.vertical-endeavour.com/forum/snow-watch/2138-snow-watch-2011.html?start=190,"significant snowfall, photos on 7 August"
+2011-08-06,2011-08-06,giants,-29.27,29.5,log,https://www.vertical-endeavour.com/forum/snow-watch/2138-snow-watch-2011.html?start=190,"significant snowfall, photos on 7 August"
+2011-08-15,2011-08-15,van_reenen,-28.37,29.38,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,N3 closed at Van Reenen's Pass
+2011-08-24,2011-08-24,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/2138-snow-watch-2011.html?start=190,good snowfall in the Eastern Cape Berg
+2011-09-22,2011-09-22,sani,-29.59,29.29,satellite,https://www.vertical-endeavour.com/forum/snow-watch/2138-snow-watch-2011.html?start=190,"thin sprinkling, satellite image"
+2012-05-15,2012-05-15,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,season log no. 3
+2012-05-15,2012-05-15,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,season log no. 3
+2012-06-08,2012-06-08,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,season log no. 4
+2012-06-08,2012-06-08,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,season log no. 4
+2012-07-07,2012-07-07,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,"season log no. 6, all major high ranges"
+2012-07-13,2012-07-14,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html,"season log no. 7, widespread, cars stuck near Afriski"
+2012-08-05,2012-08-06,qachas_nek,-30.12,28.7,satellite,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html?start=160,"season log no. 8, satellite images"
+2012-08-05,2012-08-06,sani,-29.59,29.29,satellite,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html?start=160,"season log no. 8, satellite images"
+2012-08-06,2012-08-08,all,,,compilation,https://southafricanresearcher.com/a-history-of-snow-in-south-africa-1851-2024/,"heavy snow in midlands, Drakensberg and Eastern Cape"
+2012-08-07,2012-08-08,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html?start=160,"season log no. 9, the major snowfall"
+2012-09-05,2012-09-05,afriski,-28.82,28.73,satellite,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html?start=160,"season log no. 10, satellite and webcam"
+2012-09-05,2012-09-05,sani,-29.59,29.29,satellite,https://www.vertical-endeavour.com/forum/snow-watch/52913-snow-watch-2012.html?start=160,"season log no. 10, satellite and webcam"
+2013-05-04,2013-05-04,tiffindell,-30.65,27.93,satellite,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"no fresh snow in KZN, satellite image"
+2013-05-11,2013-05-11,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,Afriski reported 15 cm
+2013-05-17,2013-05-17,afriski,-28.82,28.73,satellite,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"light, satellite image"
+2013-05-17,2013-05-17,sani,-29.59,29.29,satellite,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"light, satellite image"
+2013-05-27,2013-05-28,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,webcam
+2013-06-02,2013-06-02,elliot,-31.33,27.85,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"Xalanga Peak and Witteberg, isolated"
+2013-06-09,2013-06-09,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,Eastern Cape high ground to Witsieshoek
+2013-06-09,2013-06-09,witsieshoek,-28.7,28.87,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,Eastern Cape high ground to Witsieshoek
+2013-06-27,2013-06-28,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,narrow band across most of the KZN escarpment
+2013-08-08,2013-08-09,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,Afriski and most of the escarpment
+2013-08-08,2013-08-09,central_berg,-29.1,29.3,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,Afriski and most of the escarpment
+2013-08-11,2013-08-12,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,most high ground of Lesotho
+2013-08-11,2013-08-12,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,most high ground of Lesotho
+2013-09-12,2013-09-12,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,light
+2013-09-12,2013-09-12,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,light
+2013-09-21,2013-09-22,amphitheatre,-28.75,28.88,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,light
+2013-09-21,2013-09-22,bushmansnek,-29.84,29.21,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,light
+2013-09-21,2013-09-22,giants,-29.27,29.5,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,light
+2013-09-29,2013-09-30,cathedral,-28.95,29.2,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"Bushman's Nek to Cathedral Peak, light"
+2013-09-29,2013-09-30,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55221-snow-watch-2013.html,"Bushman's Nek to Cathedral Peak, light"
+2014-05-21,2014-05-22,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, high peaks"
+2014-05-21,2014-05-22,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, high peaks"
+2014-05-21,2014-05-22,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, high peaks"
+2014-06-05,2014-06-06,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, seven areas"
+2014-06-26,2014-06-27,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,very isolated
+2014-06-29,2014-06-30,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"webcam, overnight dusting"
+2014-07-07,2014-07-08,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, most mountains south of Mnweni"
+2014-07-07,2014-07-08,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light, most mountains south of Mnweni"
+2014-07-12,2014-07-12,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"good falls Eastern Cape, very light Afriski"
+2014-07-12,2014-07-12,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"good falls Eastern Cape, very light Afriski"
+2014-08-06,2014-08-07,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,snow reported
+2014-08-06,2014-08-07,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,snow reported
+2014-08-09,2014-08-09,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,very light
+2014-08-09,2014-08-09,amphitheatre,-28.75,28.88,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,very light
+2014-08-09,2014-08-09,mafadi,-29.2,29.36,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,very light
+2014-08-09,2014-08-09,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,very light
+2014-08-21,2014-08-21,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"large parts of the Drakensberg above 3,100 m"
+2014-08-29,2014-08-29,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55506-snow-watch-2014.html,"light in many regions, good in the Eastern Cape"
+2015-05-10,2015-05-10,letseng,-29.0,28.86,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light
+2015-05-10,2015-05-10,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light
+2015-06-04,2015-06-04,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow
+2015-06-04,2015-06-04,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow
+2015-06-04,2015-06-04,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow
+2015-06-11,2015-06-11,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"light, widespread"
+2015-06-16,2015-06-16,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"light, heavier in the Eastern Cape"
+2015-06-16,2015-06-16,bushmansnek,-29.84,29.21,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"light, heavier in the Eastern Cape"
+2015-06-16,2015-06-16,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"light, heavier in the Eastern Cape"
+2015-06-29,2015-06-29,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light across the escarpment
+2015-07-13,2015-07-13,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow reported
+2015-07-13,2015-07-13,bushmansnek,-29.84,29.21,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow reported
+2015-07-13,2015-07-13,letseng,-29.0,28.86,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow reported
+2015-07-13,2015-07-13,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,snow reported
+2015-07-17,2015-07-17,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,good falls
+2015-07-17,2015-07-17,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,good falls
+2015-07-17,2015-07-17,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,good falls
+2015-07-23,2015-07-23,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"fresh snow, webcam"
+2015-07-23,2015-07-23,mafadi,-29.2,29.36,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"fresh snow, webcam"
+2015-07-23,2015-07-23,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,"fresh snow, webcam"
+2015-07-24,2015-07-25,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,widespread across the range
+2015-09-03,2015-09-03,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light across most of the range
+2015-09-18,2015-09-19,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,very light
+2015-09-18,2015-09-19,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,very light
+2015-09-22,2015-09-22,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light dustings
+2015-09-22,2015-09-22,letseng,-29.0,28.86,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light dustings
+2015-09-22,2015-09-22,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55712-snow-watch-2015.html,light dustings
+2016-05-07,2016-05-07,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-07,2016-05-07,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-08,2016-05-08,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light at Black Mountains
+2016-05-10,2016-05-10,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light dusting
+2016-05-10,2016-05-10,letseng,-29.0,28.86,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-10,2016-05-10,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-11,2016-05-11,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,overnight snow along most of the range
+2016-05-14,2016-05-14,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light
+2016-05-14,2016-05-14,afriski,-28.82,28.73,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-14,2016-05-14,southern_berg,-29.7,29.25,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-05-14,2016-05-14,witsieshoek,-28.7,28.87,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light
+2016-05-25,2016-05-25,bushmansnek,-29.84,29.21,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light
+2016-05-25,2016-05-25,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light
+2016-05-25,2016-05-25,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-06-11,2016-06-11,bushmansnek,-29.84,29.21,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-06-11,2016-06-11,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light dustings
+2016-06-12,2016-06-12,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,Maluti Mountains
+2016-06-13,2016-06-13,cathedral,-28.95,29.2,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-06-13,2016-06-13,golden_gate,-28.5,28.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-06-13,2016-06-13,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-06-13,2016-06-14,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,good snowfall
+2016-06-13,2016-06-14,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,good snowfall
+2016-06-13,2016-06-14,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,good snowfall
+2016-07-02,2016-07-02,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,light across most of the range
+2016-07-02,2016-07-02,barkly_east,-30.97,27.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-02,2016-07-02,underberg,-29.79,29.5,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-16,2016-07-17,amphitheatre,-28.75,28.88,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,isolated
+2016-07-16,2016-07-17,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,isolated
+2016-07-23,2016-07-23,matatiele,-30.35,28.8,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-23,2016-07-23,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-24,2016-07-24,champagne,-29.1,29.35,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-24,2016-07-24,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-25,2016-07-25,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,widespread
+2016-07-26,2016-07-26,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-07-27,2016-07-27,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,widespread
+2016-08-01,2016-08-01,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,about 5 cm across most of the escarpment
+2016-08-01,2016-08-01,golden_gate,-28.5,28.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-08-01,2016-08-01,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-08-03,2016-08-03,barkly_east,-30.97,27.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-08-03,2016-08-03,qachas_nek,-30.12,28.7,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-08-16,2016-08-16,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,Maluti Mountains
+2016-08-17,2016-08-17,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,fresh snow
+2016-08-17,2016-08-17,letseng,-29.0,28.86,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,fresh snow
+2016-08-19,2016-08-19,central_lesotho,-29.5,28.3,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,Mohale Dam and Maluti Mountains
+2016-08-19,2016-08-20,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,snow on peaks
+2016-08-20,2016-08-20,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-08-20,2016-08-20,southern_berg,-29.7,29.25,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-09-17,2016-09-17,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-09-17,2016-09-18,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/55976-snow-watch-2016.html,entire escarpment
+2016-09-18,2016-09-18,mokhotlong,-29.29,29.07,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-09-18,2016-09-18,qachas_nek,-30.12,28.7,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2016-09-18,2016-09-18,van_reenen,-28.37,29.38,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-05-12,2017-05-12,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2017-05-12,2017-05-12,giants,-29.27,29.5,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-05-12,2017-05-12,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-05-12,2017-05-14,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,"moderate to heavy, up to half a metre at Sani and Afriski"
+2017-05-13,2017-05-13,giants,-29.27,29.5,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-05-13,2017-05-13,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-05-14,2017-05-14,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,high Lesotho and KZN Drakensberg
+2017-05-15,2017-05-15,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2017-05-16,2017-05-16,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2017-06-28,2017-06-28,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,light
+2017-06-28,2017-06-28,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2017-06-28,2017-06-28,letseng,-29.0,28.86,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-06-28,2017-06-28,mafadi,-29.2,29.36,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,light
+2017-06-28,2017-06-28,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,light
+2017-06-28,2017-06-28,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,light
+2017-07-01,2017-07-01,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,"unexpected, light"
+2017-07-01,2017-07-01,cathedral,-28.95,29.2,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-07-01,2017-07-01,cathedral,-28.95,29.2,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,"unexpected, light"
+2017-07-01,2017-07-01,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-07-14,2017-07-14,afriski,-28.82,28.73,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-07-14,2017-07-14,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-14,2017-08-14,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2017-08-16,2017-08-16,mokhotlong,-29.29,29.07,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-16,2017-08-16,qachas_nek,-30.12,28.7,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-16,2017-08-16,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-17,2017-08-17,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,widespread
+2017-08-17,2017-08-17,barkly_east,-30.97,27.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-17,2017-08-17,mokhotlong,-29.29,29.07,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-17,2017-08-17,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2017-08-26,2017-08-26,all,,,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,Maluti Mountains
+2017-08-26,2017-08-26,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/snow-watch/56229-snow-watch-2017.html,"unexpected, light"
+2017-09-15,2017-09-15,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-05-03,2018-05-03,afriski,-28.82,28.73,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-05-03,2018-05-03,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light
+2018-05-03,2018-05-03,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light
+2018-05-12,2018-05-12,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light over most of the escarpment
+2018-05-12,2018-05-12,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-05-12,2018-05-13,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-05-12,2018-05-13,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-05-14,2018-05-14,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light for much of the escarpment
+2018-05-14,2018-05-14,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-05-14,2018-05-15,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-05-14,2018-05-15,southern_berg,-29.7,29.25,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-05-15,2018-05-15,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-05-29,2018-05-29,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light
+2018-05-29,2018-05-29,sani,-29.59,29.29,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light
+2018-05-31,2018-05-31,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-06-07,2018-06-07,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-06-14,2018-06-15,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-07-09,2018-07-09,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light dusting seen from Witsieshoek
+2018-07-13,2018-07-15,afriski,-28.82,28.73,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-07-13,2018-07-15,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,good falls at Afriski
+2018-07-13,2018-07-15,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-07-13,2018-07-15,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,good falls at Afriski
+2018-07-13,2018-07-15,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-07-14,2018-07-14,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-07-15,2018-07-15,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2018-08-09,2018-08-10,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,"good snow, over 50 cm at Tiffindell"
+2018-08-17,2018-08-18,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,light across the range
+2018-08-17,2018-08-18,golden_gate,-28.5,28.6,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-08-17,2018-08-18,letseng,-29.0,28.86,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-08-17,2018-08-18,sani,-29.59,29.29,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-08-17,2018-08-18,tiffindell,-30.65,27.93,compilation,https://snowreport.co.za/history-of-snow-in-south-africa-after-2010/,snow
+2018-09-08,2018-09-09,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56386-snow-watch-2018.html,most of the escarpment
+2019-05-08,2019-05-08,all,,,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,"unexpected, light, across the escarpment"
+2019-05-28,2019-05-28,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-06-25,2019-06-25,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2019-06-27,2019-06-27,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2019-07-01,2019-07-01,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2019-07-02,2019-07-02,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-07-02,2019-07-02,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-07-02,2019-07-02,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-08-05,2019-08-05,cathedral,-28.95,29.2,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light sprinkling at Didima
+2019-09-05,2019-09-05,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2019-09-06,2019-09-06,all,,,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,very light across much of the escarpment
+2019-09-25,2019-09-25,central_berg,-29.1,29.3,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-09-25,2019-09-25,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-09-29,2019-09-29,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2019-09-30,2019-09-30,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2019-09-30,2019-09-30,sani,-29.59,29.29,news,https://www.timeslive.co.za/news/south-africa/2019-09-30-springtime-snowfall-over-kzn-mountains-brings-big-chill/,light snow over Sani Pass
+2019-09-30,2019-09-30,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56575-snow-watch-2019.html,light
+2021-05-01,2021-05-01,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2021-05-02,2021-05-02,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2021-05-07,2021-05-07,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2021-05-07,2021-05-07,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light
+2021-05-21,2021-05-21,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2021-05-22,2021-05-22,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2021-06-01,2021-06-01,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,good snowfall across the entire range
+2021-08-07,2021-08-07,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light to medium
+2021-08-07,2021-08-07,tiffindell,-30.65,27.93,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light to medium
+2021-08-13,2021-08-13,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light to medium across the range
+2021-08-28,2021-08-28,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light across the range
+2021-09-17,2021-09-17,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/56810-snow-watch-2021.html,light
+2022-05-09,2022-05-09,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-05-09,2022-05-09,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-05-19,2022-05-19,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-05-21,2022-05-21,afriski,-28.82,28.73,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-05-21,2022-05-21,all,,,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,medium to heavy across the escarpment
+2022-06-08,2022-06-08,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-06-10,2022-06-10,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-06-15,2022-06-15,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-06-15,2022-06-15,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-06-20,2022-06-20,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-06-23,2022-06-23,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-06-25,2022-06-25,all,,,paper,https://jms.imde.ac.cn/en/article/pdf/preview/10.1007/s11629-023-8509-4.pdf,"Table 1, Lesotho snowfall day"
+2022-07-11,2022-07-11,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light dusting
+2022-07-11,2022-07-11,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light dusting
+2022-07-25,2022-07-25,all,,,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light across most of the escarpment
+2022-07-27,2022-07-27,all,,,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light to medium across the escarpment
+2022-07-30,2022-07-30,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-07-30,2022-07-30,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-08-08,2022-08-08,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2022-08-08,2022-08-08,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/14-drakensberg-general/56926-snow-watch-2022.html,light
+2023-05-07,2023-05-07,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2023-05-09,2023-05-09,central_berg,-29.1,29.3,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,"light, seen from Champagne Valley"
+2023-05-14,2023-05-14,afriski,-28.82,28.73,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2023-05-14,2023-05-14,letseng,-29.0,28.86,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2023-05-19,2023-05-19,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light to medium over most of the escarpment
+2023-05-31,2023-06-01,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light along the escarpment and central Lesotho
+2023-06-12,2023-06-12,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light dusting
+2023-06-12,2023-06-12,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light dusting
+2023-06-28,2023-06-28,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light across the range
+2023-07-10,2023-07-10,all,,,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,"light over the Drakensberg, major front"
+2023-07-29,2023-07-29,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2023-07-29,2023-07-29,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2023-09-12,2023-09-12,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/snow-watch/57034-snow-watch-2023.html,light
+2024-06-02,2024-06-03,central_lesotho,-29.5,28.3,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,snow on peaks
+2024-06-02,2024-06-03,northern_berg,-28.8,28.95,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,snow on peaks
+2024-06-02,2024-06-03,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,snow on peaks
+2024-06-08,2024-06-08,bushmansnek,-29.84,29.21,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,dusting
+2024-07-08,2024-07-08,all,,,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,"snow on peaks, extensive in Eastern Cape and central Lesotho"
+2024-08-29,2024-08-29,sani,-29.59,29.29,news,https://snowreport.co.za/snow-news-south-africa-lesotho-namibia-2024/,snow on the Drakensberg and at Sani Pass
+2024-08-29,2024-08-30,central_berg,-29.1,29.3,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,light
+2024-08-29,2024-08-30,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,light
+2024-09-09,2024-09-09,sani,-29.59,29.29,news,https://snowreport.co.za/snow-news-south-africa-lesotho-namibia-2024/,Sani Pass covered in snow again
+2024-09-09,2024-09-09,southern_berg,-29.7,29.25,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,light
+2024-09-17,2024-09-17,all,,,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,most of the escarpment
+2024-09-20,2024-09-20,all,,,news,https://snowreport.co.za/snow-news-south-africa-lesotho-namibia-2024/,"snowfall in KwaZulu-Natal, Free State and Eastern Cape"
+2024-09-20,2024-09-21,all,,,log,https://www.vertical-endeavour.com/forum/8-drakensberg-hiking/57140-tugela-falls-snow.html,major event

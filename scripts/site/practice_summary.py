@@ -16,7 +16,7 @@ from maloti.protocol import load_protocol
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "practice"
-RIVALS = ("raw_forecast", "satellite", "no_terrain")
+RIVALS = ("noaa_terrain", "raw_forecast", "satellite", "no_terrain")
 PARTS = ("all", "unseen_places", "recent", "sentinel2", "landsat")
 BANDS = (0, 2000, 2500, 2750, 3000, 9000)
 
@@ -42,10 +42,12 @@ def build() -> dict:
         found = scores[part]["gain"]
         gain[part] = {r: {"removed": round(found[r]["skill"], 4), "range": [round(v, 4) for v in found[r]["skill_95pct"]], "better": found[r]["winters_better"],
                           "winters": found[r]["winters"]} for r in RIVALS}
-    referees = {k: {"mornings": scores[k]["site_mornings"], "snowy": scores[k]["snowy"], "said": round(scores[k]["average_forecast"], 4), "seen": round(scores[k]["how_often"], 4)}
+    referees = {k: {"mornings": scores[k]["site_mornings"], "snowy": scores[k]["snowy"], "said": round(scores[k]["average_forecast"], 4), "seen": round(scores[k]["how_often"], 4),
+                    "snowy_days": scores[k]["snowy_days"], "calls": {n: {q: round(v, 4) for q, v in scores[k]["calls"][n].items()} for n in ("maloti", "noaa_terrain")}}
                 for k in ("sentinel2", "landsat")}
+    stand, storms, people = (json.loads((DATA / f).read_text(encoding="utf-8")) for f in ("review_stand_ins.json", "snowfall1_dates.json", "review_reports.json"))
     return {
-        "schema": "maloti.practice-site/4",
+        "schema": "maloti.practice-site/5",
         "plan": {"version": proto.version, "sha256": proto.sha256},
         "label": {"snow_fraction_min": ep["snow_fraction_min"], "clear_min": ep["valid_fraction_min"]},
         "clear_share": round(len(clear) / len(obs), 4),
@@ -55,6 +57,9 @@ def build() -> dict:
         "gain": gain,
         "exam_winters": scores["exam_winters"],
         "referees": referees,
+        "stand_ins": {n: {"more_error": round(stand["sentinel2"][n]["more_error"], 4), "removed": round(stand["sentinel2"][n]["gain"]["skill"], 4)} for n in ("day_late", "aqua_alone")},
+        "storms": {"scored": storms["scored"], "found": {n: round(storms["found"]["0.05"][k], 4) for n, k in (("maloti", "blend_days"), ("noaa", "noaa"), ("height", "height_only"))}},
+        "reports": {k: people[k] for k in ("strong", "other", "quiet_days")},
         "hidden_snow": scores["hidden_snow"],
         "reader": {k: {n: {q: round(x, 4) for q, x in s.items()} for n, s in v.items()} for k, v in scores["reader"].items()},
         "reliability": [{k: round(r[k], 4) for k in ("n", "forecast", "observed")} for r in scores["reliability"]],
