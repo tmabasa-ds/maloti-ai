@@ -3,7 +3,7 @@
     python scripts/data/ecmwf_earlier.py --cache cache --out-dir ecmwf_earlier --max-wait-min 280
 
 Goes through the same slow queue as `maloti fetch-tigge`, shares its job list (so nothing downloaded or queued is lost) and asks only for what the
-snowfall model reads: temperature and precipitation of the control forecast, 00 UTC run, 6 to 30 hours. Finished months are written as ifs_YYYY_MM.npz
+snowfall model reads: temperature and precipitation of the control forecast, 00 UTC run, 6 to 30 hours. Finished winters are written as ifs_YYYY.npz
 in the layout of `maloti.providers.ai_weather`. Exits with 3 while anything is still queued. Runs on GitHub Actions, which holds the ECMWF key.
 """
 from __future__ import annotations
@@ -25,10 +25,11 @@ BASE = {"class": "ti", "expver": "prod", "origin": "ecmf", "type": "cf", "levtyp
 
 
 def requests() -> list[dict]:
-    """One request a month, because the tapes are kept by month. Runs of May to September, so target days from 2 May."""
-    months = [(pd.Timestamp(y, m, 1), pd.Timestamp(y, m, 1) + pd.offsets.MonthEnd(0)) for y in YEARS for m in range(5, 10)]
+    """One request a winter. ECMWF holds two requests at a time for us, and in December 2026 each waited 7 to 70 hours whatever its size, so nine large
+    ones should pass sooner than 45 small ones. That is a guess until the first arrives; `tigge.collect` goes back to months if ECMWF refuses the size.
+    Runs of May to September, so target days from 2 May."""
     steps = "/".join(map(str, gefs.STEPS))
-    return [dict(BASE, param="167/228228", step=steps, date=f"{a:%Y-%m-%d}/{b:%Y-%m-%d}") for a, b in months] + [dict(BASE, param="228002", step="0", date=f"{d}/{d}") for d in GROUND_DAYS]
+    return [dict(BASE, param="167/228228", step=steps, date=f"{y}-05-01/{y}-09-30") for y in YEARS] + [dict(BASE, param="228002", step="0", date=f"{d}/{d}") for d in GROUND_DAYS]
 
 
 def left_in_queue(cache: Path, ours: list[dict]) -> list[dict]:
@@ -57,8 +58,8 @@ def fields(path: Path) -> dict:
     return out
 
 
-def write_month(paths: list[Path], first: pd.Timestamp, last: pd.Timestamp, out: Path) -> list[str]:
-    """One month in the shared layout. A run with any field missing is listed as absent and left empty, never filled in."""
+def write_winter(paths: list[Path], first: pd.Timestamp, last: pd.Timestamp, out: Path) -> list[str]:
+    """One winter in the shared layout. A run with any field missing is listed as absent and left empty, never filled in."""
     got = {k: v for p in paths for k, v in fields(p).items()}
     runs, empty = pd.date_range(first, last), np.full((len(gefs.LATS), len(gefs.LONS)), np.nan)
     temp, total = (np.stack([[got.get((n, r, s), empty) for s in gefs.STEPS] for r in runs]) for n in ("2t", "tp"))
@@ -71,14 +72,21 @@ def write_month(paths: list[Path], first: pd.Timestamp, last: pd.Timestamp, out:
     return meta["absent"]
 
 
+def settled(r: dict, jobs: dict) -> list[str]:
+    """Keys of the files that make up a request, however often it was split, without the days ECMWF does not have."""
+    key = tigge.request_key(r)
+    job = jobs.get(key, {})
+    if job.get("state") == "split":
+        return [k for part in job["parts"] for k in settled(part, jobs)]
+    return [] if job.get("state") == "unavailable" else [key]
+
+
 def write_finished(ours: list[dict], cache: Path, out_dir: Path) -> int:
-    """Writes every month whose requests are all settled. Returns how many files there are."""
+    """Writes every winter whose requests are all settled. Returns how many files there are."""
     jobs, n = json.loads((cache / "tigge_jobs.json").read_text(encoding="utf-8")), 0
     for r in ours:
         first, last = tigge._dates(r)[0], tigge._dates(r)[-1]
-        keys = [tigge.request_key(r)]
-        if jobs.get(keys[0], {}).get("state") == "split":
-            keys = [k for k in map(tigge.request_key, jobs[keys[0]]["parts"]) if jobs.get(k, {}).get("state") != "unavailable"]
+        keys = settled(r, jobs)
         paths = [cache / f"tigge_{k}.grib" for k in keys]
         if not all(p.exists() for p in paths):
             continue
@@ -88,8 +96,8 @@ def write_finished(ours: list[dict], cache: Path, out_dir: Path) -> int:
             (ground,) = fields(paths[0]).values()
             pd.DataFrame(ground, gefs.LATS, gefs.LONS).to_csv(out_dir / f"ground_{first:%Y}.csv")
         else:
-            absent = write_month(paths, first, last, out_dir / f"ifs_{first:%Y_%m}.npz")
-            print(f"{first:%Y-%m}: written, {len(absent)} runs absent", flush=True)
+            absent = write_winter(paths, first, last, out_dir / f"ifs_{first:%Y}.npz")
+            print(f"{first:%Y}: written, {len(absent)} runs absent", flush=True)
     return n
 
 
