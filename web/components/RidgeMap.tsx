@@ -3,17 +3,34 @@
 import { useEffect, useRef } from "react";
 import { REGION } from "@/lib/dem";
 import type { Site } from "@/lib/types";
-import { LESOTHO } from "@/lib/border";
+import { LESOTHO, country } from "@/lib/border";
 
 const D = REGION;
+/** Each name sits out in the open country beyond the escarpment, at the end of a line from its place. */
 const LANDMARKS = [
-  { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267 },
-  { name: "The Amphitheatre", lat: -28.75, lon: 28.9 },
+  { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267, to: { lat: -29.56, lon: 29.5 }, narrow: { lat: -29.86, lon: 29.3 } },
+  { name: "The Amphitheatre", lat: -28.75, lon: 28.9, to: { lat: -28.74, lon: 29.06 }, narrow: { lat: -28.72, lon: 29.06 } },
 ];
+/** Lesotho is drawn warm and South Africa cool: the lines, the dots and the name. */
+const LOOK = {
+  Lesotho: { low: [214, 128, 104], high: [255, 214, 192], floor: 0.2, dot: "#ffb596", name: "#ffb596" },
+  "South Africa": { low: [92, 142, 196], high: [206, 230, 252], floor: 0.2, dot: "#a9d4ff", name: "#a9d4ff" },
+} as const;
 const COUNTRIES = [
   { name: "Lesotho", lat: -30.05, lon: 28.05 },
   { name: "South Africa", lat: -28.55, lon: 29.55 },
-];
+] as const;
+
+/** Where a line of latitude crosses the border, west to east. Inside Lesotho after an odd number of them. */
+function crossings(lat: number): number[] {
+  const out: number[] = [];
+  for (let i = 0, j = LESOTHO.length - 1; i < LESOTHO.length; j = i++) {
+    const [xi, yi] = LESOTHO[i]!, [xj, yj] = LESOTHO[j]!;
+    if (yi > lat !== yj > lat) out.push(((xj - xi) * (lat - yi)) / (yj - yi) + xi);
+  }
+  return out.sort((a, b) => a - b);
+}
+const inLesotho = (cross: number[], lon: number) => cross.filter((c) => c < lon).length % 2 === 1;
 
 /**
  * The Maloti-Drakensberg as a ridgeline map: each line is an east-west
@@ -53,27 +70,30 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
           const e = at(lat, lon);
           pts.push([Math.min(x, w), base - lift(e), e]);
         }
+        const cross = crossings(lat);
+        const side = (x: number) => LOOK[inLesotho(cross, D.west + (x / w) * (D.east - D.west)) ? "Lesotho" : "South Africa"];
+        // the ground hides the rows behind it
         ctx.beginPath();
         ctx.moveTo(0, base + 2);
         for (const [x, y] of pts) ctx.lineTo(x, y);
         ctx.lineTo(w, base + 2);
         ctx.closePath();
-        ctx.fillStyle = "#030b17";
+        ctx.fillStyle = "#041022";
         ctx.fill();
         for (let i = 1; i < pts.length; i++) {
           const [x0, y0, e0] = pts[i - 1]!, [x1, y1, e1] = pts[i]!;
           const e = (e0 + e1) / 2;
           const t = Math.max(0, Math.min(1, (e - lo) / (hi - lo)));
-          ctx.strokeStyle = e > 3050 ? `rgba(246,242,238,${0.75})` : `rgba(${150 + t * 80},${178 + t * 50},${206 + t * 30},${0.06 + Math.pow(t, 1.6) * 0.75})`;
+          const look = side((x0 + x1) / 2);
+          const c = look.low.map((v, k) => Math.round(v + (look.high[k]! - v) * t));
+          ctx.strokeStyle = `rgba(${c.join(",")},${look.floor + Math.pow(t, 1.6) * 0.8})`;
           ctx.lineWidth = e > 3050 ? 1.1 : 0.8;
           ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
         }
       }
       // the border, draped over the surface
       ctx.save();
-      ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = "rgba(255,138,92,.85)";
-      ctx.lineWidth = 1.3;
+      ctx.lineJoin = "round";
       ctx.beginPath();
       for (let i = 0; i <= LESOTHO.length; i++) {
         const [lon0, lat0] = LESOTHO[i % LESOTHO.length]!, [lon1, lat1] = LESOTHO[(i + 1) % LESOTHO.length]!;
@@ -84,7 +104,9 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
           if (i === 0 && k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
       }
-      ctx.stroke();
+      ctx.fillStyle = "rgba(255,122,92,.12)"; ctx.fill();
+      ctx.strokeStyle = "rgba(3,11,23,.85)"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.strokeStyle = "#ff7a5c"; ctx.lineWidth = 2; ctx.stroke();
       ctx.restore();
       const sans = getComputedStyle(document.body).fontFamily;
       const serif = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim() || "Georgia";
@@ -105,8 +127,9 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         const k = Math.sqrt((s.development_events ?? 0) / top);
         ctx.strokeStyle = "rgba(242,184,160,.8)"; ctx.lineWidth = 1;
         if (few) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
-        ctx.fillStyle = "#f2b8a0";
+        ctx.fillStyle = LOOK[country(s.latitude, s.longitude)].dot;
         ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : 1.5) + k * 3, 0, 7); ctx.fill();
+        ctx.strokeStyle = "rgba(3,11,23,.8)"; ctx.lineWidth = 1; ctx.stroke();
         labels.push({ x, y: y1 - 8, id: s.site_id });
       }
       ctx.fillStyle = "#eef2f6"; ctx.textAlign = "left";
@@ -114,23 +137,36 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         const tw = ctx.measureText(l.id).width;
         if (free(l.x - tw / 2, l.y, tw)) ctx.fillText(l.id, l.x - tw / 2, l.y);
       }
-      for (const l of LANDMARKS) {
-        const x = X(l.lon), y = Yb(l.lat) - lift(at(l.lat, l.lon));
-        ctx.fillStyle = "rgba(238,242,246,.55)";
-        ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill();
-        ctx.font = `400 15px ${serif}`;
-        const tw = ctx.measureText(l.name).width, right = x > w * 0.6, lx = right ? x - 8 - tw : x + 8;
-        ctx.textAlign = "left";
-        if (free(lx, y + 12, tw)) ctx.fillText(l.name, lx, y + 12);
-      }
-      ctx.font = `600 ${Math.round(Math.max(15, Math.min(22, w / 48)))}px ${serif}`;
-      ctx.fillStyle = "rgba(255,170,140,.9)";
+      const narrow = w < 560;
+      /** A name with a dark edge, so the lines behind it never cut through the letters. */
+      const write = (text: string, x: number, y: number, colour: string) => {
+        ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(3,11,23,.95)"; ctx.lineWidth = 6;
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = colour; ctx.fillText(text, x, y);
+      };
+      ctx.textAlign = "left";
+      ctx.font = `700 ${Math.round(Math.max(17, Math.min(26, w / 40)))}px ${serif}`;
       for (const c of COUNTRIES) {
         const x = X(c.lon), y = Yb(c.lat) - lift(at(c.lat, c.lon)) - 10;
-        const tw = ctx.measureText(c.name).width, lx = Math.max(6, Math.min(w - tw - 6, x - tw / 2));
-        if (free(lx, y, tw)) ctx.fillText(c.name, lx, y);
+        const tw = ctx.measureText(c.name).width;
+        write(c.name, Math.max(6, Math.min(w - tw - 6, x - tw / 2)), y, LOOK[c.name].name);
       }
-
+      ctx.font = `600 ${narrow ? 13 : 16}px ${serif}`;
+      for (const l of LANDMARKS) {
+        const x = X(l.lon), y = Yb(l.lat) - lift(at(l.lat, l.lon));
+        const to = narrow ? l.narrow : l.to;
+        const tw = ctx.measureText(l.name).width;
+        const lx = Math.min(w - tw - 4, X(to.lon)), ly = Yb(to.lat) - lift(at(to.lat, to.lon));
+        const ex = Math.max(lx - 6, Math.min(x, lx + tw / 2)), ey = ex > lx ? ly - 11 : ly;
+        for (const [colour, width] of [["rgba(3,11,23,.9)", 4], ["#ffffff", 1.4]] as const) {
+          ctx.strokeStyle = colour; ctx.lineWidth = width;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+        }
+        ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 6, y + 3); ctx.lineTo(x - 6, y + 3); ctx.closePath();
+        ctx.strokeStyle = "rgba(3,11,23,.9)"; ctx.lineWidth = 3; ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.fill();
+        write(l.name, lx, ly, "#ffffff");
+      }
     };
     const ro = new ResizeObserver(draw);
     fetch(D.file).then((r) => r.arrayBuffer()).then((b) => { if (dead) return; dem = new Uint16Array(b); ro.observe(cv); draw(); }).catch(() => {});

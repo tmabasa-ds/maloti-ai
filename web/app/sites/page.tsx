@@ -43,7 +43,7 @@ export default function Sites() {
         <figure className="mapfig reveal">
           <RidgeMap sites={SITES} />
           <figcaption>
-            The Maloti-Drakensberg, drawn as one line per east&ndash;west slice of real elevation data. The dashed line is the border between Lesotho and South Africa, which runs along the top of the escarpment in the east. Larger dots saw more snow in the development winters.
+            The Maloti-Drakensberg, drawn as one line per east&ndash;west slice of real elevation data. Lesotho is in warm colours and South Africa in blue. The border between them runs along the top of the escarpment in the east. Larger dots saw more snow in the development winters.
           </figcaption>
         </figure>
         <Block title="The sites" note={`Highest first. The first 20 were laid out on a grid. The other 77 were chosen by height alone, above 2,500 m. Snowy mornings are totals from ${FIRST} to ${LAST}.`}>
