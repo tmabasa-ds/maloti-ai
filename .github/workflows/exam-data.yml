@@ -13,58 +13,48 @@ concurrency:
   group: exam-data-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  landsat:
+  why2022:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        year: [2018, 2019, 2021, 2022, 2023, 2024]
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
-      - run: python scripts/data/landsat_c2.py --year ${{ matrix.year }} --out out/landsat_${{ matrix.year }}.csv
-      - uses: actions/upload-artifact@v4
-        with: { name: "exam-landsat-${{ matrix.year }}", path: out/ }
-  modis2020:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [terra, aqua]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
-      - run: python scripts/data/modis_raw_ndsi.py --year 2020 --platform ${{ matrix.platform }} --out out/raw_${{ matrix.platform }}_2020.csv
-      - run: python scripts/data/modis_labels_pc.py --year 2020 --sites data/practice/sites.csv --platform ${{ matrix.platform }} --out out/labels_${{ matrix.platform }}_2020.csv
-      - uses: actions/upload-artifact@v4
-        with: { name: "exam-modis-${{ matrix.platform }}", path: out/ }
+      - run: python -m pip install requests pystac-client planetary-computer
+      - name: Ask for the first bytes of each file and print the answer
+        run: |
+          python - <<'PY'
+          import collections, re, planetary_computer as pc, pystac_client, requests
+          c = pystac_client.Client.open("https://planetarycomputer.microsoft.com/api/stac/v1")
+          n = collections.Counter()
+          for i in c.search(collections=["landsat-c2-l2"], bbox=[27, -31, 30, -28], datetime="2022-05-01/2022-09-30").items():
+              for k in ("qa_pixel", "green", "swir16"):
+                  if k not in i.assets:
+                      continue
+                  r = requests.get(pc.sign(i.assets[k].href), headers={"Range": "bytes=0-7"}, timeout=60)
+                  why = "" if r.status_code < 300 else re.sub(r"\s+", " ", r.text)[:160]
+                  n[r.status_code, r.content[:4] in (b"II*\0", b"II+\0") if r.status_code < 300 else why[:80]] += 1
+                  if r.status_code >= 300:
+                      print(i.id, k, r.status_code, why, i.properties.get("landsat:collection_category"))
+          print(n)
+          PY
   collect:
-    needs: [landsat, modis2020]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python -m pip install pandas numpy
       - uses: actions/download-artifact@v4
-        with: { pattern: "exam-*", merge-multiple: true, path: out }
+        with: { pattern: "exam-*", merge-multiple: true, path: out, run-id: "52439074247", github-token: "${{ github.token }}" }
       - name: Pack
         run: |
           python - <<'PY'
           import pandas as pd
           z = {"index": False, "compression": {"method": "gzip", "mtime": 0}}
-          both = pd.concat([pd.read_csv(f"out/landsat_{y}.csv") for y in (2018, 2019)])
-          exam = pd.concat([pd.read_csv(f"out/landsat_{y}.csv") for y in (2021, 2022, 2023, 2024)])
-          both.to_csv("data/practice/landsat_c2_2018_2019.csv.gz", **z)
-          exam.to_csv("data/practice/landsat_exam.csv.gz", **z)
+          pd.concat([pd.read_csv(f"out/landsat_{y}.csv") for y in (2018, 2019)]).to_csv("data/practice/landsat_c2_2018_2019.csv.gz", **z)
           for p in ("terra", "aqua"):
               pd.read_csv(f"out/raw_{p}_2020.csv").drop(columns="n").to_csv(f"data/practice/raw_{p}_2020.csv.gz", **z)
               pd.read_csv(f"out/labels_{p}_2020.csv")[["site_id", "date", "valid_fraction", "snow_pixel_share", "snow_pixel_share_ndsi10"]].round(5).to_csv(f"data/practice/labels_{p}_2020.csv.gz", **z)
