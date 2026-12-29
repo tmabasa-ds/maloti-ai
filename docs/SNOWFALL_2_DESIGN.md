@@ -65,3 +65,5 @@ It is reported as a miss, the marks stay, and nothing is tried again on the same
 ## Added after the dates were collected and before any chance was compared with them
 
 The list is `data/events/snowfall_dates_edge.csv`. Every row counts for the whole region. October 2022 is left out of exam C, because the log for that year was last edited in August 2022 and no other full list covers that month. Left out as doubtful: 26 October 2017 (the source repeats the place list of 10 October word for word, and the log has a fall on the 28th), 14 April 2017 (Tarkastad, far from the study area), and paper dates of 3, 13 and 25 October whose year cannot be read. The pages were read through a tool that summarises them.
+
+Three things settled while writing the code, before any score. ECMWF's ensemble starts in 2018 in the free archives, so each comparison uses every window that both sides have, and the best rival is the one our model gains least on. Three ECMWF runs (27 to 29 April 2023) are missing from the archive: windows touching those days are left out. And in exam A every model, ours and the rivals, learns from the same years.
