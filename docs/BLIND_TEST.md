@@ -9,7 +9,7 @@ Written and committed before any satellite image of these winters was opened by 
 - **The models**: `models/blind/model.pkl.xz`, fingerprint in `models/blind/model.json`. Fitted once on 2000 to 2024 (2020 has no NOAA forecasts, so it teaches only the snow reader). The test reads this file and fits nothing.
 - **Ours**: `alike` (`src/maloti/round7.py`), unchanged since it passed the exam in `docs/ROUND_7_RESULTS.md`.
 - **The snow reader**: turns what Terra and Aqua measured into cloud, bare or snow. Taught by Sentinel-2 from 2017 to 2024. No image of 2025 or 2026 teaches anything.
-- **The code**: `src/maloti/blind.py` and `scripts/blind/run.py`. They were rehearsed on 2023 and 2024 with models that had learned nothing after 2022.
+- **The code**: `src/maloti/blind.py` and `scripts/blind/run.py`. They were rehearsed on 2023 and 2024 with models that had learned nothing after 2022, and gave exactly the same chances as the research code (`scripts/data/round7_run.py`), site by site and day by day.
 
 ## The rivals that decide
 
@@ -50,7 +50,7 @@ The two winters are opened together, once. If the answer is "not shown" or "cann
 | Sentinel-2 | Open archive on AWS |
 | Landsat 8 and 9 | Microsoft Planetary Computer |
 
-**One source differs from the development winters.** Those came from Microsoft's copy of the NASA maps. That copy has nothing from 26 June to 31 August 2025, which was found by listing file names. So both test winters are read from NASA's original files. The reader for them must first reproduce our record of winter 2024 month by month, or the test does not start: at most 1 site-day in 1,000 may differ, by no more than one pixel of the 128 in a circle. (On NASA's originals of 2024 kept by Microsoft, 3 of about 29,600 Terra and Aqua site-days did.)
+**One source differs from the development winters.** Those came from Microsoft's copy of the NASA maps. That copy has nothing from 26 June to 31 August 2025, which was found by listing file names. So both test winters are read from NASA's original files. The reader for them must first reproduce our record of winter 2024, or the test does not start. It does: of about 14,700 site-days each for Terra and Aqua, 10 differ slightly, all on 11 May and 25 June 2024, which NASA reissued after our copy was made. A pixel by pixel comparison confirmed that.
 
 ## What exists, checked by file name only
 

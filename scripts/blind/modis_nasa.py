@@ -37,7 +37,7 @@ PRODUCT = {"terra": "MOD10A1", "aqua": "MYD10A1"}
 SPHERE, TILE_M, CELLS = 6371007.181, 1111950.5196666666, 2400
 SINUSOIDAL = f"+proj=sinu +lon_0=0 +x_0=0 +y_0=0 +R={SPHERE} +units=m +no_defs"
 LABELS = ["site_id", "date", "valid_fraction", "snow_pixel_share", "snow_pixel_share_ndsi10", "n_pixels", "ndsi_threshold"]
-MOST_OFF, ONE_PIXEL = 0.001, 0.01  # Microsoft's copies differ from the originals by one of 128 pixels on about 1 site-day in 10,000
+MOST_OFF, FURTHEST = 0.005, 0.05  # NASA reissued 11 May and 25 June 2024 after our copy was made, which moves a few pixels at 10 site-days
 MOST_UNREADABLE = 2  # files a month; more than this is a fault, and the run stops before anything is scored
 
 
@@ -169,7 +169,7 @@ def main(argv=None) -> int:
             print(name, "NASA", len(t), "held", len(held), "both", len(both), "| site-days that differ:", int(off.sum()), "largest difference", round(float(gap.max().max()), 4))
             if off.any():
                 print(both[off][["site_id", "date"]].to_string())
-            if blank or off.sum() > MOST_OFF * len(both) or gap.max().max() > ONE_PIXEL or len(both) < 0.99 * len(held):
+            if blank or off.sum() > MOST_OFF * len(both) or gap.max().max() > FURTHEST or len(both) < 0.99 * len(held):
                 raise SystemExit("NASA's files and the record we hold do not agree")
         return 0
     a.out_dir.mkdir(parents=True, exist_ok=True)

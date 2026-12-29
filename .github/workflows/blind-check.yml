@@ -24,39 +24,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: python -m pip install -r requirements-lock.txt rasterio pyproj pyhdf pystac-client planetary-computer && python -m pip install --no-deps -e .
-      - run: python scripts/blind/modis_nasa.py --year 2024 --month ${{ matrix.month }} --platform ${{ matrix.platform }} --check --copies || true
+      - run: python scripts/blind/modis_nasa.py --year 2024 --month ${{ matrix.month }} --platform ${{ matrix.platform }} --check --copies
       - name: The same from NASA itself
         if: env.EARTHDATA_TOKEN != ''
         run: python scripts/blind/modis_nasa.py --year 2024 --month ${{ matrix.month }} --platform ${{ matrix.platform }} --check
-  why:
-    runs-on: ubuntu-latest
-    env:
-      EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
-      - run: python -m pip install -r requirements-lock.txt rasterio pyproj pyhdf pystac-client planetary-computer && python -m pip install --no-deps -e .
-      - name: Copy against original, pixel by pixel, on the two days of 2024 that differ
-        run: |
-          python - <<'PY'
-          import sys
-          sys.path[:0] = ["scripts/blind", "scripts/data"]
-          import numpy as np, pandas as pd, planetary_computer, pystac_client, rasterio
-          import modis_nasa as m
-          sites = pd.read_csv("data/practice/sites.csv")
-          for day in ("2024-05-11", "2024-06-25", "2024-06-24"):
-              d = pd.DatetimeIndex([day])
-              nasa, kept = m.listing("MOD10A1", d, sites)[day], m.listing_copies("MOD10A1", d, sites)[day]
-              items = pystac_client.Client.open(m.sys.modules["modis_labels_pc"].STAC).search(collections=["modis-10A1-061"], bbox=[28, -31, 29.5, -28.5], datetime=f"{day}/{day}").items()
-              copy = {(i.properties["modis:horizontal-tile"], i.properties["modis:vertical-tile"]): i for i in items if i.id.startswith(f"MOD10A1.A{d[0]:%Y%j}")}
-              for k in sorted(nasa):
-                  print("COPY", copy[k].assets["NDSI"].href.rsplit("/", 1)[-1])
-                  a, b = m.arrays(nasa[k]), m.arrays(kept[k])
-                  print(day, k, nasa[k].rsplit("/", 1)[-1], kept[k].rsplit("/", 1)[-1], "original at NASA and at Microsoft equal:", {n: bool((a[n] == b[n]).all()) for n in a})
-                  for n in a:
-                      with rasterio.open(planetary_computer.sign(copy[k].assets[n].href)) as f:
-                          c = f.read(1)
-                      r, q = np.nonzero(c != a[n])
-                      print("   ", n, "pixels that differ in the copy:", len(r), (r.min(), r.max(), q.min(), q.max()) if len(r) else "", flush=True)
-          PY

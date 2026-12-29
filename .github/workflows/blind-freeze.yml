@@ -1,0 +1,27 @@
+name: blind-freeze
+# Logs the fingerprints of the frozen models, rules and code of the blind test in Sigstore's public log, before any test image is opened.
+# Anyone can check: gh attestation verify docs/BLIND_TEST.md --repo tmabasa-ds/maloti-ai
+on:
+  push:
+    branches: [claude/project-thread-7ls0ag]
+    paths: [models/blind/model.json]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The model file must be the one on record
+        run: test "$(sha256sum models/blind/model.pkl.xz | cut -d' ' -f1)" = "$(python3 -c "import json; print(json.load(open('models/blind/model.json'))['sha256'])")"
+      - uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: |
+            models/blind/model.pkl.xz
+            models/live/model.pkl.xz
+            docs/BLIND_TEST.md
+            src/maloti/blind.py
+            scripts/blind/*.py
+            data/blind/*.npz
