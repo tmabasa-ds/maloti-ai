@@ -71,7 +71,8 @@ def choose(a, proto) -> None:
     data = Data(a.gefs_dir, proto, round7.LAST_TAUGHT)
     d = snowfall.daily(data.weather, data.sites)
     records = {w: snowfall.windows(snowfall.looks_read(data.readers.read(w)), snowfall.MAX_DAYS) for w in (None, 2017, 2018, 2019)}
-    single = {"linear": (snowfall.AT_SITE, ("linear",)), "trees": (snowfall.AT_SITE, ("trees",)), "_linear_days": (snowfall.CANDIDATES["blend_days"], ("linear",)), "_trees_days": (snowfall.CANDIDATES["blend_days"], ("trees",))}
+    single = {"linear": (snowfall.AT_SITE, ("linear",)), "trees": (snowfall.AT_SITE, ("trees",))}
+    single |= {f"_{h}_days": (snowfall.CANDIDATES["blend_days"], (h,)) for h in ("linear", "trees")}
     p = held_out(d, records, proto, single)
     p["blend"], p["blend_days"] = (p.linear + p.trees) / 2, (p._linear_days + p._trees_days) / 2
     s = snowfall.score_windows(own_windows(records), d, p[list(snowfall.CANDIDATES)])
@@ -100,7 +101,8 @@ def exam(a, proto) -> None:
     p = run(d, {None: record}, proto, [(n, c, h, None, past, (), at) for n, (c, h) in models.items()])
     km, region = pd.DataFrame(round3.distances(data.sites), index=data.sites.site_id, columns=data.sites.site_id), practice.regions(data.sites)
     groups = [region.index[region == r] for r in sorted(region.unique())]
-    far = run(d, {None: record}, proto, [(n, *models[n], None, past, tuple(km.index[km[g].min(axis=1) <= 15]), np.flatnonzero(d.winter.isin(round7.EXAM) & d.site_id.isin(g))) for n in (chosen, "noaa") for g in groups])
+    far = run(d, {None: record}, proto, [(n, *models[n], None, past, tuple(km.index[km[g].min(axis=1) <= 15]), np.flatnonzero(d.winter.isin(round7.EXAM) & d.site_id.isin(g)))
+                                         for n in (chosen, "noaa") for g in groups])
     d[snowfall.KEY + ["winter"]].join(p).join(far.add_prefix("far_")).iloc[at].to_pickle(a.work / "exam.pkl")
 
     rivals = [m for m in models if m != chosen]
@@ -130,7 +132,7 @@ def exam(a, proto) -> None:
         j = rec[k]
         print(f"\n{k}: {j['windows']} windows, {j['snowfalls']} snowfalls on {j['snowfall_dates']} dates, expected", {m: round(v, 1) for m, v in j["expected"].items()})
         for g in j["gain"]:
-            print(f"  over {g['against']}: {g['skill']:+.3f} winters [{g['skill_95pct'][0]:+.3f}, {g['skill_95pct'][1]:+.3f}] weeks [{g['skill_95pct_weeks'][0]:+.3f}, {g['skill_95pct_weeks'][1]:+.3f}] {g['winters_better']}/{g['winters']}")
+            print(f"  over {g['against']}: {g['skill']:+.3f} winters {np.round(g['skill_95pct'], 3)} weeks {np.round(g['skill_95pct_weeks'], 3)} {g['winters_better']}/{g['winters']}")
     print("\n", rec["conditions"], "level", round(level, 3), "SUCCEEDED" if rec["succeeded"] else "DID NOT SUCCEED")
 
 
@@ -154,9 +156,10 @@ def stations(a, proto) -> None:
         for day in g.date:
             covers = day + pd.Timedelta(days=1)  # the row for D holds the forecast from 00 UTC on D-1
             if covers in area.index:
-                out.append({"station": name, "date": f"{day:%Y-%m-%d}", "sites": len(near), "chance": {m: float(area.loc[covers, m]) for m in models}, "rank": {m: float(rank.loc[covers, m]) for m in models}})
+                out.append({"station": name, "date": f"{day:%Y-%m-%d}", "sites": len(near), "chance": area.loc[covers].to_dict(), "rank": rank.loc[covers].to_dict()})
     rec = json.loads(RESULT.read_text(encoding="utf-8"))
-    rec["stations"] = {"days": len(out), "dates": len({o["date"] for o in out}), "in_top_5pct": {m: int(sum(o["rank"][m] >= 0.95 for o in out)) for m in models}, "median_chance": {m: float(np.median([o["chance"][m] for o in out])) for m in models}, "list": out}
+    rec["stations"] = {"days": len(out), "dates": len({o["date"] for o in out}), "in_top_5pct": {m: int(sum(o["rank"][m] >= 0.95 for o in out)) for m in models},
+                       "median_chance": {m: float(np.median([o["chance"][m] for o in out])) for m in models}, "list": out}
     rec["winters_2000_2019_held_out"] = judged(s, chosen, [m for m in models if m != chosen], proto["uncertainty"])
     RESULT.write_text(json.dumps(rec, indent=1, default=float) + "\n", encoding="utf-8")
     print({k: v for k, v in rec["stations"].items() if k != "list"})

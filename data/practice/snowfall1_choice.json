@@ -1,0 +1,16 @@
+{
+ "schema": "maloti.snowfall1-choice/1",
+ "winters": [
+  2000,
+  2019
+ ],
+ "windows": 172721,
+ "snowfalls": 2706,
+ "error": {
+  "linear": 0.008145942308347361,
+  "trees": 0.007942333429688132,
+  "blend": 0.007922543618572421,
+  "blend_days": 0.007848538911527116
+ },
+ "chosen": "blend_days"
+}

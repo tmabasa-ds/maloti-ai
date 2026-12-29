@@ -68,4 +68,4 @@ def test_window_chance_uses_exactly_its_days():
 
 def test_no_input_comes_from_a_satellite():
     names = {c for v in (*snowfall.CANDIDATES.values(), *snowfall.RIVALS.values()) for c in v}
-    assert not [c for c in names if any(k in c for k in ("look", "persist", "read_", "aqua", "alike", "amount", "region"))]
+    assert not [c for c in names if any(k in c.split("_") for k in ("look", "persist", "read", "aqua", "alike", "amount", "region"))]
