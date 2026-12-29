@@ -33,7 +33,7 @@ Why the Maloti are different was not tested.
 
 Error removed by putting the blanked mornings back (`full` against `blanked`):
 
-| Range | Landsat, 21 winters | Sentinel-2, 5 or 6 winters | Reader against NASA's map, agreement with Sentinel-2 | Verdict |
+| Range | Landsat, 21 winters | Sentinel-2, 6 winters | Reader against NASA's map, agreement with Sentinel-2 | Verdict |
 |---|---|---|---|---|
 | Atlas | -0.5% [-1.7, 1.1] | -2.0% [-7.9, 1.4] | 0.83 against 0.75, better | No |
 | Zagros | -0.7% [-2.6, 2.6] | -0.4% [-2.1, 2.0] | 0.75 against 0.76, not better | Not testable |
@@ -41,7 +41,7 @@ Error removed by putting the blanked mornings back (`full` against `blanked`):
 
 At the Great Basin's snow stations, on every morning under any sky: 0.0% [-0.8, 1.2]. Without the reader check the Zagros would read "no" and the Great Basin "not proven", so the check does not hide a yes.
 
-Ranking, reported but never part of the verdict, moved by 0.001 or less everywhere.
+Ranking, reported but never part of the verdict, moved by about 0.001 or less everywhere.
 
 ## Something else that showed, not a finding yet
 
@@ -57,3 +57,4 @@ The first run gave "not there" and "no" in all three ranges, but its snow reader
 - Three ranges, picked for dry and mostly treeless ground, are not the world. A fault like the Maloti's may exist elsewhere.
 - Snow lies much longer here (20% to 76% of the clear mornings on Landsat, 3% in the Maloti), so a missed morning costs a forecast less.
 - Three Landsat scenes and two forecast runs were missing from the archives.
+- The design names Sentinel-2 winters 2018 and 2020 to 2023 as the judge. The code also scored 2017, which has teaching images too, so six winters were used in both runs.
