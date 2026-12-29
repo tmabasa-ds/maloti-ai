@@ -248,7 +248,7 @@ h3{font:500 17px/1.35 var(--s);letter-spacing:-.01em;margin:0}
 
 /* Map */
 .mapfig{margin:0 0 clamp(48px,7vw,88px)}
-.ridgemap{display:block;width:100%;max-width:1040px;aspect-ratio:288/300;max-height:92vh}
+.ridgemap{display:block;width:100%;max-width:1040px;aspect-ratio:288/300;max-height:92vh;border-radius:14px;background:#123e6b}
 .mapfig figcaption{margin-top:16px;color:var(--mute);font:400 13.5px/1.55 var(--s);max-width:68ch}
 
 /* Tables, details, charts */

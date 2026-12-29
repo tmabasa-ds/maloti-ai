@@ -11,10 +11,12 @@ const LANDMARKS = [
   { name: "The Amphitheatre", lat: -28.752, lon: 28.894 },
   { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267 },
 ];
+/** The land itself, so that both countries stand out from the page. */
+const GROUND = { Lesotho: "#3a1a1c", "South Africa": "#123e6b" } as const;
 /** Lesotho is drawn warm and South Africa cool: the lines, the dots and the name. */
 const LOOK = {
   Lesotho: { low: [214, 128, 104], high: [255, 214, 192], floor: 0.2, dot: "#ffb596", name: "#ffb596" },
-  "South Africa": { low: [92, 142, 196], high: [206, 230, 252], floor: 0.2, dot: "#a9d4ff", name: "#a9d4ff" },
+  "South Africa": { low: [128, 184, 236], high: [226, 242, 255], floor: 0.28, dot: "#a9d4ff", name: "#a9d4ff" },
 } as const;
 const COUNTRIES = [
   { name: "Lesotho", lat: -30.05, lon: 28.05 },
@@ -59,6 +61,16 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         const j = Math.round(((D.north - lat) / (D.north - D.south)) * (D.h - 1));
         return dem![Math.max(0, Math.min(D.h - 1, j)) * D.w + Math.max(0, Math.min(D.w - 1, i))]!;
       };
+      const border = new Path2D();
+      for (let i = 0; i <= LESOTHO.length; i++) {
+        const [lon0, lat0] = LESOTHO[i % LESOTHO.length]!, [lon1, lat1] = LESOTHO[(i + 1) % LESOTHO.length]!;
+        const n = i === LESOTHO.length ? 1 : Math.max(1, Math.ceil(Math.hypot(lon1 - lon0, lat1 - lat0) / 0.01));
+        for (let k = 0; k < n; k++) {
+          const lon = lon0 + ((lon1 - lon0) * k) / n, lat = lat0 + ((lat1 - lat0) * k) / n;
+          const x = X(lon), y = Yb(lat) - lift(at(lat, lon));
+          if (i === 0 && k === 0) border.moveTo(x, y); else border.lineTo(x, y);
+        }
+      }
       const rows = Math.round(Math.min(96, Math.max(52, h / 8.5)));
       const stepX = Math.max(2, w / 260);
       for (let r = 0; r < rows; r++) {
@@ -78,8 +90,13 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         for (const [x, y] of pts) ctx.lineTo(x, y);
         ctx.lineTo(w, base + 2);
         ctx.closePath();
-        ctx.fillStyle = "#041022";
+        ctx.fillStyle = GROUND["South Africa"];
         ctx.fill();
+        ctx.save();
+        ctx.clip(border);
+        ctx.fillStyle = GROUND.Lesotho;
+        ctx.fill();
+        ctx.restore();
         for (let i = 1; i < pts.length; i++) {
           const [x0, y0, e0] = pts[i - 1]!, [x1, y1, e1] = pts[i]!;
           const e = (e0 + e1) / 2;
@@ -94,17 +111,6 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
       // the border, draped over the surface
       ctx.save();
       ctx.lineJoin = "round";
-      const border = new Path2D();
-      for (let i = 0; i <= LESOTHO.length; i++) {
-        const [lon0, lat0] = LESOTHO[i % LESOTHO.length]!, [lon1, lat1] = LESOTHO[(i + 1) % LESOTHO.length]!;
-        const n = i === LESOTHO.length ? 1 : Math.max(1, Math.ceil(Math.hypot(lon1 - lon0, lat1 - lat0) / 0.01));
-        for (let k = 0; k < n; k++) {
-          const lon = lon0 + ((lon1 - lon0) * k) / n, lat = lat0 + ((lat1 - lat0) * k) / n;
-          const x = X(lon), y = Yb(lat) - lift(at(lat, lon));
-          if (i === 0 && k === 0) border.moveTo(x, y); else border.lineTo(x, y);
-        }
-      }
-      ctx.fillStyle = "rgba(255,122,92,.12)"; ctx.fill(border);
       ctx.strokeStyle = "rgba(3,11,23,.85)"; ctx.lineWidth = 5; ctx.stroke(border);
       ctx.strokeStyle = "#ff7a5c"; ctx.lineWidth = 2; ctx.stroke(border);
       ctx.restore();
