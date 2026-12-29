@@ -79,10 +79,11 @@ def _graphcast_job(job):
 def fetch_graphcast(source: str, year: int, runs: pd.DatetimeIndex, workers: int) -> tuple[dict, list]:
     levels = [1000, 925, 850, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50]
     out, absent = {}, set()
-    for name in ("apcp", "t2", "u10", "v10", "q"):
+    for name in ("apcp", "t2", "u10", "v10", *(("q",) if source == "graphcast_gfs" else ())):  # moisture is 38 MB a step, so only where it is used
         _, steps, ref = references(source, name)
         ref = ref.assign(step=np.arange(len(ref)) % steps)
-        ref["run"] = ref.path.map(lambda p: m[1] if (m := re.search(r"_(\d{10})_f000", str(p))) else None)
+        # The folder holds at least one file made from the other start, so the name of the file decides, not the folder.
+        ref["run"] = ref.path.map(lambda p: m[1] if (m := re.search(rf"/{GRAPHCAST[source]}_(\d{{10}})_f000", str(p))) else None)
         ref = ref.dropna(subset="run").set_index(["run", "step"])
         jobs, where = [], []
         for i, r in enumerate(runs):
@@ -100,8 +101,8 @@ def fetch_graphcast(source: str, year: int, runs: pd.DatetimeIndex, workers: int
                 got[i, j] = v
         out[name] = got
         print(source, year, name, "done", flush=True)
-    q = out["q"][:, :, [levels.index(v) for v in LEVELS]]
-    return {"precip": out["apcp"] * 1000, "temp": out["t2"], "wind": np.hypot(out["u10"], out["v10"]), "q": q}, sorted(absent)
+    q = {"q": out["q"][:, :, [levels.index(v) for v in LEVELS]]} if "q" in out else {}
+    return {"precip": out["apcp"] * 1000, "temp": out["t2"], "wind": np.hypot(out["u10"], out["v10"]), **q}, sorted(absent)
 
 
 def _message(url: str, rows: dict) -> dict:
@@ -158,7 +159,7 @@ def _ecmwf_job(args):
     kind, tail = ("enfo", "enfo-ef") if source == "ens" else ("oper", "oper-fc")
     members = [str(m + 1) for m in range(ENS_MEMBERS)] if source == "ens" else [None]
     got = []
-    for j, h in enumerate(STEPS):
+    for h in STEPS:
         url = f"{ECMWF if run >= pd.Timestamp('2023-07-12') else ECMWF_EARLY}/{run:%Y%m%d}/00z/{folder}/{kind}/{run:%Y%m%d}000000-{h}h-{tail}"
         index = [json.loads(line) for line in gefs._get(url + ".index", attempts=9).decode().splitlines()]
         rows = {(r.get("number"), names[r["param"]]): r for r in index if r["levtype"] == "sfc" and r["param"] in names}
@@ -191,7 +192,8 @@ def blosc_part(url: str, first: int, count: int) -> np.ndarray:
     parts = []
     for b in range(lo, hi + 1):
         body, n = gefs._get(url, int(starts[b]), ends[int(starts[b])] - 1), min(block, size - b * block)
-        parts.append(blosc.decompress(head[:4] + n.to_bytes(4, "little") + n.to_bytes(4, "little") + (20 + len(body)).to_bytes(4, "little") + (20).to_bytes(4, "little") + body))
+        kind = bytes([*head[:2], head[2] | (16 if n < block else 0), head[3]])  # a short last block is never split into byte streams
+        parts.append(blosc.decompress(kind + n.to_bytes(4, "little") + n.to_bytes(4, "little") + (20 + len(body)).to_bytes(4, "little") + (20).to_bytes(4, "little") + body))
     return np.frombuffer(b"".join(parts), "<f4")[first - lo * block // 4:][:count]
 
 
@@ -247,5 +249,6 @@ def fetch(source: str, year: int, out: Path, workers: int, days: int | None = No
     meta = {"source": source, "runs": [f"{r:%Y-%m-%d}" for r in runs], "absent": [f"{runs[i]:%Y-%m-%d}" for i in absent], "levels": LEVELS}
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, meta=json.dumps(meta), **data)
-    print(source, year, len(runs), "runs, absent", meta["absent"], {k: [round(float(np.nanmin(v)), 5), round(float(np.nanmean(v)), 5), round(float(np.nanmax(v)), 5)] for k, v in data.items()}, flush=True)
+    print(source, year, len(runs), "runs, absent", meta["absent"],
+          {k: [round(float(np.nanmin(v)), 5), round(float(np.nanmean(v)), 5), round(float(np.nanmax(v)), 5)] for k, v in data.items()}, flush=True)
     return meta
