@@ -56,3 +56,7 @@ Done after the scores, so these take away and do not add.
 
 - Yes: "Our second snowfall model makes about 8 to 14% less error than ECMWF's forecast given the same method, on four winters used before. This is not yet proven: on fresh months there was too little snow to tell."
 - No: "we beat ECMWF at snowfall", any of the 19 to 29% figures, or any claim about dustings, April or October.
+
+## Next: ECMWF's winters 2007 to 2015
+
+`scripts/data/ecmwf_earlier.py` asks the TIGGE archive for them, 47 small requests, ahead of the 2016 to 2024 requests in the `dev-run` job. Nothing downloaded or queued is dropped. The queue has been letting about one to three requests through a day, so expect two to six weeks. The rules for scoring those winters will be written before any of them is compared with snow. They helped choose the NOAA part of version 2, so they are new for ECMWF, not for the model.
