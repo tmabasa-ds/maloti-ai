@@ -1,0 +1,344 @@
+{
+ "schema": "maloti.cloudfault/1",
+ "range": "zagros",
+ "sites": 100,
+ "winters": [
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "judges": {
+  "landsat": {
+   "mornings": 8684,
+   "winters": 21,
+   "snow": 0.6826347305389222,
+   "said": {
+    "map": 0.7344034090226501,
+    "blanked": 0.7118009402862627,
+    "full": 0.7124243246736419,
+    "full_label_only": 0.7130158101338709,
+    "full_looks_only": 0.7114688873663935
+   },
+   "brier": {
+    "map": 0.044299495051163554,
+    "blanked": 0.0348367313236962,
+    "full": 0.03507867055264891,
+    "full_label_only": 0.03521514724461942,
+    "full_looks_only": 0.03481503037661551
+   },
+   "gain": [
+    {
+     "model": "full",
+     "against": "blanked",
+     "skill": -0.006944946318431677,
+     "skill_95pct": [
+      -0.02639886885342385,
+      0.02622452270884054
+     ],
+     "winters_better": 8,
+     "winters": 21
+    },
+    {
+     "model": "full",
+     "against": "map",
+     "skill": 0.20814739508577018,
+     "skill_95pct": [
+      0.16086173795833716,
+      0.25714236008416846
+     ],
+     "winters_better": 20,
+     "winters": 21
+    },
+    {
+     "model": "blanked",
+     "against": "map",
+     "skill": 0.21360883948086473,
+     "skill_95pct": [
+      0.1661418310740985,
+      0.25940718063224305
+     ],
+     "winters_better": 21,
+     "winters": 21
+    },
+    {
+     "model": "full_label_only",
+     "against": "blanked",
+     "skill": -0.010862555312868949,
+     "skill_95pct": [
+      -0.019821383917429,
+      -0.0015276677030452662
+     ],
+     "winters_better": 7,
+     "winters": 21
+    },
+    {
+     "model": "full_looks_only",
+     "against": "blanked",
+     "skill": 0.0006229329290124985,
+     "skill_95pct": [
+      -0.01643659061927858,
+      0.025209553278939423
+     ],
+     "winters_better": 13,
+     "winters": 21
+    }
+   ],
+   "ranking": {
+    "auc": {
+     "map": 0.9920968041265383,
+     "blanked": 0.993345398776611,
+     "full": 0.9934696522762752,
+     "full_label_only": 0.9933788186834173,
+     "full_looks_only": 0.9934320701832733
+    },
+    "gain_95pct": [
+     -5.5103673541675996e-05,
+     0.00037714825156831
+    ]
+   },
+   "heavy_said": {
+    "map": 0.9934240647632533,
+    "blanked": 0.9933003662483105,
+    "full": 0.9935200217378459,
+    "full_label_only": 0.9935866358049864,
+    "full_looks_only": 0.9933662266854669
+   },
+   "reported_only_gain": {
+    "model": "full",
+    "against": "blanked",
+    "skill": -0.007099309943349397,
+    "skill_95pct": [
+     -0.030442668823726947,
+     0.030521098404552117
+    ],
+    "winters_better": 8,
+    "winters": 21
+   },
+   "agreement": {
+    "map": {
+     "mornings": 8696,
+     "snow": 5940,
+     "labelled": 0.8818997240110396,
+     "hits": 5039,
+     "misses": 901,
+     "false_alarms": 353,
+     "found": 0.8483164983164984,
+     "right_when_snow": 0.9345326409495549,
+     "agreement": 0.80073097092007
+    },
+    "full": {
+     "mornings": 8696,
+     "snow": 5940,
+     "labelled": 0.8160073597056118,
+     "hits": 4654,
+     "misses": 1286,
+     "false_alarms": 148,
+     "found": 0.7835016835016835,
+     "right_when_snow": 0.9691795085381091,
+     "agreement": 0.764454664914586
+    }
+   },
+   "blanking": {
+    "bare": {
+     "mornings": 2895,
+     "reported": 0.94853195164076
+    },
+    "snow": {
+     "mornings": 6342,
+     "reported": 0.847051403342794
+    },
+    "heavy": {
+     "mornings": 5130,
+     "reported": 0.8549707602339182
+    },
+    "snow_over_bare_95pct": [
+     0.8634698561679862,
+     0.933579176048133
+    ],
+    "heavy_over_bare_95pct": [
+     0.8677179837179809,
+     0.9474836994866908
+    ]
+   },
+   "found": {
+    "map": 0.8480094466936572,
+    "full": 0.7850877192982456
+   }
+  },
+  "sentinel2": {
+   "mornings": 9396,
+   "winters": 6,
+   "snow": 0.7537249893571732,
+   "said": {
+    "map": 0.7846233808310735,
+    "blanked": 0.75609129983248,
+    "full": 0.7569834380851562,
+    "full_label_only": 0.7568550599413258,
+    "full_looks_only": 0.7554623400452184
+   },
+   "brier": {
+    "map": 0.04391632995242102,
+    "blanked": 0.03558117064914865,
+    "full": 0.03570674499495805,
+    "full_label_only": 0.03588663410587708,
+    "full_looks_only": 0.035487226286255
+   },
+   "gain": [
+    {
+     "model": "full",
+     "against": "blanked",
+     "skill": -0.0035292359278351615,
+     "skill_95pct": [
+      -0.020786562497517203,
+      0.01989124708764678
+     ],
+     "winters_better": 2,
+     "winters": 6
+    },
+    {
+     "model": "full",
+     "against": "map",
+     "skill": 0.1869369541206478,
+     "skill_95pct": [
+      0.0794828588532801,
+      0.2581812559914384
+     ],
+     "winters_better": 5,
+     "winters": 6
+    },
+    {
+     "model": "blanked",
+     "against": "map",
+     "skill": 0.18979635393719574,
+     "skill_95pct": [
+      0.0782089145370844,
+      0.2664685914320185
+     ],
+     "winters_better": 5,
+     "winters": 6
+    },
+    {
+     "model": "full_label_only",
+     "against": "blanked",
+     "skill": -0.008584974894178865,
+     "skill_95pct": [
+      -0.021853440249953948,
+      0.002922649056643254
+     ],
+     "winters_better": 2,
+     "winters": 6
+    },
+    {
+     "model": "full_looks_only",
+     "against": "blanked",
+     "skill": 0.0026402830817453538,
+     "skill_95pct": [
+      -0.013819229298433378,
+      0.021442580781766533
+     ],
+     "winters_better": 3,
+     "winters": 6
+    }
+   ],
+   "ranking": {
+    "auc": {
+     "map": 0.9861749155527655,
+     "blanked": 0.9892605134030618,
+     "full": 0.989325989147502,
+     "full_label_only": 0.9892267076598932,
+     "full_looks_only": 0.9893895732348337
+    },
+    "gain_95pct": [
+     -6.53443648023222e-05,
+     0.0002193219971125039
+    ]
+   },
+   "heavy_said": {
+    "map": 0.9911727687050631,
+    "blanked": 0.9902803642822884,
+    "full": 0.9904547614382446,
+    "full_label_only": 0.9906156692088054,
+    "full_looks_only": 0.9901671682310152
+   },
+   "reported_only_gain": {
+    "model": "full",
+    "against": "blanked",
+    "skill": -0.0017107153380118145,
+    "skill_95pct": [
+     -0.018702674320355328,
+     0.022505270316761306
+    ],
+    "winters_better": 3,
+    "winters": 6
+   },
+   "agreement": {
+    "map": {
+     "mornings": 9396,
+     "snow": 7082,
+     "labelled": 0.8425925925925926,
+     "hits": 5658,
+     "misses": 1424,
+     "false_alarms": 331,
+     "found": 0.7989268568201073,
+     "right_when_snow": 0.9447320086825848,
+     "agreement": 0.7632537434237151
+    },
+    "full": {
+     "mornings": 9396,
+     "snow": 7082,
+     "labelled": 0.7924648786717752,
+     "hits": 5362,
+     "misses": 1720,
+     "false_alarms": 104,
+     "found": 0.757130754024287,
+     "right_when_snow": 0.9809732894255397,
+     "agreement": 0.7461731143890898
+    }
+   },
+   "blanking": {
+    "bare": {
+     "mornings": 2567,
+     "reported": 0.9485781067393845
+    },
+    "snow": {
+     "mornings": 8217,
+     "reported": 0.7999269806498722
+    },
+    "heavy": {
+     "mornings": 5511,
+     "reported": 0.785882779894756
+    },
+    "snow_over_bare_95pct": [
+     0.8023194622458145,
+     0.87163008431963
+    ],
+    "heavy_over_bare_95pct": [
+     0.7856523517500053,
+     0.8551008553961342
+    ]
+   },
+   "found": {
+    "map": 0.7989268568201073,
+    "full": 0.757130754024287
+   }
+  }
+ }
+}
