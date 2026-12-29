@@ -80,3 +80,15 @@ Because of that, one more number is reported and **does not change any verdict**
 
 - Three Landsat scenes over the Atlas (6 and 8 November 2022) are refused by the archive every time, 3 of 225 that winter. They are left out by name. The download was set to stop above 1% unreadable; that limit is now 2%. No other scene limit was reached.
 - NOAA lacks one file for each of two forecast runs (24 November 2004, 13 January 2006). The mornings they forecast are not scored.
+
+## The first scoring is void, and why (29 December 2026, written before the second)
+
+The test was scored once and read "no" in all three ranges (`data/cloudfault/first_run/`). The snow reader had found only 17% to 38% of the snowy mornings Landsat and Sentinel-2 saw, against 74% to 87% in NASA's own maps, so it could not have put back what NASA blanked. The cause is a fault in the download, not in the test:
+
+- The Sentinel-2 class layer was read shrunk, which uses small preview copies stored in each file. This archive makes them by averaging class numbers, so a pixel between snow (class 11) and bare ground (class 5) reads as cloud (class 8). Snowy ground was thrown out as cloud and the reader learned to do the same.
+- Shown on four scenes read both ways (`scripts/data/cloud_fault_check.py`): shrunk, 12% to 27% of the ground reads as cloud or its shadow; at full size, 0% to 9%.
+- The Maloti results are not affected. They used another archive, read the same way, and it gives the full-size answer on these scenes.
+
+Sentinel-2 is read again at full size and the test is scored again with the same ranges, sites, winters, model, judges and yes and no rules. MODIS, Landsat, stations and forecasts are unchanged. Two things are weaker than a clean first look: the Landsat scores of the first run have been seen, and this is the second scoring. Both runs are published.
+
+One check is taken over from round 4, which had it from the start: the reader must agree with Sentinel-2, on winters it did not see, better than NASA's map does. Where it does not, the second question is **not testable** in that range, whatever the scores say.

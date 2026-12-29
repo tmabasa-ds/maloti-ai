@@ -19,6 +19,7 @@ from maloti.protocol import load_protocol
 
 sys.path.insert(0, str(Path(__file__).parent))
 from practice_run import DATA, ROOT, features  # noqa: E402
+from round4_run import agreement  # noqa: E402
 
 PAIRS = (("full", "blanked"), ("full", "map"), ("blanked", "map"), ("full_label_only", "blanked"), ("full_looks_only", "blanked"))
 
@@ -73,6 +74,8 @@ def main(argv=None) -> int:
         judges["stations"] = pd.read_csv(ROOT / "data" / "cloudfault" / "basin_stations.csv.gz").assign(valid_fraction=1.0, snow_share=lambda f: (f.swe_in >= 0.5).astype(float))
     for name, judge in judges.items():
         r = cf.on_judge(p, judge)
+        seen = round4.seen_by(judge.assign(date=pd.to_datetime(judge.date)))
+        seen = seen[winter_of(seen.date).isin(p.winter.unique()).to_numpy()]
         lab = r[[*cf.KEY]].merge(nasa[[*cf.KEY, "y"]], on=cf.KEY, how="left").y
         rec["judges"][name] = {
             "mornings": len(r), "winters": int(r.winter.nunique()), "snow": float(r.y.mean()), "said": {n: float(r[n].mean()) for n in cf.ARMS},
@@ -81,6 +84,7 @@ def main(argv=None) -> int:
             "ranking": cf.ranking(r, u["bootstrap_draws"] // 10, u["seed"]),
             "heavy_said": {n: float(r.loc[r.snow_share > 0.5, n].mean()) for n in cf.ARMS},
             "reported_only_gain": practice.compare(r[lab.notna().to_numpy()], "full", "blanked", u["bootstrap_draws"], u["seed"]),
+            "agreement": {n: agreement(x[[*cf.KEY, "y"]], seen) for n, x in (("map", nasa), ("full", full))},
             "blanking": cf.blanking(nasa, judge, winter_of, u["bootstrap_draws"], u["seed"]),
             "found": {n: float(((q.y_x == 1) & (q.y_y == 1)).sum() / (q.y_x == 1).sum()) for n, q in
                       ((n, r[[*cf.KEY, "y"]].merge(x[[*cf.KEY, "y"]], on=cf.KEY, how="left")) for n, x in (("map", nasa), ("full", full)))}}
@@ -88,7 +92,7 @@ def main(argv=None) -> int:
         print(f"\n{a.range} {name}: {j['mornings']} mornings, {j['winters']} winters, snow {j['snow']:.3f}, said", {k: round(v, 3) for k, v in j["said"].items()})
         for g in [*j["gain"], j["reported_only_gain"]]:
             print(f"  {g['model']} over {g['against']}: {g['skill']:+.3f} [{g['skill_95pct'][0]:+.3f}, {g['skill_95pct'][1]:+.3f}] {g['winters_better']}/{g['winters']}")
-        print("  ranking", j["ranking"])
+        print("  ranking", j["ranking"], "\n  agreement", {n: round(v["agreement"], 3) for n, v in j["agreement"].items()})
         print("  blanking", j["blanking"], "\n  found", j["found"], "\n  heavy said", {k: round(v, 3) for k, v in j["heavy_said"].items()})
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

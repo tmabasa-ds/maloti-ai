@@ -280,10 +280,17 @@ def fetch_scenes(kind: str, name: str, winter: int, out: Path, workers: int) -> 
     print(name, winter, kind, len(items), "scenes,", len(lost), "left out,", len(d), "site-mornings,", int((d.valid_fraction >= 0.7).sum()), "clear")
 
 
+def full_size(src, box, px: int) -> np.ndarray:
+    """The box at the file's own pixel size. Asking for fewer pixels would use the small preview copies inside the file, and this archive
+    makes those by averaging: a preview pixel between snow (class 11) and bare ground (class 5) then reads as cloud (class 8)."""
+    from rasterio.windows import from_bounds
+    if abs((box[2] - box[0]) / src.res[0] - px) > 1:
+        raise ValueError("Unexpected pixel size")
+    return src.read(1, window=from_bounds(*box, src.transform), out_shape=(px, px))
+
+
 def sentinel_sites(s, east, north, scl, green, swir, less: int, date: str) -> list[dict]:
     """As sentinel2_check.scene: 500 m cells, the same cloud classes and the same snow rule."""
-    from rasterio.enums import Resampling
-    from rasterio.windows import from_bounds
     from sentinel2_check import CELLS, CLOUDY, HALF_M, SNOW_GREEN, SNOW_NDSI
     c = (np.arange(CELLS) + 0.5) * 2 * HALF_M / CELLS - HALF_M
     circle, b, k, rows = np.hypot(*np.meshgrid(c, c)) <= HALF_M, scl.bounds, 5, []
@@ -291,13 +298,13 @@ def sentinel_sites(s, east, north, scl, green, swir, less: int, date: str) -> li
         if not (b.left < x - HALF_M and x + HALF_M < b.right and b.bottom < y - HALF_M and y + HALF_M < b.top):
             continue
         box = (x - HALF_M, y - HALF_M, x + HALF_M, y + HALF_M)
-        cls = scl.read(1, window=from_bounds(*box, scl.transform), out_shape=(CELLS * k, CELLS * k), resampling=Resampling.nearest)
+        cls = full_size(scl, box, 300)[2::5, 2::5]  # five class samples across each 500 m cell
         if (cls == 0).all():
             continue
         see = (np.isin(cls, CLOUDY).reshape(CELLS, k, CELLS, k).mean((1, 3)) < 0.2) & circle
         share = np.nan
         if see.any():
-            g, w = (np.clip(f.read(1, window=from_bounds(*box, f.transform), out_shape=(CELLS, CELLS), resampling=Resampling.average).astype(float) - less, 1, None) / 1e4 for f in (green, swir))
+            g, w = (np.clip(full_size(f, box, px).astype(float).reshape(CELLS, px // CELLS, CELLS, px // CELLS).mean((1, 3)) - less, 1, None) / 1e4 for f, px in ((green, 600), (swir, 300)))
             share = (((g - w) / (g + w) >= SNOW_NDSI) & (g >= SNOW_GREEN) & see).sum() / circle.sum()
         rows.append({"site_id": sid, "date": date, "valid_fraction": see.sum() / circle.sum(), "snow_share": share})
     return rows

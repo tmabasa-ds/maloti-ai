@@ -20,10 +20,13 @@ EVERY = tuple(range(2002, 2024))
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--pieces", type=Path, required=True)
+    ap.add_argument("--only", help="put together this kind alone; the others are already in data/cloudfault")
     a = ap.parse_args(argv)
     for name in cfr.RANGES:
         sites = set(pd.read_csv(cfr.DATA / f"{name}_sites.csv.gz").site_id)
         for kind in ("labels_terra", "labels_aqua", "raw_terra", "raw_aqua", "landsat", "sentinel2"):
+            if a.only and kind != a.only:
+                continue
             parts = [pd.read_csv(a.pieces / f"{name}_{kind}_{w}.csv.gz") for w in (cfr.SENTINEL_WINTERS if kind == "sentinel2" else EVERY)]
             d = pd.concat(parts, ignore_index=True)
             if d.duplicated(["site_id", "date"]).any() or not set(d.site_id) <= sites or d.date.max() >= "2025":

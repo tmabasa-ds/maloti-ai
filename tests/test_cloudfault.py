@@ -43,3 +43,22 @@ def test_map_record_prefers_terra_and_fills_from_aqua():
     out = cf.map_record(t, a).set_index("site_id")
     assert out.y.to_dict() == {"a": 0.0, "b": 1.0}
     assert out.share["b"] == 0.5
+
+
+def test_class_layer_is_read_at_full_size_not_from_averaged_previews(tmp_path):
+    import sys
+    from pathlib import Path
+
+    import pytest
+    rasterio = pytest.importorskip("rasterio")
+    from rasterio.enums import Resampling
+    from rasterio.transform import from_origin
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "data"))
+    from cloud_fault_fetch import full_size
+    stripes = np.where(np.arange(1024) % 2, 11, 5).astype("uint8") * np.ones((1024, 1), "uint8")
+    with rasterio.open(tmp_path / "scl.tif", "w", driver="GTiff", width=1024, height=1024, count=1, dtype="uint8", crs="EPSG:32629", transform=from_origin(0, 20480, 20, 20), tiled=True) as f:
+        f.write(stripes, 1)
+        f.build_overviews([2, 4], Resampling.average)
+    with rasterio.open(tmp_path / "scl.tif") as f:
+        assert set(np.unique(f.read(1, out_shape=(256, 256)))) == {8}  # the fault: snow beside bare ground reads as cloud
+        assert set(np.unique(full_size(f, (6000, 6000, 12000, 12000), 300))) == {5, 11}
