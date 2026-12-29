@@ -72,7 +72,8 @@ def ecmwf(day: pd.Timestamp) -> list[str]:
 
 def viirs(job) -> int:
     sat, day = job
-    names = [set(re.findall(r"_d(\d{8}_t\d{7})", " ".join(s3(f"noaa-nesdis-{sat}-pds.s3.amazonaws.com", f"{p}/{day:%Y/%m/%d}/")))) for p in ("VIIRS-IMG-GEO-TC", "VIIRS-I1-SDR", "VIIRS-I3-SDR", "VIIRS-I5-SDR")]
+    products = ("VIIRS-IMG-GEO-TC", "VIIRS-I1-SDR", "VIIRS-I3-SDR", "VIIRS-I5-SDR")
+    names = [set(re.findall(r"_d(\d{8}_t\d{7})", " ".join(s3(f"noaa-nesdis-{sat}-pds.s3.amazonaws.com", f"{p}/{day:%Y/%m/%d}/")))) for p in products]
     return len({n for n in set.intersection(*names) if "0900" <= n[10:14] <= "1400"})
 
 
@@ -89,7 +90,8 @@ def open_buckets() -> None:
         for sat in ("snpp", "n20", "n21"):
             for y in YEARS:
                 n = list(ex.map(viirs, [(sat, d) for d in days(y)]))
-                print("VIIRS", sat, y, "days with files 09:00 to 14:00 UTC:", sum(v > 0 for v in n), "of", len(n), "| files a day, middle:", sorted(n)[len(n) // 2], "| empty:", [f"{d:%m-%d}" for d, v in zip(days(y), n, strict=True) if not v], flush=True)
+                empty = [f"{d:%m-%d}" for d, v in zip(days(y), n, strict=True) if not v]
+                print("VIIRS", sat, y, "days with files 09:00 to 14:00 UTC:", sum(v > 0 for v in n), "of", len(n), "| files a day, middle:", sorted(n)[len(n) // 2], "| empty:", empty, flush=True)
     sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")
     e, n = Transformer.from_crs(4326, 32735, always_xy=True).transform(sites.longitude, sites.latitude)
     tiles = sorted({tile_of(x - HALF_M, y + HALF_M) for x, y in zip(e, n, strict=True)})
@@ -120,7 +122,8 @@ def planetary() -> None:
             for who in sorted(seen):
                 have = Counter(d for d, *_ in seen[who])
                 gone = [f"{d:%m-%d}" for d in days(y) if f"{d:%Y-%m-%d}" not in have]
-                print(collection, who, y, "days", len(have), "| tiles a day", dict(Counter(have.values())), "| by month", {m: by[who, m] for m in MONTHS}, "| days without:", gone if collection.startswith("modis") else len(gone), flush=True)
+                print(collection, who, y, "days", len(have), "| tiles a day", dict(Counter(have.values())), "| by month", {m: by[who, m] for m in MONTHS},
+                      "| days without:", gone if collection.startswith("modis") else len(gone), flush=True)
 
 
 if __name__ == "__main__":

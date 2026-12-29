@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python -m pip install pandas numpy rasterio pyproj pystac-client planetary-computer
-      - run: python scripts/blind/available.py modis
+      - run: python scripts/blind/gap.py
