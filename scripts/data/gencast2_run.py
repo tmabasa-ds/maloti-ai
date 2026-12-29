@@ -129,7 +129,7 @@ def score(a) -> None:
                 clear = all(got[k]["ours_over"][got[k]["best_rival"]]["skill_95pct"][0] > 0 for k in ("sentinel2", "own_record"))
                 rec.setdefault(target, {}).setdefault(rival, {})[period] = {**got, "beaten": clear}
                 for k, j in got.items():
-                    show = lambda g: f"{g['skill']:+.3f} {np.round(g['skill_95pct'], 3)} {g['winters_better']}/{g['winters']} less best week {g['without_best_week']:+.3f} { {w: round(v, 2) for w, v in g['by_winter'].items()} }"  # noqa: E731
+                    show = lambda g: f"{g['skill']:+.3f} {np.round(g['skill_95pct'], 3)} {g['winters_better']}/{g['winters']} less best week {g['without_best_week']:+.3f} { {w: round(v, 2) for w, v in g['by_winter'].items()} }"  # noqa: E731, E501
                     print(f"\n{target} vs {rival}, {period}, {k}: {j['n']} cases, {j['snow']} snowy on {j['snow_dates']} days")
                     print("  error", {m: round(v, 5) for m, v in j["error"].items()})
                     print("  expected", {m: round(v) for m, v in j["expected"].items()})
