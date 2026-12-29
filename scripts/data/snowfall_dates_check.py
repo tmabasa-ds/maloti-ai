@@ -61,14 +61,16 @@ def main(argv=None) -> int:
     rank = reported.areas(rows, days, sites, MODELS)
     b = reported.best(rows, storm, rank, MODELS)
     rec = {"schema": "maloti.snowfall1-dates/1", "rows": len(rows), "storms": int(storm.nunique()), "scored": len(b), "places_without_sites": sorted(set(rows.place) - set(rank)), "found": found(b),
-           "by_chance": reported.by_chance(rows, storm, rank, MODELS[0], CUTS, DRAWS, SEED), "over_noaa": edge(b, "noaa"), "over_season": edge(b, "season"), "over_height_only": edge(b, "height_only"), "days_called": called(rows, days)}
+           "by_chance": reported.by_chance(rows, storm, rank, MODELS[0], CUTS, DRAWS, SEED), "over_noaa": edge(b, "noaa"), "over_season": edge(b, "season"), "over_height_only": edge(b, "height_only"),
+           "days_called": called(rows, days)}
     first = rows.groupby(storm)["first"].min()
     year = b.index.map(first).year
     rec["periods"] = {n: {"storms": int(k.sum()), "found": found(b[k])} for n, k in {"2000-2012": year <= 2012, "2013-2019": (year > 2012) & (year < 2020), "2021-2024": year > 2020}.items()}
     news = rows.kind.isin(["news", "compilation"]).groupby(storm).any()
     k = b.index.map(news).to_numpy(bool)
     rec["kinds"] = {n: {"storms": int(v.sum()), "found": found(b[v])} for n, v in {"in_news_or_compilation": k, "only_log_or_paper": ~k}.items()}
-    rec["missed_at_5pct"] = [{"first": f"{first[i]:%Y-%m-%d}", "places": sorted(set(rows.place[storm == i])), "rank": b.loc[i].round(3).to_dict(), "note": rows.note[storm == i].iloc[0]} for i in b.index[b[MODELS[0]] <= 0.95]]
+    rec["missed_at_5pct"] = [{"first": f"{first[i]:%Y-%m-%d}", "places": sorted(set(rows.place[storm == i])), "rank": b.loc[i].round(3).to_dict(),
+                              "note": rows.note[storm == i].iloc[0]} for i in b.index[b[MODELS[0]] <= 0.95]]
     RESULT.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(rec, indent=1))
     return 0

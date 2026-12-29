@@ -50,4 +50,6 @@ Professor Grab's dated list for 2003 to 2016 would test the first two over many 
 
 ## Next
 
+Added later on 29 December: the forecast was then checked against 131 reported storms (`docs/SNOWFALL_DATES_RESULTS.md`). It showed no gain over NOAA there.
+
 The level needs fixing before chances like these are shown to anyone. A fix has to be designed on 2000 to 2019 and cannot be proved again on 2021 to 2024, which this exam has used. Grab's dates or station records would be a fresh judge.
