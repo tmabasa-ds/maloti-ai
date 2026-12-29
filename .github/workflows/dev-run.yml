@@ -54,7 +54,7 @@ jobs:
           if [ $code -eq 0 ]; then echo "complete=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "complete=false" >> "$GITHUB_OUTPUT"
           [ $code -eq 3 ] || exit $code
-      - name: Keep the finished months of 2007 to 2015 on their own branch
+      - name: Keep the finished winters of 2007 to 2015 on their own branch
         continue-on-error: true  # the files are safe in the cache either way
         if: steps.earlier.outputs.complete != '' && github.ref == 'refs/heads/main'
         run: |
@@ -63,7 +63,7 @@ jobs:
           cd ecmwf_earlier && git init -q -b ecmwf-earlier-data
           git config user.name "maloti-bot"; git config user.email "actions@users.noreply.github.com"
           git config http.https://github.com/.extraheader "$auth"
-          git add . && git commit -qm "ECMWF control forecasts 2007 to 2015 from TIGGE (CC BY 4.0), finished months [skip ci]"
+          git add . && git commit -qm "ECMWF control forecasts 2007 to 2015 from TIGGE (CC BY 4.0), finished winters [skip ci]"
           git push -qf "$url" ecmwf-earlier-data
       - name: Fetch TIGGE control forecasts, all seasons (lead 1)
         id: fetch
