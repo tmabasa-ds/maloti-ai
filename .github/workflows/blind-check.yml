@@ -48,11 +48,14 @@ jobs:
           for day in ("2024-05-11", "2024-06-25", "2024-06-24"):
               d = pd.DatetimeIndex([day])
               nasa, kept = m.listing("MOD10A1", d, sites)[day], m.listing_copies("MOD10A1", d, sites)[day]
+              items = pystac_client.Client.open(m.sys.modules["modis_labels_pc"].STAC).search(collections=["modis-10A1-061"], bbox=[28, -31, 29.5, -28.5], datetime=f"{day}/{day}").items()
+              copy = {(i.properties["modis:horizontal-tile"], i.properties["modis:vertical-tile"]): i for i in items if i.id.startswith(f"MOD10A1.A{d[0]:%Y%j}")}
               for k in sorted(nasa):
+                  print("COPY", copy[k].assets["NDSI"].href.rsplit("/", 1)[-1])
                   a, b = m.arrays(nasa[k]), m.arrays(kept[k])
                   print(day, k, nasa[k].rsplit("/", 1)[-1], kept[k].rsplit("/", 1)[-1], "original at NASA and at Microsoft equal:", {n: bool((a[n] == b[n]).all()) for n in a})
                   for n in a:
-                      with rasterio.open(planetary_computer.sign(kept[k].replace("modis-061/", "modis-061-cogs/").replace(".hdf", f"_{n}.tif"))) as f:
+                      with rasterio.open(planetary_computer.sign(copy[k].assets[n].href)) as f:
                           c = f.read(1)
                       r, q = np.nonzero(c != a[n])
                       print("   ", n, "pixels that differ in the copy:", len(r), (r.min(), r.max(), q.min(), q.max()) if len(r) else "", flush=True)
