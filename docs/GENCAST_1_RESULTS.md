@@ -4,6 +4,8 @@
 
 **We could not score GenCast itself. Its open forecasts cover only 2020, when almost no snow fell here. We scored its successor, WeatherNext 2, in winter 2022. For snow on the ground our model has 49% less error (range 34 to 62%). For snowfall there is no clear winner.** It is one winter that was used before, so it is a comparison, not proof.
 
+**Later the same day:** two more winters were scored (`docs/WEATHERNEXT_RESULTS.md`). The lead on snow on the ground holds at 51%. The finding below, that Google's forecast is the best one here, does **not** hold in 2023 and 2024.
+
 ## Our error against the best version of WeatherNext 2
 
 | | Judge | Less error than WeatherNext 2 with terrain | Without our best week |

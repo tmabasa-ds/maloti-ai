@@ -1,0 +1,773 @@
+{
+ "schema": "maloti.gencast2/1",
+ "decide": [
+  2022,
+  2023,
+  2024
+ ],
+ "cover": {
+  "weathernext2": {
+   "decide": {
+    "sentinel2": {
+     "n": 8544,
+     "snow": 1050,
+     "snow_dates": 77,
+     "winters": [
+      2022,
+      2023,
+      2024
+     ],
+     "error": {
+      "ours": 0.034459500400291165,
+      "fgn_era5_taught_trees": 0.07157398555493881,
+      "fgn_era5_taught_blend": 0.06975948554949468,
+      "fgn_ecmwf_taught_trees": 0.07982656952648401,
+      "fgn_ecmwf_taught_blend": 0.07358786427138118,
+      "fgn_own_winters_trees": 0.08813714040700033,
+      "fgn_own_winters_blend": 0.08062212154105272,
+      "noaa_terrain_wide": 0.06429970041289183,
+      "ifs_most_blend": 0.07673473599031579
+     },
+     "expected": {
+      "ours": 828.2875374387502,
+      "fgn_era5_taught_trees": 1175.031950041997,
+      "fgn_era5_taught_blend": 1161.0464382990447,
+      "fgn_ecmwf_taught_trees": 1000.9790567603047,
+      "fgn_ecmwf_taught_blend": 997.064278804073,
+      "fgn_own_winters_trees": 910.7598711977953,
+      "fgn_own_winters_blend": 901.6486025386837,
+      "noaa_terrain_wide": 600.6653543320285,
+      "ifs_most_blend": 536.0540242001309
+     },
+     "best_rival": "fgn_era5_taught_blend",
+     "ours_over": {
+      "fgn_era5_taught_trees": {
+       "model": "ours",
+       "against": "fgn_era5_taught_trees",
+       "skill": 0.5185471350643073,
+       "skill_95pct": [
+        0.3798083524225424,
+        0.6658287838716194
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.4905723904253806,
+       "by_winter": {
+        "2022": 0.4895916487185924,
+        "2023": 0.5163550110946398,
+        "2024": 0.589852906541349
+       }
+      },
+      "fgn_era5_taught_blend": {
+       "model": "ours",
+       "against": "fgn_era5_taught_blend",
+       "skill": 0.5060241610319502,
+       "skill_95pct": [
+        0.37181780986294427,
+        0.645142948972458
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.4820812574886697,
+       "by_winter": {
+        "2022": 0.4912441956854876,
+        "2023": 0.4954295453529959,
+        "2024": 0.5623597424440931
+       }
+      },
+      "fgn_ecmwf_taught_trees": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_trees",
+       "skill": 0.5683204150610708,
+       "skill_95pct": [
+        0.4509792551792787,
+        0.673366344047405
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5579111243802273,
+       "by_winter": {
+        "2022": 0.5762174989100277,
+        "2023": 0.5360256276235587,
+        "2024": 0.6054116133910271
+       }
+      },
+      "fgn_ecmwf_taught_blend": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_blend",
+       "skill": 0.5317230532304942,
+       "skill_95pct": [
+        0.38076135792621446,
+        0.6404796863050413
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5204217288668327,
+       "by_winter": {
+        "2022": 0.5609146816840249,
+        "2023": 0.4611618108822647,
+        "2024": 0.568758144072241
+       }
+      },
+      "fgn_own_winters_trees": {
+       "model": "ours",
+       "against": "fgn_own_winters_trees",
+       "skill": 0.6090240704297434,
+       "skill_95pct": [
+        0.40974262559016816,
+        0.7128212424470678
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.582962396975707,
+       "by_winter": {
+        "2022": 0.6700560299463514,
+        "2023": 0.537629634304575,
+        "2024": 0.5067973824338019
+       }
+      },
+      "fgn_own_winters_blend": {
+       "model": "ours",
+       "against": "fgn_own_winters_blend",
+       "skill": 0.5725800842049977,
+       "skill_95pct": [
+        0.3556486248408687,
+        0.6829184031043942
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5580938273503213,
+       "by_winter": {
+        "2022": 0.6408857134782726,
+        "2023": 0.459455515489284,
+        "2024": 0.522016705275242
+       }
+      }
+     },
+     "best_rival_over": {
+      "noaa_terrain_wide": {
+       "model": "fgn_era5_taught_blend",
+       "against": "noaa_terrain_wide",
+       "skill": -0.08491151749609394,
+       "skill_95pct": [
+        -0.9006719872837201,
+        0.1957999780566512
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": -0.1372775650168363,
+       "by_winter": {
+        "2022": 0.1885747681213935,
+        "2023": -0.4518253841967794,
+        "2024": -0.7313563876705835
+       }
+      },
+      "ifs_most_blend": {
+       "model": "fgn_era5_taught_blend",
+       "against": "ifs_most_blend",
+       "skill": 0.09090082021916901,
+       "skill_95pct": [
+        -0.6208718463314212,
+        0.31450570388867916
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": 0.044208606373916215,
+       "by_winter": {
+        "2022": 0.3093692195998804,
+        "2023": -0.2883597830386113,
+        "2024": -0.20413107972863198
+       }
+      }
+     }
+    },
+    "own_record": {
+     "n": 25402,
+     "snow": 1804,
+     "snow_dates": 203,
+     "winters": [
+      2022,
+      2023,
+      2024
+     ],
+     "error": {
+      "ours": 0.019300899451891295,
+      "fgn_era5_taught_trees": 0.04473834396527959,
+      "fgn_era5_taught_blend": 0.043450238089104726,
+      "fgn_ecmwf_taught_trees": 0.05061883217903244,
+      "fgn_ecmwf_taught_blend": 0.04567902289823706,
+      "fgn_own_winters_trees": 0.05724834151527007,
+      "fgn_own_winters_blend": 0.05033790393442165,
+      "noaa_terrain_wide": 0.04028263247288085,
+      "ifs_most_blend": 0.04697538371305757
+     },
+     "expected": {
+      "ours": 1417.1177635103866,
+      "fgn_era5_taught_trees": 2293.2535870386087,
+      "fgn_era5_taught_blend": 2316.4253618143684,
+      "fgn_ecmwf_taught_trees": 1885.6398818647806,
+      "fgn_ecmwf_taught_blend": 1921.7795728254723,
+      "fgn_own_winters_trees": 1465.4556796887064,
+      "fgn_own_winters_blend": 1602.6632067090463,
+      "noaa_terrain_wide": 949.9666798320163,
+      "ifs_most_blend": 959.7741337829277
+     },
+     "best_rival": "fgn_era5_taught_blend",
+     "ours_over": {
+      "fgn_era5_taught_trees": {
+       "model": "ours",
+       "against": "fgn_era5_taught_trees",
+       "skill": 0.5685826130070821,
+       "skill_95pct": [
+        0.43332212686420324,
+        0.692726468682916
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5479778164347963,
+       "by_winter": {
+        "2022": 0.5617072753968236,
+        "2023": 0.5964175130655458,
+        "2024": 0.5355211556924013
+       }
+      },
+      "fgn_era5_taught_blend": {
+       "model": "ours",
+       "against": "fgn_era5_taught_blend",
+       "skill": 0.555793010562788,
+       "skill_95pct": [
+        0.41115318590835925,
+        0.6831751419354375
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5411106201078776,
+       "by_winter": {
+        "2022": 0.5524154092850353,
+        "2023": 0.5887876068271656,
+        "2024": 0.5013038605205518
+       }
+      },
+      "fgn_ecmwf_taught_trees": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_trees",
+       "skill": 0.6187012101814906,
+       "skill_95pct": [
+        0.4986545901745732,
+        0.7213075987523392
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.6006488241476382,
+       "by_winter": {
+        "2022": 0.6186399914946292,
+        "2023": 0.6262409674468807,
+        "2024": 0.6061927636064981
+       }
+      },
+      "fgn_ecmwf_taught_blend": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_blend",
+       "skill": 0.5774668933946003,
+       "skill_95pct": [
+        0.4317337861941663,
+        0.6850802423431395
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5568530101922536,
+       "by_winter": {
+        "2022": 0.6002124786550413,
+        "2023": 0.5640270676503201,
+        "2024": 0.5349221145987322
+       }
+      },
+      "fgn_own_winters_trees": {
+       "model": "ours",
+       "against": "fgn_own_winters_trees",
+       "skill": 0.6628566183573529,
+       "skill_95pct": [
+        0.48998515585516617,
+        0.7610701552440423
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.6406275643921224,
+       "by_winter": {
+        "2022": 0.7096963632085173,
+        "2023": 0.6386099881167683,
+        "2024": 0.5239174906682734
+       }
+      },
+      "fgn_own_winters_blend": {
+       "model": "ours",
+       "against": "fgn_own_winters_blend",
+       "skill": 0.6165732391830261,
+       "skill_95pct": [
+        0.4213872315326183,
+        0.7235806407468853
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.5933024053151439,
+       "by_winter": {
+        "2022": 0.6752984635218567,
+        "2023": 0.5653736898054582,
+        "2024": 0.4823980732097273
+       }
+      }
+     },
+     "best_rival_over": {
+      "noaa_terrain_wide": {
+       "model": "fgn_era5_taught_blend",
+       "against": "noaa_terrain_wide",
+       "skill": -0.07863452365871049,
+       "skill_95pct": [
+        -0.7436164613552482,
+        0.14928713642216415
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": -0.11349212874810632,
+       "by_winter": {
+        "2022": 0.14289951100526976,
+        "2023": -0.4460111261232269,
+        "2024": -0.3839437147492606
+       }
+      },
+      "ifs_most_blend": {
+       "model": "fgn_era5_taught_blend",
+       "against": "ifs_most_blend",
+       "skill": 0.07504240189895373,
+       "skill_95pct": [
+        -0.6524509328736887,
+        0.30628217509932143
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": 0.036119564691921346,
+       "by_winter": {
+        "2022": 0.3028833475979512,
+        "2023": -0.468451514267181,
+        "2024": -0.13423133153533917
+       }
+      }
+     }
+    },
+    "landsat": {
+     "n": 4606,
+     "snow": 95,
+     "snow_dates": 19,
+     "winters": [
+      2022,
+      2023,
+      2024
+     ],
+     "error": {
+      "ours": 0.006672831913308084,
+      "fgn_era5_taught_trees": 0.03258143099260766,
+      "fgn_era5_taught_blend": 0.028893098259892235,
+      "fgn_ecmwf_taught_trees": 0.02736928647637853,
+      "fgn_ecmwf_taught_blend": 0.0228430978799727,
+      "fgn_own_winters_trees": 0.025570331466753915,
+      "fgn_own_winters_blend": 0.02094894179326692,
+      "noaa_terrain_wide": 0.007858257416196838,
+      "ifs_most_blend": 0.013416940737303543
+     },
+     "expected": {
+      "ours": 118.41790914563582,
+      "fgn_era5_taught_trees": 381.8489401358358,
+      "fgn_era5_taught_blend": 379.7504649205159,
+      "fgn_ecmwf_taught_trees": 279.294577681232,
+      "fgn_ecmwf_taught_blend": 295.79017692799005,
+      "fgn_own_winters_trees": 215.468737899707,
+      "fgn_own_winters_blend": 255.31337961921778,
+      "noaa_terrain_wide": 110.69268285954989,
+      "ifs_most_blend": 134.18703258671573
+     },
+     "best_rival": "fgn_own_winters_blend",
+     "ours_over": {
+      "fgn_era5_taught_trees": {
+       "model": "ours",
+       "against": "fgn_era5_taught_trees",
+       "skill": 0.7951952474149441,
+       "skill_95pct": [
+        0.5456690443559354,
+        0.9475724520015061
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.7824660193180065,
+       "by_winter": {
+        "2022": 0.6061111578544207,
+        "2023": 0.8846762123344265,
+        "2024": 0.9338648158672397
+       }
+      },
+      "fgn_era5_taught_blend": {
+       "model": "ours",
+       "against": "fgn_era5_taught_blend",
+       "skill": 0.7690510081928137,
+       "skill_95pct": [
+        0.49565438604411227,
+        0.939552016769038
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.7550130968809812,
+       "by_winter": {
+        "2022": 0.568453774857654,
+        "2023": 0.868093988694157,
+        "2024": 0.9238180802841388
+       }
+      },
+      "fgn_ecmwf_taught_trees": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_trees",
+       "skill": 0.756192697275204,
+       "skill_95pct": [
+        0.5097394506728511,
+        0.9429779640246506
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.7214370922060451,
+       "by_winter": {
+        "2022": 0.5607597406821401,
+        "2023": 0.8349818947058611,
+        "2024": 0.9318868918697173
+       }
+      },
+      "fgn_ecmwf_taught_blend": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught_blend",
+       "skill": 0.7078841079975244,
+       "skill_95pct": [
+        0.41583047360193415,
+        0.930225482965272
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.6626998062259888,
+       "by_winter": {
+        "2022": 0.4857593492457718,
+        "2023": 0.7967696601437929,
+        "2024": 0.918243349923769
+       }
+      },
+      "fgn_own_winters_trees": {
+       "model": "ours",
+       "against": "fgn_own_winters_trees",
+       "skill": 0.7390400698565843,
+       "skill_95pct": [
+        0.4455610705018034,
+        0.940558418492125
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.6925671198441518,
+       "by_winter": {
+        "2022": 0.5080216308627326,
+        "2023": 0.8415717575357724,
+        "2024": 0.9219900977834747
+       }
+      },
+      "fgn_own_winters_blend": {
+       "model": "ours",
+       "against": "fgn_own_winters_blend",
+       "skill": 0.6814716476298217,
+       "skill_95pct": [
+        0.3498903508244023,
+        0.922616283909973
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.6424472635107351,
+       "by_winter": {
+        "2022": 0.41779080621384723,
+        "2023": 0.8032959777062154,
+        "2024": 0.9027324731314066
+       }
+      }
+     },
+     "best_rival_over": {
+      "noaa_terrain_wide": {
+       "model": "fgn_own_winters_blend",
+       "against": "noaa_terrain_wide",
+       "skill": -1.665850796652267,
+       "skill_95pct": [
+        -6.939002238364773,
+        -0.4855085473477825
+       ],
+       "winters_better": 0,
+       "winters": 3,
+       "without_best_week": -1.7882982273249262,
+       "by_winter": {
+        "2022": -0.57238943091052,
+        "2023": -2.8968533417993485,
+        "2024": -5.510934826381803
+       }
+      },
+      "ifs_most_blend": {
+       "model": "fgn_own_winters_blend",
+       "against": "ifs_most_blend",
+       "skill": -0.5613799153947161,
+       "skill_95pct": [
+        -3.2202157869585,
+        -0.008239608926889378
+       ],
+       "winters_better": 0,
+       "winters": 3,
+       "without_best_week": -0.660763679233173,
+       "by_winter": {
+        "2022": -0.0110401707168708,
+        "2023": -2.3831725250439364,
+        "2024": -0.7032708070815854
+       }
+      }
+     }
+    },
+    "beaten": true
+   }
+  }
+ },
+ "snowfall": {
+  "weathernext2": {
+   "decide": {
+    "sentinel2": {
+     "n": 6958,
+     "snow": 388,
+     "snow_dates": 28,
+     "winters": [
+      2022,
+      2023,
+      2024
+     ],
+     "error": {
+      "ours": 0.025568864926365387,
+      "fgn_era5_taught": 0.03237264991306115,
+      "fgn_ecmwf_taught": 0.028769094538532065,
+      "fgn_own_winters": 0.02639851433700638,
+      "noaa": 0.025189219782629224,
+      "ifs_taught": 0.030266620427431362
+     },
+     "expected": {
+      "ours": 320.1515456816883,
+      "fgn_era5_taught": 530.7248051182811,
+      "fgn_ecmwf_taught": 409.55405295468995,
+      "fgn_own_winters": 390.4523039323361,
+      "noaa": 289.4154353058668,
+      "ifs_taught": 370.17067007814995
+     },
+     "best_rival": "fgn_own_winters",
+     "ours_over": {
+      "fgn_era5_taught": {
+       "model": "ours",
+       "against": "fgn_era5_taught",
+       "skill": 0.21017077702837939,
+       "skill_95pct": [
+        -0.14154419204809376,
+        0.48052040016548203
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.1018240325685168,
+       "by_winter": {
+        "2022": 0.06523090543797039,
+        "2023": 0.175342354572659,
+        "2024": 0.42474721969496165
+       }
+      },
+      "fgn_ecmwf_taught": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught",
+       "skill": 0.11123845444215918,
+       "skill_95pct": [
+        -0.13047723992486696,
+        0.34399841813720794
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.05626978924653592,
+       "by_winter": {
+        "2022": 0.08485553596955409,
+        "2023": 0.032852978619608786,
+        "2024": 0.29091644684055984
+       }
+      },
+      "fgn_own_winters": {
+       "model": "ours",
+       "against": "fgn_own_winters",
+       "skill": 0.031427882647091177,
+       "skill_95pct": [
+        -0.21494919963153733,
+        0.23962497167845834
+       ],
+       "winters_better": 2,
+       "winters": 3,
+       "without_best_week": -0.00018540221057050665,
+       "by_winter": {
+        "2022": 0.09532294617111958,
+        "2023": -0.0893705464095349,
+        "2024": 0.16305860931357008
+       }
+      }
+     },
+     "best_rival_over": {
+      "noaa": {
+       "model": "fgn_own_winters",
+       "against": "noaa",
+       "skill": -0.0480084164897836,
+       "skill_95pct": [
+        -0.40510288879292994,
+        0.1694271583649845
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": -0.11884222144124723,
+       "by_winter": {
+        "2022": -0.13855434438981273,
+        "2023": 0.07966636063919885,
+        "2024": -0.2205692061825706
+       }
+      },
+      "ifs_taught": {
+       "model": "fgn_own_winters",
+       "against": "ifs_taught",
+       "skill": 0.12780105726370483,
+       "skill_95pct": [
+        -0.0823399179045218,
+        0.3062005386067561
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.05155110520374517,
+       "by_winter": {
+        "2022": 0.10403006147952287,
+        "2023": 0.12035492767657541,
+        "2024": 0.17607399719308903
+       }
+      }
+     }
+    },
+    "own_record": {
+     "n": 23120,
+     "snow": 490,
+     "snow_dates": 58,
+     "winters": [
+      2022,
+      2023,
+      2024
+     ],
+     "error": {
+      "ours": 0.011509492349163491,
+      "fgn_era5_taught": 0.012746264639674943,
+      "fgn_ecmwf_taught": 0.012364189727458702,
+      "fgn_own_winters": 0.011997883515197382,
+      "noaa": 0.012021535454042241,
+      "ifs_taught": 0.012476170534336854
+     },
+     "expected": {
+      "ours": 355.12908313837227,
+      "fgn_era5_taught": 646.9153560134126,
+      "fgn_ecmwf_taught": 492.35933714940086,
+      "fgn_own_winters": 471.6289474890607,
+      "noaa": 316.40967489274624,
+      "ifs_taught": 423.2299982477573
+     },
+     "best_rival": "fgn_own_winters",
+     "ours_over": {
+      "fgn_era5_taught": {
+       "model": "ours",
+       "against": "fgn_era5_taught",
+       "skill": 0.09703017515121914,
+       "skill_95pct": [
+        -0.15366319755153865,
+        0.3433271604068124
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.016905213308822442,
+       "by_winter": {
+        "2022": 0.053482425735138284,
+        "2023": 0.1583070472403375,
+        "2024": 0.04254205107263509
+       }
+      },
+      "fgn_ecmwf_taught": {
+       "model": "ours",
+       "against": "fgn_ecmwf_taught",
+       "skill": 0.06912684107370815,
+       "skill_95pct": [
+        -0.11071099091575543,
+        0.26065119821831506
+       ],
+       "winters_better": 3,
+       "winters": 3,
+       "without_best_week": 0.03203796206401022,
+       "by_winter": {
+        "2022": 0.06817717214074726,
+        "2023": 0.03264031629460429,
+        "2024": 0.13906679783899412
+       }
+      },
+      "fgn_own_winters": {
+       "model": "ours",
+       "against": "fgn_own_winters",
+       "skill": 0.04070644338355678,
+       "skill_95pct": [
+        -0.16052022370452113,
+        0.19699450266426774
+       ],
+       "winters_better": 2,
+       "winters": 3,
+       "without_best_week": 0.020600827299029456,
+       "by_winter": {
+        "2022": 0.09522779997655872,
+        "2023": -0.020067139568812342,
+        "2024": 0.04022382593988805
+       }
+      }
+     },
+     "best_rival_over": {
+      "noaa": {
+       "model": "fgn_own_winters",
+       "against": "noaa",
+       "skill": 0.001967464051100709,
+       "skill_95pct": [
+        -0.209876023386263,
+        0.19659418941611626
+       ],
+       "winters_better": 1,
+       "winters": 3,
+       "without_best_week": -0.06527818533799734,
+       "by_winter": {
+        "2022": -0.06880476569613414,
+        "2023": 0.07912432069708786,
+        "2024": -0.017470331634886316
+       }
+      },
+      "ifs_taught": {
+       "model": "fgn_own_winters",
+       "against": "ifs_taught",
+       "skill": 0.03833604372616861,
+       "skill_95pct": [
+        -0.13381352122089987,
+        0.192523088652968
+       ],
+       "winters_better": 2,
+       "winters": 3,
+       "without_best_week": -0.00021283444285069564,
+       "by_winter": {
+        "2022": 0.02681035420421607,
+        "2023": -0.01540338299969668,
+        "2024": 0.14942884222435449
+       }
+      }
+     }
+    },
+    "beaten": false
+   }
+  }
+ }
+}
