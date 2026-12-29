@@ -50,7 +50,7 @@ The two winters are opened together, once. If the answer is "not shown" or "cann
 | Sentinel-2 | Open archive on AWS |
 | Landsat 8 and 9 | Microsoft Planetary Computer |
 
-**One source differs from the development winters.** Those came from Microsoft's copy of the NASA maps. That copy has nothing from 26 June to 31 August 2025, which was found by listing file names. So both test winters are read from NASA's original files. The reader for them must first reproduce our whole record of winter 2024, or the test does not start.
+**One source differs from the development winters.** Those came from Microsoft's copy of the NASA maps. That copy has nothing from 26 June to 31 August 2025, which was found by listing file names. So both test winters are read from NASA's original files. The reader for them must first reproduce our record of winter 2024 month by month, or the test does not start: at most 1 site-day in 1,000 may differ, by no more than one pixel of the 128 in a circle. (On NASA's originals of 2024 kept by Microsoft, 3 of about 29,600 Terra and Aqua site-days did.)
 
 ## What exists, checked by file name only
 

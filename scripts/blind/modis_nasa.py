@@ -37,6 +37,7 @@ PRODUCT = {"terra": "MOD10A1", "aqua": "MYD10A1"}
 SPHERE, TILE_M, CELLS = 6371007.181, 1111950.5196666666, 2400
 SINUSOIDAL = f"+proj=sinu +lon_0=0 +x_0=0 +y_0=0 +R={SPHERE} +units=m +no_defs"
 LABELS = ["site_id", "date", "valid_fraction", "snow_pixel_share", "snow_pixel_share_ndsi10", "n_pixels", "ndsi_threshold"]
+MOST_OFF, ONE_PIXEL = 0.001, 0.01  # Microsoft's copies differ from the originals by one of 128 pixels on about 1 site-day in 10,000
 MOST_UNREADABLE = 2  # files a month; more than this is a fault, and the run stops before anything is scored
 
 
@@ -161,15 +162,14 @@ def main(argv=None) -> int:
             held = pd.read_csv(ROOT / "data" / "practice" / f"{name}.csv.gz")
             held = held[held.date.str[:7] == f"{first:%Y-%m}"]
             both = t.merge(held, on=["site_id", "date"], suffixes=("", "_held"))
-            worst = {c: float((both[c] - both[f"{c}_held"]).abs().max()) for c in t if c not in ("site_id", "date")}
-            blank = any((both[c].isna() != both[f"{c}_held"].isna()).any() for c in worst)
-            off = {c: v for c, v in worst.items() if v > 0.0011}
-            print(name, "NASA", len(t), "held", len(held), "both", len(both), "largest difference", max(worst.values()), "SAME" if not off and not blank else f"DIFFERENT {off}")
-            for c in off:
-                g = both[(both[c] - both[f"{c}_held"]).abs() > 0.0011]
-                print(" ", c, len(g), "site-days on", {d: (n, [u.rsplit("/", 1)[-1] for u in files[d].values()]) for d, n in g.date.value_counts().items()})
-                print(g[["site_id", "date", c, f"{c}_held"]].head(5).to_string())
-            if off or blank or len(both) < 0.99 * len(held):
+            columns = [c for c in t if c not in ("site_id", "date")]
+            gap = pd.DataFrame({c: (both[c] - both[f"{c}_held"]).abs() for c in columns})
+            blank = any((both[c].isna() != both[f"{c}_held"].isna()).any() for c in columns)
+            off = (gap > 0.0011).any(axis=1)  # beyond rounding
+            print(name, "NASA", len(t), "held", len(held), "both", len(both), "| site-days that differ:", int(off.sum()), "largest difference", round(float(gap.max().max()), 4))
+            if off.any():
+                print(both[off][["site_id", "date"]].to_string())
+            if blank or off.sum() > MOST_OFF * len(both) or gap.max().max() > ONE_PIXEL or len(both) < 0.99 * len(held):
                 raise SystemExit("NASA's files and the record we hold do not agree")
         return 0
     a.out_dir.mkdir(parents=True, exist_ok=True)
