@@ -6,10 +6,10 @@ import type { Site } from "@/lib/types";
 import { LESOTHO, country } from "@/lib/border";
 
 const D = REGION;
-/** Each name sits out in the open country beyond the escarpment, at the end of a line from its place. */
+/** The name, its line and its marker all stay inside the place's own country, in that country's colour. */
 const LANDMARKS = [
-  { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267, to: { lat: -29.56, lon: 29.5 }, narrow: { lat: -29.86, lon: 29.3 } },
-  { name: "The Amphitheatre", lat: -28.75, lon: 28.9, to: { lat: -28.74, lon: 29.06 }, narrow: { lat: -28.72, lon: 29.06 } },
+  { name: "The Amphitheatre", lat: -28.752, lon: 28.894 },
+  { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267 },
 ];
 /** Lesotho is drawn warm and South Africa cool: the lines, the dots and the name. */
 const LOOK = {
@@ -94,19 +94,19 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
       // the border, draped over the surface
       ctx.save();
       ctx.lineJoin = "round";
-      ctx.beginPath();
+      const border = new Path2D();
       for (let i = 0; i <= LESOTHO.length; i++) {
         const [lon0, lat0] = LESOTHO[i % LESOTHO.length]!, [lon1, lat1] = LESOTHO[(i + 1) % LESOTHO.length]!;
         const n = i === LESOTHO.length ? 1 : Math.max(1, Math.ceil(Math.hypot(lon1 - lon0, lat1 - lat0) / 0.01));
         for (let k = 0; k < n; k++) {
           const lon = lon0 + ((lon1 - lon0) * k) / n, lat = lat0 + ((lat1 - lat0) * k) / n;
           const x = X(lon), y = Yb(lat) - lift(at(lat, lon));
-          if (i === 0 && k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          if (i === 0 && k === 0) border.moveTo(x, y); else border.lineTo(x, y);
         }
       }
-      ctx.fillStyle = "rgba(255,122,92,.12)"; ctx.fill();
-      ctx.strokeStyle = "rgba(3,11,23,.85)"; ctx.lineWidth = 5; ctx.stroke();
-      ctx.strokeStyle = "#ff7a5c"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "rgba(255,122,92,.12)"; ctx.fill(border);
+      ctx.strokeStyle = "rgba(3,11,23,.85)"; ctx.lineWidth = 5; ctx.stroke(border);
+      ctx.strokeStyle = "#ff7a5c"; ctx.lineWidth = 2; ctx.stroke(border);
       ctx.restore();
       const sans = getComputedStyle(document.body).fontFamily;
       const serif = getComputedStyle(document.documentElement).getPropertyValue("--font-display").trim() || "Georgia";
@@ -120,7 +120,9 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
       };
       const top = max ?? Math.max(1, ...sites.map((s) => s.development_events ?? 0));
       ctx.font = `500 11px ${sans}`;
+      const narrow = w < 560;
       const few = sites.length <= 30; // names and stems only fit on a sparse map
+      const dots: [number, number, number][] = [];
       const labels: { x: number; y: number; id: string }[] = [];
       for (const s of sites) {
         const x = X(s.longitude), y0 = Yb(s.latitude) - lift(at(s.latitude, s.longitude)), y1 = y0 - 22;
@@ -128,8 +130,9 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         ctx.strokeStyle = "rgba(242,184,160,.8)"; ctx.lineWidth = 1;
         if (few) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
         ctx.fillStyle = LOOK[country(s.latitude, s.longitude)].dot;
-        ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : 1.5) + k * 3, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3), 0, 7); ctx.fill();
         ctx.strokeStyle = "rgba(3,11,23,.8)"; ctx.lineWidth = 1; ctx.stroke();
+        dots.push([x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3) + 1]);
         labels.push({ x, y: y1 - 8, id: s.site_id });
       }
       ctx.fillStyle = "#eef2f6"; ctx.textAlign = "left";
@@ -137,7 +140,6 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
         const tw = ctx.measureText(l.id).width;
         if (free(l.x - tw / 2, l.y, tw)) ctx.fillText(l.id, l.x - tw / 2, l.y);
       }
-      const narrow = w < 560;
       /** A name with a dark edge, so the lines behind it never cut through the letters. */
       const write = (text: string, x: number, y: number, colour: string) => {
         ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(3,11,23,.95)"; ctx.lineWidth = 6;
@@ -149,23 +151,46 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
       for (const c of COUNTRIES) {
         const x = X(c.lon), y = Yb(c.lat) - lift(at(c.lat, c.lon)) - 10;
         const tw = ctx.measureText(c.name).width;
-        write(c.name, Math.max(6, Math.min(w - tw - 6, x - tw / 2)), y, LOOK[c.name].name);
+        const lx = Math.max(6, Math.min(w - tw - 6, x - tw / 2));
+        taken.push([lx - 8, y - 16, lx + tw + 8, y + 16]);
+        write(c.name, lx, y, LOOK[c.name].name);
       }
-      ctx.font = `600 ${narrow ? 13 : 16}px ${serif}`;
-      for (const l of LANDMARKS) {
-        const x = X(l.lon), y = Yb(l.lat) - lift(at(l.lat, l.lon));
-        const to = narrow ? l.narrow : l.to;
+      ctx.font = `700 ${narrow ? 13 : 17}px ${serif}`;
+      const high = narrow ? 8 : 11, m = narrow ? 4.5 : 6;
+      const marks = LANDMARKS.map((l) => ({ ...l, x: X(l.lon), y: Yb(l.lat) - lift(at(l.lat, l.lon)), home: country(l.lat, l.lon) }));
+      for (const l of marks) taken.push([l.x - m - 3, l.y - 2 * m - 3, l.x + m + 3, l.y + 4]);
+      for (const l of marks) {
         const tw = ctx.measureText(l.name).width;
-        const lx = Math.min(w - tw - 4, X(to.lon)), ly = Yb(to.lat) - lift(at(to.lat, to.lon));
-        const ex = Math.max(lx - 6, Math.min(x, lx + tw / 2)), ey = ex > lx ? ly - 11 : ly;
-        for (const [colour, width] of [["rgba(3,11,23,.9)", 4], ["#ffffff", 1.4]] as const) {
-          ctx.strokeStyle = colour; ctx.lineWidth = width;
-          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+        const own = (x: number, y: number) => ctx.isPointInPath(border, x * dpr, y * dpr) === (l.home === "Lesotho");
+        // the nearest clear spot in the same country, for the name and for the line that leads to it
+        let best: { lx: number; ly: number; ex: number; ey: number; cost: number } | null = null;
+        for (let ly = high + 4; ly < h - high; ly += 5) for (let lx = 6; lx < w - tw - 6; lx += 6) {
+          const box = [lx - 6, ly - high, lx + tw + 6, ly + high] as const;
+          if (taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) continue;
+          const ex = Math.max(lx, Math.min(l.x, lx + tw)), ey = l.y < ly ? ly - high : ly + high;
+          const far = Math.hypot(ex - l.x, ey - l.y);
+          if (far < 16) continue;
+          let cost = far;
+          for (const [dx, dy, dr] of dots) if (dx + dr > box[0] && dx - dr < box[2] && dy + dr > box[1] && dy - dr < box[3]) cost += narrow ? 14 : 60;
+          if (best && cost >= best.cost) continue;
+          let inside = true;
+          for (let k = 0; inside && k <= 12; k++) inside = own(box[0] + ((box[2] - box[0]) * k) / 12, box[1]) && own(box[0] + ((box[2] - box[0]) * k) / 12, box[3]);
+          for (let k = 2; inside && k <= 12; k++) inside = own(l.x + ((ex - l.x) * k) / 12, l.y - m + ((ey - l.y + m) * k) / 12);
+          if (inside) best = { lx, ly, ex, ey, cost };
         }
-        ctx.beginPath(); ctx.moveTo(x, y - 8); ctx.lineTo(x + 6, y + 3); ctx.lineTo(x - 6, y + 3); ctx.closePath();
+        const colour = LOOK[l.home].high.join(",");
+        if (best) {
+          for (const [c, width] of [["rgba(3,11,23,.9)", 4], [`rgb(${colour})`, 1.4]] as const) {
+            ctx.strokeStyle = c; ctx.lineWidth = width;
+            ctx.beginPath(); ctx.moveTo(l.x, l.y - m); ctx.lineTo(best.ex, best.ey); ctx.stroke();
+          }
+          write(l.name, best.lx, best.ly, `rgb(${colour})`);
+          taken.push([best.lx - 6, best.ly - high, best.lx + tw + 6, best.ly + high]);
+        }
+        // the marker stands on its place
+        ctx.beginPath(); ctx.moveTo(l.x, l.y - 2 * m); ctx.lineTo(l.x + m, l.y); ctx.lineTo(l.x - m, l.y); ctx.closePath();
         ctx.strokeStyle = "rgba(3,11,23,.9)"; ctx.lineWidth = 3; ctx.stroke();
-        ctx.fillStyle = "#ffffff"; ctx.fill();
-        write(l.name, lx, ly, "#ffffff");
+        ctx.fillStyle = `rgb(${colour})`; ctx.fill();
       }
     };
     const ro = new ResizeObserver(draw);
