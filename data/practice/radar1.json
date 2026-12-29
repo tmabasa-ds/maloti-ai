@@ -1,0 +1,350 @@
+{
+ "schema": "maloti.radar1/1",
+ "overlap": {
+  "2018": {
+   "hidden_snowy": 562,
+   "with_radar": 56,
+   "passes_per_site": 27.2
+  },
+  "2019": {
+   "hidden_snowy": 56,
+   "with_radar": 23,
+   "passes_per_site": 29.6
+  },
+  "2021": {
+   "hidden_snowy": 708,
+   "with_radar": 158,
+   "passes_per_site": 17.4
+  },
+  "2022": {
+   "hidden_snowy": 951,
+   "with_radar": 101,
+   "passes_per_site": 14.2
+  },
+  "2023": {
+   "hidden_snowy": 640,
+   "with_radar": 126,
+   "passes_per_site": 14.4
+  },
+  "2024": {
+   "hidden_snowy": 525,
+   "with_radar": 15,
+   "passes_per_site": 15.2
+  }
+ },
+ "gate1": {
+  "under_cloud": {
+   "radar": {
+    "snowy": 108,
+    "snowy_days": 36,
+    "bare": 1482,
+    "cut": 0.16543339448884206,
+    "caught": 0.37037037037037035,
+    "false": 0.04993252361673414,
+    "auc": 0.8547383415804468
+   },
+   "both_drop2": {
+    "snowy": 108,
+    "snowy_days": 36,
+    "bare": 1482,
+    "cut": 0.09597523219814241,
+    "caught": 0.009259259259259259,
+    "false": 0.04993252361673414,
+    "auc": 0.3746376268306093
+   },
+   "fixed": {
+    "snowy": 108,
+    "snowy_days": 36,
+    "bare": 1482,
+    "cut": 1.1565794944763184,
+    "caught": 0.0,
+    "false": 0.04993252361673414,
+    "auc": 0.2701679412205728
+   },
+   "height": {
+    "snowy": 108,
+    "snowy_days": 36,
+    "bare": 1482,
+    "cut": 0.14565523032521455,
+    "caught": 0.10185185185185185,
+    "false": 0.04993252361673414,
+    "auc": 0.7187328185135202
+   }
+  },
+  "clear": {
+   "radar": {
+    "snowy": 177,
+    "snowy_days": 45,
+    "bare": 6541,
+    "cut": 0.12037584866940032,
+    "caught": 0.3333333333333333,
+    "false": 0.04999235590888244,
+    "auc": 0.8638863768476459
+   },
+   "both_drop2": {
+    "snowy": 177,
+    "snowy_days": 45,
+    "bare": 6541,
+    "cut": 0.10371517027863777,
+    "caught": 0.0,
+    "false": 0.04968659226417979,
+    "auc": 0.26692302443431565
+   },
+   "fixed": {
+    "snowy": 177,
+    "snowy_days": 45,
+    "bare": 6541,
+    "cut": 1.2516809701919556,
+    "caught": 0.0,
+    "false": 0.04999235590888244,
+    "auc": 0.14796801055834688
+   },
+   "height": {
+    "snowy": 177,
+    "snowy_days": 45,
+    "bare": 6541,
+    "cut": 0.12241076209391374,
+    "caught": 0.14124293785310735,
+    "false": 0.04831065586301789,
+    "auc": 0.6775916707910209
+   }
+  },
+  "range": [
+   0.21619755114230255,
+   0.5280231404958677
+  ],
+  "by_winter": {
+   "2018": {
+    "snowy": 13,
+    "snowy_days": 4,
+    "bare": 335,
+    "cut": 0.18139755433781704,
+    "caught": 0.38461538461538464,
+    "false": 0.04776119402985075,
+    "auc": 0.856601607347876
+   },
+   "2021": {
+    "snowy": 33,
+    "snowy_days": 9,
+    "bare": 131,
+    "cut": 0.15456834547791157,
+    "caught": 0.3939393939393939,
+    "false": 0.04580152671755725,
+    "auc": 0.8512606985889428
+   },
+   "2022": {
+    "snowy": 43,
+    "snowy_days": 13,
+    "bare": 137,
+    "cut": 0.20045697224093295,
+    "caught": 0.37209302325581395,
+    "false": 0.043795620437956206,
+    "auc": 0.7872177898489221
+   },
+   "2023": {
+    "snowy": 15,
+    "snowy_days": 8,
+    "bare": 231,
+    "cut": 0.13857582420119385,
+    "caught": 0.5333333333333333,
+    "false": 0.047619047619047616,
+    "auc": 0.8554112554112554
+   }
+  },
+  "arrived": {
+   "n": 282,
+   "caught": 0.1524822695035461
+  },
+  "pass": false
+ },
+ "gate2": {
+  "pass_that_day": {
+   "model": "with",
+   "against": "without",
+   "skill": 0.01585555409997419,
+   "skill_95pct": [
+    -0.006284297132014544,
+    0.0351613215434496
+   ],
+   "winters_better": 5,
+   "winters": 6,
+   "days": 150,
+   "mornings": 1596,
+   "snowy": 198
+  },
+  "pass_within_3_days": {
+   "model": "with",
+   "against": "without",
+   "skill": -0.00965954509200495,
+   "skill_95pct": [
+    -0.04006887638563876,
+    0.014895931327344064
+   ],
+   "winters_better": 3,
+   "winters": 6,
+   "days": 484,
+   "mornings": 6101,
+   "snowy": 1128
+  },
+  "every_hidden_day": {
+   "model": "with",
+   "against": "without",
+   "skill": -0.004392773559445118,
+   "skill_95pct": [
+    -0.02068143784636356,
+    0.008390899874746364
+   ],
+   "winters_better": 2,
+   "winters": 6,
+   "days": 670,
+   "mornings": 13112,
+   "snowy": 2162
+  },
+  "by_winter": {
+   "2018": 0.019057666587989797,
+   "2019": 0.018428354679774772,
+   "2021": 0.023202562823324557,
+   "2022": 0.02207190665804093,
+   "2023": -0.007249281058595125,
+   "2024": 0.050593590743074235
+  },
+  "afterthought_perfect_radar": {
+   "two_satellites_2018_2019": 0.14958094507044176,
+   "one_satellite_2022_2024": 0.1288316187286055
+  },
+  "pass": false
+ },
+ "gate3": {
+  "sentinel2": {
+   "model": "with",
+   "against": "without",
+   "skill": -0.004863471740425007,
+   "skill_95pct": [
+    -0.04007472228701188,
+    0.029055009766418383
+   ],
+   "winters_better": 2,
+   "winters": 6,
+   "days": 354,
+   "mornings": 17575,
+   "snowy": 1671,
+   "with_vs_published": -0.03022208893284417,
+   "newer_than_last_look": {
+    "model": "with",
+    "against": "without",
+    "skill": 0.018032690638785986,
+    "skill_95pct": [
+     -0.08037155847010029,
+     0.08511393527155041
+    ],
+    "winters_better": 4,
+    "winters": 6,
+    "days": 118
+   }
+  },
+  "own_record": {
+   "model": "with",
+   "against": "without",
+   "skill": -0.010478580649295521,
+   "skill_95pct": [
+    -0.04633257865793162,
+    0.017087734819927328
+   ],
+   "winters_better": 2,
+   "winters": 6,
+   "days": 879,
+   "mornings": 65107,
+   "snowy": 4336,
+   "with_vs_published": -0.024420247848028875,
+   "newer_than_last_look": {
+    "model": "with",
+    "against": "without",
+    "skill": -0.026801636155467268,
+    "skill_95pct": [
+     -0.14008629942357345,
+     0.046389134345696845
+    ],
+    "winters_better": 3,
+    "winters": 6,
+    "days": 318
+   }
+  },
+  "pass": false
+ },
+ "afterthought_brightness": {
+  "seen_0_days_later": {
+   "none": {
+    "passes": 2500,
+    "days": 92,
+    "vv_db": 0.04,
+    "vh_db": -0.02,
+    "cells_2db_darker": 0.045
+   },
+   "under 5%": {
+    "passes": 93,
+    "days": 29,
+    "vv_db": 0.34,
+    "vh_db": -0.09,
+    "cells_2db_darker": 0.014
+   },
+   "5 to 30%": {
+    "passes": 82,
+    "days": 18,
+    "vv_db": 0.91,
+    "vh_db": 0.53,
+    "cells_2db_darker": 0.005
+   },
+   "30 to 60%": {
+    "passes": 27,
+    "days": 12,
+    "vv_db": 1.32,
+    "vh_db": 0.99,
+    "cells_2db_darker": 0.006
+   },
+   "over 60%": {
+    "passes": 34,
+    "days": 6,
+    "vv_db": 1.09,
+    "vh_db": 0.83,
+    "cells_2db_darker": 0.053
+   }
+  },
+  "seen_1_days_later": {
+   "none": {
+    "passes": 1684,
+    "days": 81,
+    "vv_db": 0.12,
+    "vh_db": -0.03,
+    "cells_2db_darker": 0.052
+   },
+   "under 5%": {
+    "passes": 87,
+    "days": 25,
+    "vv_db": 1.42,
+    "vh_db": 1.15,
+    "cells_2db_darker": 0.007
+   },
+   "5 to 30%": {
+    "passes": 75,
+    "days": 22,
+    "vv_db": 1.31,
+    "vh_db": 1.06,
+    "cells_2db_darker": 0.006
+   },
+   "30 to 60%": {
+    "passes": 26,
+    "days": 14,
+    "vv_db": 1.64,
+    "vh_db": 1.56,
+    "cells_2db_darker": 0.003
+   },
+   "over 60%": {
+    "passes": 40,
+    "days": 12,
+    "vv_db": 1.67,
+    "vh_db": 1.78,
+    "cells_2db_darker": 0.012
+   }
+  }
+ }
+}
