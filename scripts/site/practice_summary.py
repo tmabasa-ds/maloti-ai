@@ -45,9 +45,9 @@ def build() -> dict:
     referees = {k: {"mornings": scores[k]["site_mornings"], "snowy": scores[k]["snowy"], "said": round(scores[k]["average_forecast"], 4), "seen": round(scores[k]["how_often"], 4),
                     "snowy_days": scores[k]["snowy_days"], "calls": {n: {q: round(v, 4) for q, v in scores[k]["calls"][n].items()} for n in ("maloti", "noaa_terrain")}}
                 for k in ("sentinel2", "landsat")}
-    stand, storms, people = (json.loads((DATA / f).read_text(encoding="utf-8")) for f in ("review_stand_ins.json", "snowfall1_dates.json", "review_reports.json"))
+    live, soon, storms, people = (json.loads((DATA / f).read_text(encoding="utf-8")) for f in ("round8_live.json", "round8_afternoon.json", "snowfall1_dates.json", "review_reports.json"))
     return {
-        "schema": "maloti.practice-site/5",
+        "schema": "maloti.practice-site/6",
         "plan": {"version": proto.version, "sha256": proto.sha256},
         "label": {"snow_fraction_min": ep["snow_fraction_min"], "clear_min": ep["valid_fraction_min"]},
         "clear_share": round(len(clear) / len(obs), 4),
@@ -57,7 +57,10 @@ def build() -> dict:
         "gain": gain,
         "exam_winters": scores["exam_winters"],
         "referees": referees,
-        "stand_ins": {n: {"more_error": round(stand["sentinel2"][n]["more_error"], 4), "removed": round(stand["sentinel2"][n]["gain"]["skill"], 4)} for n in ("day_late", "aqua_alone")},
+        "live": {"winters": live["scored"], "snowy_days": live["judges"]["sentinel2"]["snowy_days"],
+                 "more_error": round(live["judges"]["sentinel2"]["error"]["eyes_viirs"] / live["judges"]["sentinel2"]["error"]["alike"] - 1, 4),
+                 **{k: {"removed": round(g["skill"], 4), "range": [round(v, 4) for v in g["skill_95pct"]]}
+                    for k, g in (("noaa", live["judges"]["sentinel2"]["gain"][0]), ("both", live["judges"]["sentinel2"]["gain"][2]), ("afternoon", soon["judges"]["sentinel2"]["gain"][0]))}},
         "storms": {"scored": storms["scored"], "found": {n: round(storms["found"]["0.05"][k], 4) for n, k in (("maloti", "blend_days"), ("noaa", "noaa"), ("height", "height_only"))}},
         "reports": {k: people[k] for k in ("strong", "other", "quiet_days")},
         "hidden_snow": scores["hidden_snow"],

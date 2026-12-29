@@ -1,0 +1,857 @@
+{
+ "schema": "maloti.round8-live/1",
+ "trained_to": 2022,
+ "scored": [
+  2023,
+  2024
+ ],
+ "readers": {
+  "2023": {
+   "modis": {
+    "snowy": 256,
+    "snowy_read_as_snow": 0.6875,
+    "snowy_called_cloud": 0.30859375,
+    "bare": 2291,
+    "bare_read_as_snow": 0.006983849847228284,
+    "right_when_snow": 0.9166666666666666
+   },
+   "eyes_viirs": {
+    "snowy": 256,
+    "snowy_read_as_snow": 0.5234375,
+    "snowy_called_cloud": 0.3828125,
+    "bare": 2291,
+    "bare_read_as_snow": 0.004801396769969445,
+    "right_when_snow": 0.9241379310344827
+   },
+   "eyes_snpp": {
+    "snowy": 256,
+    "snowy_read_as_snow": 0.38671875,
+    "snowy_called_cloud": 0.5546875,
+    "bare": 2291,
+    "bare_read_as_snow": 0.003491924923614142,
+    "right_when_snow": 0.9252336448598131
+   },
+   "eyes_n20": {
+    "snowy": 256,
+    "snowy_read_as_snow": 0.51171875,
+    "snowy_called_cloud": 0.375,
+    "bare": 2291,
+    "bare_read_as_snow": 0.005674378000872981,
+    "right_when_snow": 0.9097222222222222
+   },
+   "eyes_n21": {
+    "snowy": 256,
+    "snowy_read_as_snow": 0.38671875,
+    "snowy_called_cloud": 0.5078125,
+    "bare": 2291,
+    "bare_read_as_snow": 0.005237887385421213,
+    "right_when_snow": 0.8918918918918919
+   }
+  },
+  "2024": {
+   "modis": {
+    "snowy": 230,
+    "snowy_read_as_snow": 0.5347826086956522,
+    "snowy_called_cloud": 0.45217391304347826,
+    "bare": 2875,
+    "bare_read_as_snow": 0.0052173913043478265,
+    "right_when_snow": 0.8913043478260869
+   },
+   "eyes_viirs": {
+    "snowy": 230,
+    "snowy_read_as_snow": 0.4826086956521739,
+    "snowy_called_cloud": 0.4956521739130435,
+    "bare": 2875,
+    "bare_read_as_snow": 0.0020869565217391303,
+    "right_when_snow": 0.9487179487179487
+   },
+   "eyes_snpp": {
+    "snowy": 230,
+    "snowy_read_as_snow": 0.3739130434782609,
+    "snowy_called_cloud": 0.5869565217391305,
+    "bare": 2875,
+    "bare_read_as_snow": 0.0017391304347826088,
+    "right_when_snow": 0.945054945054945
+   },
+   "eyes_n20": {
+    "snowy": 230,
+    "snowy_read_as_snow": 0.5391304347826087,
+    "snowy_called_cloud": 0.43043478260869567,
+    "bare": 2875,
+    "bare_read_as_snow": 0.002782608695652174,
+    "right_when_snow": 0.9393939393939394
+   },
+   "eyes_n21": {
+    "snowy": 230,
+    "snowy_read_as_snow": 0.5130434782608696,
+    "snowy_called_cloud": 0.45652173913043476,
+    "bare": 2875,
+    "bare_read_as_snow": 0.002434782608695652,
+    "right_when_snow": 0.944
+   }
+  }
+ },
+ "judges": {
+  "sentinel2": {
+   "mornings": 5576,
+   "snowy": 486,
+   "snowy_days": 38,
+   "snow": 0.08715925394548063,
+   "best_ecmwf": "ens_most_blend",
+   "error": {
+    "eyes_viirs": 0.02555956489936026,
+    "eyes_viirs_fresh": 0.020152742197130657,
+    "eyes_snpp": 0.02742336021426414,
+    "eyes_n20": 0.026079675230535428,
+    "eyes_n21": 0.027068891825731727,
+    "eyes_modis": 0.024161983180828704,
+    "alike": 0.024933070571119237,
+    "satellite_viirs": 0.06637293014882296,
+    "satellite_modis": 0.06204124898447236,
+    "noaa_terrain_wide": 0.03439214000002544,
+    "ens_most_blend": 0.043819634960879726,
+    "both_agencies": 0.032656488288245016
+   },
+   "said": {
+    "eyes_viirs": 0.07734292856248857,
+    "eyes_viirs_fresh": 0.0769269265025908,
+    "eyes_snpp": 0.07263235683439585,
+    "eyes_n20": 0.07614125259886334,
+    "eyes_n21": 0.07702689689729286,
+    "eyes_modis": 0.08198338259099706,
+    "alike": 0.0820864614670721,
+    "satellite_viirs": 0.05793975473426094,
+    "satellite_modis": 0.06264021073476171,
+    "noaa_terrain_wide": 0.08363438458635991,
+    "ens_most_blend": 0.10056666773795656,
+    "both_agencies": 0.09210052616215822
+   },
+   "calls": {
+    "eyes_viirs": {
+     "called": 398,
+     "right": 0.8668341708542714,
+     "caught": 0.7098765432098766
+    },
+    "alike": {
+     "called": 440,
+     "right": 0.8431818181818181,
+     "caught": 0.7633744855967078
+    },
+    "noaa_terrain_wide": {
+     "called": 403,
+     "right": 0.7841191066997518,
+     "caught": 0.6502057613168725
+    }
+   },
+   "gain": [
+    {
+     "model": "eyes_viirs",
+     "against": "noaa_terrain_wide",
+     "skill": 0.2568195843776704,
+     "skill_95pct": [
+      0.05479504338468303,
+      0.4987994444304405
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "ens_most_blend",
+     "skill": 0.4167097712662662,
+     "skill_95pct": [
+      0.04621135324879414,
+      0.7513918573400221
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "both_agencies",
+     "skill": 0.21732047016945644,
+     "skill_95pct": [
+      -0.037705085553904144,
+      0.5553725859203011
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "satellite_viirs",
+     "skill": 0.6149098006966094,
+     "skill_95pct": [
+      0.4110425742833203,
+      0.8312125935163587
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "noaa_terrain_wide",
+     "skill": 0.4140305838160768,
+     "skill_95pct": [
+      0.11892807195171327,
+      0.6719516269439162
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "ens_most_blend",
+     "skill": 0.5400978986903437,
+     "skill_95pct": [
+      0.21378261425192416,
+      0.8279176297993266
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "both_agencies",
+     "skill": 0.3828870385801765,
+     "skill_95pct": [
+      0.09213421789337996,
+      0.6962306199782795
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "satellite_viirs",
+     "skill": 0.696371063444936,
+     "skill_95pct": [
+      0.523681892248927,
+      0.8719686075285654
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "alike",
+     "against": "noaa_terrain_wide",
+     "skill": 0.2750357909946638,
+     "skill_95pct": [
+      0.04241901027311382,
+      0.5155207763779439
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "alike",
+     "against": "ens_most_blend",
+     "skill": 0.4310068855347975,
+     "skill_95pct": [
+      0.0953351183610859,
+      0.7579996357511596
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "alike",
+     "against": "both_agencies",
+     "skill": 0.23650484549821893,
+     "skill_95pct": [
+      -0.02181647970431159,
+      0.5649076969075869
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "alike",
+     "against": "satellite_viirs",
+     "skill": 0.6243488043210733,
+     "skill_95pct": [
+      0.422030688298019,
+      0.8298252564879193
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "alike",
+     "skill": -0.02512704267426713,
+     "skill_95pct": [
+      -0.2642568635302723,
+      0.14622511833356497
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 114
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "eyes_viirs",
+     "skill": 0.21153813546978362,
+     "skill_95pct": [
+      -0.03991956490436272,
+      0.4643254285458423
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 114
+    }
+   ],
+   "by_winter": {
+    "2023": {
+     "eyes_viirs": 0.0414656071841143,
+     "eyes_viirs_fresh": 0.03316378647804266,
+     "eyes_snpp": 0.04150371160841104,
+     "eyes_n20": 0.04173756921361233,
+     "eyes_n21": 0.04279896586665358,
+     "eyes_modis": 0.037628864258846255,
+     "alike": 0.03973630331878751,
+     "satellite_viirs": 0.08929943905119128,
+     "satellite_modis": 0.07860539483635307,
+     "noaa_terrain_wide": 0.05200318506634353,
+     "ens_most_blend": 0.0510208191925504,
+     "both_agencies": 0.0454743581313273
+    },
+    "2024": {
+     "eyes_viirs": 0.012901326417676775,
+     "eyes_viirs_fresh": 0.009798381353931445,
+     "eyes_snpp": 0.016218030650677343,
+     "eyes_n20": 0.013618916444003051,
+     "eyes_n21": 0.01455069119606413,
+     "eyes_modis": 0.013444861395391871,
+     "alike": 0.013152462481106896,
+     "satellite_viirs": 0.04812771163102841,
+     "satellite_modis": 0.048859282994135084,
+     "noaa_terrain_wide": 0.020377037791048956,
+     "ens_most_blend": 0.03808883746121523,
+     "both_agencies": 0.022455858213444257
+    }
+   }
+  },
+  "own_record": {
+   "mornings": 19957,
+   "snowy": 1144,
+   "snowy_days": 137,
+   "snow": 0.057323244976699904,
+   "best_ecmwf": "ifs_most_blend",
+   "error": {
+    "eyes_viirs": 0.020895103344815317,
+    "eyes_viirs_fresh": 0.01583738772781752,
+    "eyes_snpp": 0.022990408347460075,
+    "eyes_n20": 0.02130679135096151,
+    "eyes_n21": 0.021823563878579793,
+    "eyes_modis": 0.018367458834936533,
+    "alike": 0.01835279773387285,
+    "satellite_viirs": 0.031737491443424616,
+    "satellite_modis": 0.030350516600898776,
+    "noaa_terrain_wide": 0.030983711552303228,
+    "ifs_most_blend": 0.033833792618140936,
+    "both_agencies": 0.02951504739599812
+   },
+   "said": {
+    "eyes_viirs": 0.044585922732915145,
+    "eyes_viirs_fresh": 0.045275232723586405,
+    "eyes_snpp": 0.04041325309177043,
+    "eyes_n20": 0.04461212598648623,
+    "eyes_n21": 0.04446455894866713,
+    "eyes_modis": 0.048813426012048876,
+    "alike": 0.0487447688142239,
+    "satellite_viirs": 0.054485832692309305,
+    "satellite_modis": 0.05873088979794483,
+    "noaa_terrain_wide": 0.04653348219822029,
+    "ifs_most_blend": 0.04626977449373218,
+    "both_agencies": 0.04640162834597624
+   },
+   "calls": {
+    "eyes_viirs": {
+     "called": 802,
+     "right": 0.8790523690773068,
+     "caught": 0.6162587412587412
+    },
+    "alike": {
+     "called": 886,
+     "right": 0.8848758465011287,
+     "caught": 0.6853146853146853
+    },
+    "noaa_terrain_wide": {
+     "called": 689,
+     "right": 0.760522496371553,
+     "caught": 0.458041958041958
+    }
+   },
+   "gain": [
+    {
+     "model": "eyes_viirs",
+     "against": "noaa_terrain_wide",
+     "skill": 0.32561006096566136,
+     "skill_95pct": [
+      0.2216320130030669,
+      0.44294977345815395
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "ifs_most_blend",
+     "skill": 0.38241912218815755,
+     "skill_95pct": [
+      0.2582142804682842,
+      0.5663562202448172
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "both_agencies",
+     "skill": 0.292052522753244,
+     "skill_95pct": [
+      0.1793459851197829,
+      0.43288969892854
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "satellite_viirs",
+     "skill": 0.341627129476726,
+     "skill_95pct": [
+      0.1771893555709466,
+      0.499933145044159
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "noaa_terrain_wide",
+     "skill": 0.48884794834593603,
+     "skill_95pct": [
+      0.3372878735544422,
+      0.6048439157416737
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "ifs_most_blend",
+     "skill": 0.5319062244495207,
+     "skill_95pct": [
+      0.42004182750949787,
+      0.6509015624360243
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "both_agencies",
+     "skill": 0.463413101956771,
+     "skill_95pct": [
+      0.33104091513197886,
+      0.5752562666785386
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "satellite_viirs",
+     "skill": 0.5009880426104465,
+     "skill_95pct": [
+      0.2780241271361407,
+      0.6167501527231243
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "alike",
+     "against": "noaa_terrain_wide",
+     "skill": 0.4076630327876729,
+     "skill_95pct": [
+      0.2781515379289071,
+      0.5179794933472083
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "alike",
+     "against": "ifs_most_blend",
+     "skill": 0.457560139916668,
+     "skill_95pct": [
+      0.3542072678968389,
+      0.5831100410319066
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "alike",
+     "against": "both_agencies",
+     "skill": 0.3781884376590482,
+     "skill_95pct": [
+      0.2656472240902679,
+      0.4888387456129957
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "alike",
+     "against": "satellite_viirs",
+     "skill": 0.42173130580945206,
+     "skill_95pct": [
+      0.20280407647873822,
+      0.5358215561882432
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "alike",
+     "skill": -0.13852414480928243,
+     "skill_95pct": [
+      -0.31492526732277193,
+      0.014851821805977477
+     ],
+     "winters_better": 0,
+     "winters": 2,
+     "days": 286
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "eyes_viirs",
+     "skill": 0.2420526729891842,
+     "skill_95pct": [
+      0.08150106053150065,
+      0.4008398256692127
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 286
+    }
+   ],
+   "by_winter": {
+    "2023": {
+     "eyes_viirs": 0.03045186270284588,
+     "eyes_viirs_fresh": 0.021368164309198658,
+     "eyes_snpp": 0.03081390216024176,
+     "eyes_n20": 0.030698873880006937,
+     "eyes_n21": 0.03172669004497893,
+     "eyes_modis": 0.024868619551686795,
+     "alike": 0.02524166281520941,
+     "satellite_viirs": 0.045927052825125575,
+     "satellite_modis": 0.04059648203540573,
+     "noaa_terrain_wide": 0.04501618547601108,
+     "ifs_most_blend": 0.04529807837716281,
+     "both_agencies": 0.041499134163650156
+    },
+    "2024": {
+     "eyes_viirs": 0.012723265704498977,
+     "eyes_viirs_fresh": 0.01110810591222679,
+     "eyes_snpp": 0.01630065936216739,
+     "eyes_n20": 0.013275766329146213,
+     "eyes_n21": 0.013355553318558812,
+     "eyes_modis": 0.012808416500544853,
+     "alike": 0.012462235372540351,
+     "satellite_viirs": 0.019604216192423772,
+     "satellite_modis": 0.02158934946648444,
+     "noaa_terrain_wide": 0.01898475936563392,
+     "ifs_most_blend": 0.024030858550726723,
+     "both_agencies": 0.01926763949716646
+    }
+   }
+  },
+  "landsat": {
+   "mornings": 3458,
+   "snowy": 29,
+   "snowy_days": 9,
+   "snow": 0.00838635049161365,
+   "best_ecmwf": "ifs_past_blend",
+   "error": {
+    "eyes_viirs": 0.0029969654899924757,
+    "eyes_viirs_fresh": 0.0019571302410500116,
+    "eyes_snpp": 0.002675496840689821,
+    "eyes_n20": 0.0037017427622696806,
+    "eyes_n21": 0.003213831574267748,
+    "eyes_modis": 0.0034417838273708315,
+    "alike": 0.0030099685319570574,
+    "satellite_viirs": 0.00581577343668912,
+    "satellite_modis": 0.00931182866314127,
+    "noaa_terrain_wide": 0.004311623504794385,
+    "ifs_past_blend": 0.0055108487006148175,
+    "both_agencies": 0.003869102544163049
+   },
+   "said": {
+    "eyes_viirs": 0.010473784685345437,
+    "eyes_viirs_fresh": 0.01106518245566037,
+    "eyes_snpp": 0.009001263811092347,
+    "eyes_n20": 0.010043945774816964,
+    "eyes_n21": 0.011221774313854117,
+    "eyes_modis": 0.014066293402259436,
+    "alike": 0.013143268169818019,
+    "satellite_viirs": 0.03119572474290461,
+    "satellite_modis": 0.03417081342983753,
+    "noaa_terrain_wide": 0.019066055617264526,
+    "ifs_past_blend": 0.013077151498295869,
+    "both_agencies": 0.016071603557780197
+   },
+   "calls": {
+    "eyes_viirs": {
+     "called": 24,
+     "right": 0.8333333333333334,
+     "caught": 0.6896551724137931
+    },
+    "alike": {
+     "called": 33,
+     "right": 0.7272727272727273,
+     "caught": 0.8275862068965517
+    },
+    "noaa_terrain_wide": {
+     "called": 32,
+     "right": 0.6875,
+     "caught": 0.7586206896551724
+    }
+   },
+   "gain": [
+    {
+     "model": "eyes_viirs",
+     "against": "noaa_terrain_wide",
+     "skill": 0.30491020687220294,
+     "skill_95pct": [
+      -0.41434708243522383,
+      0.706084348475444
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "ifs_past_blend",
+     "skill": 0.45616988365909594,
+     "skill_95pct": [
+      -0.12484040212791521,
+      0.7387064905405697
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "both_agencies",
+     "skill": 0.22541068483343363,
+     "skill_95pct": [
+      -0.12697275601072236,
+      0.5823820397486947
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "satellite_viirs",
+     "skill": 0.4846832458971051,
+     "skill_95pct": [
+      -0.19352721524932415,
+      0.8029626284646969
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "noaa_terrain_wide",
+     "skill": 0.5460804407263884,
+     "skill_95pct": [
+      -0.5186310466366073,
+      0.868465774048207
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "ifs_past_blend",
+     "skill": 0.6448586511127288,
+     "skill_95pct": [
+      0.14698743685570245,
+      0.8546901142287293
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "both_agencies",
+     "skill": 0.4941642877874741,
+     "skill_95pct": [
+      -0.1465082642593451,
+      0.8054358358876397
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "satellite_viirs",
+     "skill": 0.6634789401004947,
+     "skill_95pct": [
+      0.4374163622104204,
+      0.81897753899444
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "alike",
+     "against": "noaa_terrain_wide",
+     "skill": 0.3018943957861645,
+     "skill_95pct": [
+      -0.31437092501338043,
+      0.6309403289951998
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "alike",
+     "against": "ifs_past_blend",
+     "skill": 0.4538103483731549,
+     "skill_95pct": [
+      -0.6425844937269986,
+      0.7743022666199513
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "alike",
+     "against": "both_agencies",
+     "skill": 0.22204994631173192,
+     "skill_95pct": [
+      -0.3653774857893078,
+      0.6082533684094324
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "alike",
+     "against": "satellite_viirs",
+     "skill": 0.48244742256145856,
+     "skill_95pct": [
+      -0.22404529283048621,
+      0.799822312741012
+     ],
+     "winters_better": 2,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs",
+     "against": "alike",
+     "skill": 0.004319992659899463,
+     "skill_95pct": [
+      -0.542639349013318,
+      0.4588098205956616
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 74
+    },
+    {
+     "model": "eyes_viirs_fresh",
+     "against": "eyes_viirs",
+     "skill": 0.3469627035795714,
+     "skill_95pct": [
+      -0.2841467908315627,
+      0.739258631396609
+     ],
+     "winters_better": 1,
+     "winters": 2,
+     "days": 74
+    }
+   ],
+   "by_winter": {
+    "2023": {
+     "eyes_viirs": 0.0038829066754574766,
+     "eyes_viirs_fresh": 0.0014439559482929693,
+     "eyes_snpp": 0.003698267621139292,
+     "eyes_n20": 0.005333530115310523,
+     "eyes_n21": 0.0035638842569189018,
+     "eyes_modis": 0.004654774245798107,
+     "alike": 0.004035463521246575,
+     "satellite_viirs": 0.00406383262564031,
+     "satellite_modis": 0.01001515604532522,
+     "noaa_terrain_wide": 0.006482486695382304,
+     "ifs_past_blend": 0.005571750092676943,
+     "both_agencies": 0.00453760264937539
+    },
+    "2024": {
+     "eyes_viirs": 0.0022188194297551554,
+     "eyes_viirs_fresh": 0.002407865076133193,
+     "eyes_snpp": 0.00177716965329884,
+     "eyes_n20": 0.002268499878039891,
+     "eyes_n21": 0.0029063708530038075,
+     "eyes_modis": 0.0023763815967369887,
+     "alike": 0.0021092485983985852,
+     "satellite_viirs": 0.007354550346773816,
+     "satellite_modis": 0.008694077236204035,
+     "noaa_terrain_wide": 0.002404895759449102,
+     "ifs_past_blend": 0.0054573573638606295,
+     "both_agencies": 0.003281940854794034
+    }
+   }
+  }
+ },
+ "conditions": {
+  "beats_rivals": false,
+  "within_a_tenth_of_alike": true
+ },
+ "passed": false
+}
