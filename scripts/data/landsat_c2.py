@@ -24,10 +24,11 @@ from modis_labels_pc import STAC, retry  # noqa: E402
 COLLECTION, SCALE = "landsat-c2-l2", (0.0000275, -0.2)
 PLATFORMS = ("landsat-5", "landsat-7", "landsat-8", "landsat-9")
 
-MOST_UNREADABLE = 0.01  # a scene that stays unreadable is left out by name; more than this share stops the download
+TIFF = (b"II*\0", b"II+\0", b"MM\0*", b"MM\0+")  # how an image file starts; a few files in the archive hold something else
+MOST_UNREADABLE = 0.01  # a sound file that still cannot be read is left out by name; more than this share stops the download
 # The archive sometimes refuses a request (403). GDAL remembers the refusal for the whole run, so every later try fails too unless told not to.
 GDAL = {"CPL_VSIL_CURL_NON_CACHED": "/vsicurl/https://landsateuwest.blob.core.windows.net",
-        "GDAL_HTTP_MAX_RETRY": "6", "GDAL_HTTP_RETRY_DELAY": "3", "GDAL_HTTP_RETRY_CODES": "403,429,500,502,503,504"}
+        "GDAL_HTTP_MAX_RETRY": "3", "GDAL_HTTP_RETRY_DELAY": "2", "GDAL_HTTP_RETRY_CODES": "403,429,500,502,503,504"}
 
 
 def usable(qa: np.ndarray, cirrus: bool) -> np.ndarray:
@@ -51,6 +52,7 @@ def main(argv=None) -> int:
     import planetary_computer
     import pystac_client
     import rasterio
+    import requests
     from pyproj import Transformer
 
     sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")[["site_id", "longitude", "latitude"]]
@@ -60,9 +62,23 @@ def main(argv=None) -> int:
         search = catalog.search(collections=[COLLECTION], bbox=bbox, datetime=f"{m:%Y-%m-%d}/{m + pd.offsets.MonthEnd(0):%Y-%m-%d}")
         items |= {i.id: i for i in retry(lambda s=search: list(s.items())) if i.properties.get("platform") in PLATFORMS and {"green", "swir16", "qa_pixel"} <= set(i.assets)}
 
+    def signed(item) -> dict:
+        return {k: planetary_computer.sign(item.assets[k].href) for k in ("qa_pixel", "green", "swir16")}
+
+    def first_bytes(url: str) -> bytes:
+        r = requests.get(url, headers={"Range": "bytes=0-3"}, timeout=60)
+        r.raise_for_status()
+        return r.content[:4]
+
     def one(item) -> list[dict]:
+        bad = [k for k, u in signed(item).items() if retry(lambda u=u: first_bytes(u)) not in TIFF]
+        if bad:
+            damaged.append(item.id)
+            print("damaged in the archive (not an image file), left out:", item.id, bad, flush=True)
+            return []
+
         def read():
-            url = {k: planetary_computer.sign(item.assets[k].href) for k in ("qa_pixel", "green", "swir16")}
+            url = signed(item)
             with rasterio.open(url["qa_pixel"]) as q, rasterio.open(url["green"]) as g, rasterio.open(url["swir16"]) as s:
                 e, n = Transformer.from_crs(4326, q.crs, always_xy=True).transform(sites.longitude.to_numpy(), sites.latitude.to_numpy())
                 platform = item.properties["platform"]
@@ -74,7 +90,7 @@ def main(argv=None) -> int:
             print("unreadable after five tries, left out:", item.id, str(e)[-60:], flush=True)
             return []
 
-    rows, unreadable = [], []
+    rows, unreadable, damaged = [], [], []
     with ThreadPoolExecutor(a.workers) as ex:
         for i, got in enumerate(ex.map(one, [items[k] for k in sorted(items)])):
             rows += got
@@ -85,7 +101,8 @@ def main(argv=None) -> int:
     d = pd.DataFrame(rows).sort_values("valid_fraction").drop_duplicates(["site_id", "date"], keep="last").sort_values(["date", "site_id"])
     a.out.parent.mkdir(parents=True, exist_ok=True)
     d.round(4).to_csv(a.out, index=False)
-    print(len(items), "scenes,", len(unreadable), "unreadable,", len(d), "site-mornings,", int((d.valid_fraction >= 0.7).sum()), "clear, by satellite", d.sensor.value_counts().to_dict())
+    print(len(items), "scenes,", len(damaged), "damaged,", len(unreadable), "unreadable,",
+          len(d), "site-mornings,", int((d.valid_fraction >= 0.7).sum()), "clear, by satellite", d.sensor.value_counts().to_dict())
     return 0
 
 
