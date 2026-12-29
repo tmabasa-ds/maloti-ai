@@ -165,6 +165,10 @@ def main(argv=None) -> int:
             blank = any((both[c].isna() != both[f"{c}_held"].isna()).any() for c in worst)
             off = {c: v for c, v in worst.items() if v > 0.0011}
             print(name, "NASA", len(t), "held", len(held), "both", len(both), "largest difference", max(worst.values()), "SAME" if not off and not blank else f"DIFFERENT {off}")
+            for c in off:
+                g = both[(both[c] - both[f"{c}_held"]).abs() > 0.0011]
+                print(" ", c, len(g), "site-days on", {d: (n, [u.rsplit("/", 1)[-1] for u in files[d].values()]) for d, n in g.date.value_counts().items()})
+                print(g[["site_id", "date", c, f"{c}_held"]].head(5).to_string())
             if off or blank or len(both) < 0.99 * len(held):
                 raise SystemExit("NASA's files and the record we hold do not agree")
         return 0
