@@ -45,3 +45,11 @@ If nothing passes, `alike` stays and this page says so.
 ## Rivals for the model as it stands
 
 `both_agencies` is also scored against `alike` on 2021 to 2024. No earlier rival had both forecasts. If `alike` does not clearly beat it on Sentinel-2 and on our own record, the website must say so.
+
+## Added after part A was scored, before the comparison below was
+
+Part A's fresher look (`eyes_viirs_fresh`) did well, but its rivals were held to a forecast run they could have replaced by then. An outlook made at 15:45 South African time can use that day's early afternoon image, and also NOAA's 06 UTC run. So both sides get that run (`scripts/data/gefs_later.py`): the 6-hour periods it covers replace those of the 00 UTC run, and the first period stays. Nothing is trained again.
+
+- Ours, `afternoon`: yesterday's VIIRS image and the 06 UTC run. Rival: `noaa_terrain_wide` with the 06 UTC run.
+- It **holds** if the range is above zero on Sentinel-2 and on our own record, winters 2023 and 2024. This follows from having seen that the fresher look helps, so it is a check on a claim and not a new test.
+- ECMWF's later runs are not in our archive for these winters, so no claim is made against ECMWF for the afternoon outlook.
