@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from landsat_check import ROOT, read_sites  # noqa: E402
 from modis_labels_pc import STAC, retry  # noqa: E402
 
+from maloti import blind  # noqa: E402
+
 COLLECTION, SCALE = "landsat-c2-l2", (0.0000275, -0.2)
 PLATFORMS = ("landsat-5", "landsat-7", "landsat-8", "landsat-9")
 
@@ -46,8 +48,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
     a = ap.parse_args(argv)
-    if a.year >= 2025:
-        raise SystemExit("2025 and later are test winters. This script never reads them.")
+    if not blind.may_read(a.year):
+        raise SystemExit("2025 and later are test winters. Only the one planned run may read them (docs/BLIND_TEST.md).")
     os.environ.update(GDAL)
     import planetary_computer
     import pystac_client
