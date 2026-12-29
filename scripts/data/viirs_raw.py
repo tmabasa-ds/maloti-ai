@@ -171,12 +171,14 @@ def one_file(name: str, files: dict[str, tuple[str, int]], sites: pd.DataFrame) 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sat", choices=["snpp", "n20", "n21"], required=True)
-    ap.add_argument("--month", required=True)
+    when = ap.add_mutually_exclusive_group(required=True)
+    when.add_argument("--month")
+    when.add_argument("--day", help="one day only")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--days", type=int, default=31)
     a = ap.parse_args(argv)
-    days = pd.date_range(f"{a.month}-01", pd.Timestamp(f"{a.month}-01") + pd.offsets.MonthEnd(0))[:a.days]
+    days = pd.DatetimeIndex([a.day]) if a.day else pd.date_range(f"{a.month}-01", pd.Timestamp(f"{a.month}-01") + pd.offsets.MonthEnd(0))[:a.days]
     if days.max().year >= 2025:
         raise SystemExit("2025 and later are test winters. This script never reads them.")
     sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")
@@ -209,6 +211,8 @@ def main(argv=None) -> int:
             return []
         print(len(jobs), "files", flush=True)
         rows = [r for got in ex.map(safe, jobs) for r in got]
+    if not rows:
+        raise SystemExit("No pass over the sites")
     t = pd.DataFrame(rows)
     t["date"], t["sat"], t["pass_utc"] = t.file.str[:4] + "-" + t.file.str[4:6] + "-" + t.file.str[6:8], a.sat, t.file.str[10:14]
     # a circle cut by the edge of a file is measured in two parts a minute apart: keep the larger. True passes are 100 minutes apart

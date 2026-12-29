@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Round 8 (`docs/ROUND_8_RESULTS.md`): the outlook on VIIRS alone, the satellites that carry on after Terra and Aqua, from NOAA's open archive with no login (`scripts/data/viirs_raw.py`, `src/maloti/round8.py`). It comes within 3% of today's model but misses one of two conditions. An afternoon outlook with the same day's image keeps its lead over NOAA's forecast with the terrain, and `scripts/data/outlook_run.py` makes one from raw files in about 30 seconds. A neural network (`src/maloti/storm.py`, needs the `net` extra) was not accepted. The published model and protocol 1.2.1 are unchanged.
+
 - Hostile review (`docs/HOSTILE_REVIEW.md`): the scores now lead with a tougher rival, NOAA's forecast with the terrain and no satellites (`src/maloti/review.py`), and ranges that draw days as well as winters. The website leads with Sentinel-2, states what the scores do not show, and lists every round with its misses. The draft pass mark is harder. The model and protocol 1.2.1 are unchanged.
 
 - Round 7 (`docs/ROUND_7_RESULTS.md`): the model `alike` (`src/maloti/round7.py`) passed all four conditions on a fresh exam, trained on 2000 to 2019 and judged once on Landsat and Sentinel-2 from 2021 to 2024. It is now the published development model. Landsat Collection 2 comes from Microsoft Planetary Computer (`scripts/data/landsat_c2.py`). Protocol 1.2.1 is unchanged.

@@ -66,3 +66,11 @@ def found(read: pd.DataFrame, sentinel: pd.DataFrame) -> dict:
     snow, bare = m[m.kind == SNOW], m[m.kind == BARE]
     return {"snowy": len(snow), "snowy_read_as_snow": float((snow.y == 1).mean()), "snowy_called_cloud": float(snow.y.isna().mean()), "bare": len(bare),
             "bare_read_as_snow": float((bare.y == 1).mean()), "right_when_snow": float((m[m.y == 1].kind == SNOW).mean())}
+
+
+def first_rows(weather: pd.DataFrame, sites: pd.DataFrame) -> pd.DataFrame:
+    """The rows `inputs` starts from, made without any MODIS file: the forecast, the site and the time of year."""
+    d = weather.merge(sites, on="site_id", validate="m:1")
+    angle = 2 * np.pi * d.date.dt.day_of_year / 365.25
+    return d.assign(season_sin=np.sin(angle), season_cos=np.cos(angle), site_snow_log=np.log1p(d.site_snow_mm), gefs_swe_log=np.log1p(d.gefs_swe_mm), winter=d.date.dt.year,
+                    y=np.nan, **{c: 0.0 for c in MODIS_MAPS}).sort_values(["date", "site_id"], ignore_index=True)
