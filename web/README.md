@@ -2,7 +2,7 @@
 
 The public face of the research: a static Next.js (App Router, TypeScript) site that presents the research record. It reads `data/record.json`, which the Python engine writes, and never recomputes anything. The engine stays the single source of truth for the protocol, the sealed test seasons and the verdict.
 
-It is a research record, not a forecast. It shows no predictions and gives no travel or safety guidance.
+The Live page reads the newest daily outlook from the branch `live`. This is research and gives no travel or safety guidance.
 
 ## Run it
 ```powershell

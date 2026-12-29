@@ -66,10 +66,10 @@ export function Live() {
         <RidgeMap sites={dots} max={100} />
         <figcaption>
           Chance of snow on the ground on the morning of {day(n.for)}, one dot for each of our {SITES.length} sites. A larger dot is a higher chance. Made {clock(n.made_at)} South African time.
-          {n.kind === "rehearsal" && " This is a rehearsal and is never counted as a result. The model learned from May to September only, so its summer chances mean little."}
+          {n.kind === "rehearsal" && " Rehearsal: the model is built for May to September, so its summer chances are not meaningful yet."}
         </figcaption>
       </figure>
-      <Block title="The highest chances" note={`Snow lying at the site that morning, and fresh snow in the day before it. ECMWF and NOAA are taught the terrain in the same way as our model, but they do not see the satellite pictures. Forecasts from ${n.forecast_runs}${n.newest_image ? `, newest picture ${short(n.newest_image)}` : ", no picture yet"}.`}>
+      <Block title="The highest chances" note={`Snow lying at the site that morning, and fresh snow in the day before it. ECMWF and NOAA are taught the same terrain. Only our model also sees satellite images. Forecasts from ${n.forecast_runs}${n.newest_image ? `, newest picture ${short(n.newest_image)}` : ", no picture yet"}.`}>
         <div className="scroll">
           <table>
             <thead><tr><th>Site</th><th className="num">Elevation</th><th className="num">On the ground: Maloti</th><th className="num">ECMWF</th><th className="num">NOAA</th><th className="num">Fresh snow: Maloti</th><th className="num">ECMWF</th></tr></thead>
@@ -81,7 +81,7 @@ export function Live() {
           </table>
         </div>
       </Block>
-      <Block title="Written down in time" note={<>Each file&apos;s fingerprint goes into a public log that we cannot edit or backdate. The deadline is 22:00 South African time the evening before. <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>All files</a></>}>
+      <Block title="Written down in time" note={<>Each file&apos;s fingerprint goes into a public log that nobody can backdate. The deadline is 22:00 South African time the evening before. <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>All files</a></>}>
         <div className="scroll">
           <table>
             <thead><tr><th>Morning</th><th>Logged (South African time)</th><th className="num">Highest chance: Maloti</th><th className="num">ECMWF</th></tr></thead>
@@ -93,14 +93,14 @@ export function Live() {
           </table>
         </div>
       </Block>
-      <Block title="The score so far" note={<>The rules were <a className="textlink" href={`https://github.com/${REPO}/blob/main/docs/LIVE_2027_DESIGN.md`}>written before the first chance was made</a>. One winter may not settle it, above all for fresh snow, and we will say so if it does not.</>}>
+      <Block title="The score so far" note={<>The rules were <a className="textlink" href={`https://github.com/${REPO}/blob/main/docs/LIVE_2027_DESIGN.md`}>written before the first chance was made</a>.</>}>
         {s2?.over ? (
           <>
             <ScoreTable s={s2} />
             <p className="sub" style={{ marginTop: 18 }}>Snow on the ground, judged by Sentinel-2 on {s2.mornings} clear site-mornings, {s2.snowy} of them snowy, over {scored!.days} days. {scored!.missed} days missed. Unfinished until 30 September 2027.</p>
           </>
         ) : (
-          <p className="sub">Nothing is scored before 1 May 2027. {data.published} rehearsal {data.published === 1 ? "day has" : "days have"} been published so far.</p>
+          <p className="sub">Scoring starts on 1 May 2027. {data.published} rehearsal {data.published === 1 ? "day has" : "days have"} been published so far.</p>
         )}
       </Block>
     </section>

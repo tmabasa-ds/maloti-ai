@@ -1,5 +1,5 @@
 import { label, num, span } from "@/lib/format";
-import type { BinRow, Site, StageResult } from "@/lib/types";
+import type { Site, StageResult } from "@/lib/types";
 
 const cls = (name: string, r: StageResult) => (name === r.candidate ? "pt-cand" : r.secondary.includes(name) ? "pt-sec" : "pt-ctl");
 
@@ -75,27 +75,6 @@ export function ReliabilityChart({ result }: { result: StageResult }) {
   );
 }
 
-/** Share of site-days that are usable, by forecast snowfall band. */
-export function BinsChart({ rows }: { rows: BinRow[] }) {
-  const rh = 44, x0 = 14, x1 = 346;
-  return (
-    <svg viewBox={`0 0 360 ${rh * rows.length + 6}`} role="img" aria-labelledby="bt" className="chart">
-      <title id="bt">Share of mornings clear enough to grade, by forecast snowfall</title>
-      {rows.map((r, i) => {
-        const y = 4 + i * rh;
-        const share = r.eligible_share ?? 0;
-        return (
-          <g key={r.forecast_snowfall_bin}>
-            <text x={x0} y={y + 12} className="t-lab">Forecast {r.forecast_snowfall_bin} cm</text>
-            <text x={x1} y={y + 12} textAnchor="end" className="t-val">{Math.round(share * 100)}% of {r.rows.toLocaleString("en-GB")} clear</text>
-            <rect x={x0} y={y + 20} width={x1 - x0} height={8} className="track" />
-            <rect x={x0} y={y + 20} width={(x1 - x0) * share} height={8} className="fill" />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
 
 /** A plain map of the sampling sites: position from coordinates, shade from elevation, size from development snow days. */
 export function SitesMap({ sites }: { sites: Site[] }) {

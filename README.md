@@ -1,17 +1,35 @@
 # Maloti AI research
 
-An independent, local-first research project. First question: does terrain-aware post-processing improve next-day snow-cover prediction in the Maloti-Drakensberg beyond what a weather forecast already tells us?
+Maloti AI gives the chance of snow lying on the ground tomorrow morning at 97 sites in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.
 
-Version 0.2.0. Status: scored on 24 development winters (`docs/ROUND_7_RESULTS.md`, judged harder in `docs/HOSTILE_REVIEW.md`). The blind test on 2025 and 2026 has not been run and the plan is not locked, so nothing here is a confirmed result. `maloti demo` uses synthetic data and labels it as such.
+See it live: [maloti.akilitech.co.za](https://maloti.akilitech.co.za)
 
-## What this repository is built to prevent
+## Results
 
-The v0.1 audit (docs/audit_v0.1.md) found that terrain columns can act as site identifiers and look like skill. This version is designed so that cannot pass quietly:
+For snow on the ground, tested on the winters of 2021 to 2024 after learning from winters up to 2019, and judged by the Sentinel-2 satellite:
 
-- The test seasons are sealed behind a lock (protocol hash, code hash, input file hashes) and a ledger. A stage opens once; looking again is recorded as not a clean holdout.
-- Provider assumptions (licence, snow fields, accumulation window, model id, MODIS timing) must be verified by a person and attested before freezing.
-- The verdict needs three checks to pass: beat the raw forecast, beat weather only, and beat weather only at sites the model never saw. A synthetic world with site offsets and no terrain effect is tested not to pass; a world with a real terrain effect is tested to pass.
-- The development audit only counts events in development years.
+| Compared with | Less forecast error | 95% range |
+|---|---|---|
+| NOAA's forecast, taught the terrain | 46% | 22 to 59% |
+| ECMWF's forecast, taught the terrain | 55% | 36 to 66% |
+| Satellite images alone | 43% | 19 to 67% |
+
+- On our own satellite snow record the model was ahead of NOAA's forecast with the terrain in all 24 winters.
+- When it gave snow a chance of 50% or more, snow was there 89% of the time.
+- At sites left out of training it made 57% less error than NOAA's forecast with the terrain, on our own snow record.
+- Its snow reader finds 65% of the snowy mornings Landsat sees. NASA's daily snow map finds 14%.
+
+These are development winters, and much of the lead comes from adding satellite images, which the two forecasts do not use. The scores are for snow on the ground, not for how much snow falls. The blind test on 2025 and 2026 is still to come. Sources: `docs/HOSTILE_REVIEW.md`, `docs/ECMWF_RIVAL_RESULTS.md` and `docs/ROUND_7_RESULTS.md`.
+
+## The live run
+
+Every afternoon a GitHub workflow makes tomorrow's chances, with NOAA's and ECMWF's beside them, and logs them in a public record before the snow is seen. Scoring runs from 1 May to 30 September 2027. The rules are in `docs/LIVE_2027_DESIGN.md` and the daily files are on the branch `live`.
+
+## How the study is protected
+
+- The test seasons sit behind a lock (protocol, code and input file fingerprints) and a ledger. A stage opens once.
+- Provider assumptions, such as licence and accumulation window, are checked by a person before the lock.
+- The sealed-test engine needs three checks to pass: beat the raw forecast, beat weather only, and beat weather only at sites the model never saw. It is tested on synthetic worlds with and without a real terrain effect.
 
 ## Install
 

@@ -12,7 +12,7 @@ const display = Syne({ subsets: ["latin"], variable: "--font-display", display: 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const description =
-  "Independent research on whether the shape of the land improves tomorrow’s snow forecast in the Maloti-Drakensberg of Lesotho and South Africa, graded against satellite images. Not a forecast.";
+  "A research model for the chance of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.";
 
 export const metadata: Metadata = {
   title: { default: "Maloti Earth", template: "%s | Maloti Earth" },

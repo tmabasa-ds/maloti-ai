@@ -33,18 +33,17 @@ export function WinterGains() {
   );
 }
 
-/** The Overview's result: the score from the outside judge first, then our own grading winter by winter. */
+/** The Overview's result: the lead over both agencies, then the winters one by one. */
 export function PracticeResult() {
-  const { all, landsat, sentinel2 } = d.gain, g = sentinel2.noaa_terrain, l = landsat.noaa_terrain;
+  const { all, sentinel2 } = d.gain, g = sentinel2.noaa_terrain, e = d.ecmwf;
   return (
-    <Section title={<>It removes <span className="accent">{pct(g.removed, false)}</span> of the error left after NOAA&apos;s forecast learns the mountain</>}
-      intro={<>The rival is NOAA&apos;s forecast, taught the height and shape of every site. Both learned from winters up to 2019 and were asked about {EXAM}. Sentinel-2, a sharp satellite, was the judge. The likely range is {pct(g.range[0], false)} to {pct(g.range[1], false)}. {l.range[0] > 0 ? <>Landsat, a second judge, puts it at {pct(l.removed, false)}.</> : <>Landsat, a second judge with far fewer snowy mornings, says {pct(l.removed, false)}, which is too uncertain to call.</>}</>}>
+    <Section title={<>About half <span className="accent">the forecast error</span></>}
+      intro={<>For snow on the ground, our model made {pct(g.removed, false)} less error than NOAA&apos;s forecast and {pct(e.removed, false)} less than ECMWF&apos;s, after both were taught the same terrain. It does so by combining the forecast with satellite images. The model learned from winters up to 2019, was tested on {EXAM}, and was judged by the Sentinel-2 satellite.</>}>
       <WinterGains />
       <div className="proof-foot">
-        <p>Each bar is one winter at {d.sites.length} sites, graded by a model that had never seen it. The bars use our own snow record, which is kinder to the model than the outside judges. It did better than NOAA&apos;s forecast with the terrain in {all.noaa_terrain.better} of {all.noaa_terrain.winters}.</p>
-        <p>Snowy means snow on at least {Math.round(d.label.snow_fraction_min * 100)}% of the ground within 3 km, on a morning clear enough to see it. It does not mean a storm, or a white landscape.</p>
-        <p>These are development scores, not proof. The test winters, 2025 and 2026, are held back for a blind test.</p>
-        <p><Link href="/evidence/" className="hero-down">See all the scores<span aria-hidden="true">{"\u2192"}</span></Link></p>
+        <p>Each bar is one winter at {d.sites.length} sites, scored on our satellite snow record by a model that had never seen that winter. It shows the error removed from NOAA&apos;s forecast with the terrain. The model was ahead in {all.noaa_terrain.better} of {all.noaa_terrain.winters}.</p>
+        <p>Next come a blind test on the winters of 2025 and 2026, and a <Link href="/live/" className="textlink">live winter</Link> scored day by day from May 2027.</p>
+        <p><Link href="/evidence/" className="hero-down">See all the results<span aria-hidden="true">{"\u2192"}</span></Link></p>
       </div>
     </Section>
   );

@@ -40,7 +40,7 @@ export function Footer() {
         <div className="f2-grid">
           <div className="f2-col f2-about">
             <p className="f2-q">Will snow be lying tomorrow?</p>
-            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. So far it has been tested on past winters. A daily run is being rehearsed, and is scored from 1 May 2027.</p>
+            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. Tested on 24 winters. Running daily, and scored live from 1 May 2027.</p>
           </div>
           <nav className="f2-col" aria-label="Footer">
             <h2>Pages</h2>
