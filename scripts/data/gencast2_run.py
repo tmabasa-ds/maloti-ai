@@ -88,16 +88,21 @@ def _job(job) -> str:
 
 
 def teach(a) -> None:
-    jobs = [(k, w, r, a) for k, ws in WINTERS.items() for w in ws for r in RECIPES if _file(a, k, w).exists()]
+    jobs = [(k, w, r, a) for k, ws in WINTERS.items() for w in ws for r in RECIPES if all(_file(a, k, y).exists() for y in ws)]
     with ProcessPoolExecutor(a.workers) as ex:
         for done in ex.map(_job, jobs):
             print(done, flush=True)
 
 
+def held(a) -> list[str]:
+    """Rivals taught for every one of their winters."""
+    return [k for k, ws in WINTERS.items() if all((a.work / "gencast2" / f"{k}_{w}_{r}.pkl").exists() for w in ws for r in RECIPES)]
+
+
 def _all(a, what: str, on: list[str]) -> pd.DataFrame:
     out = None
     for kind, winters in WINTERS.items():
-        for r in RECIPES:
+        for r in RECIPES if kind in held(a) else ():
             d = pd.concat([pd.read_pickle(a.work / "gencast2" / f"{kind}_{w}_{r}.pkl")[what] for w in winters], ignore_index=True)
             out = d if out is None else out.merge(d, on=on, how="outer", validate="1:1")
     return out
@@ -117,13 +122,13 @@ def score(a) -> None:
     p = p.merge(pd.read_pickle(a.saved / "ai-forecasts" / "ecmwf_rival_cover.pkl")[[*KEY, "ifs_most_blend"]], on=KEY, validate="1:1").merge(_all(a, "cover", KEY), on=KEY, how="left", validate="1:1")
     judges = {"sentinel2": round3.referee(p, read_all(("sentinel2",))), "own_record": p[p.y.notna()], "landsat": round3.referee(p, read_all(("landsat_exam",)))}
     t = pd.read_pickle(a.work / "used.pkl")[0].merge(_all(a, "snowfall", WINDOW), on=WINDOW, how="left", validate="1:1")
-    names = [f"{k}_{r}" for k in WINTERS for r in RECIPES]
+    names = [f"{k}_{r}" for k in held(a) for r in RECIPES]
     w = snowfall2.windows_from_days(t, {"ours": ["full", "taught"], "noaa": ["full"], "ifs_taught": ["ifs_taught"], **{n: [n] for n in names}})
     on, s2 = ["site_id", "opened", "closed", "fell"], snowfall.windows(snowfall.looks_sentinel(read_all(("sentinel2",))), snowfall.SENTINEL_MAX_DAYS)
     fresh = {k: w.merge(v[v.winter.isin(round7.EXAM)][on], on=on) for k, v in {"sentinel2": s2, "own_record": pd.read_pickle(a.work / "record.pkl")}.items()}
     for target, tables, forms, others in (("cover", judges, ("_trees", "_blend"), [review.TERRAIN_RIVAL, "ifs_most_blend"]), ("snowfall", fresh, ("",), ["noaa", "ifs_taught"])):
         for rival, kinds in (("gencast", ("gencast_00", "gencast_06")), ("weathernext2", ("fgn",))):
-            rivals = [f"{k}_{r}{f}" for k in kinds for r in RECIPES for f in forms]
+            rivals = [f"{k}_{r}{f}" for k in kinds if k in held(a) for r in RECIPES for f in forms]
             for period, winters in (("decide", DECIDE), *((("2021", (2021,)),) if rival == "gencast" else ())):
                 got = {k: judge(q[q.winter.isin(winters)], rivals, others, u) for k, q in tables.items()}
                 clear = all(got[k]["ours_over"][got[k]["best_rival"]]["skill_95pct"][0] > 0 for k in ("sentinel2", "own_record"))

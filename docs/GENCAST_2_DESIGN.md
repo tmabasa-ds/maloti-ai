@@ -31,3 +31,8 @@ Taught the ways that worked in GenCast 1, always without the winter scored: by E
 ## The lead from GenCast 1
 
 Whether WeatherNext 2 should replace or join NOAA inside our model is a separate question. It needs its own rules and is not tested here.
+
+## Changes, made before any GenCast file was opened
+
+- Google's GenCast folders for 2021 to 2023 were found to hold only the 00 and 12 UTC runs. `gencast_06` is dropped for every winter unless all four turn out to have it.
+- WeatherNext 2 for 2022 stays the WeatherBench 2 copy used in GenCast 1. Google's own copy is a different draw of the same kind of forecast (ensemble averages correlate 0.9985 in temperature and 0.947 in rain on four days compared).
