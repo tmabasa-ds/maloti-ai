@@ -25,7 +25,7 @@ What cannot be undone: the list of inputs was designed in rounds 3 to 6 with 202
 
 `scripts/data/landsat_c2.py` reads Landsat 7, 8 and 9 from Collection 2 on Microsoft Planetary Computer, because the Collection 1 archive used before ends in 2021. Sites, 500 m cells, snow rule, 5% and 70% are unchanged. Collection 2 gives surface reflectance and different quality bits, so the two archives are first compared on 2018 and 2019, satellite against satellite, with no model involved. If they agree on snow or no snow on fewer than 98% of shared clear site-mornings, the exam is not held until that is understood.
 
-Added on 29 December, before any exam image was opened: one 2022 scene (`LC08_L2SP_168081_20220617`) is damaged in the archive and failed on two separate runs. A scene that cannot be read after five tries is left out by name, and a year with more than 1% of such scenes stops the download.
+Added on 29 December, before any result from an exam image was seen: the 2022 download failed twice because the archive refused some requests and the reader kept repeating the refusal. That is fixed. A scene that still cannot be read after five tries is left out by name, and a year with more than 1% of such scenes stops the download.
 
 ## What is tried
 
