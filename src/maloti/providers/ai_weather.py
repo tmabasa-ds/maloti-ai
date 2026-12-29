@@ -39,6 +39,7 @@ WB2 = "https://storage.googleapis.com/weatherbench2/datasets"
 ENS, ENS_MEMBERS = f"{WB2}/ifs_ens/2018-2022-1440x721.zarr", 5
 HRES = f"{WB2}/hres/2016-2022-0012-1440x721.zarr"
 LEVELS = (600, 700, 850, 925)
+UNITS = {"m": 1000, "kg m**-2": 1, "mm": 1, "K": 1, "m s**-1": 1}
 ROWS, COLS = np.round((90 - gefs.LATS) * 4).astype(int), np.round(gefs.LONS * 4).astype(int)
 STEPS = gefs.STEPS
 
@@ -223,7 +224,9 @@ def _ecmwf_crop(message: bytes) -> np.ndarray:
     fy, fx = np.clip(y - i, 0, 1)[:, None], np.clip(x - j, 0, 1)[None, :]
     got = lambda a, b: values[np.ix_(i + a, j + b)]  # noqa: E731
     field = (1 - fy) * ((1 - fx) * got(0, 0) + fx * got(0, 1)) + fy * ((1 - fx) * got(1, 0) + fx * got(1, 1))
-    return field * (1000 if units == "m" else 1)
+    if units not in UNITS:  # cycle 50r2 (2027) changes rain from m to kg m**-2; anything else must stop the run
+        raise ValueError(f"Unknown unit {units!r} from ECMWF")
+    return field * UNITS[units]
 
 
 def _busy_get(url: str, first: int | None = None, last: int | None = None) -> bytes:
@@ -241,16 +244,16 @@ def _busy_get(url: str, first: int | None = None, last: int | None = None) -> by
 
 
 def _ecmwf_job(args):
-    """One run from ECMWF open data. `ens` is the first members of the ensemble, [member, step, lat, lon]."""
-    source, run = args
+    """One run from ECMWF open data: (source, day) or (source, day, hour of the run, steps). `ens` is the first members of the ensemble, [member, step, lat, lon]."""
+    source, run, hour, steps = args if len(args) == 4 else (*args, 0, STEPS)
     early = run < pd.Timestamp("2023-07-12")  # there, only what is scored: no wind
     names = {"tp": "total", "2t": "temp", **({} if run.year == 2023 else {"10u": "u", "10v": "v"}), **({"2d": "dew"} if source == "aifs" else {})}
     folder = "0p4-beta" if run.year == 2023 else f"{'aifs' if source == 'aifs' else 'ifs'}/0p25"
     kind, tail = ("enfo", "enfo-ef") if source == "ens" else ("oper", "oper-fc")
     members = [str(m + 1) for m in range(ENS_MEMBERS)] if source == "ens" else [None]
     got = []
-    for h in STEPS:
-        url = f"{ECMWF_EARLY if early else ECMWF}/{run:%Y%m%d}/00z/{folder}/{kind}/{run:%Y%m%d}000000-{h}h-{tail}"
+    for h in steps:
+        url = f"{ECMWF_EARLY if early else ECMWF}/{run:%Y%m%d}/{hour:02d}z/{folder}/{kind}/{run:%Y%m%d}{hour:02d}0000-{h}h-{tail}"
         index = [json.loads(line) for line in _busy_get(url + ".index").decode().splitlines()]
         rows = {(r.get("number"), names[r["param"]]): r for r in index if r["levtype"] == "sfc" and r["param"] in names}
         step = []

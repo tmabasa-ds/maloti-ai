@@ -109,7 +109,7 @@ export default function RecordPage() {
           <li>NASA ended new observations from Terra, the main satellite behind the snow record, on 1 December 2026. Aqua is expected to follow around September 2027. A daily forecast will need VIIRS. The model has been tested on it for two winters only, 2023 and 2024.</li>
           <li>Every judge is a satellite, and they all find snow in much the same way. No station or person has checked our sites on the ground.</li>
           <li>{practice.sites.length} sites in one region say little about other mountains until tested there.</li>
-          <li>This is research. There is no daily forecast yet, and nothing here is travel or safety advice.</li>
+          <li>This is research. The daily run is a rehearsal until 1 May 2027, and nothing here is travel or safety advice.</li>
         </ul>
       </Block>
       </section>

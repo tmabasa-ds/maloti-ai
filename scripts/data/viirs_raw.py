@@ -168,26 +168,15 @@ def one_file(name: str, files: dict[str, tuple[str, int]], sites: pd.DataFrame) 
     return out
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--sat", choices=["snpp", "n20", "n21"], required=True)
-    when = ap.add_mutually_exclusive_group(required=True)
-    when.add_argument("--month")
-    when.add_argument("--day", help="one day only")
-    ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--days", type=int, default=31)
-    a = ap.parse_args(argv)
-    days = pd.DatetimeIndex([a.day]) if a.day else pd.date_range(f"{a.month}-01", pd.Timestamp(f"{a.month}-01") + pd.offsets.MonthEnd(0))[:a.days]
-    if days.max().year >= 2025:
-        raise SystemExit("2025 and later are test winters. This script never reads them.")
+def read_days(sat: str, days: pd.DatetimeIndex, workers: int = 8) -> pd.DataFrame:
+    """One row per site and pass. Empty if the satellite gave nothing."""
     sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")
     lat, lon, epoch = np.mean([sites.latitude.min(), sites.latitude.max()]), np.mean([sites.longitude.min(), sites.longitude.max()]), pd.Timestamp("1958-01-01")
 
     def files_of(day):
-        by = {p: listing(a.sat, p, day) for p in (GEO, *BANDS.values())}
+        by = {p: listing(sat, p, day) for p in (GEO, *BANDS.values())}
         return {n: {p: by[p][n] for p in by} for n in sorted(set.intersection(*(set(x) for x in by.values())))}, len(by[GEO])
-    with ThreadPoolExecutor(a.workers) as ex:
+    with ThreadPoolExecutor(workers) as ex:
         found = dict(zip(days, ex.map(files_of, days), strict=True))
         jobs, last = [], None
         for day in days:  # each day's timing is set from a file of that day, as the satellites are moved now and then
@@ -207,21 +196,40 @@ def main(argv=None) -> int:
                     return one_file(*job, sites)
                 except (OSError, KeyError, requests.RequestException) as e:
                     if i == 2:
-                        print("left out", a.sat, job[0], type(e).__name__, str(e)[:100], flush=True)
+                        print("left out", sat, job[0], type(e).__name__, str(e)[:100], flush=True)
             return []
         print(len(jobs), "files", flush=True)
         rows = [r for got in ex.map(safe, jobs) for r in got]
     if not rows:
-        raise SystemExit("No pass over the sites")
+        return pd.DataFrame()
     t = pd.DataFrame(rows)
-    t["date"], t["sat"], t["pass_utc"] = t.file.str[:4] + "-" + t.file.str[4:6] + "-" + t.file.str[6:8], a.sat, t.file.str[10:14]
+    t["date"], t["sat"], t["pass_utc"] = t.file.str[:4] + "-" + t.file.str[4:6] + "-" + t.file.str[6:8], sat, t.file.str[10:14]
     # a circle cut by the edge of a file is measured in two parts a minute apart: keep the larger. True passes are 100 minutes apart
     minutes = t.pass_utc.str[:2].astype(int) * 60 + t.pass_utc.str[2:].astype(int)
     t = t.assign(minutes=minutes).sort_values(["site_id", "date", "minutes"])
     t["orbit"] = (t.groupby(["site_id", "date"]).minutes.diff() > 20).groupby([t.site_id, t.date]).cumsum()
     t = t.sort_values("n").drop_duplicates(["site_id", "date", "orbit"], keep="last").drop(columns=["orbit", "minutes", "file"])
+    return t.sort_values(["date", "pass_utc", "site_id"], ignore_index=True).round(4)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--sat", choices=["snpp", "n20", "n21"], required=True)
+    when = ap.add_mutually_exclusive_group(required=True)
+    when.add_argument("--month")
+    when.add_argument("--day", help="one day only")
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--days", type=int, default=31)
+    a = ap.parse_args(argv)
+    days = pd.DatetimeIndex([a.day]) if a.day else pd.date_range(f"{a.month}-01", pd.Timestamp(f"{a.month}-01") + pd.offsets.MonthEnd(0))[:a.days]
+    if days.max().year >= 2025:
+        raise SystemExit("2025 and later are test winters. This script never reads them.")
+    t = read_days(a.sat, days, a.workers)
+    if t.empty:
+        raise SystemExit("No pass over the sites")
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    t.sort_values(["date", "pass_utc", "site_id"]).round(4).to_csv(a.out, index=False)
+    t.to_csv(a.out, index=False)
     print(len(t), "site passes on", t.date.nunique(), "days ->", a.out)
     return 0
 

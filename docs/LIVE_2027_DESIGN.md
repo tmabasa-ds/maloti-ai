@@ -96,6 +96,23 @@ Scores are shown as they grow during the winter, marked as unfinished. The verdi
 
 This is research. It gives chances for study sites, not warnings, and no advice about travel or safety.
 
+## The two satellites on 2023 and 2024
+
+Promised above, and done on 29 December 2026 before the first live day. `scripts/live/replay.py` ran 302 afternoons through the code of the live run, with models that had learned nothing after 2022, a snow reader that had not seen the winter in question, and only NOAA-20 and NOAA-21. Numbers in `data/practice/live_replay.json`.
+
+Snow on the ground on Sentinel-2, 5,576 clear site-mornings, 486 of them snowy, on only 38 days. Error 0.0213 (0.0209 with three satellites). Average chance 0.90 of what was seen.
+
+| Against | Error removed | 95% range |
+|---|---|---|
+| NOAA with terrain | 36% | 4 to 66 |
+| ECMWF's main forecast with terrain | 50% | 33 to 77 |
+| ECMWF's ensemble with terrain | 56% | 19 to 86 |
+| NOAA and ECMWF averaged | 37% | 5 to 72 |
+| Satellites alone | 55% | 21 to 86 |
+
+Limits: both winters had been used before. ECMWF had only its 00 UTC run here, since the 06 UTC run is not in our archive, so no claim against ECMWF rests on this table. Fresh snow: 13 to 16% less error than ECMWF's main forecast and 15 to 21% less than its ensemble, but only one of the four ranges is above zero, so not clear.
+
 ## Changes before 1 May 2027
 
-None yet.
+- 29 December 2026: the model file is kept in `models/live/` on the main branch, not beside the results. Its content and the rules are the same.
+- 29 December 2026: summer days show chances near 1%, with a few higher. The models learned from May to September only, so rehearsal chances outside those months mean little. The website says so.

@@ -5,6 +5,7 @@ import { record } from "@/lib/record";
 
 const PAGES = [
   { href: "/", label: "Overview" },
+  { href: "/live/", label: "Live" },
   { href: "/evidence/", label: "Results" },
   { href: "/sites/", label: "Sites" },
   { href: "/record/", label: "Method" },
@@ -39,7 +40,7 @@ export function Footer() {
         <div className="f2-grid">
           <div className="f2-col f2-about">
             <p className="f2-q">Will snow be lying tomorrow?</p>
-            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. So far it has been tested on past winters. There is no daily forecast yet.</p>
+            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. So far it has been tested on past winters. A daily run is being rehearsed, and is scored from 1 May 2027.</p>
           </div>
           <nav className="f2-col" aria-label="Footer">
             <h2>Pages</h2>
