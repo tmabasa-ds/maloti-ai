@@ -3,8 +3,6 @@ import { Block, Section } from "@/components/Ui";
 import { count, pct } from "@/lib/format";
 import { CLEAR, FIRST, LAST, MONTHS, SNOWY, SPELLS, practice as d, type Part, type Rival } from "@/lib/practice";
 
-const EXAM = `${d.exam_winters[0]} to ${d.exam_winters[d.exam_winters.length - 1]}`;
-
 const RIVALS: { id: Rival; name: string }[] = [
   { id: "raw_forecast", name: "NOAA's own snow forecast" },
   { id: "satellite", name: "The satellites alone, no forecast" },
@@ -44,7 +42,7 @@ export function PracticeResult() {
   const { all, landsat, sentinel2 } = d.gain, g = landsat.raw_forecast;
   return (
     <Section title={<>It removes <span className="accent">{pct(g.removed, false)}</span> of the error in NOAA&apos;s snow forecast</>}
-      intro={<>We trained the model on winters up to 2019, then asked it about {EXAM}. Landsat, a satellite it never learned from, was the judge. The likely range is {pct(g.range[0], false)} to {pct(g.range[1], false)}. Sentinel-2, a second sharp satellite, puts it at {pct(sentinel2.raw_forecast.removed, false)}.</>}>
+      intro={<>That is the verdict of Landsat, a satellite the model never learned from, over {g.winters} development winters. The likely range is {pct(g.range[0], false)} to {pct(g.range[1], false)}. Sentinel-2, a second sharp satellite, puts it at {pct(sentinel2.raw_forecast.removed, false)}.</>}>
       <WinterGains />
       <div className="proof-foot">
         <p>Each bar is one winter at {d.sites.length} sites, graded by a model that had never seen it. The bars use our own snow record, which is kinder to the model than Landsat is. It did better than NOAA&apos;s forecast in {all.raw_forecast.better} of {all.raw_forecast.winters}.</p>
@@ -126,27 +124,27 @@ export function PracticeScores() {
   return (
     <>
       <Section title={<>First scores, <span className="accent">{d.winters.length} winters</span></>}
-        intro={<>How much forecast error the Maloti model removes compared with three rivals. First comes an exam: trained on winters up to 2019, asked about {EXAM}. An earlier version fell short of our checks on older Landsat images, so we wrote the rules down first and used images no model had been judged on. These are still development winters, so only a blind test can confirm the scores.</>} />
+        intro={<>How much forecast error the Maloti model removes compared with three rivals. Every winter was graded by a model trained on the others. These are development winters, used to design the model, so only a blind test can confirm them.</>} />
       <section className="section section-flush">
-        <Block title="Judged by Landsat" note={<>Landsat sees the ground in 30 m squares. Nothing in the model learned from it, so it is the strictest judge we have: {count(ref.landsat.mornings)} clear site-mornings over the {landsat.raw_forecast.winters} exam winters, {count(ref.landsat.snowy)} of them with snow.</>}>
+        <Block title="Judged by Landsat" note={<>Landsat sees the ground in 30 m squares and goes back to 2000. Nothing in the model learned from it, so it is the strictest judge we have: {count(ref.landsat.mornings)} clear site-mornings over {landsat.raw_forecast.winters} winters.</>}>
           <GainChart part="landsat" />
-          <p className="sub">The model said {pct(ref.landsat.said, false)} on average and Landsat saw snow {pct(ref.landsat.seen, false)} of the time. Landsat also drops many snowy mornings as cloud, which likely explains part of the gap. Four winters are few, so read these ranges as rough.</p>
+          <p className="sub">One check was missed here. The model said {pct(ref.landsat.said, false)} on average and Landsat saw snow {pct(ref.landsat.seen, false)} of the time. Landsat also drops many snowy mornings as cloud, which likely explains part of the gap.</p>
         </Block>
-        <Block title="Judged by Sentinel-2" note={<>Sentinel-2 sees the ground in 10 to 20 m squares. It taught our snow reader, but only with images from before the exam: {count(ref.sentinel2.mornings)} clear site-mornings over the same {sentinel2.raw_forecast.winters} winters.</>}>
+        <Block title="Judged by Sentinel-2" note={<>Sentinel-2 sees the ground in 10 to 20 m squares. It taught our snow reader, but never on the winter being graded: {count(ref.sentinel2.mornings)} clear site-mornings over {sentinel2.raw_forecast.winters} winters.</>}>
           <GainChart part="sentinel2" />
-          <p className="sub">The model said {pct(ref.sentinel2.said, false)} on average and Sentinel-2 saw snow {pct(ref.sentinel2.seen, false)} of the time. The chances are still a little low.</p>
+          <p className="sub">The model said {pct(ref.sentinel2.said, false)} on average and Sentinel-2 saw snow {pct(ref.sentinel2.seen, false)} of the time. The chances are still a little low, mostly on mornings of heavy snow.</p>
         </Block>
-        <Block title="On our own snow record" note={<>The largest test: {count(CLEAR)} site-mornings across all {d.winters.length} winters, each graded by a model trained on the others, against the snow record described below. The model learns from the same kind of record, so expect higher scores here.</>}>
+        <Block title="On our own snow record" note={<>The largest test: {count(CLEAR)} site-mornings across all {d.winters.length} winters, graded against the snow record described below. The model learns from the same kind of record, so expect higher scores here.</>}>
           <GainChart part="all" />
           <p className="sub">The model did better in {all.raw_forecast.better}, {all.satellite.better} and {all.no_terrain.better} of {all.satellite.winters} winters, in the same order.</p>
         </Block>
-        <Block title="The exam on our own record" note={<>The same exam winters, {EXAM}, against our own snow record. The snow in these winters came and went faster, which makes them harder.</>}>
+        <Block title="The last four winters" note={<>From 2021 to {LAST} alone, on our own record. The snow in these winters came and went faster, which makes them harder. Four winters are few, so read these ranges as rough.</>}>
           <GainChart part="recent" />
           <p className="sub">The model did better than NOAA&apos;s forecast in {recent.raw_forecast.better} of the {recent.raw_forecast.winters}.</p>
         </Block>
-        <Block title="Places it never saw" note={<>The same exam again, but the sites were left out of training too, with everything within 15 km of them. This checks that the model isn&apos;t just memorising places.</>}>
+        <Block title="Places it never saw" note={<>The same test, but the sites were left out of training too, with everything within 15 km of them. This checks that the model isn&apos;t just memorising places.</>}>
           <GainChart part="unseen_places" />
-          <p className="sub">Error removed against NOAA&apos;s forecast: {pct(far.raw_forecast.removed, false)}, compared with {pct(recent.raw_forecast.removed, false)} at known sites.</p>
+          <p className="sub">Error removed against NOAA&apos;s forecast: {pct(far.raw_forecast.removed, false)}, compared with {pct(all.raw_forecast.removed, false)} at known sites.</p>
         </Block>
         <Block title="Does 30% mean 30%?" note={<>When the model says 30%, does our record show snow about 30% of the time? Points on the dashed line mean yes. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
           <PracticeReliability />
