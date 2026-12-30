@@ -29,7 +29,8 @@ def main(argv=None) -> int:
         entry = log.get(d["for"], {})
         days.append({"for": d["for"], "in_time": entry.get("in_time", False), "logged_at": entry.get("logged_at"), "url": entry.get("url"),
                      "highest": {m: max(x["cover"][m] for x in d["sites"]) for m in ("maloti", "ecmwf", "ecmwf_ens", "noaa")}})
-    small = lambda x: {"id": x["id"], "cover": {m: x["cover"][m] for m in ("maloti", "ecmwf_ens", "noaa")}, "fell": {"maloti": x["fell"]["maloti"], "ecmwf": x["fell"]["ecmwf_taught"]}}  # noqa: E731
+    small = lambda x: {"id": x["id"], "cover": {m: x["cover"][m] for m in ("maloti", "ecmwf_ens", "noaa")},
+                       "fell": {"maloti": x["fell"]["maloti"], "ecmwf": x["fell"].get("ecmwf3", x["fell"]["ecmwf_taught"])}}  # noqa: E731
     out = {"schema": "maloti.live-site/1", "first_scored": f"{live.FIRST_SCORED:%Y-%m-%d}", "last_scored": f"{live.LAST_SCORED:%Y-%m-%d}", "published": len(files),
            "newest": {**{k: newest[k] for k in ("for", "kind", "made_at", "forecast_runs", "newest_image", "note")},
                       "sites": [small(x) for x in newest["sites"]]},
