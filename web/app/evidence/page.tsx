@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
 import { PracticeLimits, PracticeProcess, PracticeScores, PracticeWinters } from "@/components/Practice";
 import { Block, PageHead, SkillTable } from "@/components/Ui";
+import { ScoreTable, type Judged } from "@/components/Live";
 import { Ridges } from "@/components/Verdict";
+import replay from "@/data/live_replay.json";
 import { label, num, span } from "@/lib/format";
 import { primary, robustness } from "@/lib/record";
 
@@ -104,6 +106,12 @@ export default function Evidence() {
       <PracticeScores />
       <PracticeProcess />
       <PracticeWinters />
+      <section className="section">
+        <Block title="The live program on 2023 and 2024" note="Every afternoon of these two development winters was run through the program that makes the daily forecast, with models that learned from winters up to 2022 and the two satellites it uses now, NOAA-20 and NOAA-21.">
+          <ScoreTable s={{ ...replay.cover, over: { noaa: replay.cover.over.noaa, satellite: replay.cover.over.satellite } } as unknown as Judged} />
+          <p className="sub" style={{ marginTop: 18 }}>Snow on the ground, judged by Sentinel-2 on {replay.cover.snowy_days} days with snow.</p>
+        </Block>
+      </section>
       <PracticeLimits />
     </div>
   );
