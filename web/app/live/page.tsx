@@ -8,7 +8,7 @@ export default function LivePage() {
   return (
     <div className="wrap">
       <PageHead title="Tomorrow's snow forecast">
-        Made every afternoon for the next morning, and shown beside the forecast of ECMWF, the European weather centre.
+        From May to September, a forecast appears here every afternoon for the next morning, beside that of ECMWF, the European weather centre.
       </PageHead>
       <Live />
     </div>
