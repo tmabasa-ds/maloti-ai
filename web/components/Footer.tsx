@@ -61,7 +61,7 @@ export function Footer() {
         </div>
 
         <div className="f2-base">
-          <p>An Akili Tech research project</p>
+          <p>A research project by Tiyani Mabasa and Akili Tech</p>
           <p><a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai">Code and data on GitHub</a></p>
           <p>No cookies, no tracking.</p>
           <a href="#top" className="f2-up">Back to top <span aria-hidden="true">{"↑"}</span></a>
