@@ -28,7 +28,7 @@ export function Honest({ record }: { record: MalotiRecord }) {
     <section className="honest">
       <div className="wrap">
         <div className="split">
-          <h2>How we test it</h2>
+          <h2>How we <span className="accent">test it</span></h2>
           <p className="intro">We built the model on {practice.winters.length} past winters. Then we froze it, and it faced two winters whose snow it had never seen. It passed.</p>
         </div>
       </div>

@@ -17,20 +17,34 @@ const PEAK = Math.max(...YEARS.map((x) => x.noaa_terrain));
 
 /** Bars for some of the winters. Every row shares one scale, so rows can be compared. */
 function GainBars({ years, w, className }: { years: typeof YEARS; w: number; className: string }) {
-  const id = `wg-${years[0]!.year}-${years.length}`, l = 4, base = 226, top = 34, down = years.some((x) => x.noaa_terrain < 0), h = down ? 352 : 264;
-  const bw = (w - 2 * l) / years.length, k = (base - top) / PEAK;
+  const id = `wg-${years[0]!.year}-${years.length}`, l = 4, base = 248, top = 56, down = years.some((x) => x.noaa_terrain < 0), h = down ? 374 : 286;
+  // The two blind test winters stand apart: a gap, their own colour and a label.
+  const blindAt = years.findIndex((x) => x.year >= 2025), gap = blindAt > 0 ? 12 : 0;
+  const bw = (w - 2 * l - gap) / years.length, k = (base - top) / PEAK;
+  const left = (i: number) => l + i * bw + (blindAt >= 0 && i >= blindAt ? gap : 0);
   return (
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id} ${id}d`} className={`chart chart-wide ${className}`}>
       <title id={id}>Forecast error removed compared with NOAA’s forecast plus the terrain, winter by winter</title>
       <desc id={`${id}d`}>{years.map((x) => `${x.year}: ${pct(x.noaa_terrain)}`).join(", ")}</desc>
+      <defs>
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff8a5c" /><stop offset="1" stopColor="#ff5f7e" stopOpacity=".5" /></linearGradient>
+        <linearGradient id={`${id}-b`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c58cff" /><stop offset=".55" stopColor="#ff5f7e" /><stop offset="1" stopColor="#ff8a5c" /></linearGradient>
+      </defs>
+      {blindAt >= 0 && (
+        <g>
+          <rect x={left(blindAt)} y={28} width={bw * (years.length - blindAt)} height={base - 28} rx={6} className="blind-band" />
+          <text x={left(blindAt) + (bw * (years.length - blindAt)) / 2} y={18} textAnchor="middle" className="t-blind">Blind test</text>
+        </g>
+      )}
       {years.map((x, i) => {
-        const v = x.noaa_terrain, x0 = l + i * bw + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
+        const blindYear = blindAt >= 0 && i >= blindAt;
+        const v = x.noaa_terrain, x0 = left(i) + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
         return (
           <g key={x.year}>
-            <rect x={x0} y={up ? base - len : base} width={bw * 0.68} height={len} className={up ? "bar bar-ok" : "bar bar-down"}>
+            <rect x={x0} y={up ? base - len : base} width={bw * 0.68} height={len} className={up ? "bar" : "bar bar-down"} style={up ? { fill: `url(#${id}-${blindYear ? "b" : "g"})`, fillOpacity: 1 } : undefined}>
               <title>{`${x.year}: ${pct(v)}, ${x.snowy} snowy site-mornings`}</title>
             </rect>
-            <text x={x0 + bw * 0.34} y={up ? base - len - 8 : base + len + 17} textAnchor="middle" className="t-lab">{pct(v, false)}</text>
+            <text x={x0 + bw * 0.34} y={up ? base - len - 8 : base + len + 17} textAnchor="middle" className={blindYear ? "t-lab t-strong" : "t-lab"}>{pct(v, false)}</text>
             <text x={x0 + bw * 0.34} y={h - 6} textAnchor="middle" className="t-yr2">{x.year}</text>
           </g>
         );
@@ -265,7 +279,7 @@ const STEPS: [string, string][] = [
 /** Results page: the process, step by step. */
 export function PracticeProcess() {
   return (
-    <Section title="How the forecast is made" intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
+    <Section title={<>How the <span className="accent">forecast is made</span></>} intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
       <ol className="steps">{STEPS.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ol>
     </Section>
   );
@@ -275,7 +289,7 @@ export function PracticeProcess() {
 export function PracticeLimits() {
   const w = B.winters;
   return (
-    <Section title="Scope of the scores">
+    <Section title={<>Scope of <span className="accent">the scores</span></>}>
       <div className="proof-foot">
         <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. Snowfall is scored on its own: whether fresh snow falls, not how deep. It was checked on 2025 and 2026 after those winters had been scored once, so it is not a blind test.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
