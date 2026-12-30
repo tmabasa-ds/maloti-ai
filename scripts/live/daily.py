@@ -2,7 +2,7 @@
 
     python scripts/live/daily.py --store live --models models/live
 
-The store is a checkout of the branch `live`: forecasts/DAY.npz (cropped runs), viirs/DAY.csv, outlooks/DAY.json. Nothing in outlooks/ is ever written
+The store is a checkout of the branch `live`: forecasts/DAY.npz (cropped runs), air/DAY.npz (the air above the mountains), viirs/DAY.csv, outlooks/DAY.json. Nothing in outlooks/ is ever written
 twice. Before 17:00 UTC the script stops quietly if a file is still on its way. After that it uses what is there and says so. From 20:00 UTC it writes nothing.
 """
 from __future__ import annotations
@@ -24,7 +24,7 @@ import gefs_later  # noqa: E402
 import viirs_raw  # noqa: E402
 
 from maloti import live  # noqa: E402
-from maloti.providers import ai_weather, gefs  # noqa: E402
+from maloti.providers import ai_weather, gefs, upper  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "practice"
@@ -78,6 +78,42 @@ def fetch_runs(day: pd.Timestamp, need_late: bool) -> dict:
     return {**out, "meta": json.dumps({"day": f"{day:%Y-%m-%d}", "hour": 6 if got_late else 0})}
 
 
+def _air(job):
+    source, day, hour = job
+    return {"noaa": upper.noaa, "ecmwf": upper.ecmwf}[source](day, hour, gefs.STEPS if hour == 0 else gefs_later.STEPS)
+
+
+def fetch_air(day: pd.Timestamp, hour: int) -> dict:
+    """The air at 850, 700 and 500 hPa from the same runs as the forecasts: 00 UTC, with 06 UTC laid over it if `hour` is 6."""
+    jobs = [(s, day, h) for h in ((0, 6) if hour == 6 else (0,)) for s in ("noaa", "ecmwf")]
+    with ProcessPoolExecutor(4) as ex:
+        got = dict(zip(jobs, ex.map(_air, jobs), strict=True))
+    out = {s: got[s, day, 0] for s in ("noaa", "ecmwf")}
+    for s in out if hour == 6 else ():
+        out[s][:, :, 1:] = got[s, day, 6]
+    return {**{s: upper.pack(v[None])[0] for s, v in out.items()}, "meta": json.dumps({"day": f"{day:%Y-%m-%d}", "hour": hour})}
+
+
+def get_air(store: Path, day: pd.Timestamp, patient: bool) -> tuple[dict | None, dict]:
+    """(source: air, what the day's file says about it). A fault here never costs the day: at the last starts version 2 stands in, and the file says so."""
+    f = store / "air" / f"{day:%Y-%m-%d}.npz"
+    try:
+        if not f.exists():
+            f.parent.mkdir(exist_ok=True)
+            with np.load(store / "forecasts" / f.name) as z:
+                hour = json.loads(str(z["meta"]))["hour"]
+            np.savez_compressed(f, **fetch_air(day, hour))
+            print("upper air of", day.date(), flush=True)
+        with np.load(f) as z:
+            return {s: upper.unpack(z[s][None])[0] for s in ("noaa", "ecmwf")}, {f"air/{f.name}": live.sha256(f)}
+    except Exception as e:
+        why = f"no upper air ({type(e).__name__}: {e})"
+        if patient:
+            raise NotYet(why) from None
+        print(f"::warning::{why}. Version 2 of the snowfall model stands in.", flush=True)
+        return None, {}
+
+
 def fetch_images(day: pd.Timestamp, need_all: bool) -> tuple[pd.DataFrame, dict]:
     """(site passes, satellite: complete or not)."""
     arrived = {}
@@ -114,6 +150,7 @@ def make(a, now: pd.Timestamp) -> str:
         return "too late"
     patient = now < today + PATIENCE
     taught, known = live.load(a.models)
+    steps3, known3 = live.load(a.models / "snowfall3")
     for d in ("forecasts", "viirs", "outlooks"):
         (a.store / d).mkdir(parents=True, exist_ok=True)
     runs = pd.date_range(live.first_run(target), today)
@@ -122,6 +159,7 @@ def make(a, now: pd.Timestamp) -> str:
         if not f.exists():
             np.savez_compressed(f, **fetch_runs(r, need_late=patient or r < today))
             print("forecasts of", r.date(), flush=True)
+    upper_air, air_input = get_air(a.store, today, patient)
     status_file = a.store / "viirs" / "arrived.json"
     status = json.loads(status_file.read_text()) if status_file.exists() else {}
     for d in runs:
@@ -136,14 +174,17 @@ def make(a, now: pd.Timestamp) -> str:
     sites = pd.read_csv(DATA / "sites.csv")
     with tempfile.TemporaryDirectory() as tmp:
         ecmwf, hours = join_runs(a.store, runs, Path(tmp) / "gefs.npz")
-        q = live.chances(taught, target, Path(tmp) / "gefs.npz", ecmwf, passes, sites, {s: pd.read_csv(DATA / f"{g}_orography.csv", index_col=0).to_numpy() for s, g in GROUNDS.items()})
+        grounds = {s: pd.read_csv(DATA / f"{g}_orography.csv", index_col=0).to_numpy() for s, g in GROUNDS.items()}
+        q = live.chances(taught, target, Path(tmp) / "gefs.npz", ecmwf, passes, sites, grounds, steps3, upper_air)
     todays = passes[passes.date == f"{today:%Y-%m-%d}"] if len(passes) else passes
     passed = lambda s: sorted({f"{int(v):04d}" for v in todays[todays.sat == s].pass_utc}) if len(todays) else []  # noqa: E731
     key = f"{today:%Y-%m-%d}"
     head = {"schema": "maloti.live/1", "for": f"{target:%Y-%m-%d}", "kind": live.kind(target), "made_at": f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M:%SZ}", "deadline": f"{deadline:%Y-%m-%dT%H:%M:%SZ}",
             "forecast_runs": f"{key} {hours[key]:02d} UTC", "images": {s: {"arrived": status[key][s], "passes": passed(s)} for s in live.SATS},
-            "newest_image": str(passes.date.max()) if len(passes) else None, "model": known["sha256"], "code": os.environ.get("GITHUB_SHA", "local"),
-            "inputs": {f"forecasts/{key}.npz": live.sha256(a.store / "forecasts" / f"{key}.npz"), f"viirs/{key}.csv": live.sha256(a.store / "viirs" / f"{key}.csv")},
+            "newest_image": str(passes.date.max()) if len(passes) else None, "model": known["sha256"],
+            "snowfall": {"version": 3, "model": known3["sha256"]} if upper_air else {"version": 2, "model": known["sha256"]}, "code": os.environ.get("GITHUB_SHA", "local"),
+            "inputs": {f"forecasts/{key}.npz": live.sha256(a.store / "forecasts" / f"{key}.npz"), f"viirs/{key}.csv": live.sha256(a.store / "viirs" / f"{key}.csv"),
+                       **air_input},
             "note": "Research. Chances of snow at study sites, not a warning and not travel or safety advice."}
     if pd.Timestamp.now("UTC").tz_localize(None) >= deadline and not a.now:
         return "too late"

@@ -99,7 +99,7 @@ class SiteSteps:
         return np.column_stack([snowfall2.lasting(d, row, which), (d[self.shape].to_numpy(float)[row] - self.shape_mean) / self.shape_sd])
 
     def _site(self, d, row=slice(None)):
-        at = self.sites.get_indexer(d.site_id.to_numpy()[row])
+        at = pd.Index(self.sites).get_indexer(d.site_id.to_numpy()[row])
         if (at < 0).any():
             raise ContractError("A site the model never saw")
         return at
@@ -108,7 +108,7 @@ class SiteSteps:
         if max(winters) >= 2025:
             raise ContractError("Test winters must not train a model")
         rng = lambda s: np.random.default_rng(s)  # noqa: E731
-        self.sites = pd.Index(sorted(set(record.site_id)))
+        self.sites = sorted(set(record.site_id))
         got, start = [], 0
         for d in sources:
             w, row, which = snowfall.days_of(record[record.winter.isin(winters)].reset_index(drop=True), d)
@@ -172,6 +172,10 @@ class SiteSteps:
 
     def lasted(self, d: pd.DataFrame, row: np.ndarray, which: np.ndarray) -> np.ndarray:
         return expit(self._second(d, row, which) @ self.g + self.stays[self._site(d, row)])
+
+    def stay(self, d: pd.DataFrame) -> np.ndarray:
+        """What the place and the season add to the log-odds of lasting, for each row. The rest of it is `snowfall2.lasting` times the first four of `g`."""
+        return (d[self.shape].to_numpy(float) - self.shape_mean) / self.shape_sd @ self.g[4:] + self.stays[self._site(d)]
 
 
 def odds_mean(chances: list[np.ndarray]) -> np.ndarray:

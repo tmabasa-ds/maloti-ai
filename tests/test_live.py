@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from maloti import live, snowfall
+from maloti import live, snowfall, snowfall3
 from maloti.protocol import load_protocol
 from maloti.schemas import ContractError
 
@@ -115,3 +115,48 @@ def test_unknown_unit_from_ecmwf_stops_the_run():
 def test_the_site_shows_the_replay_on_record():
     root = Path(__file__).resolve().parents[1]
     assert (root / "web/data/live_replay.json").read_bytes() == (root / "data/practice/live_replay.json").read_bytes()
+
+
+def with_version3(q: pd.DataFrame) -> pd.DataFrame:
+    rng = np.random.default_rng(1)
+    q = q.assign(fell_version2=q.fell_maloti, **{f"fellpart_{p}": rng.uniform(0, 1, len(q)).round(4) for p in live.PARTS3}, **{f"stay_{p}": rng.normal(0, 1, len(q)).round(4) for p in live.PARTS3})
+    return q.assign(**{f"fell_{n}": snowfall3.odds_mean([q[f"fellpart_{p}"] for p in ps]) for n, ps in live.FELL3.items()})
+
+
+def test_version3_windows_come_from_the_file_and_version2_stands_in_where_it_is_missing(tmp_path):
+    q, files = published(4), []
+    new = with_version3(q)
+    for day, g in q.groupby("date"):  # the second day has no upper air
+        files.append(tmp_path / f"{day:%Y-%m-%d}.json")
+        files[-1].write_text(json.dumps(live.to_json(g if day.day == 2 else new.loc[g.index], {"for": f"{day:%Y-%m-%d}"})))
+    d = live.from_json(files)
+    looks = pd.DataFrame({"site_id": "s0", "date": pd.to_datetime(["2027-06-01", "2027-06-04"]), "amount": [0.0, 0.8], "snow": [False, True]})
+    w, second, second3 = snowfall.windows(looks, 10), {p: [2.0, 0, 0, 0] for p in live.PART_READS}, {p: [1.0, 0, 0, 0] for p in live.PARTS3}
+    p = live.snowfall_windows(w, d, second, second3).iloc[0]
+    x, old = d[(d.site_id == "s0") & (d.date > "2027-06-01")], 1 / (1 + np.exp(-2))
+    curve = lambda z: 1 / (1 + np.exp(-z))  # noqa: E731
+    daily = [r.fell_maloti * (old if r.date.day == 2 else (curve(1 + r.stay_noaa3) + curve(1 + r.stay_ecmwf3)) / 2) for r in x.itertuples()]
+    assert p.maloti == pytest.approx(1 - np.prod(1 - np.array(daily)), abs=2e-4)
+    assert p.version2 == pytest.approx(live.snowfall_windows(w, d, second).maloti.iloc[0]) and p.version2 != pytest.approx(p.maloti)
+    assert set(live.ALL_FELL) <= set(p.index)
+
+
+def test_the_live_copy_of_version3_is_the_scored_model():
+    steps, about = live.load(ROOT / "models" / "live" / "snowfall3")
+    scored = json.loads((ROOT / "models" / "snowfall3" / "model.json").read_text())
+    assert about["made_from"] == scored["sha256"] and set(steps) == set(live.PARTS3)
+    assert about["second_step"] == live.second_step3(steps) and len(steps["noaa3"].sites) == 97
+
+
+def test_a_fault_in_the_upper_air_waits_first_and_never_costs_the_day(tmp_path, monkeypatch):
+    daily = pytest.importorskip("daily")
+    day = pd.Timestamp("2027-06-01")
+    (tmp_path / "forecasts").mkdir()
+    np.savez(tmp_path / "forecasts" / "2027-06-01.npz", meta=json.dumps({"day": "2027-06-01", "hour": 6}))
+
+    def absent(*_):
+        raise OSError("404")
+    monkeypatch.setattr(daily, "fetch_air", absent)
+    with pytest.raises(daily.NotYet):
+        daily.get_air(tmp_path, day, patient=True)
+    assert daily.get_air(tmp_path, day, patient=False) == (None, {}) and not list((tmp_path / "air").iterdir())
