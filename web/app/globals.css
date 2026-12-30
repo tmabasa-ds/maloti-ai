@@ -366,3 +366,15 @@ section.storm{margin-top:clamp(40px,6vw,72px)}
 .storm-col{display:flex;align-items:flex-end;height:52px}
 .storm-col i{display:block;width:100%;border-radius:3px;background:#5d7591}
 .storm-days button[aria-current] .storm-col i{background:#fff}
+.leadfigs{display:grid;gap:28px}
+@media(min-width:760px){.leadfigs{grid-template-columns:1fr 1fr}}
+.leadfig{margin:0;min-width:0}
+.leadfig figcaption{font:500 14px/1.4 var(--s);color:var(--ink);margin-bottom:6px}
+.chart .dashed{stroke-dasharray:5 5}.chart .dot.dashed{stroke-dasharray:none}
+.leadfig .pt-ctl{stroke:var(--mute);fill:var(--mute)}
+.chart .lead-ours{stroke-width:3}
+.leadkey{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;padding:0;font-size:13.5px;color:var(--soft)}
+.leadkey li{display:flex;align-items:center;gap:8px}
+.leadkey i{width:22px;border-top:2px solid var(--ice)}
+.leadkey .k-ours{border-top:3px solid var(--glow)}.leadkey .k-ecmwf{border-top-style:dashed}.leadkey .k-sat{border-color:var(--mute)}
+.leadfigs ~ .sub{margin-top:14px}.leadfigs ~ .scroll{margin-top:22px}

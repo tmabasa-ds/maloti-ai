@@ -1,5 +1,7 @@
 """Snow two to five days ahead: nothing later than the run may be used, and one day ahead must stay exactly as it was."""
+import importlib.util
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -74,3 +76,11 @@ def test_the_rule_stops_at_the_first_lead_that_fails():
     yes, no = {"clearly_better": True, "calls_hold": True}, {"clearly_better": True, "calls_hold": False}
     assert leads.horizon({1: yes, 2: yes, 3: no, 4: yes, 5: yes}) == 2
     assert leads.horizon(dict.fromkeys(leads.LEADS, yes)) == 5
+
+
+def test_the_website_shows_the_committed_scores():
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location("leads_summary", root / "scripts" / "site" / "leads_summary.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.build() == json.loads((root / "web" / "data" / "leads.json").read_text(encoding="utf-8"))  # rerun the script if this fails

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LeadTimes } from "@/components/LeadTimes";
 import { Block, Section } from "@/components/Ui";
 import { blind, REPO } from "@/lib/blind";
 import { count, pct } from "@/lib/format";
@@ -164,6 +165,7 @@ export function PracticeScores() {
         <Block title="It finds more of the snow" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
           <Calls />
         </Block>
+        <LeadTimes />
         <Block title="It works at new places" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
           <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the model is not just memorising known sites.</p>
         </Block>
@@ -202,7 +204,7 @@ export function PracticeLimits() {
   return (
     <Section title={<>What the scores <span className="accent">cover</span></>}>
       <div className="proof-foot">
-        <p>They are about snow lying on the ground the next morning at {d.sites.length} sites. They are not about how much snow falls. There, we have not shown a lead over NOAA or ECMWF.</p>
+        <p>They are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. There, we have not shown a lead over NOAA or ECMWF.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
         <p>The methods, the code and every experiment are open <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </div>
