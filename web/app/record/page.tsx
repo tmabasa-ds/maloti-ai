@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Block, PageHead } from "@/components/Ui";
-import { blind, REPO, utc } from "@/lib/blind";
+import { blind, utc } from "@/lib/blind";
 import { practice } from "@/lib/practice";
 
 const DATA: [string, string][] = [
@@ -37,10 +37,10 @@ export default function RecordPage() {
       <Block title="How it is scored" note="We use the Brier score, the standard measure for forecasts given as chances. It is lowest when the chances are both confident and right.">
         <p className="sub">A model is always scored on winters it did not learn from. From the third round of experiments onward, the rules were written down before any score was read. The 95% ranges show how far a score could move with a different sample of weather. For the blind test they come from redrawing whole weeks 2,000 times.</p>
       </Block>
-      <Block title="The blind test" note={<>The winters of 2025 and 2026 were held back until the end. The question, the pass mark, the model and the code were <a className="textlink" href={`${REPO}/blob/main/docs/BLIND_TEST.md`}>written down and frozen</a> first, and <a className="textlink" href={blind.frozen.log}>logged in a public record</a>. Then both winters were opened and scored once. The model passed.</>}>
+      <Block title="The blind test" note={<>The winters of 2025 and 2026 were held back until the end. The question, the pass mark, the model and the code were written down and frozen first, and <a className="textlink" href={blind.frozen.log}>logged in a public record</a>. Then both winters were opened and scored once. The model passed.</>}>
         <p className="sub">The pass mark: clearly beat NOAA’s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
       </Block>
-      <Block title="The live run" note={<>Every afternoon the model gives the next morning’s chances, and each file is <a className="textlink" href={`${REPO}/tree/live`}>logged in public</a> before the snow is seen. It is a trial run until it is scored, from 1 May to 30 September 2027, under <a className="textlink" href={`${REPO}/blob/main/docs/LIVE_2027_DESIGN.md`}>rules set in advance</a>.</>}>
+      <Block title="The live run" note={<>Every afternoon the model gives the next morning’s chances, and each file is logged in public before the snow is seen. It is a trial run until it is scored, from 1 May to 30 September 2027, under rules set in advance.</>}>
         <p className="sub">The blind test used the Terra and Aqua satellites. Terra stopped making new observations in December 2026, so the live run uses NOAA-20 and NOAA-21, with a separate model trained for them.</p>
       </Block>
       <Block title="Records">
@@ -50,8 +50,8 @@ export default function RecordPage() {
             <table>
               <thead><tr><th>Time (UTC)</th><th>Event</th><th>Test</th></tr></thead>
               <tbody>
-                <tr><td>{utc(blind.frozen.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>Model, rules and code frozen</a></td><td>Winters 2025 and 2026</td></tr>
-                <tr><td>{utc(blind.opened.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.opened.commit}`}>Opened and scored once</a></td><td>Winters 2025 and 2026</td></tr>
+                <tr><td>{utc(blind.frozen.utc)}</td><td>Model, rules and code frozen</td><td>Winters 2025 and 2026</td></tr>
+                <tr><td>{utc(blind.opened.utc)}</td><td>Opened and scored once</td><td>Winters 2025 and 2026</td></tr>
               </tbody>
             </table>
           </div>
@@ -67,7 +67,6 @@ export default function RecordPage() {
             </table>
           </div>
         </details>
-        <p className="sub">Every experiment is written up <a className="textlink" href={`${REPO}/tree/main/docs`}>on GitHub</a>.</p>
       </Block>
       <Block title="Scope">
         <ul className="plain">

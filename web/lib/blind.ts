@@ -34,5 +34,4 @@ function load(): Blind {
 }
 
 export const blind: Blind = load();
-export const REPO = "https://github.com/tmabasa-ds/maloti-ai";
 export const utc = (t: string) => `${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}, ${t.slice(11, 16)} UTC`;
