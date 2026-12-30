@@ -174,7 +174,8 @@ def make(a, now: pd.Timestamp) -> str:
     sites = pd.read_csv(DATA / "sites.csv")
     with tempfile.TemporaryDirectory() as tmp:
         ecmwf, hours = join_runs(a.store, runs, Path(tmp) / "gefs.npz")
-        q = live.chances(taught, target, Path(tmp) / "gefs.npz", ecmwf, passes, sites, {s: pd.read_csv(DATA / f"{g}_orography.csv", index_col=0).to_numpy() for s, g in GROUNDS.items()}, steps3, upper_air)
+        grounds = {s: pd.read_csv(DATA / f"{g}_orography.csv", index_col=0).to_numpy() for s, g in GROUNDS.items()}
+        q = live.chances(taught, target, Path(tmp) / "gefs.npz", ecmwf, passes, sites, grounds, steps3, upper_air)
     todays = passes[passes.date == f"{today:%Y-%m-%d}"] if len(passes) else passes
     passed = lambda s: sorted({f"{int(v):04d}" for v in todays[todays.sat == s].pass_utc}) if len(todays) else []  # noqa: E731
     key = f"{today:%Y-%m-%d}"
