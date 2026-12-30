@@ -29,6 +29,34 @@ const inSeason = (now: Date) => {
   const d = now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
   return d >= "2027-05-01" && d.slice(5, 7) >= "05" && d.slice(5, 7) <= "09";
 };
+const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+
+/** Outside the season: what the page is waiting for, and where today sits in the year. */
+function OffSeason({ now }: { now: Date | null }) {
+  const [y, m, d] = now ? now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" }).split("-").map(Number) as [number, number, number] : [0, 0, 0];
+  const back = Math.max(2027, m > 9 ? y + 1 : y);
+  return (
+    <div className="offseason">
+      <div className="offseason-head">
+        <div>
+          <h2>Off season</h2>
+          <p>Forecasts are not meaningful in summer.</p>
+        </div>
+        {now && <p className="offseason-back">Forecasts return<strong>1 May {back}</strong></p>}
+      </div>
+      <div className="year" role="img" aria-label="The forecast season runs from May to September.">
+        {MONTH_LETTERS.map((letter, i) => (
+          <span key={i} className={i >= 4 && i <= 8 ? "in" : undefined}>
+            {now && i === m - 1 && <i style={{ left: `${(100 * (d - 0.5)) / 31}%` }} />}
+            <b>{letter}</b>
+          </span>
+        ))}
+      </div>
+      <p className="year-key"><span className="key-in" />Forecast season, May to September{now && <><span className="key-now" />Today</>}</p>
+    </div>
+  );
+}
+
 const PLAIN_SITES = SITES.map((s) => ({ ...s, development_events: 0 }));
 const chance = (v: number) => (v < 0.005 ? "under 1%" : `${Math.round(v * 100)}%`);
 
@@ -50,8 +78,9 @@ export function ScoreTable({ s }: { s: Judged }) {
 export function Live() {
   const [data, setData] = useState<Latest | null>(null);
   const [failed, setFailed] = useState(false);
-  const [season, setSeason] = useState(false);
-  useEffect(() => setSeason(inSeason(new Date())), []);
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const season = now !== null && inSeason(now);
   useEffect(() => {
     fetch(SOURCE).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d: Latest) => { if (d.schema !== "maloti.live-site/1") throw new Error("schema"); setData(d); })
@@ -63,11 +92,11 @@ export function Live() {
     return SITES.map((s) => ({ ...s, development_events: (by.get(s.site_id) ?? 0) * 100 }));
   }, [rows]);
   if (!season) return (
-    <section className="section">
-      <p className="offseason">Off season: forecasts are not meaningful in summer.</p>
+    <section className="section section-off">
+      <OffSeason now={now} />
       <figure className="mapfig">
         <RidgeMap sites={PLAIN_SITES} max={1} />
-        <figcaption>The {SITES.length} sites the forecast covers. Forecasts return on 1 May 2027.</figcaption>
+        <figcaption>The {SITES.length} sites the forecast covers.</figcaption>
       </figure>
     </section>
   );
