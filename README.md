@@ -2,8 +2,6 @@
 
 Maloti AI gives the chance of snow lying on the ground tomorrow morning at 97 sites in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.
 
-A research project by Tiyani Mabasa and Akili Tech.
-
 See it live: [maloti.akilitech.co.za](https://maloti.akilitech.co.za)
 
 ## Results
