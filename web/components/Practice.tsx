@@ -115,6 +115,7 @@ function Counts() {
         pair("False alarms (said snow, none on the ground)", us.wrong, them.wrong, count),
       ]} />
       <p className="sub" style={{ marginTop: 18 }}>Maloti found about {Math.round(us.caught * 10)} in every 10 snowy mornings, and NOAA about {Math.round(them.caught * 10)} in 10. Maloti raised more false alarms because it says snow more often. When it said snow, it was right {pct(us.right, false)} of the time, and NOAA {pct(them.right, false)}.</p>
+      <p className="sub" style={{ marginTop: 12 }}>Worked out after the test: if Maloti says snow only at a chance of {pct(charts.matched.line, false)} or more, it raises {count(charts.matched.false)} false alarms, {charts.matched.false === them.wrong ? "the same as NOAA" : "no more than NOAA"}, and still finds {Math.round((100 * charts.matched.found) / B.snowy)}% of snowy mornings to NOAA&apos;s {pct(them.caught, false)}.</p>
     </>
   );
 }

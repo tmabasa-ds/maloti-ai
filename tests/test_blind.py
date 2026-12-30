@@ -80,3 +80,11 @@ def test_the_website_charts_match_the_blind_test():
     assert sum(m["snowy"] for m in c["months"]) == r["snowy"]
     found = sum(m["maloti"] * m["snowy"] for m in c["months"])
     assert found / r["snowy"] == pytest.approx(r["calls"][blind.MODEL]["caught"], abs=1e-3)
+
+
+def test_the_matched_false_alarms_are_no_more_than_noaa_raised():
+    c = json.loads((ROOT / "web" / "data" / "blind_charts.json").read_text(encoding="utf-8"))["matched"]
+    r = json.loads((ROOT / "data" / "practice" / "blind_test.json").read_text(encoding="utf-8"))["judges"]["sentinel2"]
+    noaa = r["calls"][blind.NOAA]
+    assert c["false"] <= noaa["called"] - round(noaa["caught"] * r["snowy"])
+    assert noaa["caught"] * r["snowy"] < c["found"] <= r["calls"][blind.MODEL]["caught"] * r["snowy"]
