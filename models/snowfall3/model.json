@@ -1,0 +1,10 @@
+{
+ "schema": "maloti.snowfall3-model/1",
+ "sha256": "bbf4cac0a36bf878cc73b0dafa5a577dde324cbdd717a625e595090f3442ce90",
+ "taught_on": "2000 to 2024 without 2020",
+ "version3": [
+  "noaa3",
+  "ecmwf3"
+ ],
+ "redraws": 1
+}
