@@ -23,27 +23,39 @@ def columns(source: str) -> list[str]:
     return [*PLAIN, *(SPREAD if source == "ens" else []), *TERRAIN]
 
 
-def features(f: dict, ground: np.ndarray, sites: pd.DataFrame) -> pd.DataFrame:
-    """One winter's inputs per site and target day, at the site's real height. Days without a run are left out."""
+def features(f: dict, ground: np.ndarray, sites: pd.DataFrame, lead: int = 1) -> pd.DataFrame:
+    """One winter's inputs per site and target day, at the site's real height. Days without a run are left out. With `lead` above 1, `f` must
+    hold the later periods too, and the days before the target come from the same run as far back as it goes."""
     w, height = mountain.bilinear(sites), sites.elevation_m.to_numpy()
     at = lambda v: np.einsum("rmpij,sij->rmps", v, w)  # noqa: E731
     t = at(f["temp"] + mountain.LAPSE_K_PER_M * ground) - 273.15 - mountain.LAPSE_K_PER_M * height
     rain = at(f["precip"])
     snow, melt = rain * np.clip((aw.NONE_ABOVE_C - t) / aw.NONE_ABOVE_C, 0, 1), np.clip(t, 0, None) / 4
-    total, gone = snow.sum(2), np.isnan(rain).any(axis=(1, 2, 3))
-    day, last, thaw, thaw_last = (np.nan_to_num(v) for v in (snow[:, :, :4].sum(2).mean(1), snow[:, :, 4].mean(1), melt[:, :, :4].sum(2).mean(1), melt[:, :, 4].mean(1)))
-    k = mountain.MELT_MM_PER_DEGREE_DAY
+    gone, k, whole = np.isnan(rain).any(axis=(1, 2, 3)), mountain.MELT_MM_PER_DEGREE_DAY, (snow, melt)
+    day, thaw = (np.nan_to_num(v[:, :, :4].sum(2).mean(1)) for v in whole)
+    snow_mid, melt_mid = ([np.nan_to_num(v[:, :, 4 * j:4 * j + 4].sum(2).mean(1)) for j in range(1, lead)] for v in whole)
+    earlier = {}  # what this run, or the ones before it, said of each of the three days before the target
+    for back in (1, 2, 3):
+        at_lead = max(lead - back, 1)
+        s, tt, m = (v[:, :, 4 * (at_lead - 1):4 * at_lead + 1] for v in (snow, t, melt))
+        was = {"snow_log": np.log1p(s.sum(2).mean(1)), "temp_mean_c": tt.mean(axis=(1, 2)), "melt_degree_days": m.sum(2).mean(1)}
+        for c, v in was.items():
+            shift = max(back - lead + 1, 0)
+            earlier[back, c] = np.vstack([np.full_like(v[:shift], np.nan), v[:len(v) - shift]])
+    rain, t, snow, melt = (v[:, :, 4 * (lead - 1):4 * lead + 1] for v in (rain, t, snow, melt))
+    total = snow.sum(2)
+    last, thaw_last = (np.nan_to_num(v[:, :, 4].mean(1)) for v in (snow, melt))
     out = {"snow_log": np.log1p(total.mean(1)), "precip_mm": rain.sum(2).mean(1), "temp_mean_c": t.mean(axis=(1, 2)), "temp_min_c": t.min(2).mean(1),
-           "freezing_margin_m": t.min(2).mean(1) / mountain.LAPSE_K_PER_M, "melt_degree_days": melt.sum(2).mean(1), "pack_log": np.log1p(mountain.snowpack(day, k * thaw, last, k * thaw_last)),
-           "recent_3d_log": np.log1p(mountain.memory(day, last, 3)), "recent_10d_log": np.log1p(mountain.memory(day, last, 10)),
+           "freezing_margin_m": t.min(2).mean(1) / mountain.LAPSE_K_PER_M, "melt_degree_days": melt.sum(2).mean(1),
+           "pack_log": np.log1p(mountain.snowpack(day, k * thaw, last, k * thaw_last, snow_mid, [k * m for m in melt_mid])),
+           "recent_3d_log": np.log1p(mountain.memory(day, last, 3, snow_mid)), "recent_10d_log": np.log1p(mountain.memory(day, last, 10, snow_mid)),
            "snow_chance": (total >= mountain.HEAVY_SNOW_MM).mean(1), "snow_spread_mm": total.std(1)}
     for back in (1, 2, 3):
         for c in ("snow_log", "temp_mean_c", "melt_degree_days"):
-            past = np.full_like(out[c], np.nan)
-            past[back:] = out[c][:-back]
+            past = earlier[back, c]
             out[f"past{back}_{c}"] = np.where(np.isnan(past), out[c], past)
     n = len(sites)
-    d = pd.DataFrame({"site_id": np.tile(sites.site_id.to_numpy(), len(f["runs"])), "date": np.repeat(f["runs"] + pd.Timedelta(days=1), n), **{c: v.ravel() for c, v in out.items()}})
+    d = pd.DataFrame({"site_id": np.tile(sites.site_id.to_numpy(), len(f["runs"])), "date": np.repeat(f["runs"] + pd.Timedelta(days=lead), n), **{c: v.ravel() for c, v in out.items()}})
     d = d[~np.repeat(gone, n)].merge(sites[["site_id", "elevation_m", *practice.SHAPE]], on="site_id", validate="m:1")
     angle = 2 * np.pi * d.date.dt.day_of_year / 365.25
     d["season_sin"], d["season_cos"], d["winter"] = np.sin(angle), np.cos(angle), d.date.dt.year
