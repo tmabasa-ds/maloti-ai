@@ -76,3 +76,4 @@ html.menu-open,html.menu-open body{overflow:hidden}
 @media(min-width:860px){.menu{display:none}}
 @media(max-height:700px){.menu-foot{display:none}}
 .gains-row .t-yr2{font-size:13px}
+.offseason-back strong{font-variant-numeric:lining-nums}
