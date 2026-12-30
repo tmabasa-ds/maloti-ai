@@ -22,7 +22,8 @@ def build() -> dict:
         best = min(("ecmwf", "ecmwf_ens"), key=lambda m: agency["error"][m])  # the stronger of ECMWF's main forecast and its ensemble on this judge
         out[k] = {"mornings": j["mornings"], "snowy": j["snowy"], "snowy_days": j["snowy_days"],
                   "gain": {**{n: gain(j["over"][c]) for n, c in RIVALS.items()}, "ecmwf": gain(agency["over"][best])},
-                  "calls": {n: {q: round(j["calls"][c][q], 4) for q in ("right", "caught")} for n, c in {"maloti": "alike", "noaa_terrain": "noaa_terrain_wide"}.items()},
+                  "calls": {n: {q: round(j["calls"][c][q], 4) for q in ("called", "right", "caught")} for n, c in {"maloti": "alike", "noaa_terrain": "noaa_terrain_wide"}.items()},
+                  "error": {n: round(j["error"][c], 4) for n, c in {"maloti": "alike", "noaa_terrain": "noaa_terrain_wide"}.items()},
                   "winters": {w: {"snowy": v["snowy"], "noaa_terrain": round(v["removed"]["noaa_terrain_wide"], 4)} for w, v in j["by_winter"].items()}}
     return {"schema": "maloti.blind-site/1", "verdict": r["verdict"], "model_sha256": r["model"], "frozen": FROZEN, "opened": OPENED, "judges": out}
 

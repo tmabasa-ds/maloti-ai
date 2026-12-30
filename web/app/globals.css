@@ -355,3 +355,11 @@ details>*:not(summary){margin-top:14px}
 
 /* The one line the Live page shows out of season */
 .offseason{margin:0 0 clamp(24px,4vw,40px);font:400 clamp(18px,2.4vw,24px)/1.45 var(--s);max-width:40ch}
+
+.bars{display:flex;flex-direction:column;gap:22px}
+.bars-title{margin:0 0 8px;font-size:14.5px}
+.bars-row{display:grid;grid-template-columns:56px 1fr 92px;gap:10px;align-items:center;margin-top:6px;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bars-track{display:block;height:12px}
+.bars-track span{display:block;height:100%;min-width:2px;background:var(--line2);border-radius:2px}
+.bars-row.ours{color:inherit}.bars-row.ours .bars-track span{background:var(--ember1)}
+.bars-text{text-align:right;white-space:nowrap}

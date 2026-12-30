@@ -71,3 +71,12 @@ def test_the_website_shows_the_committed_blind_test():
     result = json.loads((ROOT / "data" / "practice" / "blind_test.json").read_text(encoding="utf-8"))
     assert rec["verdict"] == blind.verdict(result["judges"]["own_record"], result["judges"]["sentinel2"])
     assert rec["model_sha256"] == blind.sha256(blind.FROZEN / "model.pkl.xz")
+
+
+def test_the_website_charts_match_the_blind_test():
+    c = json.loads((ROOT / "web" / "data" / "blind_charts.json").read_text(encoding="utf-8"))
+    r = json.loads((ROOT / "data" / "practice" / "blind_test.json").read_text(encoding="utf-8"))["judges"]["sentinel2"]
+    assert sum(b["n"] for b in c["reliability"]) == sum(m["n"] for m in c["months"]) == r["mornings"]
+    assert sum(m["snowy"] for m in c["months"]) == r["snowy"]
+    found = sum(m["maloti"] * m["snowy"] for m in c["months"])
+    assert found / r["snowy"] == pytest.approx(r["calls"][blind.MODEL]["caught"], abs=1e-3)
