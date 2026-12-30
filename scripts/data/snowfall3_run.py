@@ -39,6 +39,8 @@ PARTS = {"noaa3": (NOAA_IN, snowfall3.SHAPE_NOAA, ["full"], "full"), "ecmwf3": (
 VERSION3 = ("noaa3", "ecmwf3")
 BEFORE = {"full": "noaa_own", "taught": "ecmwf_taught", "ens_taught": "ecmwf_ens_taught", "ifs_own": "ecmwf_own", "ens_own": "ecmwf_ens_own"}  # version 2's parts and their names here
 MIXES = {"version3": VERSION3, "noaa3": ("noaa3",), "ecmwf3": ("ecmwf3",), "ens3": ("ens3",), "ecmwf3_both": ("ecmwf3", "ens3")}
+ENS = (2018, 2019, 2021, 2022, 2023, 2024)
+HAS = {p: set(IFS if p in ("ecmwf3", "taught", "ifs_own") else ENS if "ens" in p else WINTERS) for p in (*PARTS, *BEFORE)}  # winters with a forecast to read
 DRAWS = (None,)  # the seeds of the redraws of the storms taught on; None is every storm once
 
 
@@ -60,6 +62,16 @@ def tables(work: Path) -> dict[str, pd.DataFrame]:
     a = {"noaa": air("noaa", WINTERS), "ifs": air("ecmwf", IFS)}
     with_day = lambda d, x: d[pd.MultiIndex.from_frame(d[snowfall.KEY]).isin(pd.MultiIndex.from_frame(x[snowfall.KEY]))]  # noqa: E731
     return {k: snowfall3.with_air(with_day(s[k], a[f]), a[f]) for k, f in (("full", "noaa"), ("noaa", "noaa"), ("ifs", "ifs"), ("ens", "ifs"))}
+
+
+def _kept(job):
+    """A finished job is kept on disk, so that a stopped run goes on where it was."""
+    part, winters, draw, work, _ = job
+    f = work / "jobs" / f"{part}_{draw}_{min(set(WINTERS) - winters)}.pkl"
+    if not f.exists():
+        f.parent.mkdir(exist_ok=True)
+        pd.to_pickle(_fit(job), f)
+    return pd.read_pickle(f)
 
 
 def _fit(job):
@@ -108,14 +120,15 @@ def show(name: str, j: dict) -> None:
 
 
 def building(a) -> None:
-    pd.to_pickle(tables(a.work), a.work / "tables3.pkl")
+    if not (a.work / "tables3.pkl").exists():
+        pd.to_pickle(tables(a.work), a.work / "tables3.pkl")
     record = {"own_record": pd.read_pickle(a.work / "record.pkl"), "sentinel2": sentinel(pd.read_csv(DATA / "sentinel2.csv.gz"))}
     judged = pd.concat([w.assign(judge=k) for k, w in record.items()], ignore_index=True)
     folds = [set(WINTERS[k::8]) for k in range(8)]
     jobs = [(p, set(WINTERS) - f, d, a.work, judged[judged.winter.isin(f)].drop(columns="judge").drop_duplicates(WINDOW))
-            for p in (*PARTS, *BEFORE) for d in (DRAWS if p in PARTS else (None,)) for f in folds]
+            for p in (*PARTS, *BEFORE) for d in (DRAWS if p in PARTS else (None,)) for f in folds if f & HAS[p]]
     with ProcessPoolExecutor(a.workers) as ex:
-        got = list(ex.map(_fit, jobs))
+        got = list(ex.map(_kept, jobs))
     tries = lambda p: [pd.concat([g[1] for g, j in zip(got, jobs, strict=True) if j[0] == p and j[2] == d], ignore_index=True) for d in (DRAWS if p in PARTS else (None,))]  # noqa: E731
     per = {p: tries(p) for p in (*PARTS, *BEFORE)}
     pd.to_pickle(per, a.work / "building_days.pkl")

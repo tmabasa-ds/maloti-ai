@@ -43,3 +43,42 @@ Judges: Sentinel-2 windows (up to 10 days) and our own record (up to 7). Error i
 - The level: expected over seen snowfalls between 0.8 and 1.25.
 
 Whatever comes out is reported, and a miss is a miss.
+
+## The choice, written before the check
+Made on the building winters alone, late on 29 December 2026. 2025 and 2026 had been scored by nothing new when this was committed.
+
+**Version 3** is two parts whose daily chances are averaged as odds:
+- `noaa3`: NOAA's forecast with version 1's inputs, plus the air above (`snowfall3.AIR`).
+- `ecmwf3`: ECMWF's main forecast with version 2's plain inputs, plus the air above, taught on NOAA's 24 winters and ECMWF's eight together.
+
+Both parts give each place its own say in both steps, use calmer trees (at least 200 site-days in a leaf), and let height, slope, aspect and season bear on
+whether snow lasted.
+
+About 40 variants were scored on the building winters. The change in error against what each was added to, own record / Sentinel-2, and winters better of 24 / 6:
+
+| Idea | Change | Winters better | Kept |
+|---|---|---|---|
+| A. Timing, members, wet bulb near the ground | -1.5% / +2.1% | 16 / 2 | no |
+| B. Run issued a day earlier | -0.2% / -0.1% | 16 / 3 | no |
+| C. Calmer trees | -0.3% / -0.5% | 18 / 5 | yes |
+| C. Many models on redrawn storms (7) | +0.7% / -0.7% | 13 / 4 | no |
+| D. Height, slope, aspect and season in "did it last" | -0.9% / -1.1% | 16 / 4 | yes |
+| E. More looks to learn from (three ways) | -0.4 to -0.9% / -0.1 to +0.2% | up to 17 / | no |
+| New: each place its own say | -2.3% / -2.1% | 20 / 5 | yes |
+| New: each place its own answer to wind | +0.2% / -0.9% | 10 / 3 | no |
+| G and H together, NOAA (two models averaged) | -1.4% / -1.8% | 16 / 4 | yes, in one model |
+| G and H together, ECMWF | -6.3% / -2.7% | 6 of 8 / 4 | yes |
+| H alone, NOAA | 0% / -0.9% | 12 / 3 | with G |
+| I. Wet bulb in the free air alone | +0.3% / +1.0% | 13 / 2 | with G only |
+| J. Storm types and the day's pressure pattern | +1.0% / +1.4% | 12 / 2 | no |
+| K. Physics with learned constants, averaged in | +0.8% / -1.1% | 9 / 2 | no |
+| F. ECMWF's ensemble as a third part | -0.3% / +1.9% | mixed | no |
+| Averaging odds in place of chances | -0.5% / -0.6% | 7 of 8 / 5 | yes |
+| Weights learned for the parts | +2.5% / -0.3% | 3 of 8 / 3 | no |
+
+"New" ideas were not on the list above. They came from looking at where the error on the building winters lies: about 60% of it is which places get snow within a
+storm, not whether there is a storm.
+
+An estimate from one to five members says 31 of NOAA's members in place of five would take off about 1% more. Not done.
+
+The rivals of the check are named in `scripts/data/snowfall3_run.py` (`RIVALS_NOW`, `RIVALS_V2`, `RIVALS_V3`), and `claims` works out the answers.
