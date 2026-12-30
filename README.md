@@ -11,7 +11,7 @@ See it live: [maloti.akilitech.co.za](https://maloti.akilitech.co.za)
 | Compared with | Less forecast error | 95% range |
 |---|---|---|
 | NOAA's forecast, taught the terrain | 54% | 36 to 65% |
-| ECMWF's forecast, taught the terrain | 44% | 24 to 57% |
+| ECMWF's forecast, taught the terrain | 44% | 24 to 56% |
 | Satellite images alone | 38% | 25 to 50% |
 
 - On our own satellite snow record the model was ahead of NOAA's forecast with the terrain in all 26 winters.
@@ -62,7 +62,7 @@ Open `demo_run\runs\record\report.html`. It is one static page with no scripts a
 6. `maloti report` builds the research record.
 
 ### After MODIS: the VIIRS label
-MODIS is being switched off from late 2026, so the label for the 2027 season comes from VIIRS, if the protocol's handover rule is met. Earth Engine does not carry the VIIRS snow product, so the route is NASA AppEEARS:
+Terra, which carries one of the two MODIS instruments, stopped making new observations in December 2026, so the label for the 2027 season comes from VIIRS, if the protocol's handover rule is met. Earth Engine does not carry the VIIRS snow product, so the route is NASA AppEEARS:
 
 1. `maloti viirs-points` writes a point grid covering each site's 3 km buffer at the 375 m VIIRS spacing. Submit it to AppEEARS as a point sample for the VIIRS daily snow cover product (VJ110A1 or VNP10A1, version 2), layers NDSI_Snow_Cover and Basic_QA.
 2. `maloti viirs-aggregate --appeears <AppEEARS csv> --product VJ110A1.002 --out data/viirs_snow_2024.csv` builds the same observation table the MODIS export produces.
@@ -81,7 +81,8 @@ Run `maloti status` at any point.
 - `protocol/protocol.json` is the hashed pre-analysis plan. Editing it after freezing breaks the lock on purpose.
 - `src/maloti/` is the package. See docs/ARCHITECTURE.md.
 - `docs/DECISIONS.md` records the design choices and why.
-- `docs/protocol.md` is the plan in plain language.
+- `docs/protocol.md` is the first study plan in plain language.
+- `docs/README.md` lists every experiment, with its rules and results.
 
 ## Development
 ```powershell

@@ -15,12 +15,15 @@ const description =
   "A research model for the chance of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://maloti.akilitech.co.za"),
+  alternates: { canonical: "./" },
   title: { default: "Maloti Earth", template: "%s | Maloti Earth" },
   description,
   applicationName: "Maloti Earth",
   robots: record.synthetic ? { index: false, follow: false } : { index: true, follow: true },
   appleWebApp: { capable: true, title: "Maloti Earth", statusBarStyle: "black-translucent" },
-  openGraph: { title: "Maloti Earth", description, type: "website" },
+  openGraph: { siteName: "Maloti Earth", type: "website", locale: "en_ZA", url: "./", images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Maloti Earth: will snow be lying tomorrow?" }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#030b17" };

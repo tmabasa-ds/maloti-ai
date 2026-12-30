@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Website review: all 97 sites are now on the maps (one was off the bottom edge), and the border comes from OpenStreetMap, which moves four sites near it from South Africa to Lesotho (85 and 12, not 81 and 16). Winter charts fit a phone. Data credits, link previews and page descriptions added. `docs/README.md` lists every experiment. Stray package files removed. Scores are unchanged.
+
 - One to five days ahead (`docs/LEAD_TIMES_DESIGN.md`, `docs/LEAD_TIMES_RESULTS.md`, `src/maloti/leads.py`): the blind test's model, taught once per lead, still makes 24% less error than NOAA's and ECMWF's forecasts with the terrain five days ahead (Sentinel-2, 2021 to 2026, winters used before). For new snow on bare ground the rule is met one day ahead only. The Results page shows both. Protocol 1.2.1 and the live run are unchanged.
 
 - The blind test (`docs/BLIND_TEST.md`, `docs/BLIND_TEST_RESULTS.md`): the model, rules and pass mark were frozen and publicly logged, then the winters of 2025 and 2026 were opened and scored once. **Passed.** Error on Sentinel-2 is 54% below NOAA's forecast with the terrain and 38% below the satellites alone. The website and README now lead with it. Those winters are used and can never be a blind test again. Protocol 1.2.1 is unchanged.

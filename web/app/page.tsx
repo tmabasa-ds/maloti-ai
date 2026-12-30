@@ -5,7 +5,7 @@ import { PracticeResult } from "@/components/Practice";
 import { Verdict } from "@/components/Verdict";
 import { primary, record } from "@/lib/record";
 
-export const metadata: Metadata = { title: { absolute: "Maloti Earth: does the terrain know where snow will lie?" } };
+export const metadata: Metadata = { title: { absolute: "Maloti Earth: snow forecasts for the Maloti-Drakensberg" } };
 
 export default function Overview() {
   const r = primary?.result;

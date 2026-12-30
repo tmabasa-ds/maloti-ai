@@ -1,6 +1,6 @@
 # A tougher ECMWF rival
 
-Written and committed before any of these rivals was fitted. Jack wants funding partly to rival ECMWF, so the claim in `docs/AI_WEATHER_1_RESULTS.md` will be read closely. The hostile review (`docs/HOSTILE_REVIEW.md`) found that our NOAA rival was weak. This asks the same of ECMWF. It comes after the exam winters have been read many times: it can take a claim away, but it is not a new test. 2025 and 2026 are not read.
+Written and committed before any of these rivals was fitted. The claim against ECMWF will be read closely, so it needs a strong rival. The hostile review (`docs/HOSTILE_REVIEW.md`) found that our NOAA rival was weak. This asks the same of ECMWF. It comes after the exam winters have been read many times: it can take a claim away, but it is not a new test. 2025 and 2026 are not read.
 
 ## Was the ECMWF rival weak?
 
@@ -27,3 +27,5 @@ The headline is our error against **the rival that does best on that judge**, pi
 - A claim **survives** only if the range against the best rival is above zero on Sentinel-2 and on our own record.
 
 Also reported: NOAA with terrain against ECMWF with terrain, neither with satellite images, which shows whose weather forecast is better here once both know the mountains. And our snowfall model trained on 2016 to 2019 only, against `ifs_past`, so that both had the same winters.
+
+Wording of the opening paragraph edited on 30 December 2026. The rules are unchanged.

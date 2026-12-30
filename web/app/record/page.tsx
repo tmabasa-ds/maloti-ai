@@ -4,14 +4,14 @@ import { blind, REPO, utc } from "@/lib/blind";
 import { practice } from "@/lib/practice";
 
 const DATA: [string, string][] = [
-  ["Weather forecast", "NOAA's GEFSv12 ensemble, five members: snowfall, temperature, wind and moisture for the next day"],
+  ["Weather forecast", "GEFSv12, the ensemble forecast of NOAA, the US weather agency, five members: snowfall, temperature, wind and moisture for the next day"],
   ["Satellite images", "MODIS on Terra and Aqua for the past winters, and VIIRS on NOAA-20 and NOAA-21 for the live run"],
   ["Terrain", "Height, slope and the direction each site faces, from the SRTM elevation survey"],
   ["Judges", "Copernicus Sentinel-2 first, then our own satellite snow record and USGS Landsat"],
-  ["Rival forecasts", "NOAA's and ECMWF's, both taught the same terrain"],
+  ["Rival forecasts", "NOAA’s, and that of ECMWF, the European weather centre, both taught the same terrain"],
 ];
 
-export const metadata: Metadata = { title: "Method" };
+export const metadata: Metadata = { title: "Method", description: "How the Maloti Earth snow model is made: its data, the model, how it is scored, and the blind test on the winters of 2025 and 2026." };
 
 export default function RecordPage() {
   return (
@@ -29,13 +29,16 @@ export default function RecordPage() {
         </div>
       </Block>
       <Block title="The model" note="Boosted decision trees, a standard method for learning from many measurements at once.">
-        <p className="sub">For each site the model looks at tomorrow&apos;s forecast, the last five days of satellite readings, how much snow was left and how fast it melts, what sites at the same height show, and the terrain. It then gives one number: the chance of snow on at least {Math.round(practice.label.snow_fraction_min * 100)}% of the ground within 3 km.</p>
+        <p className="sub">For each site the model looks at tomorrow’s forecast, the last five days of satellite readings, how much snow was left and how fast it melts, what sites at the same height show, and the terrain. It then gives one number: the chance of snow on at least {Math.round(practice.label.snow_fraction_min * 100)}% of the ground within 3 km. A morning counts only when satellites could see at least {Math.round(practice.label.clear_min * 100)}% of that ground.</p>
       </Block>
       <Block title="How it is scored" note="We use the Brier score, the standard measure for forecasts given as chances. It is lowest when the chances are both confident and right.">
-        <p className="sub">A model is always scored on winters it did not learn from. The rules for each round were written down before scoring from round 3 onward. The 95% ranges come from redrawing the winters, and the days within them, many times.</p>
+        <p className="sub">A model is always scored on winters it did not learn from. From the third round of experiments onward, the rules were written down before any score was read. The 95% ranges show how far a score could move with a different sample of weather. For the blind test they come from redrawing whole weeks 2,000 times.</p>
       </Block>
       <Block title="The blind test" note={<>The winters of 2025 and 2026 were held back until the end. The question, the pass mark, the model and the code were <a className="textlink" href={`${REPO}/blob/main/docs/BLIND_TEST.md`}>written down and frozen</a> first, and <a className="textlink" href={blind.frozen.log}>logged in a public record</a>. Then both winters were opened and scored once. The model passed.</>}>
-        <p className="sub">The pass mark: clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
+        <p className="sub">The pass mark: clearly beat NOAA’s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
+      </Block>
+      <Block title="The live run" note={<>Every afternoon the model gives the next morning’s chances, and each file is <a className="textlink" href={`${REPO}/tree/live`}>logged in public</a> before the snow is seen. It is a trial run until it is scored, from 1 May to 30 September 2027, under <a className="textlink" href={`${REPO}/blob/main/docs/LIVE_2027_DESIGN.md`}>rules set in advance</a>.</>}>
+        <p className="sub">The blind test used the Terra and Aqua satellites. Terra stopped making new observations in December 2026, so the live run uses NOAA-20 and NOAA-21, with a separate model trained for them.</p>
       </Block>
       <Block title="Records">
         <details>
@@ -54,14 +57,14 @@ export default function RecordPage() {
           <summary>Data fingerprints</summary>
           <div className="scroll">
             <table>
-              <thead><tr><th>File</th><th>Fingerprint (SHA-256)</th></tr></thead>
+              <thead><tr><th>File</th><th>SHA-256, first 16 characters</th></tr></thead>
               <tbody>
                 <tr><td>Models of the blind test</td><td className="mono">{blind.model_sha256.slice(0, 16)}</td></tr>
               </tbody>
             </table>
           </div>
         </details>
-        <p className="sub">Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
+        <p className="sub">Every experiment is written up <a className="textlink" href={`${REPO}/tree/main/docs`}>on GitHub</a>.</p>
       </Block>
       <Block title="Scope">
         <ul className="plain">

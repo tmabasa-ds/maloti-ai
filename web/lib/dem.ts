@@ -15,7 +15,7 @@ export interface Dem {
   kmY: number;
 }
 
-/** The Maloti-Drakensberg, both sides of the Lesotho and South Africa border, 27.5 to 29.95 E, 28.3 to 30.7 S. */
-export const REGION: Dem = { file: "/dem/region.bin", w: 288, h: 320, south: -30.7, west: 27.5, north: -28.3, east: 29.95, kmX: 237.38, kmY: 265.37 };
+/** The Maloti-Drakensberg, both sides of the Lesotho and South Africa border, 27.5 to 29.95 E, 28.3 to 30.9 S. */
+export const REGION: Dem = { file: "/dem/region.bin", w: 288, h: 347, south: -30.9, west: 27.5, north: -28.3, east: 29.95, kmX: 237.38, kmY: 287.49 };
 
 export const DEM_CREDIT = "Elevation data: SRTM via AWS Terrain Tiles";
