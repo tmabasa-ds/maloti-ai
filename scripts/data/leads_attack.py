@@ -34,12 +34,14 @@ def main() -> None:
             f = lambda v: " ".join(f"{x:+.0%}" for x in v)  # noqa: E731
             wd = [review.compare(q, M, r, u["bootstrap_draws"], u["seed"])["skill_95pct"] for r in RIVALS]
             c = review.calls(q, M)
-            print(f"{n} {name:21s} NOAA, ECMWF, satellites: all {f(removed(q, r) for r in RIVALS)} | lowest by winters and days {f(w[0] for w in wd)} | without best 3 weeks {f(without_best(q, r) for r in RIVALS)}",
+            print(f"{n} {name:21s} NOAA, ECMWF, satellites: all {f(removed(q, r) for r in RIVALS)}",
+                  f"| lowest by winters and days {f(w[0] for w in wd)} | without best 3 weeks {f(without_best(q, r) for r in RIVALS)}",
                   f"| 2021-24 {f(removed(q[q.winter < 2025], r) for r in RIVALS)} | 2025-26 {f(removed(q[q.winter >= 2025], r) for r in RIVALS)}",
                   f"| above 3000 m {f(removed(q[q.site_id.map(top) > 3000], r) for r in RIVALS)} | said/seen {q[M].mean() / q.y.mean():.2f} | right {c['right']:.0%} caught {c['caught']:.0%}")
     a, b = (round3.referee(pd.read_csv(ROOT / "data" / "leads" / f"leads_{n}.csv.gz", parse_dates=["date"]), seen) for n in (1, 5))
     j = a.merge(b[[*leads.KEY, M]], on=leads.KEY, suffixes=("", "_5"))
-    print("one-day against five-day, error removed:", blind.versus(j.rename(columns={f"{M}_5": "five"}), "five", 2000, 1)["removed_95pct"], "rank agreement", round(float(np.corrcoef(j[M], j[f"{M}_5"])[0, 1]), 2))
+    print("one-day against five-day, error removed:",
+          blind.versus(j.rename(columns={f"{M}_5": "five"}), "five", 2000, 1)["removed_95pct"], "rank agreement", round(float(np.corrcoef(j[M], j[f"{M}_5"])[0, 1]), 2))
 
 
 if __name__ == "__main__":
