@@ -71,11 +71,21 @@ export function Live() {
       </figure>
       <Block title="The highest chances" note={`Snow lying at the site that morning, and fresh snow in the day before it. ECMWF and NOAA are taught the same terrain. Only our model also sees satellite images. Forecasts from ${n.forecast_runs}${n.newest_image ? `, newest picture ${short(n.newest_image)}` : ", no picture yet"}.`}>
         <div className="scroll">
-          <table>
-            <thead><tr><th>Site</th><th className="num">Elevation</th><th className="num">On the ground: Maloti</th><th className="num">ECMWF</th><th className="num">NOAA</th><th className="num">Fresh snow: Maloti</th><th className="num">ECMWF</th></tr></thead>
+          <table className="tight">
+            <thead><tr><th>Snow on the ground</th><th className="num">Maloti</th><th className="num">ECMWF</th><th className="num">NOAA</th></tr></thead>
             <tbody>
               {rows.slice(0, 8).map((r) => (
-                <tr key={r.id}><td>{r.id}</td><td className="num">{Math.round(height.get(r.id) ?? 0)} m</td><td className="num">{chance(r.cover.maloti)}</td><td className="num">{chance(r.cover.ecmwf_ens)}</td><td className="num">{chance(r.cover.noaa)}</td><td className="num">{chance(r.fell.maloti)}</td><td className="num">{chance(r.fell.ecmwf)}</td></tr>
+                <tr key={r.id}><td>{r.id}, {Math.round(height.get(r.id) ?? 0)} m</td><td className="num">{chance(r.cover.maloti)}</td><td className="num">{chance(r.cover.ecmwf_ens)}</td><td className="num">{chance(r.cover.noaa)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="scroll" style={{ marginTop: 28 }}>
+          <table className="tight">
+            <thead><tr><th>Fresh snow</th><th className="num">Maloti</th><th className="num">ECMWF</th></tr></thead>
+            <tbody>
+              {rows.slice(0, 8).map((r) => (
+                <tr key={r.id}><td>{r.id}, {Math.round(height.get(r.id) ?? 0)} m</td><td className="num">{chance(r.fell.maloti)}</td><td className="num">{chance(r.fell.ecmwf)}</td></tr>
               ))}
             </tbody>
           </table>

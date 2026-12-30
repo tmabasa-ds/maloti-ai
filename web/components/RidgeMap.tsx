@@ -128,12 +128,14 @@ export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that giv
       for (const s of sites) {
         const x = X(s.longitude), y0 = Yb(s.latitude) - lift(at(s.latitude, s.longitude)), y1 = y0 - 22;
         const k = Math.sqrt((s.development_events ?? 0) / top);
+        // on a chance map (max given) every site must show, even when all chances are near zero
+        const base = few ? 2.5 : max ? (narrow ? 2 : 2.4) : narrow ? 1.2 : 1.5;
         ctx.strokeStyle = "rgba(242,184,160,.8)"; ctx.lineWidth = 1;
         if (few) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
         ctx.fillStyle = LOOK[country(s.latitude, s.longitude)].dot;
-        ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3), 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(x, y0, base + k * (narrow ? 1.8 : 3), 0, 7); ctx.fill();
         ctx.strokeStyle = "rgba(3,11,23,.8)"; ctx.lineWidth = 1; ctx.stroke();
-        dots.push([x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3) + 1]);
+        dots.push([x, y0, base + k * (narrow ? 1.8 : 3) + 1]);
         labels.push({ x, y: y1 - 8, id: s.site_id });
       }
       ctx.fillStyle = "#eef2f6"; ctx.textAlign = "left";
