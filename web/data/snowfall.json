@@ -56,5 +56,55 @@
    -0.3144,
    0.2401
   ]
+ },
+ "own_record": {
+  "snowfalls": 484,
+  "calls": {
+   "maloti": {
+    "called": 391,
+    "right": 0.9079,
+    "caught": 0.7335
+   },
+   "ecmwf": {
+    "called": 473,
+    "right": 0.7674,
+    "caught": 0.75
+   },
+   "noaa": {
+    "called": 402,
+    "right": 0.8557,
+    "caught": 0.7107
+   }
+  },
+  "over": {
+   "ecmwf": {
+    "removed": 0.2196,
+    "range": [
+     0.0231,
+     0.3741
+    ]
+   },
+   "ecmwf_ens": {
+    "removed": 0.2066,
+    "range": [
+     0.0433,
+     0.3411
+    ]
+   },
+   "noaa": {
+    "removed": 0.14,
+    "range": [
+     0.0646,
+     0.2089
+    ]
+   },
+   "version2": {
+    "removed": 0.1355,
+    "range": [
+     0.0444,
+     0.2147
+    ]
+   }
+  }
  }
 }
