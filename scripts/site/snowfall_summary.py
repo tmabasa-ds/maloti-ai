@@ -14,11 +14,15 @@ SAME_METHOD = "ecmwf3"  # ECMWF's forecast put through our own method
 
 
 def build() -> dict:
-    j = json.loads((ROOT / "data" / "practice" / "snowfall3_check.json").read_text(encoding="utf-8"))["judges"]["sentinel2"]
+    j = json.loads((ROOT / "data" / "practice" / "snowfall3_check.json").read_text(encoding="utf-8"))["judges"]
+    j, own = j["sentinel2"], j["own_record"]
     gain = lambda g: {"removed": round(g["removed"], 4), "range": [round(v, 4) for v in g["removed_95pct"]]}  # noqa: E731
+    calls = lambda s: {n: {q: round(s["calls"][c][q], 4) for q in ("called", "right", "caught")} for n, c in CALLS.items()}  # noqa: E731
+    over = lambda s: {n: gain(s["over"][c]) for n, c in OVER.items()}  # noqa: E731
     return {"schema": "maloti.snowfall-site/1", "cases": j["mornings"], "snowfalls": j["snowy"], "days": j["snowy_days"],
-            "calls": {n: {q: round(j["calls"][c][q], 4) for q in ("called", "right", "caught")} for n, c in CALLS.items()},
-            "over": {n: gain(j["over"][c]) for n, c in OVER.items()}, "same_method": gain(j["over"][SAME_METHOD])}
+            "calls": calls(j),
+            "over": over(j), "same_method": gain(j["over"][SAME_METHOD]),
+            "own_record": {"snowfalls": own["snowy"], "calls": calls(own), "over": over(own)}}
 
 
 if __name__ == "__main__":
