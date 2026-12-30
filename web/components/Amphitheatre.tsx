@@ -91,7 +91,7 @@ const RIDGES = ([
 });
 
 /** A night sky with the brightest stars kept clear of the wall. */
-const STARS = Array.from({ length: 90 }, (_, i) => ({ x: rnd(i + 900) * 100, y: rnd(i + 1300) * 60, r: 0.04 + Math.pow(rnd(i + 1700), 3) * 0.13, o: 0.25 + rnd(i + 2100) * 0.6 }));
+const STARS = Array.from({ length: 90 }, (_, i) => ({ x: rnd(i + 900) * 100, y: rnd(i + 1300) * 60, r: 0.03 + Math.pow(rnd(i + 1700), 3) * 0.06, o: 0.25 + rnd(i + 2100) * 0.6 }));
 
 /** A survey-style mark on the block people know by name. dir: which way the label hangs. */
 const PINS = [{ x: 90.6, name: "The Sentinel", h: "3,165 m", dir: "up" }] as const;
