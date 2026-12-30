@@ -1,1 +1,3 @@
 The models of the live winter of 2027, made by `scripts/live/teach.py` from the development winters 2000 to 2024 (without 2020). `model.json` holds the fingerprint of the file, the library versions and the second step's numbers. The program never opens a file whose fingerprint is not the one written there. From 1 May to 30 September 2027 these files do not change (docs/LIVE_2027_DESIGN.md).
+
+`snowfall3/` holds version 3 of the snowfall model: the parts of `models/snowfall3/`, not taught again, saved by `scripts/live/bring3.py` in a form the pinned libraries of the live run can open. `model.json` there also gives every number of the second step, so that anyone can work out a window from the published files.

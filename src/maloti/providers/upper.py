@@ -60,8 +60,9 @@ def message_at_points(message: bytes, smooth: bool) -> np.ndarray:
     return at_points(v, 90 + half, -d, lon - half, d)
 
 
-def noaa(run: pd.Timestamp) -> np.ndarray:
-    out, day = np.full((5, 3, 5, len(LATS), len(LONS)), np.nan), f"{run:%Y%m%d}"
+def noaa(run: pd.Timestamp, hour: int = 0, steps: tuple = gefs.STEPS) -> np.ndarray:
+    """`hour` and `steps` other than these only for runs since 2020."""
+    out, day = np.full((5, 3, len(steps), len(LATS), len(LONS)), np.nan), f"{run:%Y%m%d}"
     names = (("TMP", "tmp"), ("HGT", "hgt"), ("SPFH", "spfh"), ("UGRD", "ugrd"), ("VGRD", "vgrd"))
     kept = [(a, b) for a in range(5) for b in range(3) if (a, b) != (1, 0)]
     if run.year < 2020:
@@ -73,8 +74,8 @@ def noaa(run: pd.Timestamp) -> np.ndarray:
                 if (v, level, when) in want:
                     out[a, b, want[v, level, when]] = message_at_points(gefs._get(url, first, last), False)
     else:
-        for j, h in enumerate(gefs.STEPS):
-            url = f"{gefs.OPERATIONAL}/gefs.{day}/00/atmos/pgrb2ap5/gec00.t00z.pgrb2a.0p50.f{h:03d}"
+        for j, h in enumerate(steps):
+            url = f"{gefs.OPERATIONAL}/gefs.{day}/{hour:02d}/atmos/pgrb2ap5/gec00.t{hour:02d}z.pgrb2a.0p50.f{h:03d}"
             want = {("RH" if names[a][0] == "SPFH" else names[a][0], f"{LEVELS[b]} mb", f"{h} hour fcst"): (a, b) for a, b in kept}
             for first, last, v, level, when in gefs.parse_index(gefs._get(url + ".idx").decode()):
                 if (v, level, when) in want:
@@ -87,7 +88,8 @@ def noaa(run: pd.Timestamp) -> np.ndarray:
     return out
 
 
-def ecmwf(run: pd.Timestamp) -> np.ndarray:
+def ecmwf(run: pd.Timestamp, hour: int = 0, steps: tuple = gefs.STEPS) -> np.ndarray:
+    """`hour` and `steps` other than these only for runs of the live winter."""
     if run.year <= 2022:
         from numcodecs import Blosc
 
@@ -98,9 +100,9 @@ def ecmwf(run: pd.Timestamp) -> np.ndarray:
             out.append(at_points(a[1:6][:, rows].transpose(1, 0, 3, 2), -90, 1.5, 0, 1.5) / (9.80665 if name == "geopotential" else 1))
         return np.stack(out)
     early, day = run < pd.Timestamp("2023-07-12"), f"{run:%Y%m%d}"
-    base, folder, out = aw.ECMWF_EARLY if early else aw.ECMWF, "0p4-beta" if run.year == 2023 else "ifs/0p25", np.zeros((5, 3, 5, len(LATS), len(LONS)))
-    for j, h in enumerate(gefs.STEPS):
-        url = f"{base}/{day}/00z/{folder}/oper/{day}000000-{h}h-oper-fc"
+    base, folder, out = aw.ECMWF_EARLY if early else aw.ECMWF, "0p4-beta" if run.year == 2023 else "ifs/0p25", np.zeros((5, 3, len(steps), len(LATS), len(LONS)))
+    for j, h in enumerate(steps):
+        url = f"{base}/{day}/{hour:02d}z/{folder}/oper/{day}{hour:02d}0000-{h}h-oper-fc"
         rows = {(r["param"], int(r["levelist"])): r for r in map(json.loads, aw._busy_get(url + ".index").decode().splitlines()) if r["levtype"] == "pl"}
         whole = aw._busy_get(url + ".grib2") if early else None  # Amazon's copy refuses most requests, so one large one
         for a, p in enumerate(("t", "gh", "q", "u", "v")):

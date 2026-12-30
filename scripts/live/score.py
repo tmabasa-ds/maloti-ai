@@ -57,14 +57,14 @@ def own_record(store: Path, taught: live.Taught, first: pd.Timestamp) -> pd.Data
     return round8.by_day(round8.measure(taught.reader, t, taught.reader_inputs), sorted(t.site_id.unique()), pd.date_range(t.date.min(), t.date.max()))
 
 
-def scores(d: pd.DataFrame, seen: pd.DataFrame, read: pd.DataFrame, taught: live.Taught) -> dict:
+def scores(d: pd.DataFrame, seen: pd.DataFrame, read: pd.DataFrame, taught: live.Taught, second3: dict) -> dict:
     cover = d.rename(columns={f"cover_{m}": m for m in live.COVER}).assign(winter=d.date.dt.year)
     looks = {"sentinel2": live.looks_sentinel(seen), "own_record": read[read.y.notna()][[*live.KEY, "y"]].astype({"y": int})}
     fresh = {"sentinel2": snowfall.windows(snowfall.looks_sentinel(seen), snowfall.SENTINEL_MAX_DAYS), "own_record": snowfall.windows(snowfall.looks_read(read), snowfall.MAX_DAYS)}
     out = {"days": int(d.date.nunique()), "cover": {k: live.judge(cover.merge(v, on=live.KEY, validate="1:1"), live.COVER, live.ECMWF_COVER, taught.proto, 10) for k, v in looks.items()}, "fell": {}}
     for k, w in fresh.items():
-        p = live.snowfall_windows(w, d, taught.second_step()) if len(w) else pd.DataFrame()
-        out["fell"][k] = live.judge(p, tuple(live.FELL), live.ECMWF_FELL, taught.proto, 8) if len(p) else {"mornings": 0, "snowy": 0, "snowy_days": 0, "enough": False}
+        p = live.snowfall_windows(w, d, taught.second_step(), second3) if len(w) else pd.DataFrame()
+        out["fell"][k] = live.judge(p, live.ALL_FELL, live.ALL_ECMWF_FELL, taught.proto, 8) if len(p) else {"mornings": 0, "snowy": 0, "snowy_days": 0, "enough": False}
     return out
 
 
@@ -76,6 +76,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     now = pd.Timestamp.now("UTC").tz_localize(None)
     taught, _ = live.load(a.models)
+    second3 = live.second_step3(live.load(a.models / "snowfall3")[0])
     log = json.loads((a.store / "attested.json").read_text()) if (a.store / "attested.json").exists() else {}
     files = {pd.Timestamp(f.stem): f for f in sorted((a.store / "outlooks").glob("2*.json"))}
     in_time = {d: f for d, f in files.items() if (e := log.get(f"{d:%Y-%m-%d}")) and e["sha256"] == live.sha256(f) and pd.Timestamp(e["logged_at"]).tz_localize(None) <= d + live.DEADLINE}
@@ -84,7 +85,7 @@ def main(argv=None) -> int:
     rec = {"schema": "maloti.live-scores/1", "made_at": f"{now:%Y-%m-%dT%H:%M:%SZ}", "finished": bool(now > live.LAST_SCORED + pd.Timedelta(days=5))}
     for name in ("rehearsal", "live"):
         mine = [d for d in past if live.kind(d) == name]
-        rec[name] = scores(live.from_json([in_time[d] for d in mine]), seen, own_record(a.store, taught, min(mine) - pd.Timedelta(days=1)), taught) if mine else {"days": 0}
+        rec[name] = scores(live.from_json([in_time[d] for d in mine]), seen, own_record(a.store, taught, min(mine) - pd.Timedelta(days=1)), taught, second3) if mine else {"days": 0}
         first = min(files, default=now) if name == "rehearsal" else live.FIRST_SCORED
         due = [d for d in pd.date_range(first.normalize(), now.normalize()) if live.kind(d) == name]
         rec[name]["missed"] = [f"{d:%Y-%m-%d}" for d in due if d not in in_time]
