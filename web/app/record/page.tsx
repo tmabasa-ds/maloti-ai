@@ -16,11 +16,11 @@ export const metadata: Metadata = { title: "Method" };
 export default function RecordPage() {
   return (
     <div className="wrap">
-      <PageHead title={<>Built on the mountain, <span className="accent">tested from orbit</span></>}>
+      <PageHead title="Method">
         How the model is made, what it learns from, and how it is scored.
       </PageHead>
       <section className="section">
-      <Block title="The question" note="Does a model that knows the mountain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone?" />
+      <Block title="The question" note="Does a model that uses the terrain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone?" />
       <Block title="What goes in">
         <div className="scroll">
           <table>
@@ -37,7 +37,7 @@ export default function RecordPage() {
       <Block title="The blind test" note={<>The winters of 2025 and 2026 were held back until the end. The question, the pass mark, the model and the code were <a className="textlink" href={`${REPO}/blob/main/docs/BLIND_TEST.md`}>written down and frozen</a> first, and <a className="textlink" href={blind.frozen.log}>logged in a public record</a>. Then both winters were opened and scored once. The model passed.</>}>
         <p className="sub">The pass mark: clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, over both winters together, on our own snow record and again with Sentinel-2 as the judge.</p>
       </Block>
-      <Block title="The paper trail">
+      <Block title="Records">
         <details>
           <summary>When each test was opened</summary>
           <div className="scroll">

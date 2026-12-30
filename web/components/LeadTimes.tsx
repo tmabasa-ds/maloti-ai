@@ -48,7 +48,7 @@ function LeadChart({ id, title, rows }: { id: string; title: string; rows: Lead[
 export function LeadTimes() {
   const last = d.all.leads[4]!;
   return (
-    <Block title="It holds up five days ahead" note={<>We taught the model again for two, three, four and five days ahead and scored all five on the same {count(d.all.mornings)} mornings, {d.winters[0]} to {d.winters[1]}, against Sentinel-2. Five days ahead it still makes {pct(last.over.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast and {pct(last.over.ecmwf.removed, false)} less than ECMWF&apos;s, both taught the terrain. These winters had been scored before, so this is not a blind test.</>}>
+    <Block title="One to five days ahead" note={<>We taught the model again for two, three, four and five days ahead and scored all five on the same {count(d.all.mornings)} mornings, {d.winters[0]} to {d.winters[1]}, against Sentinel-2. Five days ahead it still makes {pct(last.over.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast and {pct(last.over.ecmwf.removed, false)} less than ECMWF&apos;s, both taught the terrain. These winters had been scored before, so this is not a blind test.</>}>
       <ul className="leadkey" aria-hidden="true">
         <li><i className="k-ours" />Maloti</li><li><i className="k-noaa" />NOAA with the terrain</li><li><i className="k-ecmwf" />ECMWF with the terrain</li><li><i className="k-sat" />Satellites alone</li>
       </ul>

@@ -155,25 +155,25 @@ export function PracticeScores() {
         </dl>
       </section>
       <section className="section section-tight">
-        <Block title="It passed the blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It did all four.</>} />
-        <Block title="Lower error than every rival" note={<>The error is the Brier score, the standard measure for forecasts given as chances. In the blind test Sentinel-2 saw {count(B.mornings)} clear site-mornings, {count(B.snowy)} of them with snow. NOAA and ECMWF learned the same terrain. Only our model also sees satellite images, and much of its lead comes from combining the two.</>}>
+        <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
+        <Block title="Error compared with other forecasts" note={<>The error is the Brier score, the standard measure for forecasts given as chances. In the blind test Sentinel-2 saw {count(B.mornings)} clear site-mornings, {count(B.snowy)} of them with snow. NOAA and ECMWF learned the same terrain. Only our model also sees satellite images, and much of its lead comes from combining the two.</>}>
           <GainChart />
         </Block>
-        <Block title={`Ahead in ${AHEAD === YEARS.length ? "all" : `${AHEAD} of`} ${YEARS.length} winters`} note={<>Error removed from NOAA&apos;s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test.</>}>
+        <Block title="Results by winter" note={<>Error removed from NOAA&apos;s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters.</>}>
           <WinterGains />
         </Block>
-        <Block title="It finds more of the snow" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
+        <Block title="Snowy mornings found" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
           <Calls />
         </Block>
         <LeadTimes />
-        <Block title="It works at new places" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
+        <Block title="Sites left out of training" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
           <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the model is not just memorising known sites.</p>
         </Block>
-        <Block title="The chances are reliable" note={<>When the model says 30%, snow should be there about 30% of the time. Points on the dashed line mean a perfect match. These are the {d.winters.length} winters up to {LAST}. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
+        <Block title="Reliability of the chances" note={<>When the model says 30%, snow should be there about 30% of the time. Points on the dashed line mean a perfect match. These are the {d.winters.length} winters up to {LAST}. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
           <PracticeReliability />
         </Block>
       </section>
-      <Section title={<>It sees snow the standard map <span className="accent">calls cloud</span></>}
+      <Section title="Snow that NASA's map marks as cloud"
         intro={<>NASA&apos;s daily snow map often marks bright mountain snow as cloud. We built a snow reader that looks at the original satellite measurements instead. Checked against Landsat, which it never learned from, it finds {pct(reader.landsat.repaired.found, false)} of snowy mornings. The standard map finds {pct(reader.landsat.current.found, false)}.</>}>
         <SnowPicture />
       </Section>
@@ -182,17 +182,17 @@ export function PracticeScores() {
 }
 
 const STEPS: [string, string][] = [
-  ["Read the ground", "Satellites measure each site every clear day. Our snow reader turns those measurements into snow, bare ground or cloud."],
-  ["Take the forecast", "NOAA's ensemble gives five versions of tomorrow's weather: snowfall, temperature, wind and moisture."],
-  ["Add the terrain", "Height, slope and the direction a site faces shape where snow falls and how long it stays."],
-  ["Learn from past winters", `The model learned how these fit together from ${d.winters.length} winters, ${FIRST} to ${LAST}.`],
-  ["Test on unseen winters", "Every score comes from winters or places the model had not learned from. Sentinel-2, a sharper satellite, is the main judge."],
+  ["Satellite measurements", "Satellites measure each site every clear day. Our snow reader turns those measurements into snow, bare ground or cloud."],
+  ["Weather forecast", "NOAA's ensemble gives five versions of tomorrow's weather: snowfall, temperature, wind and moisture."],
+  ["Terrain", "Height, slope and the direction a site faces shape where snow falls and how long it stays."],
+  ["Training", `The model learned how these fit together from ${d.winters.length} winters, ${FIRST} to ${LAST}.`],
+  ["Testing", "Every score comes from winters or places the model had not learned from. Sentinel-2, a sharper satellite, is the main judge."],
 ];
 
 /** Results page: the process, step by step. */
 export function PracticeProcess() {
   return (
-    <Section title={<>How it <span className="accent">works</span></>} intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
+    <Section title="How it works" intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
       <ol className="steps">{STEPS.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ol>
     </Section>
   );
@@ -202,7 +202,7 @@ export function PracticeProcess() {
 export function PracticeLimits() {
   const w = B.winters;
   return (
-    <Section title={<>What the scores <span className="accent">cover</span></>}>
+    <Section title="What the scores cover">
       <div className="proof-foot">
         <p>They are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. There, we have not shown a lead over NOAA or ECMWF.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
@@ -243,13 +243,13 @@ export function PracticeWinters() {
   }));
   return (
     <>
-      <Section title={<>Where and when <span className="accent">the snow lies</span></>}
+      <Section title="Snow by height and month"
         intro={<>{count(SNOWY)} snowy site-mornings among {count(CLEAR)} clear ones, May to September, {FIRST} to {LAST}. The winter of 2020 is missing because NOAA&apos;s two forecast archives don&apos;t cover it.</>} />
       <section className="section section-flush">
-        <Block title="Height decides" note="Snowy mornings in every 1,000 clear ones, by height of the site. Lasting snow is almost entirely a high-ground story.">
+        <Block title="By height" note="Snowy mornings in every 1,000 clear ones, by height of the site. Lasting snow is mostly on high ground.">
           <Bars id="bh" title="Snowy mornings per 1,000 clear mornings, by elevation" rows={bands} />
         </Block>
-        <Block title="July and August bring the most" note="Snowy site-mornings by month, all winters together.">
+        <Block title="By month" note="Snowy site-mornings by month, all winters together. July and August have the most.">
           <Bars id="bm" title="Snowy site-mornings by month" rows={MONTHS.map((m, i) => ({ name: m, value: d.months[i]!, text: count(d.months[i]!) }))} />
         </Block>
         <p className="sub source">A morning counts as snowy when snow covers at least {Math.round(d.label.snow_fraction_min * 100)}% of the ground within 3 km. Sources: MODIS Terra and Aqua (NASA NSIDC), Copernicus Sentinel-2, USGS Landsat 5, 7, 8 and 9, NOAA GEFSv12, ECMWF open forecasts.</p>

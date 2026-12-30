@@ -36,7 +36,7 @@ export default function Sites() {
   const inZa = sites.length - inLs;
   return (
     <div className="wrap">
-      <PageHead title={<>Where we <span className="accent">watch</span> the snow</>}>
+      <PageHead title="Sites">
         {`${sites.length} fixed sites across the Maloti-Drakensberg, ${inLs} in Lesotho and ${inZa} in South Africa, from ${Math.round(Math.min(...elev))} m to ${Math.round(Math.max(...elev))} m. Satellites check each one on every clear morning.`}
       </PageHead>
       <section className="section">
