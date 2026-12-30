@@ -21,7 +21,7 @@ export function Snowfall() {
   const ownWrong = (k: keyof typeof NAMES) => own.calls[k].called - Math.round(own.calls[k].caught * own.snowfalls);
   return (
     <div id="snowfall">
-    <Section title="Snowfall forecasts"
+    <Section title={<>Snowfall <span className="accent">forecasts</span></>}
       intro={<>The second question is whether fresh snow will fall. We count a snowfall when ground that was bare shows new snow at the next clear satellite view. On 2025 and 2026, Sentinel-2 saw {count(data.snowfalls)} snowfalls in {count(data.cases)} cases of bare ground. These winters did not teach the model, but they had been scored before, so this is not a blind test.</>}>
       <Block title="Snowfalls found and missed" note={<>A forecast counts as saying snowfall when it gives a chance of 50% or more. ECMWF, the European weather centre, and NOAA, the US weather agency, were both fitted to past snow at each site.</>}>
         <Compare max={data.snowfalls} groups={[

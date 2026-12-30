@@ -78,20 +78,20 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .gains-row .t-yr2{font-size:13px}
 .offseason-back strong{font-variant-numeric:lining-nums}
 
-/* Colour has one job: coral and peach mark our results, our key numbers, links and section
-   accents. Rivals stay grey; the orange-to-purple fade stays with the hero line. */
-:root{--peach:#f6d3c4}
-.split h2,.band h2,.honest h2,.chapter-text h3,.folds .section h2{color:var(--peach)}
-.split h2 em,.split h2 .accent{color:var(--ember1)}
+/* Colour has one job: the hero's coral, pink and violet fade marks our results, our key numbers,
+   links and section accents. Rivals stay grey. */
+h2 .accent,.stats dd{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stats dd{width:max-content;max-width:100%}
 .block{position:relative}
-.block::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:2px;background:var(--ember1)}
-.stats dd{color:var(--ember1)}
+.block::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:2px;background:var(--aurora)}
 .textlink{text-decoration-color:rgba(255,138,92,.7)}
 .textlink:hover{color:var(--ember1);text-decoration-color:var(--ember1)}
-.chart .bar-ok{fill:var(--ember1)}
+.bars-row.ours .bars-track span,.year-key .key-in{background:var(--ember)}
+.blind-band{fill:rgba(197,140,255,.09)}
+.chart .t-blind{font:700 13px var(--d);fill:#e2c6ff}
+.chart .t-strong{font-weight:700}
 table.forecast th:nth-child(2),table.forecast td:nth-child(2){color:var(--ember1);font-weight:600}
 table.forecast th:nth-child(3),table.forecast td:nth-child(3){color:var(--mute)}
-.rank h4,.f2-col h2,.f2-about .f2-q,.steps h3{color:var(--peach)}
 summary::after{color:var(--ember1)}
-summary:hover{color:var(--peach)}
+summary:hover{color:var(--ember1)}
 .folds>details>summary{transition:color .2s}
