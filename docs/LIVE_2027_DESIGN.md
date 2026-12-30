@@ -93,8 +93,8 @@ Scores are shown as they grow during the winter, marked as unfinished. The verdi
 
 - **ECMWF's cycle 50r2** changes file formats, perhaps during the winter (no date yet; test phases in the first half of 2027). Rain changes from metres to kg per square metre. The reader checks the unit in each file and stops on anything it does not know.
 - **NOAA's next ensemble** has no date. If it comes mid-winter, the change is noted and the run goes on.
-- **GitHub starts jobs late** or skips them. Six starts are planned each afternoon and the first that finds every file does the work.
-- **The upper air cannot be read.** The run waits for it like any other file. If it is still missing at the last two starts, Snowfall 2 stands in for that day, for our model and for the two ECMWF versions made with version 3's method, and the day's file says so.
+- **GitHub starts jobs late** or skips them. On 29 December 2026 every start came after the deadline. So there is one an hour from 05:17 UTC. A start that begins between 11:30 and 14:05 UTC waits until the files are out, and tries every ten minutes until the day is made.
+- **The upper air cannot be read.** The run waits for it like any other file. If it is still missing at 17:00 UTC, Snowfall 2 stands in for that day, for our model and for the two ECMWF versions made with version 3's method, and the day's file says so.
 - **A satellite fails.** The run goes on with the other. With none, it uses the last images it has, and says so.
 
 This is research. It gives chances for study sites, not warnings, and no advice about travel or safety.
@@ -121,3 +121,4 @@ Limits: both winters had been used before. ECMWF had only its 00 UTC run here, s
 - 29 December 2026: summer days show chances near 1%, with a few higher. The models learned from May to September only, so rehearsal chances outside those months mean little. The website says so.
 - 29 December 2026: the run waits until 17:00 UTC for late files, not 15:15. On the first day ECMWF's 06 UTC ensemble reached the open store at 13:45 UTC, 40 minutes later than the time noted above. Waiting longer means the fallback to the 00 UTC runs is used less often. The deadline is the same.
 - 30 December 2026: fresh snow now comes from Snowfall 3 (docs/SNOWFALL_3_RESULTS.md), from the file for 31 December on. Snowfall 2 is still published each day as `version2`. ECMWF given version 3's method joins the rivals, so a win on snowfall now needs six ECMWF versions beaten and not four, which makes it harder. The run also fetches temperature, moisture and wind at 850, 700 and 500 hPa from NOAA's control run and ECMWF's main forecast, 06 UTC laid over 00 UTC as for the rest. The model learned from 00 UTC runs only.
+- 30 December 2026: GitHub began the first scheduled starts too late for the deadline, so they are now spread from 05:17 UTC and wait for the files. What is made, from which files, and the deadline are the same.

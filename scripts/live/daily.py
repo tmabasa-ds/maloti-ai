@@ -28,7 +28,7 @@ from maloti.providers import ai_weather, gefs, upper  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "practice"
-PATIENCE = pd.Timedelta(hours=17)  # leaves the last two starts of the day to use what is there
+PATIENCE = pd.Timedelta(hours=17)  # after this the run uses what is there
 LAST_PASS = "125"  # every early afternoon pass over the sites has begun by 12:50 UTC
 GROUNDS = {"noaa": "gefs", "ecmwf": "gfs", "ecmwf_ens": "gefs"}  # the ground each forecast was found to follow, data/practice/ai_weather1_grounds.json
 
@@ -95,7 +95,7 @@ def fetch_air(day: pd.Timestamp, hour: int) -> dict:
 
 
 def get_air(store: Path, day: pd.Timestamp, patient: bool) -> tuple[dict | None, dict]:
-    """(source: air, what the day's file says about it). A fault here never costs the day: at the last starts version 2 stands in, and the file says so."""
+    """(source: air, what the day's file says about it). A fault here never costs the day: after `PATIENCE` version 2 stands in, and the file says so."""
     f = store / "air" / f"{day:%Y-%m-%d}.npz"
     try:
         if not f.exists():
