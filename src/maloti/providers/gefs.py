@@ -40,6 +40,8 @@ SWE_STEPS = (3, 30)
 LATS = np.round(np.arange(-28.25, -31.26, -0.25), 2)
 LONS = np.round(np.arange(27.5, 29.76, 0.25), 2)
 SHAPES = {"precip": 5, "temp": 5, "tmin": 5, "hum": 5, "swe": 2, "wind": 5}
+# The same runs further out, for chances two to five days ahead (docs/LEAD_TIMES_DESIGN.md): `swe` is read on the target morning of each lead.
+FAR_STEPS, FAR_SWE_STEPS = tuple(range(36, 127, 6)), (54, 78, 102, 126)
 SCALE = {"precip": 100, "temp": 100, "tmin": 100, "swe": 100, "wind": 100}
 USER_AGENT = "maloti-research"
 
@@ -80,10 +82,10 @@ def parse_index(text: str) -> list[tuple[int, int | None, str, str, str]]:
     return [(s, (starts[i + 1] - 1 if i + 1 < len(rows) else None), r[3], r[4], r[5]) for i, (s, r) in enumerate(zip(starts, rows, strict=True))]
 
 
-def wanted(member: str) -> dict[tuple[str, str, str], tuple[str, int]]:
+def wanted(member: str, steps: tuple = STEPS, swe_steps: tuple = SWE_STEPS) -> dict[tuple[str, str, str], tuple[str, int]]:
     """{(variable, level, period): (our name, position)} for one member, in either archive."""
     out = {}
-    for j, h in enumerate(STEPS):
+    for j, h in enumerate(steps):
         out["APCP", "surface", f"{h - 6}-{h} hour acc fcst"] = ("precip", j)
         out["TMP", "2 m above ground", f"{h} hour fcst"] = ("temp", j)
         out["TMIN", "2 m above ground", f"{h - 6}-{h} hour min fcst"] = ("tmin", j)
@@ -92,7 +94,7 @@ def wanted(member: str) -> dict[tuple[str, str, str], tuple[str, int]]:
         if member == "c00":
             out["UGRD", "10 m above ground", f"{h} hour fcst"] = ("u", j)
             out["VGRD", "10 m above ground", f"{h} hour fcst"] = ("v", j)
-    for j, h in enumerate(SWE_STEPS):
+    for j, h in enumerate(swe_steps):
         out["WEASD", "surface", f"{h} hour fcst"] = ("swe", j)
     return out
 
@@ -114,20 +116,25 @@ def crop(message: bytes) -> np.ndarray:
     return values[np.ix_(rows, cols)]
 
 
-def _files(archive: str, run: pd.Timestamp, member: str) -> list[str]:
+def _files(archive: str, run: pd.Timestamp, member: str, hours: tuple = (3, *STEPS)) -> list[str]:
     day = f"{run:%Y%m%d}"
     if archive == "reforecast":
         names = ["apcp_sfc", "tmp_2m", "tmin_2m", "spfh_2m", "weasd_sfc"] + (["ugrd_hgt", "vgrd_hgt"] if member == "c00" else [])
         return [f"{REFORECAST}/{run:%Y}/{day}00/{member}/Days%3A1-10/{n}_{day}00_{member}.grib2" for n in names]
     name = "gec00" if member == "c00" else f"ge{member}"
-    return [f"{OPERATIONAL}/gefs.{day}/00/atmos/pgrb2sp25/{name}.t00z.pgrb2s.0p25.f{h:03d}" for h in (3, *STEPS)]
+    return [f"{OPERATIONAL}/gefs.{day}/00/atmos/pgrb2sp25/{name}.t00z.pgrb2s.0p25.f{h:03d}" for h in hours]
 
 
-def fetch_member(run: pd.Timestamp, member: str) -> dict[str, np.ndarray]:
+def sizes(far: bool) -> dict[str, int]:
+    return {k: (len(FAR_SWE_STEPS) if k == "swe" else len(FAR_STEPS)) for k in SHAPES} if far else SHAPES
+
+
+def fetch_member(run: pd.Timestamp, member: str, far: bool = False) -> dict[str, np.ndarray]:
     """One member of one run: {name: array[position, lat, lon]} in physical units. Any missing field is an error."""
-    want, found = wanted(member), {}
+    steps, swe_steps, n_of = (FAR_STEPS, FAR_SWE_STEPS, sizes(True)) if far else (STEPS, SWE_STEPS, SHAPES)
+    want, found = wanted(member, steps, swe_steps), {}
     archive = archive_for(run.year)
-    for url in _files(archive, run, member):
+    for url in _files(archive, run, member, steps if far else (3, *STEPS)):
         hits = [(first, last, want[var, level, period]) for first, last, var, level, period in parse_index(_get(url + ".idx").decode())
                 if (var, level, period) in want]
         if archive == "reforecast":  # neighbouring small messages: one request for the span is quicker than many
@@ -138,7 +145,7 @@ def fetch_member(run: pd.Timestamp, member: str) -> dict[str, np.ndarray]:
         for key, message in parts:
             found[key] = crop(message)
     out = {}
-    for name, n in {**SHAPES, **({"u": 5, "v": 5} if member == "c00" else {})}.items():
+    for name, n in {**n_of, **({"u": n_of["wind"], "v": n_of["wind"]} if member == "c00" else {})}.items():
         if name == "wind":
             continue
         missing = [j for j in range(n) if (name, j) not in found]
@@ -160,9 +167,9 @@ def _pack(name: str, values: np.ndarray, hum_kind: str) -> np.ndarray:
 
 def _member_job(args):
     """None when NOAA does not hold one of the files."""
-    run, member, hum_kind = args
+    run, member, hum_kind, *far = args
     try:
-        return {k: _pack(k, v, hum_kind) for k, v in fetch_member(run, member).items()}
+        return {k: _pack(k, v, hum_kind) for k, v in fetch_member(run, member, *far).items()}
     except urllib.error.HTTPError as e:  # not picklable, so it must not leave the worker process
         if e.code == 404:
             print(f"absent at NOAA: {e.url}", flush=True)
@@ -170,13 +177,14 @@ def _member_job(args):
         raise RuntimeError(f"HTTP {e.code} for {e.url}") from None
 
 
-def fetch_season(year: int, months: tuple[int, int], out: Path, workers: int = 8, limit_days: int | None = None) -> dict:
-    """Every next-day forecast for target days in the season, one compressed file. Runs start the day before the first target day."""
+def fetch_season(year: int, months: tuple[int, int], out: Path, workers: int = 8, limit_days: int | None = None, far: bool = False) -> dict:
+    """Every next-day forecast for target days in the season, one compressed file. Runs start the day before the first target day.
+    `far` keeps hours 36 to 126 of the same runs in place of hours 6 to 30."""
     hum_kind = "specific" if archive_for(year) == "reforecast" else "dewpoint"
     last = pd.Timestamp(year, months[1], 1) + pd.offsets.MonthEnd(0)
     runs = list(pd.date_range(pd.Timestamp(year, months[0], 1), last) - pd.Timedelta(days=1))[:limit_days]
-    jobs = [(r, m, hum_kind) for r in runs for m in MEMBERS]
-    data = {k: np.zeros((len(runs), 1 if k == "wind" else len(MEMBERS), n, len(LATS), len(LONS)), np.uint16) for k, n in SHAPES.items()}
+    jobs = [(r, m, hum_kind, far) for r in runs for m in MEMBERS]
+    data = {k: np.zeros((len(runs), 1 if k == "wind" else len(MEMBERS), n, len(LATS), len(LONS)), np.uint16) for k, n in sizes(far).items()}
     absent = {}
     with ProcessPoolExecutor(workers) as ex:
         for i, got in enumerate(ex.map(_member_job, jobs)):
@@ -195,8 +203,9 @@ def fetch_season(year: int, months: tuple[int, int], out: Path, workers: int = 8
         for k in SHAPES:
             if k != "wind":
                 data[k][r, gone] = data[k][r, have].mean(axis=0).round()
-    meta = dict(source=archive_for(year), incomplete_runs=[f"{runs[r]:%Y-%m-%d}" for r in sorted(absent)], hum_kind=hum_kind, members=MEMBERS, steps=STEPS, swe_steps=SWE_STEPS, lats=LATS.tolist(),
-                lons=LONS.tolist(), runs=[f"{r:%Y-%m-%d}" for r in runs], licence="NOAA open data; attribution requested")
+    meta = dict(source=archive_for(year), incomplete_runs=[f"{runs[r]:%Y-%m-%d}" for r in sorted(absent)], hum_kind=hum_kind, members=MEMBERS,
+                steps=FAR_STEPS if far else STEPS, swe_steps=FAR_SWE_STEPS if far else SWE_STEPS, lats=LATS.tolist(), lons=LONS.tolist(),
+                runs=[f"{r:%Y-%m-%d}" for r in runs], licence="NOAA open data; attribution requested")
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out, meta=json.dumps(meta), **data)
     return meta

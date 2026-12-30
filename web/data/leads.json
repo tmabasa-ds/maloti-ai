@@ -1,0 +1,290 @@
+{
+ "schema": "maloti.leads-site/1",
+ "winters": [
+  2021,
+  2026
+ ],
+ "days_ahead_passed": 5,
+ "all": {
+  "mornings": 17313,
+  "snowy": 2724,
+  "leads": [
+   {
+    "days": 1,
+    "gain": {
+     "maloti": 0.7062,
+     "noaa_terrain": 0.4252,
+     "ecmwf": 0.4392,
+     "satellite": 0.505
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.4888,
+      "range": [
+       0.3896,
+       0.5659
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.476,
+      "range": [
+       0.3901,
+       0.5471
+      ]
+     }
+    },
+    "right": 0.8666,
+    "caught": 0.8087
+   },
+   {
+    "days": 2,
+    "gain": {
+     "maloti": 0.6625,
+     "noaa_terrain": 0.4214,
+     "ecmwf": 0.4376,
+     "satellite": 0.4116
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.4166,
+      "range": [
+       0.3091,
+       0.5046
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.3998,
+      "range": [
+       0.2916,
+       0.4857
+      ]
+     }
+    },
+    "right": 0.8514,
+    "caught": 0.7764
+   },
+   {
+    "days": 3,
+    "gain": {
+     "maloti": 0.6478,
+     "noaa_terrain": 0.4347,
+     "ecmwf": 0.4013,
+     "satellite": 0.3395
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.377,
+      "range": [
+       0.2892,
+       0.4543
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.4118,
+      "range": [
+       0.3348,
+       0.4731
+      ]
+     }
+    },
+    "right": 0.8549,
+    "caught": 0.7485
+   },
+   {
+    "days": 4,
+    "gain": {
+     "maloti": 0.5703,
+     "noaa_terrain": 0.397,
+     "ecmwf": 0.3846,
+     "satellite": 0.2689
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.2873,
+      "range": [
+       0.1963,
+       0.371
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.3017,
+      "range": [
+       0.2205,
+       0.3708
+      ]
+     }
+    },
+    "right": 0.8684,
+    "caught": 0.6369
+   },
+   {
+    "days": 5,
+    "gain": {
+     "maloti": 0.5181,
+     "noaa_terrain": 0.3644,
+     "ecmwf": 0.3657,
+     "satellite": 0.2049
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.2419,
+      "range": [
+       0.1501,
+       0.3297
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.2403,
+      "range": [
+       0.1399,
+       0.3263
+      ]
+     }
+    },
+    "right": 0.8722,
+    "caught": 0.5837
+   }
+  ]
+ },
+ "new_snow": {
+  "mornings": 13112,
+  "snowy": 1216,
+  "leads": [
+   {
+    "days": 1,
+    "gain": {
+     "maloti": 0.6964,
+     "noaa_terrain": 0.5592,
+     "ecmwf": 0.5212,
+     "satellite": 0.4116
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.3113,
+      "range": [
+       0.1764,
+       0.4479
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.366,
+      "range": [
+       0.23,
+       0.4905
+      ]
+     }
+    },
+    "right": 0.8591,
+    "caught": 0.7722
+   },
+   {
+    "days": 2,
+    "gain": {
+     "maloti": 0.6155,
+     "noaa_terrain": 0.5494,
+     "ecmwf": 0.5137,
+     "satellite": 0.2432
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.1466,
+      "range": [
+       -0.0012,
+       0.2985
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.2092,
+      "range": [
+       0.0304,
+       0.3534
+      ]
+     }
+    },
+    "right": 0.8057,
+    "caught": 0.7229
+   },
+   {
+    "days": 3,
+    "gain": {
+     "maloti": 0.6047,
+     "noaa_terrain": 0.5452,
+     "ecmwf": 0.4588,
+     "satellite": 0.1717
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.1307,
+      "range": [
+       0.0372,
+       0.226
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.2695,
+      "range": [
+       0.1567,
+       0.3737
+      ]
+     }
+    },
+    "right": 0.8114,
+    "caught": 0.7039
+   },
+   {
+    "days": 4,
+    "gain": {
+     "maloti": 0.4884,
+     "noaa_terrain": 0.4798,
+     "ecmwf": 0.4149,
+     "satellite": 0.0977
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": 0.0165,
+      "range": [
+       -0.0888,
+       0.108
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.1256,
+      "range": [
+       0.0135,
+       0.2342
+      ]
+     }
+    },
+    "right": 0.8203,
+    "caught": 0.5329
+   },
+   {
+    "days": 5,
+    "gain": {
+     "maloti": 0.4176,
+     "noaa_terrain": 0.4256,
+     "ecmwf": 0.3813,
+     "satellite": 0.0223
+    },
+    "over": {
+     "noaa_terrain": {
+      "removed": -0.0139,
+      "range": [
+       -0.0626,
+       0.0395
+      ]
+     },
+     "ecmwf": {
+      "removed": 0.0586,
+      "range": [
+       -0.0789,
+       0.1845
+      ]
+     }
+    },
+    "right": 0.84,
+    "caught": 0.449
+   }
+  ]
+ }
+}

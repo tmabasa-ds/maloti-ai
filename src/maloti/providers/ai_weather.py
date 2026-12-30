@@ -298,7 +298,7 @@ def _wb2_job(job) -> np.ndarray:
     return np.stack([blosc_part(url, (m * 721 + top) * 1440, n * 1440).reshape(n, 1440)[rows - top][:, COLS] for m in range(members)])
 
 
-def fetch_wb2(source: str, runs: pd.DatetimeIndex, workers: int) -> dict:
+def fetch_wb2(source: str, runs: pd.DatetimeIndex, workers: int, steps: tuple = STEPS) -> dict:
     """ECMWF's physics forecasts from WeatherBench 2: every chunk must be there, a hole is an error."""
     from numcodecs import Blosc
 
@@ -308,9 +308,9 @@ def fetch_wb2(source: str, runs: pd.DatetimeIndex, workers: int) -> dict:
     when = ((runs - pd.Timestamp(start)) / pd.Timedelta(hours=12)).astype(int)
     out = {}
     for ours, name in {"precip": "total_precipitation", "temp": "2m_temperature", "wind": "10m_wind_speed"}.items():
-        jobs = [(f"{store}/{name}/{t}.{middle}{h // 6}.0.0", members, bool(lat[0] < 0)) for t in when for h in STEPS]
+        jobs = [(f"{store}/{name}/{t}.{middle}{h // 6}.0.0", members, bool(lat[0] < 0)) for t in when for h in steps]
         with ProcessPoolExecutor(workers) as ex:
-            got = np.stack(list(ex.map(_wb2_job, jobs, chunksize=4))).reshape(len(runs), 5, members, len(gefs.LATS), len(gefs.LONS))
+            got = np.stack(list(ex.map(_wb2_job, jobs, chunksize=4))).reshape(len(runs), len(steps), members, len(gefs.LATS), len(gefs.LONS))
         out[ours] = got.transpose(0, 2, 1, 3, 4)
     out["precip"] = np.diff(out["precip"], axis=2, prepend=0) * 1000
     return out if source == "ens" else {k: v[:, 0] for k, v in out.items()}

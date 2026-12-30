@@ -1,0 +1,4304 @@
+{
+ "schema": "maloti.leads/1",
+ "winters": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "taught_to": 2020,
+ "leads": {
+  "all": {
+   "horizon": 5,
+   "by_lead": {
+    "1": {
+     "own_record": {
+      "mornings": 42150,
+      "snowy": 4634,
+      "snowy_days": 415,
+      "seen": 0.10994068801897984,
+      "said": {
+       "alike": 0.09209287734282326,
+       "usual": 0.07004102728351126,
+       "noaa_terrain_wide": 0.0603762443653618,
+       "satellite_wide": 0.09732979098457888,
+       "ecmwf_terrain": 0.08211423701067616
+      },
+      "error": {
+       "alike": 0.02383104131127402,
+       "usual": 0.08921916299069987,
+       "noaa_terrain_wide": 0.056122828339126934,
+       "satellite_wide": 0.030607034835333335,
+       "ecmwf_terrain": 0.052277209898427046
+      },
+      "calls": {
+       "alike": {
+        "called": 3819,
+        "right": 0.9371563236449332,
+        "caught": 0.7723349158394476
+       },
+       "usual": {
+        "called": 104,
+        "right": 0.8942307692307693,
+        "caught": 0.02006905481225723
+       },
+       "noaa_terrain_wide": {
+        "called": 2152,
+        "right": 0.8847583643122676,
+        "caught": 0.4108761329305136
+       },
+       "satellite_wide": {
+        "called": 3792,
+        "right": 0.8942510548523207,
+        "caught": 0.7317652136383255
+       },
+       "ecmwf_terrain": {
+        "called": 2554,
+        "right": 0.8469068128425998,
+        "caught": 0.46676737160120846
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.06538812167942586,
+        "difference_95pct": [
+         0.047345354487051995,
+         0.08548779173772854
+        ],
+        "removed": 0.7328932427469853,
+        "removed_95pct": [
+         0.6629999690257142,
+         0.7863880347248939
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.7328932427469854,
+         "skill_95pct": [
+          0.6294980515075337,
+          0.8141445561885656
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.03229178702785291,
+        "difference_95pct": [
+         0.02322092757029221,
+         0.04310845314767818
+        ],
+        "removed": 0.5753770432367923,
+        "removed_95pct": [
+         0.4983586369676428,
+         0.6434632869048423
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.5753770432367924,
+         "skill_95pct": [
+          0.41406306279430855,
+          0.683150596991823
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.006775993524059313,
+        "difference_95pct": [
+         0.003604312091460805,
+         0.01044493981929865
+        ],
+        "removed": 0.22138680079642925,
+        "removed_95pct": [
+         0.12955241545137322,
+         0.30616863364189756
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.22138680079642925,
+         "skill_95pct": [
+          0.0953435995059928,
+          0.37635535155776684
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.028446168587153025,
+        "difference_95pct": [
+         0.020213533080444032,
+         0.03745349497922427
+        ],
+        "removed": 0.5441409103971506,
+        "removed_95pct": [
+         0.453511539151959,
+         0.6183837520842753
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.5441409103971506,
+         "skill_95pct": [
+          0.41408321473429743,
+          0.6445480460142994
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 9370,
+        "snowy": 586,
+        "removed": {
+         "usual": 0.8619008619152018,
+         "noaa_terrain_wide": 0.5923930427063664,
+         "satellite_wide": 0.5187756550169016,
+         "ecmwf_terrain": 0.6862298313123337
+        }
+       },
+       "2022": {
+        "mornings": 8534,
+        "snowy": 1106,
+        "removed": {
+         "usual": 0.7215364012721351,
+         "noaa_terrain_wide": 0.6153793775834417,
+         "satellite_wide": 0.206507171721805,
+         "ecmwf_terrain": 0.6471449139200529
+        }
+       },
+       "2023": {
+        "mornings": 7333,
+        "snowy": 372,
+        "removed": {
+         "usual": 0.5461624444588082,
+         "noaa_terrain_wide": 0.36242338501678106,
+         "satellite_wide": 0.22796241605677847,
+         "ecmwf_terrain": 0.33896603569600225
+        }
+       },
+       "2024": {
+        "mornings": 8598,
+        "snowy": 301,
+        "removed": {
+         "usual": 0.682840872388043,
+         "noaa_terrain_wide": 0.3121184444252828,
+         "satellite_wide": 0.2720838518449301,
+         "ecmwf_terrain": 0.47033241563179995
+        }
+       },
+       "2025": {
+        "mornings": 5619,
+        "snowy": 1389,
+        "removed": {
+         "usual": 0.8252671436961694,
+         "noaa_terrain_wide": 0.7369030237502369,
+         "satellite_wide": 0.2358708375033981,
+         "ecmwf_terrain": 0.5827646199611902
+        }
+       },
+       "2026": {
+        "mornings": 2696,
+        "snowy": 880,
+        "removed": {
+         "usual": 0.6200011101566789,
+         "noaa_terrain_wide": 0.47242460095166083,
+         "satellite_wide": 0.020126099168404354,
+         "ecmwf_terrain": 0.4070270106057443
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 17313,
+      "snowy": 2724,
+      "snowy_days": 164,
+      "seen": 0.15733841621902617,
+      "said": {
+       "alike": 0.1492471177727719,
+       "usual": 0.07523261479812857,
+       "noaa_terrain_wide": 0.10233742621151735,
+       "satellite_wide": 0.14734336394616762,
+       "ecmwf_terrain": 0.1255700641136718
+      },
+      "error": {
+       "alike": 0.03721059600540057,
+       "usual": 0.12664453807567724,
+       "noaa_terrain_wide": 0.0727903322386646,
+       "satellite_wide": 0.06268375661809045,
+       "ecmwf_terrain": 0.07101721843337377
+      },
+      "calls": {
+       "alike": {
+        "called": 2542,
+        "right": 0.8666404405979544,
+        "caught": 0.8087371512481645
+       },
+       "usual": {
+        "called": 49,
+        "right": 0.6530612244897959,
+        "caught": 0.011747430249632892
+       },
+       "noaa_terrain_wide": {
+        "called": 1558,
+        "right": 0.8485237483953787,
+        "caught": 0.4853157121879589
+       },
+       "satellite_wide": {
+        "called": 2385,
+        "right": 0.7890985324947589,
+        "caught": 0.6908957415565345
+       },
+       "ecmwf_terrain": {
+        "called": 1726,
+        "right": 0.8146002317497103,
+        "caught": 0.5161527165932452
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.08943394207027665,
+        "difference_95pct": [
+         0.06274638878052997,
+         0.12120280542164966
+        ],
+        "removed": 0.7061808067619533,
+        "removed_95pct": [
+         0.6297162887496729,
+         0.7702088174415374
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.7061808067619534,
+         "skill_95pct": [
+          0.5973717467563084,
+          0.7810938918866351
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.035579736233264034,
+        "difference_95pct": [
+         0.023008979983649636,
+         0.04978176248816514
+        ],
+        "removed": 0.48879755235359224,
+        "removed_95pct": [
+         0.3896115722525442,
+         0.565915630127908
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.48879755235359224,
+         "skill_95pct": [
+          0.23615766437485744,
+          0.6097465394738951
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.025473160612689883,
+        "difference_95pct": [
+         0.015076629554598889,
+         0.03953616765272259
+        ],
+        "removed": 0.4063757819731302,
+        "removed_95pct": [
+         0.29271665168542255,
+         0.5194618031655287
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.4063757819731303,
+         "skill_95pct": [
+          0.21459217783740608,
+          0.5860413203247805
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.03380662242797321,
+        "difference_95pct": [
+         0.023345602626606485,
+         0.0450699137336129
+        ],
+        "removed": 0.476034167118071,
+        "removed_95pct": [
+         0.39008019477267997,
+         0.5470987711486283
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.476034167118071,
+         "skill_95pct": [
+          0.3165730746464277,
+          0.5849470358134263
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 3214,
+        "snowy": 394,
+        "removed": {
+         "usual": 0.794435587258074,
+         "noaa_terrain_wide": 0.45582208309165595,
+         "satellite_wide": 0.46291354867793244,
+         "ecmwf_terrain": 0.5498502024340925
+        }
+       },
+       "2022": {
+        "mornings": 2846,
+        "snowy": 564,
+        "removed": {
+         "usual": 0.6715957305525402,
+         "noaa_terrain_wide": 0.5819749834584653,
+         "satellite_wide": 0.143021478210399,
+         "ecmwf_terrain": 0.6091158686435711
+        }
+       },
+       "2023": {
+        "mornings": 2429,
+        "snowy": 244,
+        "removed": {
+         "usual": 0.5168406596922164,
+         "noaa_terrain_wide": 0.21587290661472713,
+         "satellite_wide": 0.4097771029260371,
+         "ecmwf_terrain": 0.27490574176338767
+        }
+       },
+       "2024": {
+        "mornings": 3079,
+        "snowy": 230,
+        "removed": {
+         "usual": 0.7724093897477626,
+         "noaa_terrain_wide": 0.2556405585112399,
+         "satellite_wide": 0.7056128090826741,
+         "ecmwf_terrain": 0.5119297960638565
+        }
+       },
+       "2025": {
+        "mornings": 3042,
+        "snowy": 864,
+        "removed": {
+         "usual": 0.7708774291753979,
+         "noaa_terrain_wide": 0.6496992784027839,
+         "satellite_wide": 0.15953150819959827,
+         "ecmwf_terrain": 0.483065023816984
+        }
+       },
+       "2026": {
+        "mornings": 2703,
+        "snowy": 428,
+        "removed": {
+         "usual": 0.6121601397009926,
+         "noaa_terrain_wide": 0.21598834301160807,
+         "satellite_wide": 0.5189552254400887,
+         "ecmwf_terrain": 0.26288811553910285
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "2": {
+     "own_record": {
+      "mornings": 42150,
+      "snowy": 4634,
+      "snowy_days": 415,
+      "seen": 0.10994068801897984,
+      "said": {
+       "alike": 0.08666961969157769,
+       "usual": 0.0702053300118624,
+       "noaa_terrain_wide": 0.06197136085409252,
+       "satellite_wide": 0.09279401138790035,
+       "ecmwf_terrain": 0.08183269679715302
+      },
+      "error": {
+       "alike": 0.029785899705634635,
+       "usual": 0.089238109955777,
+       "noaa_terrain_wide": 0.0565358589529395,
+       "satellite_wide": 0.04241555565083748,
+       "ecmwf_terrain": 0.052490807580718855
+      },
+      "calls": {
+       "alike": {
+        "called": 3591,
+        "right": 0.9225842383737121,
+        "caught": 0.7149331031506259
+       },
+       "usual": {
+        "called": 104,
+        "right": 0.8942307692307693,
+        "caught": 0.02006905481225723
+       },
+       "noaa_terrain_wide": {
+        "called": 2235,
+        "right": 0.8684563758389262,
+        "caught": 0.41886059559775574
+       },
+       "satellite_wide": {
+        "called": 3346,
+        "right": 0.8634190077704722,
+        "caught": 0.6234354769097972
+       },
+       "ecmwf_terrain": {
+        "called": 2493,
+        "right": 0.8527878058563979,
+        "caught": 0.45878290893396634
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.05945221025014235,
+        "difference_95pct": [
+         0.042205136201588785,
+         0.07855180527632283
+        ],
+        "removed": 0.6662199622964291,
+        "removed_95pct": [
+         0.5932798428223693,
+         0.7260871575926002
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6662199622964293,
+         "skill_95pct": [
+          0.5476012250456365,
+          0.7558301518582283
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.026749959247304854,
+        "difference_95pct": [
+         0.018865226701014166,
+         0.03619956109300513
+        ],
+        "removed": 0.47315031101891536,
+        "removed_95pct": [
+         0.39744715435145317,
+         0.5441999579842128
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.4731503110189157,
+         "skill_95pct": [
+          0.28837992480991304,
+          0.5905045630394244
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.012629655945202836,
+        "difference_95pct": [
+         0.007864874899657178,
+         0.018487296679912404
+        ],
+        "removed": 0.297760002230537,
+        "removed_95pct": [
+         0.20999510875386368,
+         0.3756967252897897
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.29776000223053767,
+         "skill_95pct": [
+          0.1867169296348989,
+          0.4154856349567442
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.02270490787508421,
+        "difference_95pct": [
+         0.015705453820472354,
+         0.030180236126561528
+        ],
+        "removed": 0.4325501725262896,
+        "removed_95pct": [
+         0.3410414306022072,
+         0.5086905978006848
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.43255017252629013,
+         "skill_95pct": [
+          0.2964302423559158,
+          0.5396496839012019
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 9370,
+        "snowy": 586,
+        "removed": {
+         "usual": 0.790494461417403,
+         "noaa_terrain_wide": 0.4339411544096675,
+         "satellite_wide": 0.4906696907626139,
+         "ecmwf_terrain": 0.518454801319825
+        }
+       },
+       "2022": {
+        "mornings": 8534,
+        "snowy": 1106,
+        "removed": {
+         "usual": 0.6521432074397395,
+         "noaa_terrain_wide": 0.5257319508081693,
+         "satellite_wide": 0.278774023895511,
+         "ecmwf_terrain": 0.5575976025022673
+        }
+       },
+       "2023": {
+        "mornings": 7333,
+        "snowy": 372,
+        "removed": {
+         "usual": 0.41352730861065945,
+         "noaa_terrain_wide": 0.18338159466849846,
+         "satellite_wide": 0.34151917477255245,
+         "ecmwf_terrain": 0.18361969191712824
+        }
+       },
+       "2024": {
+        "mornings": 8598,
+        "snowy": 301,
+        "removed": {
+         "usual": 0.647672002299343,
+         "noaa_terrain_wide": 0.2599428085038602,
+         "satellite_wide": 0.3773666665600989,
+         "ecmwf_terrain": 0.4098305289554255
+        }
+       },
+       "2025": {
+        "mornings": 5619,
+        "snowy": 1389,
+        "removed": {
+         "usual": 0.7737894152428437,
+         "noaa_terrain_wide": 0.6588291841157752,
+         "satellite_wide": 0.29023811925337506,
+         "ecmwf_terrain": 0.4640775181430542
+        }
+       },
+       "2026": {
+        "mornings": 2696,
+        "snowy": 880,
+        "removed": {
+         "usual": 0.5563357536303082,
+         "noaa_terrain_wide": 0.3661554961795228,
+         "satellite_wide": 0.1257420917103772,
+         "ecmwf_terrain": 0.3078994826299255
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 17313,
+      "snowy": 2724,
+      "snowy_days": 164,
+      "seen": 0.15733841621902617,
+      "said": {
+       "alike": 0.14589785421359672,
+       "usual": 0.07513497140876799,
+       "noaa_terrain_wide": 0.10518939005371687,
+       "satellite_wide": 0.13513198059261827,
+       "ecmwf_terrain": 0.12585684167966268
+      },
+      "error": {
+       "alike": 0.04274695095983943,
+       "usual": 0.12664441080436667,
+       "noaa_terrain_wide": 0.07327547550136314,
+       "satellite_wide": 0.07451371079281464,
+       "ecmwf_terrain": 0.07122664294411137
+      },
+      "calls": {
+       "alike": {
+        "called": 2484,
+        "right": 0.8514492753623188,
+        "caught": 0.776431718061674
+       },
+       "usual": {
+        "called": 49,
+        "right": 0.6530612244897959,
+        "caught": 0.011747430249632892
+       },
+       "noaa_terrain_wide": {
+        "called": 1629,
+        "right": 0.8379373848987108,
+        "caught": 0.501101321585903
+       },
+       "satellite_wide": {
+        "called": 2065,
+        "right": 0.7757869249394673,
+        "caught": 0.5881057268722467
+       },
+       "ecmwf_terrain": {
+        "called": 1711,
+        "right": 0.8088836937463472,
+        "caught": 0.5080763582966226
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.08389745984452725,
+        "difference_95pct": [
+         0.0575763827395098,
+         0.11454557346367203
+        ],
+        "removed": 0.6624647650193378,
+        "removed_95pct": [
+         0.5728191535195138,
+         0.7347793545113848
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6624647650193376,
+         "skill_95pct": [
+          0.5357695370981455,
+          0.7488251959026588
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.03052852454152371,
+        "difference_95pct": [
+         0.018981681291560405,
+         0.04342872934758683
+        ],
+        "removed": 0.4166267681327539,
+        "removed_95pct": [
+         0.3091305273146945,
+         0.5045845513482735
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.4166267681327537,
+         "skill_95pct": [
+          0.11907928999432801,
+          0.5593887962782983
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.03176675983297523,
+        "difference_95pct": [
+         0.01990934770417977,
+         0.0474316232777781
+        ],
+        "removed": 0.4263210017992889,
+        "removed_95pct": [
+         0.32261718168516174,
+         0.5299365888682515
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.4263210017992888,
+         "skill_95pct": [
+          0.2656343348373795,
+          0.5916131291674913
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.028479691984271936,
+        "difference_95pct": [
+         0.018057562271739953,
+         0.03960111726919682
+        ],
+        "removed": 0.39984605208220736,
+        "removed_95pct": [
+         0.29160981365727673,
+         0.48566323379193527
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.39984605208220725,
+         "skill_95pct": [
+          0.20835752659056597,
+          0.5233485945315502
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 3214,
+        "snowy": 394,
+        "removed": {
+         "usual": 0.6879251064967455,
+         "noaa_terrain_wide": 0.24204915277840044,
+         "satellite_wide": 0.3310863244608868,
+         "ecmwf_terrain": 0.3056401851199656
+        }
+       },
+       "2022": {
+        "mornings": 2846,
+        "snowy": 564,
+        "removed": {
+         "usual": 0.6333720803759086,
+         "noaa_terrain_wide": 0.5277590199951037,
+         "satellite_wide": 0.26799045528470267,
+         "ecmwf_terrain": 0.5619079396024669
+        }
+       },
+       "2023": {
+        "mornings": 2429,
+        "snowy": 244,
+        "removed": {
+         "usual": 0.364137978779127,
+         "noaa_terrain_wide": -0.03254317350882663,
+         "satellite_wide": 0.44451887336801765,
+         "ecmwf_terrain": 0.0933098882256721
+        }
+       },
+       "2024": {
+        "mornings": 3079,
+        "snowy": 230,
+        "removed": {
+         "usual": 0.7544177940736225,
+         "noaa_terrain_wide": 0.24872925278201674,
+         "satellite_wide": 0.7038886310999215,
+         "ecmwf_terrain": 0.48925345747158255
+        }
+       },
+       "2025": {
+        "mornings": 3042,
+        "snowy": 864,
+        "removed": {
+         "usual": 0.7490835605846013,
+         "noaa_terrain_wide": 0.6138507807358154,
+         "satellite_wide": 0.23915259259407107,
+         "ecmwf_terrain": 0.43317242968560676
+        }
+       },
+       "2026": {
+        "mornings": 2703,
+        "snowy": 428,
+        "removed": {
+         "usual": 0.6357433851635161,
+         "noaa_terrain_wide": 0.2594990149706521,
+         "satellite_wide": 0.5587874562390501,
+         "ecmwf_terrain": 0.29756958246101395
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "3": {
+     "own_record": {
+      "mornings": 42150,
+      "snowy": 4634,
+      "snowy_days": 415,
+      "seen": 0.10994068801897984,
+      "said": {
+       "alike": 0.08245299383155397,
+       "usual": 0.07015331957295373,
+       "noaa_terrain_wide": 0.06334665432977463,
+       "satellite_wide": 0.08966153736654804,
+       "ecmwf_terrain": 0.08179000996441281
+      },
+      "error": {
+       "alike": 0.034407495611423485,
+       "usual": 0.0892178669544057,
+       "noaa_terrain_wide": 0.05588217736095849,
+       "satellite_wide": 0.04846188156803796,
+       "ecmwf_terrain": 0.054017184566467376
+      },
+      "calls": {
+       "alike": {
+        "called": 3377,
+        "right": 0.9084986674563221,
+        "caught": 0.6620630125161847
+       },
+       "usual": {
+        "called": 106,
+        "right": 0.8867924528301887,
+        "caught": 0.02028485110056107
+       },
+       "noaa_terrain_wide": {
+        "called": 2327,
+        "right": 0.8599054576708208,
+        "caught": 0.43180837289598617
+       },
+       "satellite_wide": {
+        "called": 3067,
+        "right": 0.8490381480273883,
+        "caught": 0.5619335347432024
+       },
+       "ecmwf_terrain": {
+        "called": 2494,
+        "right": 0.8336006415396953,
+        "caught": 0.4486404833836858
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.0548103713429822,
+        "difference_95pct": [
+         0.03818528059229058,
+         0.07301224922496985
+        ],
+        "removed": 0.6143429922057289,
+        "removed_95pct": [
+         0.5355643356667438,
+         0.6778989777045044
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6143429922057289,
+         "skill_95pct": [
+          0.4946698027218565,
+          0.7100206828683636
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.02147468174953499,
+        "difference_95pct": [
+         0.014876527324194668,
+         0.02963571262520917
+        ],
+        "removed": 0.38428498608463424,
+        "removed_95pct": [
+         0.30785970455390926,
+         0.45640240112644104
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.38428498608463446,
+         "skill_95pct": [
+          0.20423440416346536,
+          0.5145260640238231
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.014054385956614474,
+        "difference_95pct": [
+         0.008358801055469144,
+         0.021130565254745354
+        ],
+        "removed": 0.2900090855300954,
+        "removed_95pct": [
+         0.19497771624974977,
+         0.3780622974846968
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.2900090855300955,
+         "skill_95pct": [
+          0.18988493479857663,
+          0.4130101614892176
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.019609688955043888,
+        "difference_95pct": [
+         0.013242363024002305,
+         0.02681681239536803
+        ],
+        "removed": 0.3630268610337224,
+        "removed_95pct": [
+         0.2737254022785899,
+         0.4429924591619284
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.3630268610337225,
+         "skill_95pct": [
+          0.2300437379684384,
+          0.4631786048200066
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 9370,
+        "snowy": 586,
+        "removed": {
+         "usual": 0.7114036807830317,
+         "noaa_terrain_wide": 0.2899436390237381,
+         "satellite_wide": 0.4124758534550863,
+         "ecmwf_terrain": 0.4321073891243945
+        }
+       },
+       "2022": {
+        "mornings": 8534,
+        "snowy": 1106,
+        "removed": {
+         "usual": 0.5774721613156509,
+         "noaa_terrain_wide": 0.4238959460704276,
+         "satellite_wide": 0.21752600343075068,
+         "ecmwf_terrain": 0.46161500878376305
+        }
+       },
+       "2023": {
+        "mornings": 7333,
+        "snowy": 372,
+        "removed": {
+         "usual": 0.4010311744132451,
+         "noaa_terrain_wide": 0.14587383165911283,
+         "satellite_wide": 0.34612574963734977,
+         "ecmwf_terrain": 0.22476954526745596
+        }
+       },
+       "2024": {
+        "mornings": 8598,
+        "snowy": 301,
+        "removed": {
+         "usual": 0.6445454300735266,
+         "noaa_terrain_wide": 0.23092538244716265,
+         "satellite_wide": 0.4511736789451012,
+         "ecmwf_terrain": 0.4109669021678304
+        }
+       },
+       "2025": {
+        "mornings": 5619,
+        "snowy": 1389,
+        "removed": {
+         "usual": 0.7412293528610265,
+         "noaa_terrain_wide": 0.5991352711086009,
+         "satellite_wide": 0.272957347630023,
+         "ecmwf_terrain": 0.4117000086130468
+        }
+       },
+       "2026": {
+        "mornings": 2696,
+        "snowy": 880,
+        "removed": {
+         "usual": 0.48491476313749293,
+         "noaa_terrain_wide": 0.2337571309789177,
+         "satellite_wide": 0.19490046776728576,
+         "ecmwf_terrain": 0.1731783320525072
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 17313,
+      "snowy": 2724,
+      "snowy_days": 164,
+      "seen": 0.15733841621902617,
+      "said": {
+       "alike": 0.1405410217755444,
+       "usual": 0.07513081152890891,
+       "noaa_terrain_wide": 0.10726467105643157,
+       "satellite_wide": 0.13506788136082712,
+       "ecmwf_terrain": 0.12425238664587306
+      },
+      "error": {
+       "alike": 0.04459559050958817,
+       "usual": 0.12662743769309764,
+       "noaa_terrain_wide": 0.0715811188495408,
+       "satellite_wide": 0.08363500800377174,
+       "ecmwf_terrain": 0.07581285413824872
+      },
+      "calls": {
+       "alike": {
+        "called": 2385,
+        "right": 0.8549266247379455,
+        "caught": 0.7485315712187959
+       },
+       "usual": {
+        "called": 49,
+        "right": 0.6530612244897959,
+        "caught": 0.011747430249632892
+       },
+       "noaa_terrain_wide": {
+        "called": 1688,
+        "right": 0.8311611374407583,
+        "caught": 0.5150513950073421
+       },
+       "satellite_wide": {
+        "called": 1991,
+        "right": 0.730286288297338,
+        "caught": 0.5337738619676946
+       },
+       "ecmwf_terrain": {
+        "called": 1680,
+        "right": 0.7928571428571428,
+        "caught": 0.4889867841409692
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.0820318471835095,
+        "difference_95pct": [
+         0.05670550866080858,
+         0.1111837051983875
+        ],
+        "removed": 0.6478204777571754,
+        "removed_95pct": [
+         0.5651155033086397,
+         0.7133225646744387
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6478204777571756,
+         "skill_95pct": [
+          0.5216998330793486,
+          0.7356516209027357
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.026985528339952623,
+        "difference_95pct": [
+         0.017452855926920377,
+         0.03828477251364722
+        ],
+        "removed": 0.37699226798444685,
+        "removed_95pct": [
+         0.289182802226779,
+         0.45432471100473687
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.3769922679844472,
+         "skill_95pct": [
+          0.1471699448348542,
+          0.49591026097056135
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.03903941749418357,
+        "difference_95pct": [
+         0.02400263725514894,
+         0.05737608079423947
+        ],
+        "removed": 0.4667832098781288,
+        "removed_95pct": [
+         0.3596644429544572,
+         0.5675637108147082
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.4667832098781288,
+         "skill_95pct": [
+          0.259446752490234,
+          0.6436696698436591
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.031217263628660556,
+        "difference_95pct": [
+         0.021740610791627542,
+         0.041201249893768346
+        ],
+        "removed": 0.4117674236579226,
+        "removed_95pct": [
+         0.33480411068886545,
+         0.4730846063424978
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.41176742365792274,
+         "skill_95pct": [
+          0.2694954355032735,
+          0.498877904064491
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 3214,
+        "snowy": 394,
+        "removed": {
+         "usual": 0.7201940834495718,
+         "noaa_terrain_wide": 0.2948044117232086,
+         "satellite_wide": 0.5340401471524571,
+         "ecmwf_terrain": 0.49134461021722875
+        }
+       },
+       "2022": {
+        "mornings": 2846,
+        "snowy": 564,
+        "removed": {
+         "usual": 0.5816169850279704,
+         "noaa_terrain_wide": 0.45127462310742983,
+         "satellite_wide": 0.1815243862196353,
+         "ecmwf_terrain": 0.5105217901794978
+        }
+       },
+       "2023": {
+        "mornings": 2429,
+        "snowy": 244,
+        "removed": {
+         "usual": 0.35446091059706086,
+         "noaa_terrain_wide": 0.06270712541805457,
+         "satellite_wide": 0.41313612273605216,
+         "ecmwf_terrain": 0.21051043370926104
+        }
+       },
+       "2024": {
+        "mornings": 3079,
+        "snowy": 230,
+        "removed": {
+         "usual": 0.7209601612094518,
+         "noaa_terrain_wide": 0.10680984968836782,
+         "satellite_wide": 0.6752265321565805,
+         "ecmwf_terrain": 0.34466725556252986
+        }
+       },
+       "2025": {
+        "mornings": 3042,
+        "snowy": 864,
+        "removed": {
+         "usual": 0.7254213690956073,
+         "noaa_terrain_wide": 0.5486213076750672,
+         "satellite_wide": 0.22457365416391772,
+         "ecmwf_terrain": 0.43959816315532596
+        }
+       },
+       "2026": {
+        "mornings": 2703,
+        "snowy": 428,
+        "removed": {
+         "usual": 0.6471015123855791,
+         "noaa_terrain_wide": 0.2680942036592101,
+         "satellite_wide": 0.6810907784907801,
+         "ecmwf_terrain": 0.29252301287091254
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "4": {
+     "own_record": {
+      "mornings": 42150,
+      "snowy": 4634,
+      "snowy_days": 415,
+      "seen": 0.10994068801897984,
+      "said": {
+       "alike": 0.07515120996441281,
+       "usual": 0.07020449276393832,
+       "noaa_terrain_wide": 0.060831357295373666,
+       "satellite_wide": 0.08432872479240806,
+       "ecmwf_terrain": 0.08190831126927639
+      },
+      "error": {
+       "alike": 0.041136319185779355,
+       "usual": 0.08923005123642942,
+       "noaa_terrain_wide": 0.05873861789245314,
+       "satellite_wide": 0.055564477159798335,
+       "ecmwf_terrain": 0.055992253995425866
+      },
+      "calls": {
+       "alike": {
+        "called": 3002,
+        "right": 0.9010659560293138,
+        "caught": 0.5837289598618903
+       },
+       "usual": {
+        "called": 104,
+        "right": 0.8942307692307693,
+        "caught": 0.02006905481225723
+       },
+       "noaa_terrain_wide": {
+        "called": 2140,
+        "right": 0.8598130841121495,
+        "caught": 0.39706517047906775
+       },
+       "satellite_wide": {
+        "called": 2582,
+        "right": 0.8330751355538343,
+        "caught": 0.46417781614156234
+       },
+       "ecmwf_terrain": {
+        "called": 2443,
+        "right": 0.8117069177241097,
+        "caught": 0.42792403970651705
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.04809373205065007,
+        "difference_95pct": [
+         0.03321445092676386,
+         0.06482489339257279
+        ],
+        "removed": 0.5389858168210389,
+        "removed_95pct": [
+         0.4561499163091261,
+         0.6082822601398499
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.5389858168210389,
+         "skill_95pct": [
+          0.42372529609666737,
+          0.6320813660843018
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.017602298706673795,
+        "difference_95pct": [
+         0.011750694657302739,
+         0.024832398435776594
+        ],
+        "removed": 0.29967165279412156,
+        "removed_95pct": [
+         0.22563534396750168,
+         0.37221231158670753
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.29967165279412156,
+         "skill_95pct": [
+          0.13722307753265456,
+          0.4154283984163957
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.014428157974018979,
+        "difference_95pct": [
+         0.008484878064314751,
+         0.021458046552225163
+        ],
+        "removed": 0.2596651441986023,
+        "removed_95pct": [
+         0.17681045935101938,
+         0.33525320199529346
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.25966514419860254,
+         "skill_95pct": [
+          0.17614096535217272,
+          0.3559772784760696
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.01485593480964649,
+        "difference_95pct": [
+         0.00863880484913782,
+         0.021400358862962494
+        ],
+        "removed": 0.26532124980823435,
+        "removed_95pct": [
+         0.1648612487848383,
+         0.351517156461791
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.26532124980823446,
+         "skill_95pct": [
+          0.13204185425080517,
+          0.38158570546596066
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 9370,
+        "snowy": 586,
+        "removed": {
+         "usual": 0.6598064146426446,
+         "noaa_terrain_wide": 0.24247603626355807,
+         "satellite_wide": 0.39948988906725325,
+         "ecmwf_terrain": 0.3993025134210967
+        }
+       },
+       "2022": {
+        "mornings": 8534,
+        "snowy": 1106,
+        "removed": {
+         "usual": 0.516896940822665,
+         "noaa_terrain_wide": 0.3699735068703599,
+         "satellite_wide": 0.21116541950327217,
+         "ecmwf_terrain": 0.3982484641462556
+        }
+       },
+       "2023": {
+        "mornings": 7333,
+        "snowy": 372,
+        "removed": {
+         "usual": 0.332159462793427,
+         "noaa_terrain_wide": 0.09060121672284893,
+         "satellite_wide": 0.3072610720237319,
+         "ecmwf_terrain": 0.20225955469431367
+        }
+       },
+       "2024": {
+        "mornings": 8598,
+        "snowy": 301,
+        "removed": {
+         "usual": 0.5449144143762779,
+         "noaa_terrain_wide": 0.1400300972505577,
+         "satellite_wide": 0.33939176904353296,
+         "ecmwf_terrain": 0.23846481400888864
+        }
+       },
+       "2025": {
+        "mornings": 5619,
+        "snowy": 1389,
+        "removed": {
+         "usual": 0.6510314036548528,
+         "noaa_terrain_wide": 0.47285335997561706,
+         "satellite_wide": 0.2536621540561791,
+         "ecmwf_terrain": 0.21376754422848598
+        }
+       },
+       "2026": {
+        "mornings": 2696,
+        "snowy": 880,
+        "removed": {
+         "usual": 0.40174021659831805,
+         "noaa_terrain_wide": 0.14672384268511385,
+         "satellite_wide": 0.16429784798842217,
+         "ecmwf_terrain": 0.06533326581429588
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 17313,
+      "snowy": 2724,
+      "snowy_days": 164,
+      "seen": 0.15733841621902617,
+      "said": {
+       "alike": 0.12203263270374863,
+       "usual": 0.07528616415410384,
+       "noaa_terrain_wide": 0.10020468260844452,
+       "satellite_wide": 0.12723755386126032,
+       "ecmwf_terrain": 0.12263380985386706
+      },
+      "error": {
+       "alike": 0.054425996077508226,
+       "usual": 0.1266560952969214,
+       "noaa_terrain_wide": 0.07636810858347484,
+       "satellite_wide": 0.09259839952647722,
+       "ecmwf_terrain": 0.07794043511097441
+      },
+      "calls": {
+       "alike": {
+        "called": 1998,
+        "right": 0.8683683683683684,
+        "caught": 0.6369309838472834
+       },
+       "usual": {
+        "called": 49,
+        "right": 0.6530612244897959,
+        "caught": 0.011747430249632892
+       },
+       "noaa_terrain_wide": {
+        "called": 1509,
+        "right": 0.8303512259774686,
+        "caught": 0.459985315712188
+       },
+       "satellite_wide": {
+        "called": 1731,
+        "right": 0.7047949162333911,
+        "caught": 0.447870778267254
+       },
+       "ecmwf_terrain": {
+        "called": 1596,
+        "right": 0.7838345864661654,
+        "caught": 0.4592511013215859
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.07223009921941319,
+        "difference_95pct": [
+         0.04923568549154484,
+         0.09889702942474887
+        ],
+        "removed": 0.5702852203842483,
+        "removed_95pct": [
+         0.4838921069837036,
+         0.6411530713767135
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.5702852203842483,
+         "skill_95pct": [
+          0.43407766467402165,
+          0.6666726111939639
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.021942112505966622,
+        "difference_95pct": [
+         0.013098904443900513,
+         0.03240824771837875
+        ],
+        "removed": 0.28732036072338496,
+        "removed_95pct": [
+         0.19634908406820667,
+         0.3710445305032396
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.28732036072338474,
+         "skill_95pct": [
+          0.05718699677142083,
+          0.4115252741414764
+         ],
+         "winters_better": 4,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.038172403448968974,
+        "difference_95pct": [
+         0.024566908575895784,
+         0.05448373396620827
+        ],
+        "removed": 0.4122361039086222,
+        "removed_95pct": [
+         0.32371034303460244,
+         0.4926820058622662
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.4122361039086223,
+         "skill_95pct": [
+          0.23716089280983552,
+          0.579243403545512
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.02351443903346619,
+        "difference_95pct": [
+         0.015427184661322051,
+         0.0321197415622287
+        ],
+        "removed": 0.3016975591679143,
+        "removed_95pct": [
+         0.22048942920530212,
+         0.37082410940546645
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.3016975591679142,
+         "skill_95pct": [
+          0.16799800333839232,
+          0.39995455562612414
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 3214,
+        "snowy": 394,
+        "removed": {
+         "usual": 0.6247623315039978,
+         "noaa_terrain_wide": 0.22293778843734413,
+         "satellite_wide": 0.47927651614089717,
+         "ecmwf_terrain": 0.3504712948508266
+        }
+       },
+       "2022": {
+        "mornings": 2846,
+        "snowy": 564,
+        "removed": {
+         "usual": 0.5142649765569692,
+         "noaa_terrain_wide": 0.38193776435734805,
+         "satellite_wide": 0.1900191489721157,
+         "ecmwf_terrain": 0.41767980352835077
+        }
+       },
+       "2023": {
+        "mornings": 2429,
+        "snowy": 244,
+        "removed": {
+         "usual": 0.19958133225933294,
+         "noaa_terrain_wide": -0.009695061935256044,
+         "satellite_wide": 0.2454202450215005,
+         "ecmwf_terrain": 0.09129116017775751
+        }
+       },
+       "2024": {
+        "mornings": 3079,
+        "snowy": 230,
+        "removed": {
+         "usual": 0.5785913166391587,
+         "noaa_terrain_wide": -0.12127042618922301,
+         "satellite_wide": 0.5109756731991739,
+         "ecmwf_terrain": 0.241405481344379
+        }
+       },
+       "2025": {
+        "mornings": 3042,
+        "snowy": 864,
+        "removed": {
+         "usual": 0.6743662617825072,
+         "noaa_terrain_wide": 0.46819950284455547,
+         "satellite_wide": 0.28419028251096323,
+         "ecmwf_terrain": 0.3280492847000194
+        }
+       },
+       "2026": {
+        "mornings": 2703,
+        "snowy": 428,
+        "removed": {
+         "usual": 0.6131980026218445,
+         "noaa_terrain_wide": 0.21942688179406178,
+         "satellite_wide": 0.6654217696617122,
+         "ecmwf_terrain": 0.21763182490956512
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "5": {
+     "own_record": {
+      "mornings": 42150,
+      "snowy": 4634,
+      "snowy_days": 415,
+      "seen": 0.10994068801897984,
+      "said": {
+       "alike": 0.07289888612099643,
+       "usual": 0.07025673879003559,
+       "noaa_terrain_wide": 0.06084606405693951,
+       "satellite_wide": 0.08391318196915777,
+       "ecmwf_terrain": 0.08065884199288256
+      },
+      "error": {
+       "alike": 0.044054503661478055,
+       "usual": 0.08922060130794306,
+       "noaa_terrain_wide": 0.05945397067673072,
+       "satellite_wide": 0.06337727101781257,
+       "ecmwf_terrain": 0.05741652377818031
+      },
+      "calls": {
+       "alike": {
+        "called": 2838,
+        "right": 0.8900634249471459,
+        "caught": 0.5451014242555028
+       },
+       "usual": {
+        "called": 104,
+        "right": 0.8942307692307693,
+        "caught": 0.02006905481225723
+       },
+       "noaa_terrain_wide": {
+        "called": 2080,
+        "right": 0.8514423076923077,
+        "caught": 0.3821752265861027
+       },
+       "satellite_wide": {
+        "called": 2362,
+        "right": 0.7908552074513124,
+        "caught": 0.4031074665515753
+       },
+       "ecmwf_terrain": {
+        "called": 2345,
+        "right": 0.7995735607675906,
+        "caught": 0.4046180405697022
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.045166097646465,
+        "difference_95pct": [
+         0.03076530686115342,
+         0.060584058082234285
+        ],
+        "removed": 0.5062294692520077,
+        "removed_95pct": [
+         0.42187944196802607,
+         0.5727524708993047
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.5062294692520078,
+         "skill_95pct": [
+          0.39049635451463705,
+          0.596662270621164
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.015399467015252662,
+        "difference_95pct": [
+         0.00996988551980284,
+         0.022058623038204002
+        ],
+        "removed": 0.2590149461839014,
+        "removed_95pct": [
+         0.18742993495278318,
+         0.32971071410458797
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.2590149461839014,
+         "skill_95pct": [
+          0.09545086154623328,
+          0.36218386171284844
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.019322767356334525,
+        "difference_95pct": [
+         0.011981095217177338,
+         0.02773629396804468
+        ],
+        "removed": 0.3048848119525964,
+        "removed_95pct": [
+         0.22200276061274418,
+         0.3803550928705719
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.3048848119525962,
+         "skill_95pct": [
+          0.21979195799337684,
+          0.40067408677379307
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 791
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.01336202011670224,
+        "difference_95pct": [
+         0.006919087702373604,
+         0.020101061871734098
+        ],
+        "removed": 0.23272081340772743,
+        "removed_95pct": [
+         0.12632916766197588,
+         0.3227886516379886
+        ],
+        "weeks": 135,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.23272081340772766,
+         "skill_95pct": [
+          0.0763338954004813,
+          0.3633297969724584
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 791
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 9370,
+        "snowy": 586,
+        "removed": {
+         "usual": 0.6185359192388723,
+         "noaa_terrain_wide": 0.26390228748190714,
+         "satellite_wide": 0.4450967807135372,
+         "ecmwf_terrain": 0.38886583737360825
+        }
+       },
+       "2022": {
+        "mornings": 8534,
+        "snowy": 1106,
+        "removed": {
+         "usual": 0.5023846823038404,
+         "noaa_terrain_wide": 0.3524568322673648,
+         "satellite_wide": 0.2428964527857086,
+         "ecmwf_terrain": 0.3764012870442175
+        }
+       },
+       "2023": {
+        "mornings": 7333,
+        "snowy": 372,
+        "removed": {
+         "usual": 0.3123142005259977,
+         "noaa_terrain_wide": 0.07719805890641951,
+         "satellite_wide": 0.33265096784971326,
+         "ecmwf_terrain": 0.22736059355530724
+        }
+       },
+       "2024": {
+        "mornings": 8598,
+        "snowy": 301,
+        "removed": {
+         "usual": 0.5252840026815938,
+         "noaa_terrain_wide": 0.09514731699759804,
+         "satellite_wide": 0.3747064543472136,
+         "ecmwf_terrain": 0.2348992945356675
+        }
+       },
+       "2025": {
+        "mornings": 5619,
+        "snowy": 1389,
+        "removed": {
+         "usual": 0.6078761967112648,
+         "noaa_terrain_wide": 0.40107814164910904,
+         "satellite_wide": 0.3214075385285615,
+         "ecmwf_terrain": 0.1383233143851088
+        }
+       },
+       "2026": {
+        "mornings": 2696,
+        "snowy": 880,
+        "removed": {
+         "usual": 0.3561642380079325,
+         "noaa_terrain_wide": 0.07496019612960281,
+         "satellite_wide": 0.2103357309344116,
+         "ecmwf_terrain": -0.013649272983149219
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 17313,
+      "snowy": 2724,
+      "snowy_days": 164,
+      "seen": 0.15733841621902617,
+      "said": {
+       "alike": 0.11479971755328366,
+       "usual": 0.07531246404435972,
+       "noaa_terrain_wide": 0.09117846127187663,
+       "satellite_wide": 0.12201741985791023,
+       "ecmwf_terrain": 0.11738422226072893
+      },
+      "error": {
+       "alike": 0.06101998204796974,
+       "usual": 0.12662597371022352,
+       "noaa_terrain_wide": 0.08048630316983771,
+       "satellite_wide": 0.10067646022553572,
+       "ecmwf_terrain": 0.08031817969474961
+      },
+      "calls": {
+       "alike": {
+        "called": 1823,
+        "right": 0.8721886999451454,
+        "caught": 0.5837004405286343
+       },
+       "usual": {
+        "called": 49,
+        "right": 0.6530612244897959,
+        "caught": 0.011747430249632892
+       },
+       "noaa_terrain_wide": {
+        "called": 1332,
+        "right": 0.8596096096096096,
+        "caught": 0.42033773861967694
+       },
+       "satellite_wide": {
+        "called": 1560,
+        "right": 0.7019230769230769,
+        "caught": 0.40198237885462557
+       },
+       "ecmwf_terrain": {
+        "called": 1506,
+        "right": 0.7742363877822045,
+        "caught": 0.4280469897209985
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.0656059916622538,
+        "difference_95pct": [
+         0.0431292528451198,
+         0.09181563039398635
+        ],
+        "removed": 0.5181084870659274,
+        "removed_95pct": [
+         0.42260533617353857,
+         0.5992489045049403
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.5181084870659274,
+         "skill_95pct": [
+          0.355613837270835,
+          0.6293096164241208
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.01946632112186798,
+        "difference_95pct": [
+         0.01071070617721165,
+         0.030112468026449887
+        ],
+        "removed": 0.24185880522790615,
+        "removed_95pct": [
+         0.1501117201961437,
+         0.3296771502526534
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.24185880522790593,
+         "skill_95pct": [
+          0.016753720533564328,
+          0.37600190355370405
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.039656478177566006,
+        "difference_95pct": [
+         0.024708139359272144,
+         0.05746061310034645
+        ],
+        "removed": 0.3939002035702034,
+        "removed_95pct": [
+         0.2920381281325549,
+         0.4792678707467225
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.3939002035702033,
+         "skill_95pct": [
+          0.21481908679680903,
+          0.5694793815250406
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 346
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.0192981976467799,
+        "difference_95pct": [
+         0.010331923870480717,
+         0.02898113775160653
+        ],
+        "removed": 0.2402718502849912,
+        "removed_95pct": [
+         0.13987066063349607,
+         0.3262670088547357
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.24027185028499087,
+         "skill_95pct": [
+          0.08318146355662034,
+          0.35841462335645324
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 346
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 3214,
+        "snowy": 394,
+        "removed": {
+         "usual": 0.6473389458894137,
+         "noaa_terrain_wide": 0.15922625499222387,
+         "satellite_wide": 0.551268764068501,
+         "ecmwf_terrain": 0.3462222825704039
+        }
+       },
+       "2022": {
+        "mornings": 2846,
+        "snowy": 564,
+        "removed": {
+         "usual": 0.4704698383445931,
+         "noaa_terrain_wide": 0.3635201261482668,
+         "satellite_wide": 0.14757577400552535,
+         "ecmwf_terrain": 0.3554575302963079
+        }
+       },
+       "2023": {
+        "mornings": 2429,
+        "snowy": 244,
+        "removed": {
+         "usual": 0.16726738313769607,
+         "noaa_terrain_wide": 0.006275528592426971,
+         "satellite_wide": 0.2010537011273108,
+         "ecmwf_terrain": 0.15087052967559833
+        }
+       },
+       "2024": {
+        "mornings": 3079,
+        "snowy": 230,
+        "removed": {
+         "usual": 0.4007726641255287,
+         "noaa_terrain_wide": 0.027494283157915134,
+         "satellite_wide": 0.31730489740404955,
+         "ecmwf_terrain": 0.1654940323049443
+        }
+       },
+       "2025": {
+        "mornings": 3042,
+        "snowy": 864,
+        "removed": {
+         "usual": 0.635362694514523,
+         "noaa_terrain_wide": 0.42949174490289665,
+         "satellite_wide": 0.33581194010860094,
+         "ecmwf_terrain": 0.2847032995257741
+        }
+       },
+       "2026": {
+        "mornings": 2703,
+        "snowy": 428,
+        "removed": {
+         "usual": 0.51455332293904,
+         "noaa_terrain_wide": -0.00735822326275426,
+         "satellite_wide": 0.6260999259302216,
+         "ecmwf_terrain": -0.0566412076548497
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    }
+   }
+  },
+  "new_snow": {
+   "horizon": 1,
+   "by_lead": {
+    "1": {
+     "own_record": {
+      "mornings": 35906,
+      "snowy": 1993,
+      "snowy_days": 217,
+      "seen": 0.055506043558179695,
+      "said": {
+       "alike": 0.045287942405169056,
+       "usual": 0.060821848716092024,
+       "noaa_terrain_wide": 0.039874747674483374,
+       "satellite_wide": 0.047756059989973815,
+       "ecmwf_terrain": 0.0568163415585139
+      },
+      "error": {
+       "alike": 0.01617636860423885,
+       "usual": 0.05258407967105776,
+       "noaa_terrain_wide": 0.025919957475338384,
+       "satellite_wide": 0.023037637163457362,
+       "ecmwf_terrain": 0.026978472604834845
+      },
+      "calls": {
+       "alike": {
+        "called": 1558,
+        "right": 0.9024390243902439,
+        "caught": 0.7054691419969895
+       },
+       "usual": {
+        "called": 7,
+        "right": 0.42857142857142855,
+        "caught": 0.0015052684395383843
+       },
+       "noaa_terrain_wide": {
+        "called": 1200,
+        "right": 0.8358333333333333,
+        "caught": 0.5032614149523331
+       },
+       "satellite_wide": {
+        "called": 1444,
+        "right": 0.8372576177285319,
+        "caught": 0.6066231811339688
+       },
+       "ecmwf_terrain": {
+        "called": 1358,
+        "right": 0.7960235640648011,
+        "caught": 0.5423983943803311
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.03640771106681892,
+        "difference_95pct": [
+         0.023377839297605996,
+         0.05232656086995092
+        ],
+        "removed": 0.6923713659071169,
+        "removed_95pct": [
+         0.5918775735464827,
+         0.7716924250548743
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6923713659071169,
+         "skill_95pct": [
+          0.5843961368959142,
+          0.7903872228649917
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.009743588871099539,
+        "difference_95pct": [
+         0.005524050908895087,
+         0.015075664614444461
+        ],
+        "removed": 0.3759106811949866,
+        "removed_95pct": [
+         0.2555849363494956,
+         0.4845060220271396
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.3759106811949866,
+         "skill_95pct": [
+          0.24879921987315465,
+          0.5000179607763607
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.0068612685592185155,
+        "difference_95pct": [
+         0.0039013600980168754,
+         0.01063002097790382
+        ],
+        "removed": 0.2978286579711378,
+        "removed_95pct": [
+         0.19669617902864128,
+         0.39651088019323155
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.29782865797113767,
+         "skill_95pct": [
+          0.16703638815474312,
+          0.4331772330768585
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.010802104000595999,
+        "difference_95pct": [
+         0.0061710928655773,
+         0.01653110896529633
+        ],
+        "removed": 0.40039716698639716,
+        "removed_95pct": [
+         0.26344555927739055,
+         0.5207964062054098
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.40039716698639705,
+         "skill_95pct": [
+          0.25321598943891876,
+          0.523972357844053
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 8583,
+        "snowy": 355,
+        "removed": {
+         "usual": 0.8412896412875867,
+         "noaa_terrain_wide": 0.5071436879357127,
+         "satellite_wide": 0.5061016319200826,
+         "ecmwf_terrain": 0.6069331116563543
+        }
+       },
+       "2022": {
+        "mornings": 7239,
+        "snowy": 491,
+        "removed": {
+         "usual": 0.636535238583419,
+         "noaa_terrain_wide": 0.3194324961651852,
+         "satellite_wide": 0.2883211265634522,
+         "ecmwf_terrain": 0.4658319479191393
+        }
+       },
+       "2023": {
+        "mornings": 6747,
+        "snowy": 266,
+        "removed": {
+         "usual": 0.5331867181621217,
+         "noaa_terrain_wide": 0.33982780374908084,
+         "satellite_wide": 0.21087545714334388,
+         "ecmwf_terrain": 0.30858019889042376
+        }
+       },
+       "2024": {
+        "mornings": 7956,
+        "snowy": 175,
+        "removed": {
+         "usual": 0.6391254447806283,
+         "noaa_terrain_wide": 0.1228525205297949,
+         "satellite_wide": 0.28970880805066335,
+         "ecmwf_terrain": 0.3390110599820674
+        }
+       },
+       "2025": {
+        "mornings": 3878,
+        "snowy": 400,
+        "removed": {
+         "usual": 0.8164600263660131,
+         "noaa_terrain_wide": 0.5785451692313309,
+         "satellite_wide": 0.41376463216074466,
+         "ecmwf_terrain": 0.14389257826462332
+        }
+       },
+       "2026": {
+        "mornings": 1503,
+        "snowy": 306,
+        "removed": {
+         "usual": 0.6187786722560229,
+         "noaa_terrain_wide": 0.35628793667393877,
+         "satellite_wide": 0.1137258142066978,
+         "ecmwf_terrain": 0.3531986771970519
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 13112,
+      "snowy": 1216,
+      "snowy_days": 101,
+      "seen": 0.09273947528981086,
+      "said": {
+       "alike": 0.08618955079316655,
+       "usual": 0.06338984365466747,
+       "noaa_terrain_wide": 0.07610084273947529,
+       "satellite_wide": 0.07508088773642464,
+       "ecmwf_terrain": 0.09224000076266016
+      },
+      "error": {
+       "alike": 0.02495982412313148,
+       "usual": 0.08221199516188986,
+       "noaa_terrain_wide": 0.036239607311981385,
+       "satellite_wide": 0.048372071450061005,
+       "ecmwf_terrain": 0.03936653887769219
+      },
+      "calls": {
+       "alike": {
+        "called": 1093,
+        "right": 0.859103385178408,
+        "caught": 0.772203947368421
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.25,
+        "caught": 0.001644736842105263
+       },
+       "noaa_terrain_wide": {
+        "called": 904,
+        "right": 0.8285398230088495,
+        "caught": 0.615953947368421
+       },
+       "satellite_wide": {
+        "called": 858,
+        "right": 0.7703962703962703,
+        "caught": 0.5435855263157895
+       },
+       "ecmwf_terrain": {
+        "called": 921,
+        "right": 0.7926167209554832,
+        "caught": 0.600328947368421
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.0572521710387584,
+        "difference_95pct": [
+         0.03498578150205242,
+         0.0828355018458906
+        ],
+        "removed": 0.6963968083491807,
+        "removed_95pct": [
+         0.5865250289716295,
+         0.7821096057876158
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6963968083491807,
+         "skill_95pct": [
+          0.5572911606904948,
+          0.8052107634320403
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.0112797831888499,
+        "difference_95pct": [
+         0.005456620091325782,
+         0.01838407922698816
+        ],
+        "removed": 0.31125566819043937,
+        "removed_95pct": [
+         0.17642534024426546,
+         0.4479001038116304
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.3112556681904395,
+         "skill_95pct": [
+          0.12264253564324774,
+          0.4908518875845438
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.02341224732692952,
+        "difference_95pct": [
+         0.011967913748362162,
+         0.03844567721785438
+        ],
+        "removed": 0.48400340578964374,
+        "removed_95pct": [
+         0.3415201680138143,
+         0.6147658008149379
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.48400340578964407,
+         "skill_95pct": [
+          0.3075085714917574,
+          0.6683695629462753
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.0144067147545607,
+        "difference_95pct": [
+         0.00786182575767108,
+         0.021734025237938295
+        ],
+        "removed": 0.3659634594578124,
+        "removed_95pct": [
+         0.22997576303791284,
+         0.4905291288942044
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.3659634594578126,
+         "skill_95pct": [
+          0.20884899473449817,
+          0.5147288723228813
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 2782,
+        "snowy": 256,
+        "removed": {
+         "usual": 0.7617314958913073,
+         "noaa_terrain_wide": 0.3417471041890008,
+         "satellite_wide": 0.40050847264283695,
+         "ecmwf_terrain": 0.3909040440568091
+        }
+       },
+       "2022": {
+        "mornings": 2216,
+        "snowy": 212,
+        "removed": {
+         "usual": 0.5955585285507801,
+         "noaa_terrain_wide": 0.23348504967794792,
+         "satellite_wide": 0.31888266589598135,
+         "ecmwf_terrain": 0.40645952127609
+        }
+       },
+       "2023": {
+        "mornings": 2199,
+        "snowy": 200,
+        "removed": {
+         "usual": 0.478917632406485,
+         "noaa_terrain_wide": 0.1814728083461402,
+         "satellite_wide": 0.36400692037025884,
+         "ecmwf_terrain": 0.20678533315578407
+        }
+       },
+       "2024": {
+        "mornings": 2783,
+        "snowy": 170,
+        "removed": {
+         "usual": 0.7606887333519599,
+         "noaa_terrain_wide": 0.008087551027056605,
+         "satellite_wide": 0.7189041909910736,
+         "ecmwf_terrain": 0.4522020068328386
+        }
+       },
+       "2025": {
+        "mornings": 1798,
+        "snowy": 197,
+        "removed": {
+         "usual": 0.7935340205367221,
+         "noaa_terrain_wide": 0.5831172644919167,
+         "satellite_wide": 0.2500985169705996,
+         "ecmwf_terrain": 0.25003374977208437
+        }
+       },
+       "2026": {
+        "mornings": 1334,
+        "snowy": 181,
+        "removed": {
+         "usual": 0.7936103164498098,
+         "noaa_terrain_wide": 0.4751904768115143,
+         "satellite_wide": 0.6841239424277632,
+         "ecmwf_terrain": 0.5255283109458133
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "2": {
+     "own_record": {
+      "mornings": 35906,
+      "snowy": 1993,
+      "snowy_days": 217,
+      "seen": 0.055506043558179695,
+      "said": {
+       "alike": 0.043367281791344074,
+       "usual": 0.06102073748120092,
+       "noaa_terrain_wide": 0.04101949701999665,
+       "satellite_wide": 0.04586652899236896,
+       "ecmwf_terrain": 0.05640708655934941
+      },
+      "error": {
+       "alike": 0.019948704543914668,
+       "usual": 0.05259600158096139,
+       "noaa_terrain_wide": 0.02670244247373141,
+       "satellite_wide": 0.0323304860962931,
+       "ecmwf_terrain": 0.027197127499846825
+      },
+      "calls": {
+       "alike": {
+        "called": 1481,
+        "right": 0.8676569885212694,
+        "caught": 0.6447566482689413
+       },
+       "usual": {
+        "called": 7,
+        "right": 0.42857142857142855,
+        "caught": 0.0015052684395383843
+       },
+       "noaa_terrain_wide": {
+        "called": 1248,
+        "right": 0.813301282051282,
+        "caught": 0.5092824887104868
+       },
+       "satellite_wide": {
+        "called": 1124,
+        "right": 0.7802491103202847,
+        "caught": 0.440040140491721
+       },
+       "ecmwf_terrain": {
+        "called": 1310,
+        "right": 0.8045801526717558,
+        "caught": 0.5288509784244857
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.03264729703704674,
+        "difference_95pct": [
+         0.020564430166723963,
+         0.04782127441566169
+        ],
+        "removed": 0.620718230582462,
+        "removed_95pct": [
+         0.5157623723217774,
+         0.7084953345352449
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6207182305824619,
+         "skill_95pct": [
+          0.4922565049966149,
+          0.7277273471188748
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.006753737929816742,
+        "difference_95pct": [
+         0.003363501076321861,
+         0.011113598605885863
+        ],
+        "removed": 0.2529258488792082,
+        "removed_95pct": [
+         0.14840638494092684,
+         0.35756222048857
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.2529258488792079,
+         "skill_95pct": [
+          0.13877808618093576,
+          0.3864688672254622
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.012381781552378427,
+        "difference_95pct": [
+         0.007535162539886383,
+         0.018387803433697787
+        ],
+        "removed": 0.3829754218820137,
+        "removed_95pct": [
+         0.2885247444042053,
+         0.4693863761015231
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.3829754218820137,
+         "skill_95pct": [
+          0.2678451123187822,
+          0.49559790232379586
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.007248422955932154,
+        "difference_95pct": [
+         0.0030619040533500282,
+         0.011947227879019227
+        ],
+        "removed": 0.2665142837593043,
+        "removed_95pct": [
+         0.12492906121653694,
+         0.38514475846126833
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.2665142837593042,
+         "skill_95pct": [
+          0.1209743248047871,
+          0.3904609517267962
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 8583,
+        "snowy": 355,
+        "removed": {
+         "usual": 0.7461921340561737,
+         "noaa_terrain_wide": 0.28724344732238627,
+         "satellite_wide": 0.49862628473704185,
+         "ecmwf_terrain": 0.36877796962039444
+        }
+       },
+       "2022": {
+        "mornings": 7239,
+        "snowy": 491,
+        "removed": {
+         "usual": 0.5546609889939729,
+         "noaa_terrain_wide": 0.19857360796048562,
+         "satellite_wide": 0.36836320173754555,
+         "ecmwf_terrain": 0.33470915972667437
+        }
+       },
+       "2023": {
+        "mornings": 6747,
+        "snowy": 266,
+        "removed": {
+         "usual": 0.3800312123629149,
+         "noaa_terrain_wide": 0.13553900348702463,
+         "satellite_wide": 0.3207015585578661,
+         "ecmwf_terrain": 0.12329610716955797
+        }
+       },
+       "2024": {
+        "mornings": 7956,
+        "snowy": 175,
+        "removed": {
+         "usual": 0.6230095572015928,
+         "noaa_terrain_wide": 0.1135275010678154,
+         "satellite_wide": 0.385719152478851,
+         "ecmwf_terrain": 0.30163606950032174
+        }
+       },
+       "2025": {
+        "mornings": 3878,
+        "snowy": 400,
+        "removed": {
+         "usual": 0.776650666399635,
+         "noaa_terrain_wide": 0.5012587159246005,
+         "satellite_wide": 0.5207459024758582,
+         "ecmwf_terrain": 0.02197925066041384
+        }
+       },
+       "2026": {
+        "mornings": 1503,
+        "snowy": 306,
+        "removed": {
+         "usual": 0.594447073668585,
+         "noaa_terrain_wide": 0.2966362501676829,
+         "satellite_wide": 0.19617477076975376,
+         "ecmwf_terrain": 0.3158416706753664
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 13112,
+      "snowy": 1216,
+      "snowy_days": 101,
+      "seen": 0.09273947528981086,
+      "said": {
+       "alike": 0.08599349450884684,
+       "usual": 0.06329289734594264,
+       "noaa_terrain_wide": 0.07832153142159853,
+       "satellite_wide": 0.0676840947223917,
+       "ecmwf_terrain": 0.09183753508236729
+      },
+      "error": {
+       "alike": 0.031609349331025015,
+       "usual": 0.08219952677409244,
+       "noaa_terrain_wide": 0.03703781408468578,
+       "satellite_wide": 0.0622115520322529,
+       "ecmwf_terrain": 0.03997148488136058
+      },
+      "calls": {
+       "alike": {
+        "called": 1091,
+        "right": 0.8056828597616865,
+        "caught": 0.7228618421052632
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.25,
+        "caught": 0.001644736842105263
+       },
+       "noaa_terrain_wide": {
+        "called": 950,
+        "right": 0.8136842105263158,
+        "caught": 0.6356907894736842
+       },
+       "satellite_wide": {
+        "called": 707,
+        "right": 0.6874115983026874,
+        "caught": 0.3996710526315789
+       },
+       "ecmwf_terrain": {
+        "called": 908,
+        "right": 0.788546255506608,
+        "caught": 0.5888157894736842
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.050590177443067416,
+        "difference_95pct": [
+         0.029249951400627368,
+         0.0749589711467387
+        ],
+        "removed": 0.6154558235122636,
+        "removed_95pct": [
+         0.4787309770494462,
+         0.7247631285187446
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.6154558235122634,
+         "skill_95pct": [
+          0.45727676947324103,
+          0.757085889581996
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.005428464753660767,
+        "difference_95pct": [
+         -4.2596989265990215e-05,
+         0.011968941060134911
+        ],
+        "removed": 0.14656547336321613,
+        "removed_95pct": [
+         -0.0012065251717177593,
+         0.29854629793880144
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.1465654733632159,
+         "skill_95pct": [
+          -0.043303670268886166,
+          0.36063559267947254
+         ],
+         "winters_better": 4,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.03060220270122788,
+        "difference_95pct": [
+         0.01717879614483337,
+         0.04645957189703593
+        ],
+        "removed": 0.4919054693469551,
+        "removed_95pct": [
+         0.35339325008374745,
+         0.6119994313264927
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.491905469346955,
+         "skill_95pct": [
+          0.30759869689897734,
+          0.6649568815472946
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.008362135550335567,
+        "difference_95pct": [
+         0.0011209975328417292,
+         0.015017799761274911
+        ],
+        "removed": 0.20920252462862543,
+        "removed_95pct": [
+         0.030429333924873514,
+         0.3534113379145783
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.2092025246286252,
+         "skill_95pct": [
+          -0.008325829086254464,
+          0.40750589915847507
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 2782,
+        "snowy": 256,
+        "removed": {
+         "usual": 0.6240859572505886,
+         "noaa_terrain_wide": 0.08899358267194302,
+         "satellite_wide": 0.25759084336752225,
+         "ecmwf_terrain": 0.05747366947078003
+        }
+       },
+       "2022": {
+        "mornings": 2216,
+        "snowy": 212,
+        "removed": {
+         "usual": 0.5562045914000866,
+         "noaa_terrain_wide": 0.13278195182312913,
+         "satellite_wide": 0.4224071358185606,
+         "ecmwf_terrain": 0.34277924953583905
+        }
+       },
+       "2023": {
+        "mornings": 2199,
+        "snowy": 200,
+        "removed": {
+         "usual": 0.3298829049819879,
+         "noaa_terrain_wide": -0.06493124748516466,
+         "satellite_wide": 0.42112612207857225,
+         "ecmwf_terrain": 0.02549855343643659
+        }
+       },
+       "2024": {
+        "mornings": 2783,
+        "snowy": 170,
+        "removed": {
+         "usual": 0.7414083010960901,
+         "noaa_terrain_wide": -0.018980600636170353,
+         "satellite_wide": 0.7131690838622899,
+         "ecmwf_terrain": 0.4287798506289138
+        }
+       },
+       "2025": {
+        "mornings": 1798,
+        "snowy": 197,
+        "removed": {
+         "usual": 0.7333146875888954,
+         "noaa_terrain_wide": 0.477987331884531,
+         "satellite_wide": 0.3897048284707234,
+         "ecmwf_terrain": 0.04439477254375479
+        }
+       },
+       "2026": {
+        "mornings": 1334,
+        "snowy": 181,
+        "removed": {
+         "usual": 0.7414241614898827,
+         "noaa_terrain_wide": 0.3200703211563395,
+         "satellite_wide": 0.6945340984997856,
+         "ecmwf_terrain": 0.3918424104104372
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": false,
+      "calls_hold": true
+     }
+    },
+    "3": {
+     "own_record": {
+      "mornings": 35906,
+      "snowy": 1993,
+      "snowy_days": 217,
+      "seen": 0.055506043558179695,
+      "said": {
+       "alike": 0.041112494012142814,
+       "usual": 0.06095890826045786,
+       "noaa_terrain_wide": 0.04154814265025344,
+       "satellite_wide": 0.04336045563415585,
+       "ecmwf_terrain": 0.056237392357823206
+      },
+      "error": {
+       "alike": 0.022728986884278393,
+       "usual": 0.05258159011640951,
+       "noaa_terrain_wide": 0.02678476001426781,
+       "satellite_wide": 0.03711954478217011,
+       "ecmwf_terrain": 0.02908600597945469
+      },
+      "calls": {
+       "alike": {
+        "called": 1382,
+        "right": 0.8465991316931982,
+        "caught": 0.5870546914199699
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.375,
+        "caught": 0.0015052684395383843
+       },
+       "noaa_terrain_wide": {
+        "called": 1293,
+        "right": 0.8035576179427688,
+        "caught": 0.5213246362267938
+       },
+       "satellite_wide": {
+        "called": 888,
+        "right": 0.7545045045045045,
+        "caught": 0.3361766181635725
+       },
+       "ecmwf_terrain": {
+        "called": 1299,
+        "right": 0.76905311778291,
+        "caught": 0.5012543903662819
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.029852603232131122,
+        "difference_95pct": [
+         0.018546889375312944,
+         0.04401948755018091
+        ],
+        "removed": 0.5677386926877056,
+        "removed_95pct": [
+         0.45899220588644407,
+         0.6597978488749564
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.5677386926877057,
+         "skill_95pct": [
+          0.4488730018521577,
+          0.6785474315164276
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.004055773129989413,
+        "difference_95pct": [
+         0.0017506118279283869,
+         0.006979809665496043
+        ],
+        "removed": 0.1514209247284265,
+        "removed_95pct": [
+         0.07177862314076498,
+         0.23765060995926782
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.1514209247284266,
+         "skill_95pct": [
+          0.05860461862482812,
+          0.2748739871884782
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.014390557897891716,
+        "difference_95pct": [
+         0.008485989154298035,
+         0.02139033192829077
+        ],
+        "removed": 0.38768142180461307,
+        "removed_95pct": [
+         0.28627399229161304,
+         0.48088463749146715
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.3876814218046133,
+         "skill_95pct": [
+          0.2856155949238765,
+          0.5062153901833905
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.006357019095176291,
+        "difference_95pct": [
+         0.0028203207157885602,
+         0.010116479623390512
+        ],
+        "removed": 0.21855936836658363,
+        "removed_95pct": [
+         0.10335276507510471,
+         0.32817938284856185
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.21855936836658363,
+         "skill_95pct": [
+          0.09561602879425067,
+          0.3382663978630542
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 776
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 8583,
+        "snowy": 355,
+        "removed": {
+         "usual": 0.6721076935314436,
+         "noaa_terrain_wide": 0.14877636575215103,
+         "satellite_wide": 0.4540484949782033,
+         "ecmwf_terrain": 0.3605365907734306
+        }
+       },
+       "2022": {
+        "mornings": 7239,
+        "snowy": 491,
+        "removed": {
+         "usual": 0.4470175789447002,
+         "noaa_terrain_wide": 0.05427528075044863,
+         "satellite_wide": 0.3147635715363316,
+         "ecmwf_terrain": 0.1835047565711364
+        }
+       },
+       "2023": {
+        "mornings": 6747,
+        "snowy": 266,
+        "removed": {
+         "usual": 0.38783130327181925,
+         "noaa_terrain_wide": 0.10285217889474607,
+         "satellite_wide": 0.33309558728026,
+         "ecmwf_terrain": 0.20312840922861242
+        }
+       },
+       "2024": {
+        "mornings": 7956,
+        "snowy": 175,
+        "removed": {
+         "usual": 0.6253553638897762,
+         "noaa_terrain_wide": 0.07926114556050845,
+         "satellite_wide": 0.4483306839509552,
+         "ecmwf_terrain": 0.3191313492438336
+        }
+       },
+       "2025": {
+        "mornings": 3878,
+        "snowy": 400,
+        "removed": {
+         "usual": 0.7212582329970323,
+         "noaa_terrain_wide": 0.3694397255726475,
+         "satellite_wide": 0.5092949700459328,
+         "ecmwf_terrain": -0.09233870858097482
+        }
+       },
+       "2026": {
+        "mornings": 1503,
+        "snowy": 306,
+        "removed": {
+         "usual": 0.5545247536513196,
+         "noaa_terrain_wide": 0.20263635587735618,
+         "satellite_wide": 0.3373040088745918,
+         "ecmwf_terrain": 0.2249789223727937
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 13112,
+      "snowy": 1216,
+      "snowy_days": 101,
+      "seen": 0.09273947528981086,
+      "said": {
+       "alike": 0.08281403599755949,
+       "usual": 0.0632779370042709,
+       "noaa_terrain_wide": 0.07989870881635143,
+       "satellite_wide": 0.0644442274252593,
+       "ecmwf_terrain": 0.09185908175716899
+      },
+      "error": {
+       "alike": 0.03249836425208969,
+       "usual": 0.08220363171646583,
+       "noaa_terrain_wide": 0.037384926876334656,
+       "satellite_wide": 0.0680903703491077,
+       "ecmwf_terrain": 0.04448778995652837
+      },
+      "calls": {
+       "alike": {
+        "called": 1055,
+        "right": 0.8113744075829384,
+        "caught": 0.7039473684210527
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.25,
+        "caught": 0.001644736842105263
+       },
+       "noaa_terrain_wide": {
+        "called": 976,
+        "right": 0.7950819672131147,
+        "caught": 0.6381578947368421
+       },
+       "satellite_wide": {
+        "called": 562,
+        "right": 0.6423487544483986,
+        "caught": 0.296875
+       },
+       "ecmwf_terrain": {
+        "called": 923,
+        "right": 0.7518959913326111,
+        "caught": 0.5707236842105263
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.049705267464376146,
+        "difference_95pct": [
+         0.029489933148074004,
+         0.07348566449285253
+        ],
+        "removed": 0.604660237345936,
+        "removed_95pct": [
+         0.4827505997380058,
+         0.6995042999499763
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.604660237345936,
+         "skill_95pct": [
+          0.44406290265552323,
+          0.7444958388813363
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.004886562624244965,
+        "difference_95pct": [
+         0.0012461736006472884,
+         0.009076070614798919
+        ],
+        "removed": 0.13070943378889555,
+        "removed_95pct": [
+         0.03718127683019834,
+         0.22600185505395715
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.13070943378889543,
+         "skill_95pct": [
+          -0.00902857679201886,
+          0.2998317116955089
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.035592006097018,
+        "difference_95pct": [
+         0.020647913669736763,
+         0.052980637184140554
+        ],
+        "removed": 0.5227171759315365,
+        "removed_95pct": [
+         0.4021349207966733,
+         0.630133823545177
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.5227171759315364,
+         "skill_95pct": [
+          0.34879008956903546,
+          0.6994320294401953
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.011989425704438684,
+        "difference_95pct": [
+         0.006244010563394646,
+         0.018577097944342646
+        ],
+        "removed": 0.269499242739508,
+        "removed_95pct": [
+         0.15667320990410638,
+         0.3737243190612006
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.269499242739508,
+         "skill_95pct": [
+          0.1161558802036728,
+          0.41819485827564834
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 2782,
+        "snowy": 256,
+        "removed": {
+         "usual": 0.6668592797690374,
+         "noaa_terrain_wide": 0.14520200256388682,
+         "satellite_wide": 0.5043393024504931,
+         "ecmwf_terrain": 0.3889240565750718
+        }
+       },
+       "2022": {
+        "mornings": 2216,
+        "snowy": 212,
+        "removed": {
+         "usual": 0.4771170633958499,
+         "noaa_terrain_wide": 0.03790353142401115,
+         "satellite_wide": 0.34825353794299296,
+         "ecmwf_terrain": 0.2706429553206867
+        }
+       },
+       "2023": {
+        "mornings": 2199,
+        "snowy": 200,
+        "removed": {
+         "usual": 0.32814972237258544,
+         "noaa_terrain_wide": 0.04170688277920942,
+         "satellite_wide": 0.3877783368290296,
+         "ecmwf_terrain": 0.1671881599747015
+        }
+       },
+       "2024": {
+        "mornings": 2783,
+        "snowy": 170,
+        "removed": {
+         "usual": 0.7035774714040186,
+         "noaa_terrain_wide": -0.1734883731608834,
+         "satellite_wide": 0.6797784114141888,
+         "ecmwf_terrain": 0.23257264651255816
+        }
+       },
+       "2025": {
+        "mornings": 1798,
+        "snowy": 197,
+        "removed": {
+         "usual": 0.6784053044333145,
+         "noaa_terrain_wide": 0.3139556533587018,
+         "satellite_wide": 0.3330099702139736,
+         "ecmwf_terrain": 0.006641085025568927
+        }
+       },
+       "2026": {
+        "mornings": 1334,
+        "snowy": 181,
+        "removed": {
+         "usual": 0.7952241489303181,
+         "noaa_terrain_wide": 0.4474292978909481,
+         "satellite_wide": 0.805507920336749,
+         "ecmwf_terrain": 0.5160877531515952
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": true,
+      "calls_hold": true
+     }
+    },
+    "4": {
+     "own_record": {
+      "mornings": 35906,
+      "snowy": 1993,
+      "snowy_days": 217,
+      "seen": 0.055506043558179695,
+      "said": {
+       "alike": 0.03630054113518631,
+       "usual": 0.06101152035871442,
+       "noaa_terrain_wide": 0.03918523477970256,
+       "satellite_wide": 0.040642634378655375,
+       "ecmwf_terrain": 0.056397562802874175
+      },
+      "error": {
+       "alike": 0.027803371767595945,
+       "usual": 0.052597758593680724,
+       "noaa_terrain_wide": 0.02979037879569431,
+       "satellite_wide": 0.041980144549275886,
+       "ecmwf_terrain": 0.031054534826522026
+      },
+      "calls": {
+       "alike": {
+        "called": 1146,
+        "right": 0.8272251308900523,
+        "caught": 0.4756648268941295
+       },
+       "usual": {
+        "called": 7,
+        "right": 0.42857142857142855,
+        "caught": 0.0015052684395383843
+       },
+       "noaa_terrain_wide": {
+        "called": 1123,
+        "right": 0.7934105075690115,
+        "caught": 0.44706472654290014
+       },
+       "satellite_wide": {
+        "called": 599,
+        "right": 0.6944908180300501,
+        "caught": 0.20873055694932263
+       },
+       "ecmwf_terrain": {
+        "called": 1268,
+        "right": 0.7318611987381703,
+        "caught": 0.46562970396387354
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.02479438682608478,
+        "difference_95pct": [
+         0.014934255162269778,
+         0.037436021263273375
+        ],
+        "removed": 0.4713962626738939,
+        "removed_95pct": [
+         0.3588377058116782,
+         0.5749460276837067
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.4713962626738939,
+         "skill_95pct": [
+          0.3683414784836673,
+          0.5714940488554188
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.0019870070280983637,
+        "difference_95pct": [
+         0.00016688912396747998,
+         0.003992560014474616
+        ],
+        "removed": 0.06669962277839692,
+        "removed_95pct": [
+         0.005570632402575297,
+         0.1285948523456699
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.06669962277839747,
+         "skill_95pct": [
+          0.014495247230914974,
+          0.13081058738054746
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.01417677278167994,
+        "difference_95pct": [
+         0.008121824442766469,
+         0.021680121699744887
+        ],
+        "removed": 0.33770185724442614,
+        "removed_95pct": [
+         0.24397523835191307,
+         0.42500017889068653
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.33770185724442614,
+         "skill_95pct": [
+          0.2581756558632617,
+          0.42123120321469953
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.0032511630589260863,
+        "difference_95pct": [
+         -0.0006751840516435537,
+         0.007052660602134619
+        ],
+        "removed": 0.10469205470595044,
+        "removed_95pct": [
+         -0.022925472291888564,
+         0.2296271718761302
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.10469205470595044,
+         "skill_95pct": [
+          -0.0922674339760477,
+          0.2409059065286362
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 776
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 8583,
+        "snowy": 355,
+        "removed": {
+         "usual": 0.5732307668665269,
+         "noaa_terrain_wide": 0.08705045851001847,
+         "satellite_wide": 0.38377561722855025,
+         "ecmwf_terrain": 0.2876226828440137
+        }
+       },
+       "2022": {
+        "mornings": 7239,
+        "snowy": 491,
+        "removed": {
+         "usual": 0.3714123859134887,
+         "noaa_terrain_wide": 0.023973487794770154,
+         "satellite_wide": 0.302529784494594,
+         "ecmwf_terrain": 0.11027273506707624
+        }
+       },
+       "2023": {
+        "mornings": 6747,
+        "snowy": 266,
+        "removed": {
+         "usual": 0.3168221749458293,
+         "noaa_terrain_wide": 0.06202982736547069,
+         "satellite_wide": 0.2919222750167463,
+         "ecmwf_terrain": 0.18330003018714902
+        }
+       },
+       "2024": {
+        "mornings": 7956,
+        "snowy": 175,
+        "removed": {
+         "usual": 0.5092955696380224,
+         "noaa_terrain_wide": 0.009343081699773048,
+         "satellite_wide": 0.3160644388153878,
+         "ecmwf_terrain": 0.06547577998677334
+        }
+       },
+       "2025": {
+        "mornings": 3878,
+        "snowy": 400,
+        "removed": {
+         "usual": 0.5832922716528135,
+         "noaa_terrain_wide": 0.11063390119045025,
+         "satellite_wide": 0.4283452451309432,
+         "ecmwf_terrain": -0.4969561476230875
+        }
+       },
+       "2026": {
+        "mornings": 1503,
+        "snowy": 306,
+        "removed": {
+         "usual": 0.47234065915749246,
+         "noaa_terrain_wide": 0.12117670829118965,
+         "satellite_wide": 0.31018876830353914,
+         "ecmwf_terrain": 0.11192304388821395
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 13112,
+      "snowy": 1216,
+      "snowy_days": 101,
+      "seen": 0.09273947528981086,
+      "said": {
+       "alike": 0.06616033099450885,
+       "usual": 0.06346258465527761,
+       "noaa_terrain_wide": 0.0710739749847468,
+       "satellite_wide": 0.05958564139719341,
+       "ecmwf_terrain": 0.08880563834655276
+      },
+      "error": {
+       "alike": 0.042072598210768766,
+       "usual": 0.08223564653896431,
+       "noaa_terrain_wide": 0.04277793941728188,
+       "satellite_wide": 0.07420026694294539,
+       "ecmwf_terrain": 0.048114102178119275
+      },
+      "calls": {
+       "alike": {
+        "called": 790,
+        "right": 0.8202531645569621,
+        "caught": 0.5328947368421053
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.25,
+        "caught": 0.001644736842105263
+       },
+       "noaa_terrain_wide": {
+        "called": 816,
+        "right": 0.7977941176470589,
+        "caught": 0.5353618421052632
+       },
+       "satellite_wide": {
+        "called": 407,
+        "right": 0.5798525798525799,
+        "caught": 0.19407894736842105
+       },
+       "ecmwf_terrain": {
+        "called": 837,
+        "right": 0.7311827956989247,
+        "caught": 0.5032894736842105
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.04016304832819554,
+        "difference_95pct": [
+         0.022495718792646717,
+         0.060316548764603344
+        ],
+        "removed": 0.48838976792340016,
+        "removed_95pct": [
+         0.35929353556207605,
+         0.5933221115473905
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.4883897679234003,
+         "skill_95pct": [
+          0.31990980923992507,
+          0.6282554535880968
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.0007053412065131117,
+        "difference_95pct": [
+         -0.0035409524761055053,
+         0.0046906216299717005
+        ],
+        "removed": 0.016488433433709537,
+        "removed_95pct": [
+         -0.0888184095407584,
+         0.10802267472474703
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.01648843343370976,
+         "skill_95pct": [
+          -0.16747532087375683,
+          0.15078333320703166
+         ],
+         "winters_better": 3,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.032127668732176644,
+        "difference_95pct": [
+         0.01755485018757373,
+         0.048784009377409183
+        ],
+        "removed": 0.4329858915046826,
+        "removed_95pct": [
+         0.3119471506936768,
+         0.5397127065556543
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.43298589150468236,
+         "skill_95pct": [
+          0.2600397269243269,
+          0.5963044457550876
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.006041503967350522,
+        "difference_95pct": [
+         0.0006252083588990014,
+         0.011446287931189264
+        ],
+        "removed": 0.12556617901721956,
+        "removed_95pct": [
+         0.013499931518053324,
+         0.23424739955337517
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.12556617901721956,
+         "skill_95pct": [
+          -0.03240875742192524,
+          0.2692957218209963
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 338
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 2782,
+        "snowy": 256,
+        "removed": {
+         "usual": 0.5483390715470524,
+         "noaa_terrain_wide": 0.11254572625175696,
+         "satellite_wide": 0.44429829931795317,
+         "ecmwf_terrain": 0.27315752302940866
+        }
+       },
+       "2022": {
+        "mornings": 2216,
+        "snowy": 212,
+        "removed": {
+         "usual": 0.3888001234784709,
+         "noaa_terrain_wide": -0.02943143170312723,
+         "satellite_wide": 0.3173497143689521,
+         "ecmwf_terrain": 0.12948675318040503
+        }
+       },
+       "2023": {
+        "mornings": 2199,
+        "snowy": 200,
+        "removed": {
+         "usual": 0.20107767337791826,
+         "noaa_terrain_wide": -0.009023937504947455,
+         "satellite_wide": 0.2304948132953022,
+         "ecmwf_terrain": 0.07534244737055684
+        }
+       },
+       "2024": {
+        "mornings": 2783,
+        "snowy": 170,
+        "removed": {
+         "usual": 0.536683140623972,
+         "noaa_terrain_wide": -0.4421844094070013,
+         "satellite_wide": 0.49877139611845644,
+         "ecmwf_terrain": 0.12425404459279021
+        }
+       },
+       "2025": {
+        "mornings": 1798,
+        "snowy": 197,
+        "removed": {
+         "usual": 0.5966452128545031,
+         "noaa_terrain_wide": 0.12239141116368824,
+         "satellite_wide": 0.3458264841928358,
+         "ecmwf_terrain": -0.2537249654874125
+        }
+       },
+       "2026": {
+        "mornings": 1334,
+        "snowy": 181,
+        "removed": {
+         "usual": 0.6814019497000753,
+         "noaa_terrain_wide": 0.2364342320756988,
+         "satellite_wide": 0.7292259205264746,
+         "ecmwf_terrain": 0.22089228191359545
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": false,
+      "calls_hold": true
+     }
+    },
+    "5": {
+     "own_record": {
+      "mornings": 35906,
+      "snowy": 1993,
+      "snowy_days": 217,
+      "seen": 0.055506043558179695,
+      "said": {
+       "alike": 0.034071901632039214,
+       "usual": 0.06108140700718544,
+       "noaa_terrain_wide": 0.03864654653818303,
+       "satellite_wide": 0.04020820642789506,
+       "ecmwf_terrain": 0.05502507268980114
+      },
+      "error": {
+       "alike": 0.02920945589225199,
+       "usual": 0.05258744665963348,
+       "noaa_terrain_wide": 0.030641944041915004,
+       "satellite_wide": 0.04659350842262018,
+       "ecmwf_terrain": 0.03277260763334819
+      },
+      "calls": {
+       "alike": {
+        "called": 1033,
+        "right": 0.8199419167473379,
+        "caught": 0.4249874560963372
+       },
+       "usual": {
+        "called": 7,
+        "right": 0.42857142857142855,
+        "caught": 0.0015052684395383843
+       },
+       "noaa_terrain_wide": {
+        "called": 1063,
+        "right": 0.7836312323612418,
+        "caught": 0.41796287004515803
+       },
+       "satellite_wide": {
+        "called": 393,
+        "right": 0.6234096692111959,
+        "caught": 0.12293025589563472
+       },
+       "ecmwf_terrain": {
+        "called": 1164,
+        "right": 0.7018900343642611,
+        "caught": 0.4099347717009533
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.023377990767381496,
+        "difference_95pct": [
+         0.01409460716359323,
+         0.034954353632140535
+        ],
+        "removed": 0.4445545895904205,
+        "removed_95pct": [
+         0.3369535694856342,
+         0.5345258004559033
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.4445545895904204,
+         "skill_95pct": [
+          0.35102174718073564,
+          0.5347778855735764
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": 0.0014324881496630053,
+        "difference_95pct": [
+         -0.00016987964389785358,
+         0.0033007360409525264
+        ],
+        "removed": 0.04674925806611718,
+        "removed_95pct": [
+         -0.006008379569095856,
+         0.10706129048246471
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": 0.04674925806611718,
+         "skill_95pct": [
+          -0.01217632105392517,
+          0.12022430580518212
+         ],
+         "winters_better": 4,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.01738405253036819,
+        "difference_95pct": [
+         0.010048520583076247,
+         0.02628020395638615
+        ],
+        "removed": 0.37310031201532345,
+        "removed_95pct": [
+         0.2759140213174362,
+         0.45559193827562305
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.3731003120153231,
+         "skill_95pct": [
+          0.28925821314101197,
+          0.45773571292810716
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 776
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.003563151741096195,
+        "difference_95pct": [
+         -0.0007521991099258371,
+         0.007632759399292554
+        ],
+        "removed": 0.10872347360819912,
+        "removed_95pct": [
+         -0.021485274482025595,
+         0.2287153000842521
+        ],
+        "weeks": 131,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.10872347360819867,
+         "skill_95pct": [
+          -0.13808371022317578,
+          0.26259842985506593
+         ],
+         "winters_better": 5,
+         "winters": 6,
+         "days": 776
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 8583,
+        "snowy": 355,
+        "removed": {
+         "usual": 0.5539559390514575,
+         "noaa_terrain_wide": 0.16246946512781235,
+         "satellite_wide": 0.46857810833951075,
+         "ecmwf_terrain": 0.32718647920502786
+        }
+       },
+       "2022": {
+        "mornings": 7239,
+        "snowy": 491,
+        "removed": {
+         "usual": 0.38050286464616345,
+         "noaa_terrain_wide": 0.0234418451413958,
+         "satellite_wide": 0.34793050021828686,
+         "ecmwf_terrain": 0.128459661462341
+        }
+       },
+       "2023": {
+        "mornings": 6747,
+        "snowy": 266,
+        "removed": {
+         "usual": 0.28791675065131195,
+         "noaa_terrain_wide": 0.0423614442189274,
+         "satellite_wide": 0.3033100510488711,
+         "ecmwf_terrain": 0.20724912501762838
+        }
+       },
+       "2024": {
+        "mornings": 7956,
+        "snowy": 175,
+        "removed": {
+         "usual": 0.504209005929076,
+         "noaa_terrain_wide": -0.009302294962556079,
+         "satellite_wide": 0.3824328767184245,
+         "ecmwf_terrain": 0.11680737534715335
+        }
+       },
+       "2025": {
+        "mornings": 3878,
+        "snowy": 400,
+        "removed": {
+         "usual": 0.4907787658536248,
+         "noaa_terrain_wide": -0.03913148130073085,
+         "satellite_wide": 0.41482994731749834,
+         "ecmwf_terrain": -0.617528077445278
+        }
+       },
+       "2026": {
+        "mornings": 1503,
+        "snowy": 306,
+        "removed": {
+         "usual": 0.44550626674808624,
+         "noaa_terrain_wide": 0.07652582176976463,
+         "satellite_wide": 0.30320481748243533,
+         "ecmwf_terrain": 0.06032997222634273
+        }
+       }
+      }
+     },
+     "sentinel2": {
+      "mornings": 13112,
+      "snowy": 1216,
+      "snowy_days": 101,
+      "seen": 0.09273947528981086,
+      "said": {
+       "alike": 0.05654932046979866,
+       "usual": 0.06348813300793167,
+       "noaa_terrain_wide": 0.06239060936546675,
+       "satellite_wide": 0.05038133465527761,
+       "ecmwf_terrain": 0.0845830841976815
+      },
+      "error": {
+       "alike": 0.0478851453224756,
+       "usual": 0.08221412407818793,
+       "noaa_terrain_wide": 0.04722723288046827,
+       "satellite_wide": 0.08038098013242831,
+       "ecmwf_terrain": 0.05086464946057047
+      },
+      "calls": {
+       "alike": {
+        "called": 650,
+        "right": 0.84,
+        "caught": 0.44901315789473684
+       },
+       "usual": {
+        "called": 8,
+        "right": 0.25,
+        "caught": 0.001644736842105263
+       },
+       "noaa_terrain_wide": {
+        "called": 698,
+        "right": 0.826647564469914,
+        "caught": 0.4745065789473684
+       },
+       "satellite_wide": {
+        "called": 224,
+        "right": 0.6205357142857143,
+        "caught": 0.11430921052631579
+       },
+       "ecmwf_terrain": {
+        "called": 770,
+        "right": 0.6987012987012987,
+        "caught": 0.44243421052631576
+       }
+      },
+      "over": {
+       "usual": {
+        "difference": 0.03432897875571233,
+        "difference_95pct": [
+         0.01839874876841849,
+         0.05255990960469991
+        ],
+        "removed": 0.4175557319453348,
+        "removed_95pct": [
+         0.28937087969809,
+         0.5298307903185435
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "usual",
+         "skill": 0.4175557319453348,
+         "skill_95pct": [
+          0.24641802221953402,
+          0.5784876279785603
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "noaa_terrain_wide": {
+        "difference": -0.0006579124420073271,
+        "difference_95pct": [
+         -0.0031321366846842344,
+         0.0017421059523396766
+        ],
+        "removed": -0.013930785309240967,
+        "removed_95pct": [
+         -0.0625584436994415,
+         0.039460106804359074
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "noaa_terrain_wide",
+         "skill": -0.013930785309240745,
+         "skill_95pct": [
+          -0.07432496591402307,
+          0.06014021738933595
+         ],
+         "winters_better": 2,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "satellite_wide": {
+        "difference": 0.03249583480995272,
+        "difference_95pct": [
+         0.017203520987718986,
+         0.04947179895061711
+        ],
+        "removed": 0.4042726868522326,
+        "removed_95pct": [
+         0.2864472786695841,
+         0.5104962160373648
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "satellite_wide",
+         "skill": 0.4042726868522326,
+         "skill_95pct": [
+          0.23495692119346123,
+          0.5755082184366248
+         ],
+         "winters_better": 6,
+         "winters": 6,
+         "days": 338
+        }
+       },
+       "ecmwf_terrain": {
+        "difference": 0.0029795041380948754,
+        "difference_95pct": [
+         -0.0036220925865175693,
+         0.01012529905355762
+        ],
+        "removed": 0.05857710944031069,
+        "removed_95pct": [
+         -0.07886387158446267,
+         0.18446189136766042
+        ],
+        "weeks": 129,
+        "winters_and_days": {
+         "model": "alike",
+         "against": "ecmwf_terrain",
+         "skill": 0.05857710944031069,
+         "skill_95pct": [
+          -0.16615406854687914,
+          0.21889603033021185
+         ],
+         "winters_better": 3,
+         "winters": 6,
+         "days": 338
+        }
+       }
+      },
+      "by_winter": {
+       "2021": {
+        "mornings": 2782,
+        "snowy": 256,
+        "removed": {
+         "usual": 0.5917941647243844,
+         "noaa_terrain_wide": 0.06014678428176745,
+         "satellite_wide": 0.5504587986452287,
+         "ecmwf_terrain": 0.26618988269744537
+        }
+       },
+       "2022": {
+        "mornings": 2216,
+        "snowy": 212,
+        "removed": {
+         "usual": 0.27540609632590163,
+         "noaa_terrain_wide": -0.052012841317211844,
+         "satellite_wide": 0.2589404058194624,
+         "ecmwf_terrain": -0.06638160630868328
+        }
+       },
+       "2023": {
+        "mornings": 2199,
+        "snowy": 200,
+        "removed": {
+         "usual": 0.16537399497202943,
+         "noaa_terrain_wide": -0.009204094544080776,
+         "satellite_wide": 0.18501734227435007,
+         "ecmwf_terrain": 0.1430242911336742
+        }
+       },
+       "2024": {
+        "mornings": 2783,
+        "snowy": 170,
+        "removed": {
+         "usual": 0.3484289737383548,
+         "noaa_terrain_wide": -0.08658778753900132,
+         "satellite_wide": 0.31616395309934986,
+         "ecmwf_terrain": 0.10711067155171727
+        }
+       },
+       "2025": {
+        "mornings": 1798,
+        "snowy": 197,
+        "removed": {
+         "usual": 0.4915455738074177,
+         "noaa_terrain_wide": -0.029165888193782852,
+         "satellite_wide": 0.4345744641533318,
+         "ecmwf_terrain": -0.41478926029169405
+        }
+       },
+       "2026": {
+        "mornings": 1334,
+        "snowy": 181,
+        "removed": {
+         "usual": 0.6093279910511581,
+         "noaa_terrain_wide": 0.06516166987481398,
+         "satellite_wide": 0.6590192223557414,
+         "ecmwf_terrain": -0.027086880153190496
+        }
+       }
+      }
+     },
+     "can_call": {
+      "clearly_better": false,
+      "calls_hold": false
+     }
+    }
+   }
+  }
+ }
+}

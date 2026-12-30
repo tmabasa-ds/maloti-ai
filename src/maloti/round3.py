@@ -19,6 +19,7 @@ SNOW_DAY_MM = 2.0
 NEAR_KM, NEAR_DAYS = 30.0, 3.0
 SHARE = {"strict": "snow_pixel_share", "wide": "snow_pixel_share_ndsi10"}
 AQUA_FROM = 2003
+MID = ("snow_mid_mm", "thaw_mid", "snow_mid_days")  # a run's whole days between its first and the target morning
 
 WIDE = ["wide_share", "wide_share_log", "wide_share_x_age"]
 SINCE = ["since_snow_log", "since_thaw", "since_snow_days", "look_left", "wide_left"]
@@ -63,16 +64,17 @@ def _shares(obs: pd.DataFrame, proto: Protocol) -> pd.DataFrame:
     return o[["site_id", "date"]].assign(**{k: o[c] / ground for k, c in SHARE.items()})
 
 
-def since(per_day: np.ndarray, final: np.ndarray, age: np.ndarray) -> np.ndarray:
-    """Sum over runs from the look day to the run behind D, plus that run's last 6 hours. Row t holds the run issued on day t-1."""
+def since(per_day: np.ndarray, final: np.ndarray, age: np.ndarray, lead: int = 1) -> np.ndarray:
+    """Sum over runs from the look day to the run behind D, plus that run's last 6 hours. Row t holds the run issued on day t-lead.
+    With a longer lead, `final` must also hold that run's whole days between its first and the target morning."""
     n, m = per_day.shape
     total = np.vstack([np.zeros((1, m)), np.nancumsum(per_day, axis=0)])
     t = np.arange(n)[:, None]
-    start = np.clip(t - age + 1, 0, None).astype(int)  # the run issued on look day L sits in row L+1
+    start = np.clip(t - age + lead, 0, None).astype(int)  # the run issued on look day L sits in row L+lead
     return total[t + 1, np.arange(m)] - np.take_along_axis(total, start, axis=0) + np.nan_to_num(final)
 
 
-def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: int, max_age: int, aqua: pd.DataFrame | None) -> pd.DataFrame:
+def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: int, max_age: int, aqua: pd.DataFrame | None, lead: int = 1) -> pd.DataFrame:
     """Every round 3 input for one winter, for every site and every day that has a forecast."""
     ids = pd.Index(sites.site_id)
     days = pd.date_range(min(shares.date.min(), weather.date.min()), max(shares.date.max(), weather.date.max()))
@@ -84,11 +86,12 @@ def one_winter(shares: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame,
     s0, w0 = np.nan_to_num(strict), np.nan_to_num(wide)
 
     def since_look(height: str, prefix: str = "") -> dict:
-        w = {c: _grid(weather, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")}
-        thaw = since(w["thaw_24h"], w["thaw_last_6h"], age_f)
+        w = {c: _grid(weather, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h", *(MID if lead > 1 else ()))}
+        w = {c: 0.0 for c in MID} | w
+        thaw = since(w["thaw_24h"], w["thaw_last_6h"] + w["thaw_mid"], age_f, lead)
         left = np.exp(-thaw / FADE_DEGREE_DAYS)
-        return {f"{prefix}since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"], age_f)), f"{prefix}since_thaw": thaw,
-                f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float), age_f),
+        return {f"{prefix}since_snow_log": np.log1p(since(w["snow_24h_mm"], w["snow_last_6h_mm"] + w["snow_mid_mm"], age_f, lead)), f"{prefix}since_thaw": thaw,
+                f"{prefix}since_snow_days": since((w["snow_24h_mm"] >= SNOW_DAY_MM).astype(float), (w["snow_last_6h_mm"] >= SNOW_DAY_MM).astype(float) + w["snow_mid_days"], age_f, lead),
                 f"{prefix}look_left": s0 * left, f"{prefix}wide_left": w0 * left}
 
     km = distances(sites)
@@ -121,7 +124,7 @@ def table(sites: pd.DataFrame, obs: pd.DataFrame, features: pd.DataFrame, proto:
     lag, max_age = proto.image_lag_days(proto.lead_days_primary), proto["persistence"]["max_age_days"]
     shares = _shares(obs, proto)
     aq = None if aqua is None else _shares(aqua, proto)
-    parts = [one_winter(g, features[features.date.dt.year == w], sites, lag, max_age, None if aq is None or w < AQUA_FROM else aq[aq.date.dt.year == w])
+    parts = [one_winter(g, features[features.date.dt.year == w], sites, lag, max_age, None if aq is None or w < AQUA_FROM else aq[aq.date.dt.year == w], proto.lead_days_primary)
              for w, g in shares.groupby(shares.date.dt.year)]
     base = practice.table(sites, obs, features, proto, share=SHARE[rule], keep_unseen=True)
     d = base.merge(pd.concat(parts, ignore_index=True), on=["site_id", "date"], how="left", validate="1:1")

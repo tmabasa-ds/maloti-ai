@@ -61,27 +61,36 @@ def snow_share(wet_bulb):
     return np.clip((SNOW_NONE_ABOVE_C - wet_bulb) / (SNOW_NONE_ABOVE_C - SNOW_ALL_BELOW_C), 0, 1)
 
 
-def snowpack(snow_day, melt_day, snow_last, melt_last):
-    """Water equivalent at 06 UTC on each target day. `snow_day` and `melt_day` [run, site] cover the 24 hours after each run;
+def snowpack(snow_day, melt_day, snow_last, melt_last, snow_mid=(), melt_mid=()):
+    """`snow_mid` and `melt_mid` hold one [run, site] array for each further whole day of the same run, for targets more than a day ahead.
+    Water equivalent at 06 UTC on each target day. `snow_day` and `melt_day` [run, site] cover the 24 hours after each run;
     the `_last` pair covers the final 6 hours up to the target morning. Starts bare on 30 April."""
     pack, out = np.zeros(snow_day.shape[1]), np.empty_like(snow_day)
     for r in range(len(snow_day)):
         pack = np.maximum(pack + snow_day[r] - melt_day[r], 0)
-        out[r] = np.maximum(pack + snow_last[r] - melt_last[r], 0)
+        at = pack
+        for s, m in zip(snow_mid, melt_mid, strict=True):
+            at = np.maximum(at + s[r] - m[r], 0)
+        out[r] = np.maximum(at + snow_last[r] - melt_last[r], 0)
     return out
 
 
-def memory(snow_day, snow_last, days):
+def memory(snow_day, snow_last, days, snow_mid=()):
     """Snowfall so far, fading by a factor e every `days` days, up to 06 UTC on each target day."""
     keep, m, out = np.exp(-1 / days), np.zeros(snow_day.shape[1]), np.empty_like(snow_day)
     for r in range(len(snow_day)):
         m = m * keep + snow_day[r]
-        out[r] = m + snow_last[r]
+        at = m
+        for s in snow_mid:
+            at = at * keep + s[r]
+        out[r] = at + snow_last[r]
     return out
 
 
-def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind: str) -> dict:
-    """Features at `height` [site]. `site_vals` holds arrays [run, member, period, site] interpolated from the grid."""
+def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind: str, lead: int = 1) -> dict:
+    """Features at `height` [site]. `site_vals` holds arrays [run, member, period, site] interpolated from the grid.
+    With `lead` above 1 the weather of the target day is that many days into the run, and the snowpack and the memories pass through the
+    same run's days in between."""
     shift = LAPSE_K_PER_M * (ground - height)
     t = site_vals["temp"] - 273.15 + shift
     tmin = site_vals["tmin"] - 273.15 + shift
@@ -93,21 +102,38 @@ def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind
     rh = np.clip(100 * e / vapour_pressure_hpa(t), 0, 100)
     snow = site_vals["precip"] * snow_share(wet_bulb_c(t, rh))
     melt = np.clip(t, 0, None) / 4  # degree-days in 6 hours
+    first = 4 * (lead - 1)
+    day_mean = lambda v, k: v[:, :, 4 * k:4 * k + 4].sum(2).mean(1)  # noqa: E731
+    snow_mid, melt_mid = ([day_mean(v, k) for k in range(1, lead)] for v in (snow, melt))
+    snow_day, melt_day = day_mean(snow, 0), day_mean(melt, 0)
+    wind, water = site_vals["wind"][:, :, first:first + 5], site_vals["precip"][:, :, first:first + 5]
+    t, tmin, rh, snow, melt = (v[:, :, first:first + 5] for v in (t, tmin, rh, snow, melt))
     total = snow.sum(axis=2)
-    snow_day, snow_last = snow[:, :, :4].sum(2).mean(1), snow[:, :, 4].mean(1)
-    pack = snowpack(snow_day, MELT_MM_PER_DEGREE_DAY * melt[:, :, :4].sum(2).mean(1), snow_last, MELT_MM_PER_DEGREE_DAY * melt[:, :, 4].mean(1))
+    snow_last = snow[:, :, 4].mean(1)
+    pack = snowpack(snow_day, MELT_MM_PER_DEGREE_DAY * melt_day, snow_last, MELT_MM_PER_DEGREE_DAY * melt[:, :, 4].mean(1),
+                    snow_mid, [MELT_MM_PER_DEGREE_DAY * m for m in melt_mid])
+    zero = np.zeros_like(snow_day)
     t_mean = t.mean(axis=(1, 2))
     return dict(snow_mm=total.mean(1), snow_chance=(total >= HEAVY_SNOW_MM).mean(1), snow_spread_mm=total.std(1),
-                precip_mm=site_vals["precip"].sum(2).mean(1), temp_mean_c=t_mean, temp_min_c=tmin.min(2).mean(1),
-                freezing_margin_m=t.min(2).mean(1) / LAPSE_K_PER_M, humidity=rh.mean(axis=(1, 2)), wind_ms=site_vals["wind"].mean(axis=(1, 2)),
-                melt_degree_days=melt.sum(2).mean(1), snow_24h_mm=snow_day, snow_last_6h_mm=snow_last, thaw_24h=melt[:, :, :4].sum(2).mean(1), thaw_last_6h=melt[:, :, 4].mean(1),
+                precip_mm=water.sum(2).mean(1), temp_mean_c=t_mean, temp_min_c=tmin.min(2).mean(1),
+                freezing_margin_m=t.min(2).mean(1) / LAPSE_K_PER_M, humidity=rh.mean(axis=(1, 2)), wind_ms=wind.mean(axis=(1, 2)),
+                melt_degree_days=melt.sum(2).mean(1), snow_24h_mm=snow_day, snow_last_6h_mm=snow_last, thaw_24h=melt_day, thaw_last_6h=melt[:, :, 4].mean(1),
+                snow_mid_mm=sum(snow_mid, zero), thaw_mid=sum(melt_mid, zero), snow_mid_days=sum(((s >= HEAVY_SNOW_MM).astype(float) for s in snow_mid), zero),
                 pack_mm=pack, pack_log=np.log1p(pack),
-                **{f"recent_{k}d_log": np.log1p(memory(snow_day, snow_last, k)) for k in MEMORY_DAYS})
+                **{f"recent_{k}d_log": np.log1p(memory(snow_day, snow_last, k, snow_mid)) for k in MEMORY_DAYS})
 
 
-def season_features(path, sites: pd.DataFrame, orography: np.ndarray) -> pd.DataFrame:
-    """One row per site and target day. Columns prefixed `grid_` use the forecast model's ground, `site_` the real height."""
+def season_features(path, sites: pd.DataFrame, orography: np.ndarray, lead: int = 1, far=None) -> pd.DataFrame:
+    """One row per site and target day, `lead` days after the run. Beyond one day `far` names the file with the later hours of the same runs.
+    Columns prefixed `grid_` use the forecast model's ground, `site_` the real height."""
     meta, data = gefs.load_season(path)
+    incomplete = set(meta.get("incomplete_runs", []))
+    if lead > 1:
+        meta_far, later = gefs.load_season(far)
+        if meta_far["runs"] != meta["runs"] or meta_far["hum_kind"] != meta["hum_kind"] or tuple(meta_far["steps"]) != gefs.FAR_STEPS:
+            raise ValueError("The two files do not hold the same runs")
+        incomplete |= set(meta_far.get("incomplete_runs", []))
+        data = {k: np.concatenate([data[k], later[k]], axis=2) for k in data}
     w = bilinear(sites)
     ground = np.einsum("sij,ij->s", w, orography)
     # Interpolate temperature and dewpoint reduced to sea level, so a steep model slope between grid cells is not smeared into the site.
@@ -118,12 +144,12 @@ def season_features(path, sites: pd.DataFrame, orography: np.ndarray) -> pd.Data
         v = np.einsum("rmpij,sij->rmps", data[k] + (sea if reduce_height else 0), w)
         vals[k] = v - LAPSE_K_PER_M * ground if reduce_height else v
     runs = pd.to_datetime(meta["runs"])
-    grid = _at_height(vals, ground, ground, meta["hum_kind"])
-    site = _at_height(vals, sites.elevation_m.to_numpy(), ground, meta["hum_kind"])
+    grid = _at_height(vals, ground, ground, meta["hum_kind"], lead)
+    site = _at_height(vals, sites.elevation_m.to_numpy(), ground, meta["hum_kind"], lead)
     n = len(sites)
-    out = {"site_id": np.tile(sites.site_id.to_numpy(), len(runs)), "date": np.repeat(runs + pd.Timedelta(days=1), n), "source": meta["source"],
-           "model_ground_m": np.tile(ground, len(runs)), "gefs_swe_mm": vals["swe"][:, :, 1].mean(1).ravel()}
+    out = {"site_id": np.tile(sites.site_id.to_numpy(), len(runs)), "date": np.repeat(runs + pd.Timedelta(days=lead), n), "source": meta["source"],
+           "model_ground_m": np.tile(ground, len(runs)), "gefs_swe_mm": vals["swe"][:, :, lead].mean(1).ravel()}
     out |= {f"grid_{k}": v.ravel() for k, v in grid.items()} | {f"site_{k}": v.ravel() for k, v in site.items()}
     d = pd.DataFrame(out)
-    incomplete = pd.to_datetime(meta.get("incomplete_runs", [])) + pd.Timedelta(days=1)
-    return d[~d.date.isin(incomplete)].reset_index(drop=True)
+    gone = pd.to_datetime(sorted(incomplete)) + pd.Timedelta(days=lead)
+    return d[~d.date.isin(gone) & (d.date <= runs[-1] + pd.Timedelta(days=1))].reset_index(drop=True)

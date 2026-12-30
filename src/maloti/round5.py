@@ -50,7 +50,7 @@ class Readers(round4.Readers):
         return r.assign(amount=np.concatenate(parts))
 
 
-def left(read: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: int, max_age: int) -> pd.DataFrame:
+def left(read: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: int, max_age: int, lead: int = 1) -> pd.DataFrame:
     """Snow left at the last clear reading, what the forecasts say has happened to it since, and the clear reading before that."""
     ids = pd.Index(sites.site_id)
     near = np.exp(-round3.distances(sites) / round3.NEAR_KM) * ~np.eye(len(ids), dtype=bool)
@@ -76,9 +76,10 @@ def left(read: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: in
         out = {"amount": a, "amount_log": np.log(a + 0.01), "near_amount": (a * weight) @ near / np.where(total > 1e-9, total, 1),
                "amount_before": np.where(known, before, 0), "age_before": np.where(known, np.minimum(row - before_row, 2 * none), 2 * none)}
         for height, prefix in (("site", ""), ("grid", "grid_")):
-            v = {c: round3._grid(f, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h")}
-            thaw = round3.since(v["thaw_24h"], v["thaw_last_6h"], age_f)
-            out |= {f"{prefix}melt_snow_log": np.log1p(round3.since(v["snow_24h_mm"], v["snow_last_6h_mm"], age_f)), f"{prefix}melt_thaw": thaw,
+            v = {c: round3._grid(f, f"{height}_{c}", days, ids).to_numpy() for c in ("snow_24h_mm", "snow_last_6h_mm", "thaw_24h", "thaw_last_6h", *(round3.MID if lead > 1 else ()))}
+            v = {c: 0.0 for c in round3.MID} | v
+            thaw = round3.since(v["thaw_24h"], v["thaw_last_6h"] + v["thaw_mid"], age_f, lead)
+            out |= {f"{prefix}melt_snow_log": np.log1p(round3.since(v["snow_24h_mm"], v["snow_last_6h_mm"] + v["snow_mid_mm"], age_f, lead)), f"{prefix}melt_thaw": thaw,
                     f"{prefix}amount_left": a * np.exp(-thaw / round3.FADE_DEGREE_DAYS)}
         parts.append(pd.DataFrame({"date": np.repeat(days, len(ids)), "site_id": np.tile(ids, len(days)), **{k: x.ravel() for k, x in out.items()}}))
     return pd.concat(parts, ignore_index=True)
@@ -86,7 +87,7 @@ def left(read: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, lag: in
 
 def with_amount(d4: pd.DataFrame, read: pd.DataFrame, weather: pd.DataFrame, sites: pd.DataFrame, proto: Protocol) -> pd.DataFrame:
     lag, max_age = proto.image_lag_days(proto.lead_days_primary), proto["persistence"]["max_age_days"]
-    out = d4.merge(left(read, weather, sites, lag, max_age), on=KEY, how="left", validate="1:1")
+    out = d4.merge(left(read, weather, sites, lag, max_age, proto.lead_days_primary), on=KEY, how="left", validate="1:1")
     if out[[*AMOUNT, *WARMTH, *GRID_WARMTH, *TREND]].isna().any().any():
         raise ContractError("Missing round 5 inputs; no imputation")
     return out
