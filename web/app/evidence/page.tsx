@@ -106,7 +106,7 @@ export default function Evidence() {
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />
       <Snowfall />
-      <Section title={<>For <span className="accent">scientists</span></>} intro="Open any line for the methods, the further tests and the data behind the figures above.">
+      <Section title="For scientists" intro="Open any line for the methods, the further tests and the data behind the figures above.">
         <div className="folds">
           <details>
             <summary>How the error is measured, and the blind test</summary>

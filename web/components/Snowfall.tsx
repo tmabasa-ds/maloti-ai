@@ -20,7 +20,7 @@ export function Snowfall() {
   const own = data.own_record;
   const ownWrong = (k: keyof typeof NAMES) => own.calls[k].called - Math.round(own.calls[k].caught * own.snowfalls);
   return (
-    <div id="snowfall">
+    <div id="snowfall" className="is-snowfall">
     <Section title={<>Snowfall <span className="accent">forecasts</span></>}
       intro={<>The second question is whether fresh snow will fall. We count a snowfall when ground that was bare shows new snow at the next clear satellite view. On 2025 and 2026, Sentinel-2 saw {count(data.snowfalls)} snowfalls in {count(data.cases)} cases of bare ground. These winters did not teach the model, but they had been scored before, so this is not a blind test.</>}>
       <Block title="Snowfalls found and missed" note={<>A forecast counts as saying snowfall when it gives a chance of 50% or more. ECMWF, the European weather centre, and NOAA, the US weather agency, were both fitted to past snow at each site.</>}>
@@ -67,6 +67,7 @@ export function SnowfallDetail() {
 export function SnowfallSummary() {
   const us = data.calls.maloti;
   return (
+    <div className="is-snowfall">
     <Section title={<>Will fresh <span className="accent">snow fall?</span></>}
       intro={<>A second model forecasts snowfall. It was checked against Sentinel-2 on the winters of 2025 and 2026, which did not teach it. They had been scored before, so this is not a blind test.</>}>
       <dl className="stats">
@@ -79,5 +80,6 @@ export function SnowfallSummary() {
         <p><Link href="/evidence/#snowfall" className="hero-down">See the snowfall results<span aria-hidden="true">{"\u2192"}</span></Link></p>
       </div>
     </Section>
+    </div>
   );
 }

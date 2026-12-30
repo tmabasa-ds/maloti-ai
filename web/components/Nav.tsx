@@ -82,8 +82,8 @@ export function Nav({ synthetic }: { synthetic: boolean }) {
         </nav>
         <svg className="menu-ridge" viewBox="0 3 100 27" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="mrg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff5f7e" stopOpacity=".22" /><stop offset=".6" stopColor="#0b1f38" stopOpacity="0" /></linearGradient>
-            <linearGradient id="mrl" x1="0" x2="1"><stop offset="0" stopColor="#ff8a5c" stopOpacity=".35" /><stop offset="1" stopColor="#ff5f7e" /></linearGradient>
+            <linearGradient id="mrg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ff8a5c" stopOpacity=".22" /><stop offset=".6" stopColor="#0b1f38" stopOpacity="0" /></linearGradient>
+            <linearGradient id="mrl" x1="0" x2="1"><stop offset="0" stopColor="#ff8a5c" stopOpacity=".35" /><stop offset="1" stopColor="#ff8a5c" /></linearGradient>
           </defs>
           <path d={RIDGE} fill="url(#mrg)" />
           <path d={"M" + SKYLINE.map(([x, y]) => `${x} ${y}`).join(" ")} fill="none" stroke="url(#mrl)" strokeWidth="1.3" vectorEffect="non-scaling-stroke" />

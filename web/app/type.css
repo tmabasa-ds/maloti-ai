@@ -78,20 +78,28 @@ html.menu-open,html.menu-open body{overflow:hidden}
 .gains-row .t-yr2{font-size:13px}
 .offseason-back strong{font-variant-numeric:lining-nums}
 
-/* Colour has one job: the hero's coral, pink and violet fade marks our results, our key numbers,
-   links and section accents. Rivals stay grey. */
-h2 .accent,.stats dd{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.stats dd{width:max-content;max-width:100%}
-.block{position:relative}
-.block::before{content:"";position:absolute;left:0;top:-1px;width:56px;height:2px;background:var(--aurora)}
+/* One meaning per colour: coral is our model, links and buttons; ice blue is snowfall; big numbers
+   are white; rivals are grey. The fade is the hero's, plus one headline on each page. */
+:root{--glow:#ff8a5c;--ember:linear-gradient(#ff8a5c,#ff8a5c);--ember2:#ff8a5c}
+h2 .accent{color:var(--ember1)}
+h2 .fade,.pagehead h1{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pagehead h1{width:fit-content;max-width:100%;padding-bottom:.08em}
+.menu-list a[aria-current=page] .menu-l{background:none;color:var(--ember1)}
 .textlink{text-decoration-color:rgba(255,138,92,.7)}
 .textlink:hover{color:var(--ember1);text-decoration-color:var(--ember1)}
-.bars-row.ours .bars-track span,.year-key .key-in{background:var(--ember)}
-.blind-band{fill:rgba(197,140,255,.09)}
-.chart .t-blind{font:700 13px var(--d);fill:#e2c6ff}
+.bars-row.ours .bars-track span,.year-key .key-in{background:var(--ember1)}
+.offseason-back strong,.rank li.ours strong{color:var(--ink)}
+.blind-band{fill:rgba(214,225,236,.07)}
+.chart .t-blind{font:700 13px var(--d);fill:var(--ink)}
 .chart .t-strong{font-weight:700}
+.is-snowfall h2 .accent{color:var(--ice)}
+.is-snowfall .bars-row.ours .bars-track span{background:var(--ice)}
+.leadkey .k-new{border-top:3px solid var(--ice)}
+svg[aria-labelledby="lt-new"] .pt-cand{stroke:var(--ice);fill:var(--ice)}
+svg[aria-labelledby="lt-new"] .pt-sec{stroke:var(--mute);fill:var(--mute)}
 table.forecast th:nth-child(2),table.forecast td:nth-child(2){color:var(--ember1);font-weight:600}
 table.forecast th:nth-child(3),table.forecast td:nth-child(3){color:var(--mute)}
+table.forecast tr.snow td:nth-child(2){color:var(--ice)}
 summary::after{color:var(--ember1)}
 summary:hover{color:var(--ember1)}
 .folds>details>summary{transition:color .2s}

@@ -26,7 +26,7 @@ export function Footer() {
               <linearGradient id="f2g" x1="0" x2="1" y1="0" y2="0">
                 <stop offset="0" stopColor="#ff8a5c" stopOpacity=".25" />
                 <stop offset=".55" stopColor="#ff8a5c" />
-                <stop offset="1" stopColor="#ff5f7e" />
+                <stop offset="1" stopColor="#ff8a5c" />
               </linearGradient>
             </defs>
             <path d={line} fill="none" stroke="url(#f2g)" strokeWidth="1.4" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />

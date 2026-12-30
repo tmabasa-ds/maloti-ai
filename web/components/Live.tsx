@@ -120,7 +120,7 @@ export function Live() {
           <tbody>
             <tr><td>Sites where snow on the ground is likely (50% or more)</td><td className="num">{likely("maloti")}</td><td className="num">{likely("ecmwf_ens")}</td></tr>
             <tr><td>Snow on the ground, highest site ({top.id})</td><td className="num">{chance(top.cover.maloti)}</td><td className="num">{chance(top.cover.ecmwf_ens)}</td></tr>
-            <tr><td>Fresh snow, highest site ({fresh.id})</td><td className="num">{chance(fresh.fell.maloti)}</td><td className="num">{chance(fresh.fell.ecmwf)}</td></tr>
+            <tr className="snow"><td>Fresh snow, highest site ({fresh.id})</td><td className="num">{chance(fresh.fell.maloti)}</td><td className="num">{chance(fresh.fell.ecmwf)}</td></tr>
           </tbody>
         </table>
       </div>
