@@ -27,8 +27,8 @@ function GainBars({ years, w, className }: { years: typeof YEARS; w: number; cla
       <title id={id}>Forecast error removed compared with NOAA’s forecast plus the terrain, winter by winter</title>
       <desc id={`${id}d`}>{years.map((x) => `${x.year}: ${pct(x.noaa_terrain)}`).join(", ")}</desc>
       <defs>
-        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff8a5c" /><stop offset="1" stopColor="#ff5f7e" stopOpacity=".5" /></linearGradient>
-        <linearGradient id={`${id}-b`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c58cff" /><stop offset=".55" stopColor="#ff5f7e" /><stop offset="1" stopColor="#ff8a5c" /></linearGradient>
+        <linearGradient id={`${id}-g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff8a5c" /><stop offset="1" stopColor="#ff8a5c" stopOpacity=".45" /></linearGradient>
+        <linearGradient id={`${id}-b`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff8a5c" /><stop offset="1" stopColor="#ff8a5c" /></linearGradient>
       </defs>
       {blindAt >= 0 && (
         <g>
@@ -71,7 +71,7 @@ export function WinterGains() {
 export function PracticeResult() {
   const g = B.gain.noaa_terrain, e = B.gain.ecmwf;
   return (
-    <Section title={<>About half <span className="accent">the forecast error</span></>}
+    <Section title={<>About half <span className="fade">the forecast error</span></>}
       intro={<>For snow on the ground, in a blind test on the winters of 2025 and 2026, our model made {pct(g.removed, false)} less error than NOAA’s forecast and {pct(e.removed, false)} less than ECMWF’s, after both were taught the same terrain. The model and the pass mark were frozen in public first, and the Sentinel-2 satellite was the judge. Our model combines NOAA’s forecast with satellite images, which the other two do not use.</>}>
       <WinterGains />
       <div className="proof-foot">
@@ -279,7 +279,7 @@ const STEPS: [string, string][] = [
 /** Results page: the process, step by step. */
 export function PracticeProcess() {
   return (
-    <Section title={<>How the <span className="accent">forecast is made</span></>} intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
+    <Section title="How the forecast is made" intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
       <ol className="steps">{STEPS.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ol>
     </Section>
   );
@@ -289,7 +289,7 @@ export function PracticeProcess() {
 export function PracticeLimits() {
   const w = B.winters;
   return (
-    <Section title={<>Scope of <span className="accent">the scores</span></>}>
+    <Section title="Scope of the scores">
       <div className="proof-foot">
         <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. Snowfall is scored on its own: whether fresh snow falls, not how deep. It was checked on 2025 and 2026 after those winters had been scored once, so it is not a blind test.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
