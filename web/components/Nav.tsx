@@ -8,7 +8,7 @@ import { SKYLINE } from "@/lib/outline";
 
 const ITEMS = [
   { href: "/", label: "Overview", note: "The question and the answer so far" },
-  { href: "/live/", label: "Live", note: "Tomorrow's chances, written down today" },
+  { href: "/live/", label: "Live", note: "Tomorrow's snow forecast" },
   { href: "/evidence/", label: "Results", note: "How the forecasts scored" },
   { href: "/sites/", label: "Sites", note: "Where we watch the snow" },
   { href: "/record/", label: "Method", note: "How the test is run" },
