@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { RidgeMap } from "@/components/RidgeMap";
-import { Snowiest } from "@/components/Snowiest";
 import { Block, PageHead } from "@/components/Ui";
 import { country } from "@/lib/border";
 import { count } from "@/lib/format";
@@ -42,7 +41,6 @@ export default function Sites() {
         {`${sites.length} fixed sites across the Maloti-Drakensberg, ${inLs} in Lesotho and ${inZa} in South Africa, from ${count(Math.round(Math.min(...elev)))} m to ${count(Math.round(Math.max(...elev)))} m. Satellites check each one on every clear morning.`}
       </PageHead>
       <section className="section">
-        <Snowiest />
         <figure className="mapfig reveal">
           <RidgeMap sites={SITES} />
           <figcaption>
