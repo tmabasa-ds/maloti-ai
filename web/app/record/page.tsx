@@ -21,7 +21,7 @@ export default function RecordPage() {
       </PageHead>
       <section className="section">
       <Block title="The question" note="Does a model that uses the terrain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone?" />
-      <Block title="What goes in">
+      <Block title="Inputs">
         <div className="scroll">
           <table>
             <tbody>{DATA.map(([what, from]) => <tr key={what}><td>{what}</td><td>{from}</td></tr>)}</tbody>

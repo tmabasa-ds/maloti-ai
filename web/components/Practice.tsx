@@ -162,12 +162,12 @@ export function PracticeScores() {
         <Block title="Results by winter" note={<>Error removed from NOAA&apos;s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters.</>}>
           <WinterGains />
         </Block>
-        <Block title="Snowy mornings found" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
+        <Block title="Detection of snowy mornings" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
           <Calls />
         </Block>
         <LeadTimes />
         <Block title="Sites left out of training" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
-          <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the model is not just memorising known sites.</p>
+          <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the skill does not come from memorising known sites.</p>
         </Block>
         <Block title="Reliability of the chances" note={<>When the model says 30%, snow should be there about 30% of the time. Points on the dashed line mean a perfect match. These are the {d.winters.length} winters up to {LAST}. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
           <PracticeReliability />
@@ -192,7 +192,7 @@ const STEPS: [string, string][] = [
 /** Results page: the process, step by step. */
 export function PracticeProcess() {
   return (
-    <Section title="How it works" intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
+    <Section title="How the forecast is made" intro="Three sources, one chance of snow for each site, and a test on winters the model has not seen.">
       <ol className="steps">{STEPS.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ol>
     </Section>
   );
@@ -202,7 +202,7 @@ export function PracticeProcess() {
 export function PracticeLimits() {
   const w = B.winters;
   return (
-    <Section title="What the scores cover">
+    <Section title="Scope of the scores">
       <div className="proof-foot">
         <p>They are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. There, we have not shown a lead over NOAA or ECMWF.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
@@ -243,10 +243,10 @@ export function PracticeWinters() {
   }));
   return (
     <>
-      <Section title="Snow by height and month"
+      <Section title="Snow by elevation and month"
         intro={<>{count(SNOWY)} snowy site-mornings among {count(CLEAR)} clear ones, May to September, {FIRST} to {LAST}. The winter of 2020 is missing because NOAA&apos;s two forecast archives don&apos;t cover it.</>} />
       <section className="section section-flush">
-        <Block title="By height" note="Snowy mornings in every 1,000 clear ones, by height of the site. Lasting snow is mostly on high ground.">
+        <Block title="By elevation" note="Snowy mornings in every 1,000 clear ones, by height of the site. Lasting snow is mostly on high ground.">
           <Bars id="bh" title="Snowy mornings per 1,000 clear mornings, by elevation" rows={bands} />
         </Block>
         <Block title="By month" note="Snowy site-mornings by month, all winters together. July and August have the most.">
