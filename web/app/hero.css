@@ -24,6 +24,9 @@ section.hero::after{z-index:2}
 .rk-s{background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero-carved .hero-stage{z-index:3}
 .hero-foot{position:relative;z-index:4;margin-top:auto}
+.hero-answer{margin:0;min-height:1.5em;font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.5;color:var(--ink)}
+.hero-answer a{color:var(--ember1);white-space:nowrap}
+@media(min-width:860px){.hero-answer{grid-column:1/-1;margin-bottom:-14px}}
 .hero-lede{margin:0;color:var(--soft);font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.6;max-width:46ch}
 .hero-down{position:relative;display:inline-flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);padding-bottom:5px;width:max-content}
 .hero-down::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ember)}

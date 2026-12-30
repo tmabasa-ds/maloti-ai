@@ -3,11 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { RidgeMap } from "./RidgeMap";
 import { SITES } from "@/lib/practice";
+import { inSeason, LATEST, returns } from "@/lib/season";
 import type { Interval } from "@/lib/types";
 
-/** Written each afternoon by .github/workflows/live.yml to the branch `live` (scripts/live/summary.py). */
-const REPO = "tmabasa-ds/maloti-ai";
-const SOURCE = `https://raw.githubusercontent.com/${REPO}/live/latest.json`;
+// latest.json is written each afternoon by .github/workflows/live.yml to the branch `live` (scripts/live/summary.py).
 const MODELS = { maloti: "Maloti", noaa: "NOAA with the terrain", ecmwf: "ECMWF with the terrain", ecmwf_ens: "ECMWF’s ensemble with the terrain", both: "NOAA and ECMWF averaged", satellite: "Satellites alone" } as const;
 
 export type Judged = { mornings: number; snowy: number; snowy_days: number; enough: boolean; error?: Record<string, number>; over?: Record<string, { removed: number; range: Interval }> };
@@ -23,17 +22,12 @@ interface Latest {
 
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const clock = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Johannesburg" });
-/** The model is built for May to September and scored from May 2027, so before then and each summer the page gives no numbers. */
-const inSeason = (now: Date) => {
-  const d = now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
-  return d >= "2027-05-01" && d.slice(5, 7) >= "05" && d.slice(5, 7) <= "09";
-};
 const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
 /** Outside the season: what the page is waiting for, and where today sits in the year. */
 function OffSeason({ now }: { now: Date | null }) {
-  const [y, m, d] = now ? now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" }).split("-").map(Number) as [number, number, number] : [0, 0, 0];
-  const back = Math.max(2027, m > 9 ? y + 1 : y);
+  const [, m, d] = now ? now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" }).split("-").map(Number) as [number, number, number] : [0, 0, 0];
+  const back = now ? returns(now) : 2027;
   return (
     <div className="offseason">
       <div className="offseason-head">
@@ -84,7 +78,7 @@ export function Live() {
   useEffect(() => setNow(new Date()), []);
   const season = now !== null && inSeason(now);
   useEffect(() => {
-    fetch(SOURCE).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    fetch(LATEST).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d: Latest) => { if (d.schema !== "maloti.live-site/1") throw new Error("schema"); setData(d); })
       .catch(() => setFailed(true));
   }, []);
