@@ -102,7 +102,7 @@ export function Live() {
       </figure>
     </section>
   );
-  if (failed) return <section className="section"><p className="sub">The forecast could not be loaded just now. The files are on <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>GitHub</a>.</p></section>;
+  if (failed) return <section className="section"><p className="sub">The forecast could not be loaded just now. Please try again later.</p></section>;
   if (!data) return <section className="section" aria-busy="true"><p className="sub">Loading the forecast.</p></section>;
   const n = data.newest, top = rows[0]!;
   const fresh = n.sites.reduce((a, b) => (b.fell.maloti > a.fell.maloti ? b : a));
@@ -126,7 +126,7 @@ export function Live() {
       </div>
       <p className="sub" style={{ marginTop: 24 }}>
         {s2?.over ? <>Scored since 1 May 2027. The result is final after 30 September 2027.</> : <>Scoring runs from 1 May to 30 September 2027.</>}{" "}
-        <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>Every forecast, logged before the snow is seen</a>.
+        Every forecast is logged before the snow is seen.
       </p>
       {s2?.over && <ScoreTable s={s2} />}
     </section>

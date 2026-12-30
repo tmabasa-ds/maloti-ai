@@ -3,7 +3,7 @@ import { Compare } from "@/components/Compare";
 import { LeadTimes } from "@/components/LeadTimes";
 import { Block, Section } from "@/components/Ui";
 import charts from "@/data/blind_charts.json";
-import { blind, REPO } from "@/lib/blind";
+import { blind } from "@/lib/blind";
 import { count, pct } from "@/lib/format";
 import { CLEAR, FIRST, LAST, MONTHS, SNOWY, practice as d, type Gain } from "@/lib/practice";
 
@@ -227,7 +227,7 @@ export function PracticeError() {
         <Block title="What “less error” means" note={<>Both forecasts give a chance of snow, not a yes or no. The standard way to score chances is the Brier score: every forecast gets an error, and the average is taken. Lower is better.</>}>
           <ErrorExample />
         </Block>
-        <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA’s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
+        <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={blind.frozen.log}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA’s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
         <Block title="Error compared with other forecasts" note={<>How much less error Maloti made than each of the others in the blind test. The dot is the result. The line is the 95% range, which shows how far the figure could move with a different sample of weather. No line reaches zero. NOAA and ECMWF, the European weather centre, were both taught the terrain. Only Maloti also uses satellite images, and much of its lead comes from combining the two.</>}>
           <GainChart />
         </Block>
@@ -293,7 +293,6 @@ export function PracticeLimits() {
       <div className="proof-foot">
         <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. Snowfall is scored on its own: whether fresh snow falls, not how deep. It was checked on 2025 and 2026 after those winters had been scored once, so it is not a blind test.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
-        <p>The methods, the code and every experiment are open <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </div>
     </Section>
   );
