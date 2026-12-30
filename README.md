@@ -25,13 +25,17 @@ Much of the lead comes from adding satellite images, which the two forecasts do 
 
 Every afternoon a GitHub workflow makes tomorrow's chances, with NOAA's and ECMWF's beside them, and logs them in a public record before the snow is seen. Scoring runs from 1 May to 30 September 2027. The rules are in `docs/LIVE_2027_DESIGN.md` and the daily files are on the branch `live`.
 
-## How the study is protected
+## The original study engine
+
+The sections from here to the layout describe the `maloti` command line engine built for the first study plan. The current model, its blind test and the live run are described above.
+
+### How the study is protected
 
 - The test seasons sit behind a lock (protocol, code and input file fingerprints) and a ledger. A stage opens once.
 - Provider assumptions, such as licence and accumulation window, are checked by a person before the lock.
 - The sealed-test engine needs three checks to pass: beat the raw forecast, beat weather only, and beat weather only at sites the model never saw. It is tested on synthetic worlds with and without a real terrain effect.
 
-## Install
+### Install
 
 ```powershell
 python -m venv .venv
@@ -40,7 +44,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-## Try the whole pipeline on synthetic data
+### Try the whole pipeline on synthetic data
 
 ```powershell
 maloti demo --out demo_run
@@ -48,7 +52,7 @@ maloti demo --out demo_run
 
 Open `demo_run\runs\record\report.html`. It is one static page with no scripts and no network requests.
 
-## Real run, in order
+### Real run, in order
 
 1. Export two weeks of MOD10A1 summaries with `earth_engine/export_snow.js`, then fetch matching forecasts with `maloti fetch` after you have confirmed the Open-Meteo licence tier. Fetch once per lead time, one file each: `maloti fetch --lead-days 1 ...`, then `--lead-days 2` to `5` for the secondary endpoints, and pass every file to `--weather`.
 2. `maloti dev --obs data/maloti_snow_2024.csv ... --weather data/weather_2024.csv ...` runs the audit and development analysis. It never scores a sealed season.
@@ -57,7 +61,7 @@ Open `demo_run\runs\record\report.html`. It is one static page with no scripts a
 5. `maloti test --stage primary`, then `maloti test --stage model_upgrade`.
 6. `maloti report` builds the research record.
 
-## After MODIS: the VIIRS label
+### After MODIS: the VIIRS label
 MODIS is being switched off from late 2026, so the label for the 2027 season comes from VIIRS, if the protocol's handover rule is met. Earth Engine does not carry the VIIRS snow product, so the route is NASA AppEEARS:
 
 1. `maloti viirs-points` writes a point grid covering each site's 3 km buffer at the 375 m VIIRS spacing. Submit it to AppEEARS as a point sample for the VIIRS daily snow cover product (VJ110A1 or VNP10A1, version 2), layers NDSI_Snow_Cover and Basic_QA.
@@ -66,10 +70,10 @@ MODIS is being switched off from late 2026, so the label for the 2027 season com
 
 Run `maloti status` at any point.
 
-## Website
+### Website
 `web/` is a static Next.js site that presents the research record (installable as a phone app). It reads the engine's `record.json` and recomputes nothing. See `web/README.md` to run, deploy and share it.
 
-## Exit codes and errors
+### Exit codes and errors
 `0` success. `1` an error you can usually fix (missing file, bad input), shown as one line; add `--debug` before the command for the full traceback. `2` stopped by a protocol gate (lock, ledger, attestations). `130` interrupted; `maloti fetch` can be rerun and reuses cached responses. Network calls retry rate limits and server errors with backoff before giving up.
 
 ## Layout
@@ -89,4 +93,4 @@ The suite includes golden-number checks against the v0.1.1 synthetic metrics and
 CI runs lint and tests on Linux and Windows for Python 3.11 to 3.13.
 
 ## What counts as a result
-Only the report from a frozen, attested run on real data, with every stage opened once. Anything produced with `maloti demo` is marked synthetic in the page, in `record.json` and in the lock, and checks the software only.
+For this engine, only the report from a frozen, attested run on real data, with every stage opened once. Anything produced with `maloti demo` is marked synthetic in the page, in `record.json` and in the lock, and checks the software only.

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SKYLINE, VIEW } from "@/lib/outline";
 import { DEM_CREDIT } from "@/lib/dem";
-import { record } from "@/lib/record";
 
 const PAGES = [
   { href: "/", label: "Overview" },
@@ -16,7 +15,6 @@ const top = SKYLINE.reduce((a, p) => (p[1] < a[1] ? p : a));
 
 /** The footer: the wall's skyline drawn over the name, then the fine print in four columns. */
 export function Footer() {
-  const built = new Date(record.generated_utc).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   return (
     <footer className="foot2">
       <div className="wrap">
@@ -64,7 +62,7 @@ export function Footer() {
 
         <div className="f2-base">
           <p>An Akili Tech research project</p>
-          <p>Study record {record.maloti_version}, built {built}. No cookies, no tracking.</p>
+          <p>No cookies, no tracking.</p>
           <a href="#top" className="f2-up">Back to top <span aria-hidden="true">{"↑"}</span></a>
         </div>
       </div>

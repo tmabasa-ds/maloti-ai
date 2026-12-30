@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Block, PageHead } from "@/components/Ui";
 import { blind, REPO, utc } from "@/lib/blind";
 import { practice } from "@/lib/practice";
-import { record } from "@/lib/record";
 
 const DATA: [string, string][] = [
   ["Weather forecast", "NOAA's GEFSv12 ensemble, five members: snowfall, temperature, wind and moisture for the next day"],
@@ -14,20 +13,7 @@ const DATA: [string, string][] = [
 
 export const metadata: Metadata = { title: "Method" };
 
-const GATES: Record<string, string> = {
-  licence_confirmed: "Data licence confirmed",
-  snow_fields_returned_for_model: "Forecast includes snow fields",
-  hourly_accumulation_is_preceding_hour: "Hourly totals cover the hour before",
-  accumulations_start_at_step_zero: "Forecast totals counted from the run start",
-  persistence_image_available_before_issue: "Satellite image existed before the forecast",
-  model_id_is_intended_product: "Correct forecast model used",
-  modis_date_is_acquisition_day: "Satellite dates are capture dates",
-};
-const STAGES: Record<string, string> = { primary: "Main test", model_upgrade: "Second test" };
-
 export default function RecordPage() {
-  const { lock } = record;
-  const hashes = Object.entries(lock.input_sha256 ?? {});
   return (
     <div className="wrap">
       <PageHead title={<>Built on the mountain, <span className="accent">tested from orbit</span></>}>
@@ -53,34 +39,13 @@ export default function RecordPage() {
       </Block>
       <Block title="The paper trail">
         <details>
-          <summary>Human sign-offs</summary>
-          <div className="scroll">
-            <table>
-              <thead><tr><th>Check</th><th>Signed off</th><th>Note</th></tr></thead>
-              <tbody>
-                {Object.entries(record.attestations).map(([k, v]) => (
-                  <tr key={k}><td>{GATES[k] ?? k}</td><td>{v?.value ?? "not yet"}</td><td>{v?.note ?? ""}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-        <details>
           <summary>When each test was opened</summary>
           <div className="scroll">
             <table>
               <thead><tr><th>Time (UTC)</th><th>Event</th><th>Test</th></tr></thead>
               <tbody>
-                {record.ledger.length === 0 ? (
-                  <>
-                    <tr><td>{utc(blind.frozen.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>Model, rules and code frozen</a></td><td>Winters 2025 and 2026</td></tr>
-                    <tr><td>{utc(blind.opened.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.opened.commit}`}>Opened and scored once</a></td><td>Winters 2025 and 2026</td></tr>
-                  </>
-                ) : (
-                  record.ledger.map((e, i) => (
-                    <tr key={i}><td>{e.utc.replace("T", " ").slice(0, 16)}</td><td>{e.event.replace(/_/g, " ")}</td><td>{STAGES[e.stage] ?? e.stage}</td></tr>
-                  ))
-                )}
+                <tr><td>{utc(blind.frozen.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>Model, rules and code frozen</a></td><td>Winters 2025 and 2026</td></tr>
+                <tr><td>{utc(blind.opened.utc)}</td><td><a className="textlink" href={`${REPO}/commit/${blind.opened.commit}`}>Opened and scored once</a></td><td>Winters 2025 and 2026</td></tr>
               </tbody>
             </table>
           </div>
@@ -91,18 +56,12 @@ export default function RecordPage() {
             <table>
               <thead><tr><th>File</th><th>Fingerprint (SHA-256)</th></tr></thead>
               <tbody>
-                {hashes.length === 0 ? (
-                  <tr><td>Models of the blind test</td><td className="mono">{blind.model_sha256.slice(0, 16)}</td></tr>
-                ) : (
-                  hashes.map(([p, h]) => (
-                    <tr key={p}><td>{p}</td><td className="mono">{h.slice(0, 16)}</td></tr>
-                  ))
-                )}
+                <tr><td>Models of the blind test</td><td className="mono">{blind.model_sha256.slice(0, 16)}</td></tr>
               </tbody>
             </table>
           </div>
         </details>
-        <p className="sub">Study plan v{practice.plan.version}, fingerprint {practice.plan.sha256.slice(0, 12)}. The blind test has its own rules, linked above. Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
+        <p className="sub">Every experiment is written up <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </Block>
       <Block title="Scope">
         <ul className="plain">
