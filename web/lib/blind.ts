@@ -12,7 +12,8 @@ interface Judge {
   snowy: number;
   snowy_days: number;
   gain: Record<"noaa_terrain" | "satellite" | "raw_forecast" | "ecmwf", Gain>;
-  calls: Record<"maloti" | "noaa_terrain", { right: number; caught: number }>;
+  calls: Record<"maloti" | "noaa_terrain", { called: number; right: number; caught: number }>;
+  error: Record<"maloti" | "noaa_terrain", number>;
   winters: Record<"2025" | "2026", { snowy: number; noaa_terrain: number }>;
 }
 export interface Blind {

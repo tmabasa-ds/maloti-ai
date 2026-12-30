@@ -48,13 +48,19 @@
    },
    "calls": {
     "maloti": {
+     "called": 3301,
      "right": 0.9427,
      "caught": 0.8642
     },
     "noaa_terrain": {
+     "called": 1841,
      "right": 0.9462,
      "caught": 0.4838
     }
+   },
+   "error": {
+    "maloti": 0.0384,
+    "noaa_terrain": 0.1112
    },
    "winters": {
     "2025": {
@@ -103,13 +109,19 @@
    },
    "calls": {
     "maloti": {
+     "called": 1387,
      "right": 0.8392,
      "caught": 0.9009
     },
     "noaa_terrain": {
+     "called": 730,
      "right": 0.874,
      "caught": 0.4938
     }
+   },
+   "error": {
+    "maloti": 0.0446,
+    "noaa_terrain": 0.0964
    },
    "winters": {
     "2025": {
@@ -158,13 +170,19 @@
    },
    "calls": {
     "maloti": {
+     "called": 169,
      "right": 0.5266,
      "caught": 0.957
     },
     "noaa_terrain": {
+     "called": 105,
      "right": 0.619,
      "caught": 0.6989
     }
+   },
+   "error": {
+    "maloti": 0.0243,
+    "noaa_terrain": 0.0226
    },
    "winters": {
     "2025": {

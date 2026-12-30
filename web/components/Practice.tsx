@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LeadTimes } from "@/components/LeadTimes";
 import { Block, Section } from "@/components/Ui";
+import charts from "@/data/blind_charts.json";
 import { blind, REPO } from "@/lib/blind";
 import { count, pct } from "@/lib/format";
 import { CLEAR, FIRST, LAST, MONTHS, SNOWY, practice as d, type Gain } from "@/lib/practice";
@@ -85,45 +86,96 @@ function GainChart() {
   );
 }
 
-function PracticeReliability() {
-  const size = 340, pad = 36, plot = size - 2 * pad;
-  const X = (v: number) => pad + v * plot, Y = (v: number) => size - pad - v * plot;
+type Bar = { name: string; v: number; text: string; ours?: boolean };
+
+/** Labelled bars in groups, all on one scale: each bar says its own number, so it reads without an axis. */
+function Compare({ groups, max }: { groups: { title: string; bars: Bar[] }[]; max: number }) {
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-labelledby="pr prd" className="chart chart-square">
-      <title id="pr">Stated chance of snow against how often snow was seen</title>
-      <desc id="prd">{d.reliability.map((r) => `said ${pct(r.forecast, false)}, seen ${pct(r.observed, false)}`).join("; ")}</desc>
-      <rect x={pad} y={pad} width={plot} height={plot} className="frame" />
-      <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(1)} className="zero" />
-      {[0, 0.5, 1].map((v) => (
-        <g key={v}>
-          <text x={X(v)} y={size - pad + 16} textAnchor="middle" className="t-ax">{v * 100}%</text>
-          <text x={pad - 6} y={Y(v) + 4} textAnchor="end" className="t-ax">{v * 100}%</text>
-        </g>
+    <div className="bars">
+      {groups.map((g) => (
+        <div key={g.title} className="bars-group">
+          <p className="bars-title">{g.title}</p>
+          {g.bars.map((b) => (
+            <div key={b.name} className={b.ours ? "bars-row ours" : "bars-row"}>
+              <span className="bars-name">{b.name}</span>
+              <span className="bars-track"><span style={{ width: `${(100 * b.v) / max}%` }} /></span>
+              <span className="bars-text">{b.text}</span>
+            </div>
+          ))}
+        </div>
       ))}
-      <polyline points={d.reliability.map((r) => `${X(r.forecast)},${Y(r.observed)}`).join(" ")} className="line pt-cand" />
-      {d.reliability.map((r) => (
-        <circle key={r.forecast} cx={X(r.forecast)} cy={Y(r.observed)} r={4} className="dot pt-cand"><title>{`Said ${pct(r.forecast, false)}, snow seen ${pct(r.observed, false)}, ${count(r.n)} site-mornings`}</title></circle>
-      ))}
-      <text x={size / 2} y={size - 4} textAnchor="middle" className="t-ax">What the model said</text>
-      <text x={10} y={18} className="t-ax">How often snow was seen</text>
-    </svg>
+    </div>
   );
 }
 
-/** Giving snow a 50% chance or more: how often that was right, and how much of the snow it caught. */
-function Calls() {
-  const c = B.calls;
+/** The blind test as plain counts: what happened on the snowy mornings when a 50% chance or more counts as saying snow. */
+function Counts() {
+  const [us, them] = [B.calls.maloti, B.calls.noaa_terrain].map((c) => {
+    const found = Math.round(c.caught * B.snowy);
+    return { found, missed: B.snowy - found, wrong: c.called - found, caught: c.caught, right: c.right };
+  }) as [Call, Call];
+  const pair = (title: string, a: number, b: number, text: (v: number) => string) => ({ title, bars: [{ name: "Maloti", v: a, text: text(a), ours: true }, { name: "NOAA", v: b, text: text(b) }] });
+  const share = (v: number) => `${count(v)} (${Math.round((100 * v) / B.snowy)}%)`;
   return (
-    <div className="scroll">
-      <table>
-        <thead><tr><th>Model</th><th className="num">Correct</th><th className="num">Snow found</th></tr></thead>
+    <>
+      <Compare max={B.snowy} groups={[
+        pair(`Snow found, out of ${count(B.snowy)} snowy mornings`, us.found, them.found, share),
+        pair("Snow missed", us.missed, them.missed, share),
+        pair("False alarms (said snow, none came)", us.wrong, them.wrong, count),
+      ]} />
+      <p className="sub" style={{ marginTop: 18 }}>Maloti found about {Math.round(us.caught * 10)} in every 10 snowy mornings, and NOAA about {Math.round(them.caught * 10)} in 10. Maloti raised more false alarms because it says snow more often. When it said snow, it was right {pct(us.right, false)} of the time, and NOAA {pct(them.right, false)}.</p>
+    </>
+  );
+}
+
+type Call = { found: number; missed: number; wrong: number; caught: number; right: number };
+
+/** Does a stated chance mean what it says? The blind test's chances in five groups. */
+function Honesty() {
+  const names = ["Below 20%", "20% to 40%", "40% to 60%", "60% to 80%", "80% or more"];
+  return (
+    <>
+      <Compare max={1} groups={charts.reliability.map((r) => ({
+        title: `${names[Math.round(r.low * 5)]} chance (${count(r.n)} mornings)`,
+        bars: [{ name: "Said", v: r.said, text: pct(r.said, false) }, { name: "Seen", v: r.seen, text: pct(r.seen, false), ours: true }],
+      }))} />
+      <p className="sub" style={{ marginTop: 18 }}>Low and very high chances were close to what happened. In between, Maloti gave higher chances than it should have.</p>
+    </>
+  );
+}
+
+/** Snow found in each of the three months that hold nearly all of the snow. */
+function Months() {
+  const names: Record<number, string> = { 6: "June", 7: "July", 8: "August" };
+  const [may, sep] = [5, 9].map((m) => charts.months.find((x) => x.month === m)!.snowy) as [number, number];
+  return (
+    <>
+      <Compare max={1} groups={charts.months.filter((m) => names[m.month]).map((m) => ({
+        title: `${names[m.month]} (${count(m.snowy)} snowy mornings)`,
+        bars: [{ name: "Maloti", v: m.maloti, text: pct(m.maloti, false), ours: true }, { name: "NOAA", v: m.noaa_terrain, text: pct(m.noaa_terrain, false) }],
+      }))} />
+      <p className="sub" style={{ marginTop: 18 }}>May and September had little snow ({may} and {sep} snowy mornings). NOAA found as many or more of those.</p>
+    </>
+  );
+}
+
+/** A worked example of the Brier score, then the two averages behind the headline figure. */
+function ErrorExample() {
+  const cases = [0.9, 0.5, 0.1];
+  const cost = (v: number) => (v * v).toFixed(2);
+  return (
+    <>
+      <table className="tight">
+        <thead><tr><th>Chance of snow given</th><th className="num">Error if it snows</th><th className="num">Error if it does not</th></tr></thead>
         <tbody>
-          {([["Maloti", c.maloti], ["NOAA with the terrain", c.noaa_terrain]] as const).map(([name, r]) => (
-            <tr key={name}><td>{name}</td><td className="num">{pct(r.right, false)}</td><td className="num">{pct(r.caught, false)}</td></tr>
+          {cases.map((c) => (
+            <tr key={c}><td>{pct(c, false)}</td><td className="num">{cost(1 - c)}</td><td className="num">{cost(c)}</td></tr>
           ))}
         </tbody>
       </table>
-    </div>
+      <p className="sub" style={{ marginTop: 18 }}>The error is the gap between the chance and what happened (1 for snow, 0 for none), multiplied by itself. A confident wrong forecast therefore costs far more than a cautious one.</p>
+      <p className="sub" style={{ marginTop: 12 }}>Averaged over all {count(B.mornings)} mornings, Maloti&apos;s error was {B.error.maloti.toFixed(3)} and NOAA&apos;s was {B.error.noaa_terrain.toFixed(3)}. That is {pct(B.gain.noaa_terrain.removed, false)} less. It does not mean Maloti is right {pct(B.gain.noaa_terrain.removed, false)} more often.</p>
+    </>
   );
 }
 
@@ -143,34 +195,39 @@ function SnowPicture() {
 /** Results page: what the model does better, judged by Sentinel-2 unless it says otherwise. */
 export function PracticeScores() {
   const { unseen_places: far } = d.gain, { reader } = d;
-  const top = d.reliability[d.reliability.length - 1]!;
   return (
     <>
       <section className="section section-tight">
         <dl className="stats stats-4">
-          <div><dt>less error than NOAA&apos;s forecast, taught the terrain</dt><dd>{pct(B.gain.noaa_terrain.removed, false)}</dd></div>
-          <div><dt>less error than ECMWF&apos;s forecast, taught the terrain</dt><dd>{pct(B.gain.ecmwf.removed, false)}</dd></div>
-          <div><dt>of snowy mornings found</dt><dd>{pct(B.calls.maloti.caught, false)}</dd></div>
+          <div><dt>of snowy mornings found. NOAA found {pct(B.calls.noaa_terrain.caught, false)}</dt><dd>{pct(B.calls.maloti.caught, false)}</dd></div>
+          <div><dt>lower average error than NOAA&apos;s forecast</dt><dd>{pct(B.gain.noaa_terrain.removed, false)}</dd></div>
+          <div><dt>lower average error than ECMWF&apos;s forecast</dt><dd>{pct(B.gain.ecmwf.removed, false)}</dd></div>
           <div><dt>winters ahead of NOAA, out of {YEARS.length}</dt><dd>{AHEAD}</dd></div>
         </dl>
       </section>
       <section className="section section-tight">
+        <Block title="Snow found and missed" note={<>In the blind test, the Sentinel-2 satellite gave a clear view on {count(B.mornings)} site-mornings (one site on one morning). There was snow on {count(B.snowy)} of them. A forecast counts as saying snow when it gives a chance of 50% or more. NOAA here means the forecast of the US weather agency, after it was also taught the height and shape of each site.</>}>
+          <Counts />
+        </Block>
+        <Block title="What “less error” means" note={<>Both forecasts give a chance of snow, not a yes or no. The standard way to score chances is the Brier score: every forecast gets an error, and the average is taken. Lower is better.</>}>
+          <ErrorExample />
+        </Block>
         <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
-        <Block title="Error compared with other forecasts" note={<>The error is the Brier score, the standard measure for forecasts given as chances. In the blind test Sentinel-2 saw {count(B.mornings)} clear site-mornings, {count(B.snowy)} of them with snow. NOAA and ECMWF learned the same terrain. Only our model also sees satellite images, and much of its lead comes from combining the two.</>}>
+        <Block title="Error compared with other forecasts" note={<>How much less error Maloti made than each of the others in the blind test. The dot is the result. The line is the 95% range, which shows how far the figure could move with a different sample of weather. No line reaches zero. NOAA and ECMWF, the European weather centre, were both taught the terrain. Only Maloti also uses satellite images, and much of its lead comes from combining the two.</>}>
           <GainChart />
         </Block>
         <Block title="Results by winter" note={<>Error removed from NOAA&apos;s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters.</>}>
           <WinterGains />
         </Block>
-        <Block title="Detection of snowy mornings" note={<>We count a chance of 50% or more as saying snow. The table shows how often that was correct, and how many of the snowy mornings it found, checked against Sentinel-2 in the blind test.</>}>
-          <Calls />
-        </Block>
         <LeadTimes />
         <Block title="Sites left out of training" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
           <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the skill does not come from memorising known sites.</p>
         </Block>
-        <Block title="Reliability of the chances" note={<>When the model says 30%, snow should be there about 30% of the time. Points on the dashed line mean a perfect match. These are the {d.winters.length} winters up to {LAST}. At its most confident it says {pct(top.forecast, false)}, and snow is there {pct(top.observed, false)} of the time.</>}>
-          <PracticeReliability />
+        <Block title="Snow found, month by month" note="The share of snowy mornings each forecast found in the blind test, in the three months with most of the snow.">
+          <Months />
+        </Block>
+        <Block title="What a chance of snow means" note="If a forecast says 70%, snow should be seen on about 70 of every 100 such mornings. Here is what Maloti said in the blind test, beside how often snow was seen.">
+          <Honesty />
         </Block>
       </section>
       <Section title="Snow that NASA's map marks as cloud"
