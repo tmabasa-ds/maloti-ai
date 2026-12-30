@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Honest } from "@/components/Honest";
 import { PracticeResult } from "@/components/Practice";
+import { SnowfallSummary } from "@/components/Snowfall";
 import { Verdict } from "@/components/Verdict";
 import { primary, record } from "@/lib/record";
 
@@ -15,7 +16,7 @@ export default function Overview() {
       {r ? (
         <div id="result"><Verdict r={r} /></div>
       ) : (
-        <div className="wrap" id="result"><PracticeResult /></div>
+        <div className="wrap" id="result"><PracticeResult /><SnowfallSummary /></div>
       )}
       <Honest record={record} />
     </>

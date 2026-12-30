@@ -1,0 +1,60 @@
+{
+ "schema": "maloti.snowfall-site/1",
+ "cases": 4345,
+ "snowfalls": 356,
+ "days": 22,
+ "calls": {
+  "maloti": {
+   "called": 322,
+   "right": 0.9006,
+   "caught": 0.8146
+  },
+  "ecmwf": {
+   "called": 344,
+   "right": 0.7733,
+   "caught": 0.7472
+  },
+  "noaa": {
+   "called": 247,
+   "right": 0.9352,
+   "caught": 0.6489
+  }
+ },
+ "over": {
+  "ecmwf": {
+   "removed": 0.3,
+   "range": [
+    0.0962,
+    0.4451
+   ]
+  },
+  "ecmwf_ens": {
+   "removed": 0.2583,
+   "range": [
+    0.1238,
+    0.3919
+   ]
+  },
+  "noaa": {
+   "removed": 0.3338,
+   "range": [
+    -0.0013,
+    0.5412
+   ]
+  },
+  "version2": {
+   "removed": 0.2167,
+   "range": [
+    0.1118,
+    0.3125
+   ]
+  }
+ },
+ "same_method": {
+  "removed": 0.013,
+  "range": [
+   -0.3144,
+   0.2401
+  ]
+ }
+}

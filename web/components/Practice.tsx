@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Compare } from "@/components/Compare";
 import { LeadTimes } from "@/components/LeadTimes";
 import { Block, Section } from "@/components/Ui";
 import charts from "@/data/blind_charts.json";
@@ -57,7 +58,7 @@ export function PracticeResult() {
   const g = B.gain.noaa_terrain, e = B.gain.ecmwf;
   return (
     <Section title={<>About half <span className="accent">the forecast error</span></>}
-      intro={<>In a blind test on the winters of 2025 and 2026, our model made {pct(g.removed, false)} less error than NOAA’s forecast and {pct(e.removed, false)} less than ECMWF’s, after both were taught the same terrain. The model and the pass mark were frozen in public first, and the Sentinel-2 satellite was the judge. Our model combines NOAA’s forecast with satellite images, which the other two do not use.</>}>
+      intro={<>For snow on the ground, in a blind test on the winters of 2025 and 2026, our model made {pct(g.removed, false)} less error than NOAA’s forecast and {pct(e.removed, false)} less than ECMWF’s, after both were taught the same terrain. The model and the pass mark were frozen in public first, and the Sentinel-2 satellite was the judge. Our model combines NOAA’s forecast with satellite images, which the other two do not use.</>}>
       <WinterGains />
       <div className="proof-foot">
         <p>Each bar is one winter at {d.sites.length} sites, scored on our satellite snow record by a model that had never seen that winter. It shows the error removed from NOAA’s forecast with the terrain. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length}. The last two are the blind test. There is no bar for 2020, because NOAA’s forecast archives do not cover that winter.</p>
@@ -95,28 +96,6 @@ function GainChart() {
       })}
       <text x={x0} y={rh * rows.length + 18} className="t-ax">Dashed line: equal error. Further right is better.</text>
     </svg>
-  );
-}
-
-type Bar = { name: string; v: number; text: string; ours?: boolean };
-
-/** Labelled bars in groups, all on one scale: each bar says its own number, so it reads without an axis. */
-function Compare({ groups, max }: { groups: { title: string; bars: Bar[] }[]; max: number }) {
-  return (
-    <div className="bars">
-      {groups.map((g) => (
-        <div key={g.title} className="bars-group">
-          <p className="bars-title">{g.title}</p>
-          {g.bars.map((b) => (
-            <div key={b.name} className={b.ours ? "bars-row ours" : "bars-row"}>
-              <span className="bars-name">{b.name}</span>
-              <span className="bars-track"><span style={{ width: `${(100 * b.v) / max}%` }} /></span>
-              <span className="bars-text">{b.text}</span>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -274,7 +253,7 @@ export function PracticeLimits() {
   return (
     <Section title="Scope of the scores">
       <div className="proof-foot">
-        <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. For snowfall, we have not shown a lead over NOAA and ECMWF.</p>
+        <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. Snowfall is scored on its own: whether fresh snow falls, not how deep. It was checked on 2025 and 2026 after those winters had been scored once, so it is not a blind test.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
         <p>The methods, the code and every experiment are open <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </div>
