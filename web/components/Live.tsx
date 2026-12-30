@@ -24,6 +24,12 @@ interface Latest {
 
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const clock = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Johannesburg" });
+/** The model is built for May to September and scored from May 2027, so before then and each summer the page gives no numbers. */
+const inSeason = (now: Date) => {
+  const d = now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
+  return d >= "2027-05-01" && d.slice(5, 7) >= "05" && d.slice(5, 7) <= "09";
+};
+const PLAIN_SITES = SITES.map((s) => ({ ...s, development_events: 0 }));
 const chance = (v: number) => (v < 0.005 ? "under 1%" : `${Math.round(v * 100)}%`);
 
 export function ScoreTable({ s }: { s: Judged }) {
@@ -44,6 +50,8 @@ export function ScoreTable({ s }: { s: Judged }) {
 export function Live() {
   const [data, setData] = useState<Latest | null>(null);
   const [failed, setFailed] = useState(false);
+  const [season, setSeason] = useState(false);
+  useEffect(() => setSeason(inSeason(new Date())), []);
   useEffect(() => {
     fetch(SOURCE).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d: Latest) => { if (d.schema !== "maloti.live-site/1") throw new Error("schema"); setData(d); })
@@ -54,6 +62,15 @@ export function Live() {
     const by = new Map(rows.map((r) => [r.id, r.cover.maloti]));
     return SITES.map((s) => ({ ...s, development_events: (by.get(s.site_id) ?? 0) * 100 }));
   }, [rows]);
+  if (!season) return (
+    <section className="section">
+      <p className="offseason">Off season: forecasts are not meaningful in summer.</p>
+      <figure className="mapfig">
+        <RidgeMap sites={PLAIN_SITES} max={1} />
+        <figcaption>The {SITES.length} sites the forecast covers. Forecasts return on 1 May 2027.</figcaption>
+      </figure>
+    </section>
+  );
   if (failed) return <section className="section"><p className="sub">The forecast could not be loaded just now. The files are on <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>GitHub</a>.</p></section>;
   if (!data) return <section className="section" aria-busy="true"><p className="sub">Loading the forecast.</p></section>;
   const n = data.newest, top = rows[0]!;
@@ -77,7 +94,7 @@ export function Live() {
         </table>
       </div>
       <p className="sub" style={{ marginTop: 24 }}>
-        {s2?.over ? <>Scored since 1 May 2027. The result is final after 30 September 2027.</> : <>Scoring starts on 1 May 2027. Until then this is a rehearsal, and summer chances are not meaningful.</>}{" "}
+        {s2?.over ? <>Scored since 1 May 2027. The result is final after 30 September 2027.</> : <>Scoring runs from 1 May to 30 September 2027.</>}{" "}
         <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>Every forecast, logged before the snow is seen</a>.
       </p>
       {s2?.over && <ScoreTable s={s2} />}

@@ -352,3 +352,6 @@ details>*:not(summary){margin-top:14px}
 
 /* Live tables must fit a phone without sideways scrolling */
 @media(max-width:560px){table.tight{font-size:13.5px}table.tight th,table.tight td{padding-left:0;padding-right:8px}table.tight th:last-child,table.tight td:last-child{padding-right:0}}
+
+/* The one line the Live page shows out of season */
+.offseason{margin:0 0 clamp(24px,4vw,40px);font:400 clamp(18px,2.4vw,24px)/1.45 var(--s);max-width:40ch}
