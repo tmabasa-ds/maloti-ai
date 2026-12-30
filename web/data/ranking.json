@@ -1,0 +1,150 @@
+{
+ "schema": "maloti.ranking-site/1",
+ "sites": 97,
+ "afriski": {
+  "site_id": "M01",
+  "rank": 5
+ },
+ "top": [
+  {
+   "rank": 1,
+   "site_id": "H306279",
+   "share": 0.3158,
+   "snowy": 626,
+   "clear": 1982
+  },
+  {
+   "rank": 2,
+   "site_id": "H297291",
+   "share": 0.2463,
+   "snowy": 636,
+   "clear": 2582
+  },
+  {
+   "rank": 3,
+   "site_id": "H295293",
+   "share": 0.2371,
+   "snowy": 615,
+   "clear": 2594
+  },
+  {
+   "rank": 4,
+   "site_id": "H305279",
+   "share": 0.2086,
+   "snowy": 424,
+   "clear": 2033
+  },
+  {
+   "rank": 5,
+   "site_id": "M01",
+   "share": 0.2065,
+   "snowy": 547,
+   "clear": 2649
+  },
+  {
+   "rank": 6,
+   "site_id": "H292293",
+   "share": 0.2002,
+   "snowy": 532,
+   "clear": 2657
+  },
+  {
+   "rank": 7,
+   "site_id": "M10",
+   "share": 0.1984,
+   "snowy": 491,
+   "clear": 2475
+  },
+  {
+   "rank": 8,
+   "site_id": "H299289",
+   "share": 0.192,
+   "snowy": 469,
+   "clear": 2443
+  },
+  {
+   "rank": 9,
+   "site_id": "H298290",
+   "share": 0.1876,
+   "snowy": 492,
+   "clear": 2623
+  },
+  {
+   "rank": 10,
+   "site_id": "H295292",
+   "share": 0.1818,
+   "snowy": 471,
+   "clear": 2591
+  },
+  {
+   "rank": 11,
+   "site_id": "M13",
+   "share": 0.1803,
+   "snowy": 451,
+   "clear": 2502
+  },
+  {
+   "rank": 12,
+   "site_id": "H298285",
+   "share": 0.1792,
+   "snowy": 447,
+   "clear": 2494
+  },
+  {
+   "rank": 13,
+   "site_id": "H295291",
+   "share": 0.1779,
+   "snowy": 453,
+   "clear": 2547
+  },
+  {
+   "rank": 14,
+   "site_id": "H289287",
+   "share": 0.1747,
+   "snowy": 468,
+   "clear": 2679
+  },
+  {
+   "rank": 15,
+   "site_id": "H306281",
+   "share": 0.1693,
+   "snowy": 403,
+   "clear": 2381
+  },
+  {
+   "rank": 16,
+   "site_id": "H288288",
+   "share": 0.1646,
+   "snowy": 441,
+   "clear": 2679
+  },
+  {
+   "rank": 17,
+   "site_id": "H289288",
+   "share": 0.162,
+   "snowy": 421,
+   "clear": 2598
+  },
+  {
+   "rank": 18,
+   "site_id": "H290287",
+   "share": 0.1555,
+   "snowy": 406,
+   "clear": 2611
+  },
+  {
+   "rank": 19,
+   "site_id": "H298286",
+   "share": 0.1496,
+   "snowy": 383,
+   "clear": 2561
+  },
+  {
+   "rank": 20,
+   "site_id": "H289285",
+   "share": 0.1488,
+   "snowy": 364,
+   "clear": 2447
+  }
+ ]
+}

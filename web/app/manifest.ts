@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Maloti Earth",
     short_name: "Maloti",
-    description: "A research model for the chance of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.",
+    description: "A research model for the chances of fresh snowfall and of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.",
     start_url: "/",
     scope: "/",
     display: "standalone",

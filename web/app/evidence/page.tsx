@@ -3,6 +3,7 @@ import { ForestChart, ReliabilityChart } from "@/components/Charts";
 import { PracticeLimits, PracticeProcess, PracticeScores, PracticeWinters } from "@/components/Practice";
 import { Block, PageHead, SkillTable } from "@/components/Ui";
 import { ScoreTable, type Judged } from "@/components/Live";
+import { Snowfall } from "@/components/Snowfall";
 import { Ridges } from "@/components/Verdict";
 import replay from "@/data/live_replay.json";
 import { label, num, span } from "@/lib/format";
@@ -100,10 +101,11 @@ export default function Evidence() {
   return (
     <div className="wrap">
       <PageHead title="Results">
-        The model gives the chance of snow on the ground the next morning at each of 97 sites. In a blind test on the winters of 2025 and 2026, it made about half the error of NOAA’s and ECMWF’s forecasts, with both taught the same terrain.
+        For each of 97 sites, two chances: that <a className="textlink" href="#snowfall">fresh snow falls</a>, and that snow is on the ground the next morning. For snow on the ground, in a blind test on the winters of 2025 and 2026, the model made about half the error of NOAA’s and ECMWF’s forecasts, with both taught the same terrain.
       </PageHead>
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />
+      <Snowfall />
       <PracticeProcess />
       <PracticeWinters />
       <section className="section">

@@ -20,7 +20,7 @@ export default function RecordPage() {
         How the model is made, what it learns from, and how it is scored.
       </PageHead>
       <section className="section">
-      <Block title="The question" note="Does a model that uses the terrain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone?" />
+      <Block title="The question" note="There are two. Does a model that uses the terrain give a better chance of snow on the ground tomorrow morning than the weather forecast, or the latest satellite image, alone? And does it give a better chance that fresh snow will fall?" />
       <Block title="Inputs">
         <div className="scroll">
           <table>
@@ -30,6 +30,9 @@ export default function RecordPage() {
       </Block>
       <Block title="The model" note="Boosted decision trees, a standard method for learning from many measurements at once.">
         <p className="sub">For each site the model looks at tomorrow’s forecast, the last five days of satellite readings, how much snow was left and how fast it melts, what sites at the same height show, and the terrain. It then gives one number: the chance of snow on at least {Math.round(practice.label.snow_fraction_min * 100)}% of the ground within 3 km. A morning counts only when satellites could see at least {Math.round(practice.label.clear_min * 100)}% of that ground.</p>
+      </Block>
+      <Block title="The snowfall model" note="A second model, for fresh snow.">
+        <p className="sub">For each day it estimates the chance that snow falls, and then the chance that the snow is still there when a satellite next has a clear view. It reads NOAA&apos;s and ECMWF&apos;s forecasts, including temperature, moisture and wind high above the mountains, and learns a small adjustment for each site.</p>
       </Block>
       <Block title="How it is scored" note="We use the Brier score, the standard measure for forecasts given as chances. It is lowest when the chances are both confident and right.">
         <p className="sub">A model is always scored on winters it did not learn from. From the third round of experiments onward, the rules were written down before any score was read. The 95% ranges show how far a score could move with a different sample of weather. For the blind test they come from redrawing whole weeks 2,000 times.</p>
@@ -68,7 +71,7 @@ export default function RecordPage() {
       </Block>
       <Block title="Scope">
         <ul className="plain">
-          <li>The model forecasts snow lying on the ground at {practice.sites.length} mountain sites, seen from space on clear mornings. It does not forecast snow depth or road conditions.</li>
+          <li>The models forecast whether fresh snow falls, and whether snow is lying, at {practice.sites.length} mountain sites, as seen from space. They do not forecast snow depth or road conditions.</li>
           <li>All the judges so far are satellites. Checks from the ground are still to come.</li>
           <li>This is research, not travel or safety advice.</li>
         </ul>

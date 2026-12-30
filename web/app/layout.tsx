@@ -12,7 +12,7 @@ const display = Syne({ subsets: ["latin"], variable: "--font-display", display: 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 const description =
-  "A research model for the chance of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.";
+  "A research model for the chances of fresh snowfall and of snow on the ground tomorrow in the Maloti-Drakensberg of Lesotho and South Africa. It combines the weather forecast, satellite images and the shape of the land.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maloti.akilitech.co.za"),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   applicationName: "Maloti Earth",
   robots: record.synthetic ? { index: false, follow: false } : { index: true, follow: true },
   appleWebApp: { capable: true, title: "Maloti Earth", statusBarStyle: "black-translucent" },
-  openGraph: { siteName: "Maloti Earth", type: "website", locale: "en_ZA", url: "./", images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Maloti Earth: will snow be lying tomorrow?" }] },
+  openGraph: { siteName: "Maloti Earth", type: "website", locale: "en_ZA", url: "./", images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Maloti Earth: will there be snow tomorrow?" }] },
   twitter: { card: "summary_large_image" },
 };
 
