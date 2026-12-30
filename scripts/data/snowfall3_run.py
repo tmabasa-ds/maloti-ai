@@ -26,6 +26,9 @@ from maloti.providers import upper
 sys.path.insert(0, str(Path(__file__).parent))
 import snowfall2_run  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "live"))
+from daily import GROUNDS  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA, HELD, MODELS = ROOT / "data" / "practice", ROOT / "data" / "blind", ROOT / "models" / "snowfall3"
 BUILDING, CHECK = DATA / "snowfall3_building.json", DATA / "snowfall3_check.json"
@@ -106,6 +109,14 @@ def join_days(per_part: dict[str, list[pd.DataFrame]], mixes: dict[str, tuple]) 
     return (1 - np.exp(g.sum())).reset_index()[whole].assign(y=lambda x: x.fell, date=lambda x: x.closed).reset_index(drop=True)
 
 
+def same_as_published(name: str, p: pd.DataFrame) -> None:
+    """Version 2 and its rivals must come out exactly as in the blind test, or the inputs are not the ones they were judged on."""
+    told = json.loads((DATA / "blind_test.json").read_text(encoding="utf-8"))["snowfall"].get(name)
+    for ours, theirs in {"version2": blind.MODEL, "noaa_own": "noaa", **{n: n for n in (*RIVALS_NOW[1:], *RIVALS_V2)}}.items() if told else ():
+        if not np.isclose(((p[ours] - p.y) ** 2).mean(), told["error"][theirs], rtol=1e-6):
+            raise SystemExit(f"{name}: {ours} is not what the blind test published")
+
+
 def as_judged(p: pd.DataFrame, rivals: list[str]) -> dict:
     return blind.judge(p.rename(columns={"version3": blind.MODEL}), rivals, proto()["uncertainty"])
 
@@ -178,7 +189,7 @@ def check(a) -> None:
         made = pickle.load(f)
     p, sites = proto(), pd.read_csv(DATA / "sites.csv")
     got = {n: pd.read_csv(HELD / f"{n}.csv.gz") for n in ("labels_terra", "labels_aqua", "raw_terra", "raw_aqua", "sentinel2", "landsat")}
-    g = {"noaa": ground("gefs"), "ecmwf": ground("ecmwf"), "ecmwf_ens": ground("ecmwf")}
+    g = {s: ground(n) for s, n in GROUNDS.items()}
     weather = {w: mountain.season_features(HELD / f"gefs_{w}.npz", sites, g["noaa"]) for w in blind.WINTERS}
     ecmwf = {w: {s: aw.load(HELD / f"{f}_{w}.npz", test_winters=True) for s, f in (("ecmwf", "ifs"), ("ecmwf_ens", "ens"))} for w in blind.WINTERS}
     _, read = blind.chances(blind.load(), pd.concat(weather.values(), ignore_index=True), {k: got[k] for k in ("labels_terra", "labels_aqua", "raw_terra", "raw_aqua")}, sites, p)
@@ -200,6 +211,7 @@ def check(a) -> None:
         both = new.merge(before[[*WINDOW, "version2", *RIVALS_NOW, *RIVALS_V2]], on=WINDOW, validate="1:1")
         if len(both) != len(before):
             raise SystemExit(f"{name}: {len(before) - len(both)} windows went missing")
+        same_as_published(name, both)
         kept[name] = both
         rec["judges"][name] = as_judged(both, ["version2", *RIVALS_NOW, *RIVALS_V2, *RIVALS_V3])
         show(name, rec["judges"][name])
