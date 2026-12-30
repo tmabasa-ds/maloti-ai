@@ -2,14 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { RidgeMap } from "./RidgeMap";
-import { pct } from "@/lib/format";
 import { SITES } from "@/lib/practice";
 import type { Interval } from "@/lib/types";
 
 /** Written each afternoon by .github/workflows/live.yml to the branch `live` (scripts/live/summary.py). */
 const REPO = "tmabasa-ds/maloti-ai";
 const SOURCE = `https://raw.githubusercontent.com/${REPO}/live/latest.json`;
-const MODELS = { maloti: "Maloti", noaa: "NOAA with the terrain", ecmwf: "ECMWF with the terrain", ecmwf_ens: "ECMWF's ensemble with the terrain", both: "NOAA and ECMWF averaged", satellite: "Satellites alone" } as const;
+const MODELS = { maloti: "Maloti", noaa: "NOAA with the terrain", ecmwf: "ECMWF with the terrain", ecmwf_ens: "ECMWF’s ensemble with the terrain", both: "NOAA and ECMWF averaged", satellite: "Satellites alone" } as const;
 
 export type Judged = { mornings: number; snowy: number; snowy_days: number; enough: boolean; error?: Record<string, number>; over?: Record<string, { removed: number; range: Interval }> };
 type Scores = { days: number; missed: number; cover?: Record<"sentinel2" | "own_record", Judged>; fell?: Record<"sentinel2" | "own_record", Judged> };
@@ -60,14 +59,17 @@ function OffSeason({ now }: { now: Date | null }) {
 const PLAIN_SITES = SITES.map((s) => ({ ...s, development_events: 0 }));
 const chance = (v: number) => (v < 0.005 ? "under 1%" : `${Math.round(v * 100)}%`);
 
+/** Whole percentages, with a sign only when the other forecast did better. */
+const whole = (v: number) => `${Math.round(100 * v)}%`.replace("-", "\u2212");
+
 export function ScoreTable({ s }: { s: Judged }) {
   return (
     <div className="scroll">
       <table>
-        <thead><tr><th>Forecast</th><th className="num">Error Maloti removes</th><th className="num">Likely range</th></tr></thead>
+        <thead><tr><th>Forecast</th><th className="num">Error Maloti removes</th><th className="num">95% range</th></tr></thead>
         <tbody>
           {Object.entries(s.over ?? {}).map(([m, g]) => (
-            <tr key={m}><td>{MODELS[m as keyof typeof MODELS] ?? m}</td><td className="num">{pct(g.removed)}</td><td className="num">{pct(g.range[0])} to {pct(g.range[1])}</td></tr>
+            <tr key={m}><td>{MODELS[m as keyof typeof MODELS] ?? m}</td><td className="num">{whole(g.removed)}</td><td className="num">{whole(g.range[0])} to {whole(g.range[1])}</td></tr>
           ))}
         </tbody>
       </table>
