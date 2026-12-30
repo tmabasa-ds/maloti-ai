@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark } from "./Mark";
+import { HomeLink } from "./HomeLink";
 import { SKYLINE } from "@/lib/outline";
 
 const ITEMS = [
@@ -56,10 +57,10 @@ export function Nav({ synthetic }: { synthetic: boolean }) {
         </p>
       )}
       <div className="topbar">
-        <Link href="/" className="brand" aria-label="Maloti Earth, overview">
+        <HomeLink className="brand" onClick={() => setOpen(false)}>
           <Mark className="brand-mark" />
           <span>Maloti Earth</span>
-        </Link>
+        </HomeLink>
         <nav className="links" aria-label="Sections">
           {ITEMS.map((i) => (
             <Link key={i.href} href={i.href} aria-current={here(i.href) ? "page" : undefined}>{i.label}</Link>

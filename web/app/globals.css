@@ -39,6 +39,10 @@ h3{font:500 17px/1.35 var(--s);letter-spacing:-.01em;margin:0}
 .notice .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(232,194,122,.18)}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid transparent;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:16px max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)))}
 .brand{display:flex;align-items:center;gap:12px;font:400 21px/1 var(--d);letter-spacing:-.01em}
+.brand{padding:14px 0;margin:-14px 0;-webkit-tap-highlight-color:transparent}
+.brand:active{opacity:.65}
+.brand>*{pointer-events:none}
+.f2-mast{display:block}
 .brand-mark{width:54px;height:auto;color:var(--ink)}
 .links{display:none;gap:30px;font-size:14px;color:var(--soft)}
 .links a{position:relative;padding:6px 0;transition:color .2s}

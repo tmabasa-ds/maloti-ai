@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SKYLINE, VIEW } from "@/lib/outline";
 import { DEM_CREDIT } from "@/lib/dem";
+import { HomeLink } from "./HomeLink";
 
 const PAGES = [
   { href: "/", label: "Overview" },
@@ -18,7 +19,7 @@ export function Footer() {
   return (
     <footer className="foot2">
       <div className="wrap">
-        <div className="f2-mast">
+        <HomeLink className="f2-mast">
           <div className="f2-skywrap">
           <svg className="f2-sky" viewBox={`0 3 ${VIEW.w} 17`} preserveAspectRatio="none" aria-hidden="true">
             <defs>
@@ -33,7 +34,7 @@ export function Footer() {
           <span className="f2-peak" style={{ left: `${top[0]}%`, top: `${((top[1] - 3) / 17) * 100}%` }} aria-hidden="true" />
           </div>
           <p className="f2-word">Maloti Earth</p>
-        </div>
+        </HomeLink>
 
         <div className="f2-grid">
           <div className="f2-col f2-about">
