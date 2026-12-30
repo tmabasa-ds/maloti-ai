@@ -8,7 +8,7 @@ import replay from "@/data/live_replay.json";
 import { label, num, span } from "@/lib/format";
 import { primary, robustness } from "@/lib/record";
 
-export const metadata: Metadata = { title: "Results" };
+export const metadata: Metadata = { title: "Results", description: "How the Maloti Earth snow model scored against the forecasts of NOAA and ECMWF, including a blind test on the winters of 2025 and 2026." };
 
 export default function Evidence() {
   const pr = primary?.result;
@@ -22,8 +22,8 @@ export default function Evidence() {
         <Block key="checks" title="The three tests" note={<>The terrain model needs to pass all three.</>}>
           <Ridges checks={v.checks} />
           <p className="sub">
-            For context, not a pass mark: a model that simply learns each site&apos;s habit (how often it tends to hold snow) differs from the terrain model by {span(v.context.terrain_vs_site_effects, 4)} in forecast error.
-            Learning each site&apos;s habit is more flexible than four terrain measures, so it can win without the terrain idea being wrong.
+            For context, not a pass mark: a model that simply learns each site’s habit (how often it tends to hold snow) differs from the terrain model by {span(v.context.terrain_vs_site_effects, 4)} in forecast error.
+            Learning each site’s habit is more flexible than four terrain measures, so it can win without the terrain idea being wrong.
           </p>
         </Block>,
       );
@@ -100,7 +100,7 @@ export default function Evidence() {
   return (
     <div className="wrap">
       <PageHead title="Results">
-        The model gives the chance of snow on the ground the next morning at each of 97 sites. In a blind test on the winters of 2025 and 2026, it made about half the error of NOAA&apos;s and ECMWF&apos;s forecasts, with both taught the same terrain.
+        The model gives the chance of snow on the ground the next morning at each of 97 sites. In a blind test on the winters of 2025 and 2026, it made about half the error of NOAA’s and ECMWF’s forecasts, with both taught the same terrain.
       </PageHead>
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />

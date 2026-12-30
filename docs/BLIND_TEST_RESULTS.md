@@ -17,7 +17,7 @@ The share of each rival's error (Brier score) that the model removes, with 95% r
 | --- | --- | --- | --- |
 | **NOAA with the terrain** | **54% [36, 65]** | **65% [55, 73]** | -7% [-90, 32] |
 | **Satellites alone** | **38% [25, 50]** | **31% [18, 42]** | 36% [19, 49] |
-| ECMWF main forecast with the terrain | 44% [24, 57] | 58% [46, 66] | -4%, unclear |
+| ECMWF main forecast with the terrain | 44% [24, 56] | 58% [46, 66] | -4%, unclear |
 | ECMWF ensemble with the terrain | 46% [29, 58] | 57% [46, 66] | 13%, unclear |
 | NOAA as issued | 76% [62, 84] | 82% [72, 88] | |
 | Our model without the terrain | 23% [14, 33] | 9% [2, 16] | |

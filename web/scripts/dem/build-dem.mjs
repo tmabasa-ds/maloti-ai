@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 
 const GRIDS = [
-  { name: "region", south: -30.7, west: 27.5, north: -28.3, east: 29.95, z: 9, w: 288, h: 320 },
+  { name: "region", south: -30.9, west: 27.5, north: -28.3, east: 29.95, z: 9, w: 288, h: 347 },
 ];
 
 function decodePng(buf) {

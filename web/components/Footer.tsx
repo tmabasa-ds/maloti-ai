@@ -13,7 +13,7 @@ const PAGES = [
 const line = "M" + SKYLINE.map(([x, y]) => `${x} ${y}`).join(" ");
 const top = SKYLINE.reduce((a, p) => (p[1] < a[1] ? p : a));
 
-/** The footer: the wall's skyline drawn over the name, then the fine print in four columns. */
+/** The footer: the wall’s skyline drawn over the name, then the fine print in four columns. */
 export function Footer() {
   return (
     <footer className="foot2">
@@ -38,7 +38,7 @@ export function Footer() {
         <div className="f2-grid">
           <div className="f2-col f2-about">
             <p className="f2-q">About</p>
-            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. Tested on 26 winters, two of them in a blind test. Running daily, and scored live from 1 May 2027.</p>
+            <p>A research model for the chance of snow lying on the ground tomorrow morning across the Maloti-Drakensberg, in Lesotho and South Africa. Tested on 26 winters, two of them in a blind test. The daily run is on trial and will be scored from 1&nbsp;May 2027.</p>
           </div>
           <nav className="f2-col" aria-label="Footer">
             <h2>Pages</h2>
@@ -47,21 +47,22 @@ export function Footer() {
           <div className="f2-col">
             <h2>Data</h2>
             <ul>
-              <li>Forecasts: NOAA GEFSv12 (open data)</li>
-              <li>Snow: NASA MODIS daily snow cover (MOD10A1, MYD10A1)</li>
-              <li>Snow checks: Copernicus Sentinel-2 and USGS Landsat</li>
+              <li>Forecasts: NOAA GEFSv12, and ECMWF open data (CC BY 4.0)</li>
+              <li>Snow: NASA MODIS (MOD10A1, MYD10A1) and NOAA VIIRS</li>
+              <li>Snow checks: modified Copernicus Sentinel-2 data, and Landsat from the USGS</li>
               <li>{DEM_CREDIT.replace("Elevation data: ", "Elevation: ")}</li>
-              <li>Border: Natural Earth</li>
+              <li>Border: © OpenStreetMap contributors</li>
             </ul>
           </div>
           <div className="f2-col">
-            <h2>Read this first</h2>
+            <h2>Please note</h2>
             <p>This is research. It gives no weather warnings and no travel or safety advice. Official warnings come from the South African Weather Service and the Lesotho Meteorological Services.</p>
           </div>
         </div>
 
         <div className="f2-base">
           <p>An Akili Tech research project</p>
+          <p><a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai">Code and data on GitHub</a></p>
           <p>No cookies, no tracking.</p>
           <a href="#top" className="f2-up">Back to top <span aria-hidden="true">{"↑"}</span></a>
         </div>

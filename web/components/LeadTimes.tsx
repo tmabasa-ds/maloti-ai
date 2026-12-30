@@ -48,7 +48,7 @@ function LeadChart({ id, title, rows }: { id: string; title: string; rows: Lead[
 export function LeadTimes() {
   const last = d.all.leads[4]!;
   return (
-    <Block title="One to five days ahead" note={<>We taught the model again for two, three, four and five days ahead and scored all five on the same {count(d.all.mornings)} mornings, {d.winters[0]} to {d.winters[1]}, against Sentinel-2. Five days ahead it still makes {pct(last.over.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast and {pct(last.over.ecmwf.removed, false)} less than ECMWF&apos;s, both taught the terrain. These winters had been scored before, so this is not a blind test.</>}>
+    <Block title="One to five days ahead" note={<>We taught the model again for two, three, four and five days ahead and scored all five on the same {count(d.all.mornings)} mornings, {d.winters[0]} to {d.winters[1]}, against Sentinel-2. Five days ahead it still makes {pct(last.over.noaa_terrain.removed, false)} less error than NOAA’s forecast and {pct(last.over.ecmwf.removed, false)} less than ECMWF’s, both taught the terrain. These winters had been scored before, so this is not a blind test.</>}>
       <ul className="leadkey" aria-hidden="true">
         <li><i className="k-ours" />Maloti</li><li><i className="k-noaa" />NOAA with the terrain</li><li><i className="k-ecmwf" />ECMWF with the terrain</li><li><i className="k-sat" />Satellites alone</li>
       </ul>
@@ -56,7 +56,7 @@ export function LeadTimes() {
         <LeadChart id="lt-all" title="All mornings" rows={d.all.leads} />
         <LeadChart id="lt-new" title="New snow, on ground that was bare" rows={d.new_snow.leads} />
       </div>
-      <p className="sub">Error removed from a guess based on height, slope and time of year. Higher is better. For new snow, the lead over the agencies&apos; forecasts is clearest one day ahead and gone by day five.</p>
+      <p className="sub">Error removed from a guess based on height, slope and time of year. Higher is better. For new snow, the lead over the agencies’ forecasts is clearest one day ahead. From day four there is no lead over NOAA’s.</p>
       <div className="scroll">
         <table>
           <thead><tr><th>Days ahead</th><th className="num">Correct</th><th className="num">Snow found</th><th className="num">New snow found</th></tr></thead>

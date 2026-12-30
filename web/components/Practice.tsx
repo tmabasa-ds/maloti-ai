@@ -12,43 +12,55 @@ const B = blind.judges.sentinel2;
 const YEARS = [...d.winters, ...(["2025", "2026"] as const).map((y) => ({ year: Number(y), ...blind.judges.own_record.winters[y] }))];
 const AHEAD = YEARS.filter((y) => y.noaa_terrain > 0).length;
 
-/** One bar per winter: up when the Maloti model had less error than NOAA's forecast with the terrain, down when it had more. */
-export function WinterGains() {
-  const down = YEARS.some((x) => x.noaa_terrain < 0);
-  const w = 1000, l = 4, base = 226, top = 34, h = down ? 352 : 264, max = Math.max(...YEARS.map((x) => x.noaa_terrain));
-  const bw = (w - 2 * l) / YEARS.length, k = (base - top) / max;
+const PEAK = Math.max(...YEARS.map((x) => x.noaa_terrain));
+
+/** Bars for some of the winters. Every row shares one scale, so rows can be compared. */
+function GainBars({ years, w, className }: { years: typeof YEARS; w: number; className: string }) {
+  const id = `wg-${years[0]!.year}-${years.length}`, l = 4, base = 226, top = 34, down = years.some((x) => x.noaa_terrain < 0), h = down ? 352 : 264;
+  const bw = (w - 2 * l) / years.length, k = (base - top) / PEAK;
   return (
-    <div className="scroll">
-      <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby="wg wgd" className="chart chart-wide chart-gains">
-        <title id="wg">Forecast error removed compared with NOAA&apos;s forecast plus the terrain, winter by winter</title>
-        <desc id="wgd">{YEARS.map((x) => `${x.year}: ${pct(x.noaa_terrain)}`).join(", ")}</desc>
-        {YEARS.map((x, i) => {
-          const v = x.noaa_terrain, x0 = l + i * bw + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
-          return (
-            <g key={x.year}>
-              <rect x={x0} y={up ? base - len : base} width={bw * 0.68} height={len} className={up ? "bar bar-ok" : "bar bar-down"}>
-                <title>{`${x.year}: ${pct(v)}, ${x.snowy} snowy site-mornings`}</title>
-              </rect>
-              <text x={x0 + bw * 0.34} y={up ? base - len - 8 : base + len + 17} textAnchor="middle" className="t-lab">{pct(v, false)}</text>
-              <text x={x0 + bw * 0.34} y={h - 6} textAnchor="middle" className="t-yr2">{x.year}</text>
-            </g>
-          );
-        })}
-        <line x1={l} x2={w - l} y1={base} y2={base} className="base" />
-      </svg>
-    </div>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-labelledby={`${id} ${id}d`} className={`chart chart-wide ${className}`}>
+      <title id={id}>Forecast error removed compared with NOAA’s forecast plus the terrain, winter by winter</title>
+      <desc id={`${id}d`}>{years.map((x) => `${x.year}: ${pct(x.noaa_terrain)}`).join(", ")}</desc>
+      {years.map((x, i) => {
+        const v = x.noaa_terrain, x0 = l + i * bw + bw * 0.16, len = Math.max(Math.abs(v) * k, 1), up = v >= 0;
+        return (
+          <g key={x.year}>
+            <rect x={x0} y={up ? base - len : base} width={bw * 0.68} height={len} className={up ? "bar bar-ok" : "bar bar-down"}>
+              <title>{`${x.year}: ${pct(v)}, ${x.snowy} snowy site-mornings`}</title>
+            </rect>
+            <text x={x0 + bw * 0.34} y={up ? base - len - 8 : base + len + 17} textAnchor="middle" className="t-lab">{pct(v, false)}</text>
+            <text x={x0 + bw * 0.34} y={h - 6} textAnchor="middle" className="t-yr2">{x.year}</text>
+          </g>
+        );
+      })}
+      <line x1={l} x2={w - l} y1={base} y2={base} className="base" />
+    </svg>
   );
 }
 
-/** The Overview's result: the lead over both agencies, then the winters one by one. */
+/** One bar per winter: up when the Maloti model had less error than NOAA’s forecast with the terrain, down when it had more. Three rows on a phone. */
+export function WinterGains() {
+  const third = Math.ceil(YEARS.length / 3);
+  return (
+    <>
+      <GainBars years={YEARS} w={1000} className="gains-one" />
+      <div className="gains-rows">
+        {[0, 1, 2].map((r) => <GainBars key={r} years={YEARS.slice(r * third, (r + 1) * third)} w={400} className="gains-row" />)}
+      </div>
+    </>
+  );
+}
+
+/** The Overview’s result: the lead over both agencies, then the winters one by one. */
 export function PracticeResult() {
   const g = B.gain.noaa_terrain, e = B.gain.ecmwf;
   return (
     <Section title={<>About half <span className="accent">the forecast error</span></>}
-      intro={<>In a blind test on the winters of 2025 and 2026, our model made {pct(g.removed, false)} less error than NOAA&apos;s forecast and {pct(e.removed, false)} less than ECMWF&apos;s, after both were taught the same terrain. The model and the pass mark were frozen in public first, and the Sentinel-2 satellite was the judge. It combines the forecast with satellite images.</>}>
+      intro={<>In a blind test on the winters of 2025 and 2026, our model made {pct(g.removed, false)} less error than NOAA’s forecast and {pct(e.removed, false)} less than ECMWF’s, after both were taught the same terrain. The model and the pass mark were frozen in public first, and the Sentinel-2 satellite was the judge. Our model combines NOAA’s forecast with satellite images, which the other two do not use.</>}>
       <WinterGains />
       <div className="proof-foot">
-        <p>Each bar is one winter at {d.sites.length} sites, scored on our satellite snow record by a model that had never seen that winter. It shows the error removed from NOAA&apos;s forecast with the terrain. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length}. The last two are the blind test.</p>
+        <p>Each bar is one winter at {d.sites.length} sites, scored on our satellite snow record by a model that had never seen that winter. It shows the error removed from NOAA’s forecast with the terrain. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length}. The last two are the blind test. There is no bar for 2020, because NOAA’s forecast archives do not cover that winter.</p>
         <p>Next comes a <Link href="/live/" className="textlink">live winter</Link>, scored day by day from May 2027.</p>
         <p><Link href="/evidence/" className="hero-down">See all the results<span aria-hidden="true">{"\u2192"}</span></Link></p>
       </div>
@@ -56,13 +68,13 @@ export function PracticeResult() {
   );
 }
 
-/** How much of each rival's error the model removes on Sentinel-2, with 95% ranges, on one shared scale. */
+/** How much of each rival’s error the model removes on Sentinel-2, with 95% ranges, on one shared scale. */
 function GainChart() {
   const g = B.gain, rows: { name: string; v: { removed: number; range: readonly [number, number] } }[] = [
-    { name: "NOAA's forecast, taught the terrain", v: g.noaa_terrain },
-    { name: "ECMWF's forecast, taught the terrain", v: g.ecmwf },
+    { name: "NOAA’s forecast, taught the terrain", v: g.noaa_terrain },
+    { name: "ECMWF’s forecast, taught the terrain", v: g.ecmwf },
     { name: "Satellite images alone", v: g.satellite },
-    { name: "NOAA's snow forecast as issued", v: g.raw_forecast },
+    { name: "NOAA’s snow forecast as issued", v: g.raw_forecast },
   ];
   const hi = 0.85, x0 = 6, x1 = 350, rh = 66;
   const X = (v: number) => x0 + (v / hi) * (x1 - x0);
@@ -121,7 +133,7 @@ function Counts() {
       <Compare max={B.snowy} groups={[
         pair(`Snow found, out of ${count(B.snowy)} snowy mornings`, us.found, them.found, share),
         pair("Snow missed", us.missed, them.missed, share),
-        pair("False alarms (said snow, none came)", us.wrong, them.wrong, count),
+        pair("False alarms (said snow, none on the ground)", us.wrong, them.wrong, count),
       ]} />
       <p className="sub" style={{ marginTop: 18 }}>Maloti found about {Math.round(us.caught * 10)} in every 10 snowy mornings, and NOAA about {Math.round(them.caught * 10)} in 10. Maloti raised more false alarms because it says snow more often. When it said snow, it was right {pct(us.right, false)} of the time, and NOAA {pct(them.right, false)}.</p>
     </>
@@ -130,7 +142,7 @@ function Counts() {
 
 type Call = { found: number; missed: number; wrong: number; caught: number; right: number };
 
-/** Does a stated chance mean what it says? The blind test's chances in five groups. */
+/** Does a stated chance mean what it says? The blind test’s chances in five groups. */
 function Honesty() {
   const names = ["Below 20%", "20% to 40%", "40% to 60%", "60% to 80%", "80% or more"];
   return (
@@ -174,12 +186,12 @@ function ErrorExample() {
         </tbody>
       </table>
       <p className="sub" style={{ marginTop: 18 }}>The error is the gap between the chance and what happened (1 for snow, 0 for none), multiplied by itself. A confident wrong forecast therefore costs far more than a cautious one.</p>
-      <p className="sub" style={{ marginTop: 12 }}>Averaged over all {count(B.mornings)} mornings, Maloti&apos;s error was {B.error.maloti.toFixed(3)} and NOAA&apos;s was {B.error.noaa_terrain.toFixed(3)}. That is {pct(B.gain.noaa_terrain.removed, false)} less. It does not mean Maloti is right {pct(B.gain.noaa_terrain.removed, false)} more often.</p>
+      <p className="sub" style={{ marginTop: 12 }}>Averaged over all {count(B.mornings)} mornings, Maloti’s error was {B.error.maloti.toFixed(3)} and NOAA’s was {B.error.noaa_terrain.toFixed(3)}. That is {pct(B.gain.noaa_terrain.removed, false)} less. It does not mean Maloti is right {pct(B.gain.noaa_terrain.removed, false)} more often.</p>
     </>
   );
 }
 
-/** Two mornings of deep snow that NASA's Terra snow map marked as cloud. */
+/** Two mornings of deep snow that NASA’s Terra snow map marked as cloud. */
 function SnowPicture() {
   return (
     <figure className="snowpic">
@@ -187,7 +199,7 @@ function SnowPicture() {
         <img src="/hidden-snow-may.webp" width={1600} height={1000} alt="Mountains covered in snow under a clear sky, seen from space" loading="lazy" />
         <img src="/hidden-snow-june.webp" width={1600} height={1000} alt="Snow lying on high ridges above dark valleys, seen from space" loading="lazy" />
       </div>
-      <figcaption>Two of our sites on 23 May and 10 June 2022, as Sentinel-2 saw them. On both mornings NASA&apos;s Terra snow map marked the whole site as cloud. Contains modified Copernicus Sentinel data 2022.</figcaption>
+      <figcaption>Two of our sites on 23 May and 10 June 2022, as Sentinel-2 saw them. On both mornings NASA’s Terra snow map marked the whole site as cloud. Contains modified Copernicus Sentinel data 2022.</figcaption>
     </figure>
   );
 }
@@ -200,10 +212,11 @@ export function PracticeScores() {
       <section className="section section-tight">
         <dl className="stats stats-4">
           <div><dt>of snowy mornings found. NOAA found {pct(B.calls.noaa_terrain.caught, false)}</dt><dd>{pct(B.calls.maloti.caught, false)}</dd></div>
-          <div><dt>lower average error than NOAA&apos;s forecast</dt><dd>{pct(B.gain.noaa_terrain.removed, false)}</dd></div>
-          <div><dt>lower average error than ECMWF&apos;s forecast</dt><dd>{pct(B.gain.ecmwf.removed, false)}</dd></div>
+          <div><dt>lower average error than NOAA’s forecast</dt><dd>{pct(B.gain.noaa_terrain.removed, false)}</dd></div>
+          <div><dt>lower average error than ECMWF’s forecast</dt><dd>{pct(B.gain.ecmwf.removed, false)}</dd></div>
           <div><dt>winters ahead of NOAA, out of {YEARS.length}</dt><dd>{AHEAD}</dd></div>
         </dl>
+        <p className="sub" style={{ marginTop: 22 }}>The first three figures are from the blind test, judged by Sentinel-2. The fourth is on our own satellite snow record.</p>
       </section>
       <section className="section section-tight">
         <Block title="Snow found and missed" note={<>In the blind test, the Sentinel-2 satellite gave a clear view on {count(B.mornings)} site-mornings (one site on one morning). There was snow on {count(B.snowy)} of them. A forecast counts as saying snow when it gives a chance of 50% or more. NOAA here means the forecast of the US weather agency, after it was also taught the height and shape of each site.</>}>
@@ -212,16 +225,16 @@ export function PracticeScores() {
         <Block title="What “less error” means" note={<>Both forecasts give a chance of snow, not a yes or no. The standard way to score chances is the Brier score: every forecast gets an error, and the average is taken. Lower is better.</>}>
           <ErrorExample />
         </Block>
-        <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA&apos;s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
+        <Block title="The blind test" note={<>We held back the winters of 2025 and 2026 and froze the model, the rules and the pass mark <a className="textlink" href={`${REPO}/commit/${blind.frozen.commit}`}>in public</a>. Then we opened both winters and scored them once. The model had to clearly beat NOAA’s forecast with the terrain, and the satellites alone, on our own snow record and again on Sentinel-2. It met all four.</>} />
         <Block title="Error compared with other forecasts" note={<>How much less error Maloti made than each of the others in the blind test. The dot is the result. The line is the 95% range, which shows how far the figure could move with a different sample of weather. No line reaches zero. NOAA and ECMWF, the European weather centre, were both taught the terrain. Only Maloti also uses satellite images, and much of its lead comes from combining the two.</>}>
           <GainChart />
         </Block>
-        <Block title="Results by winter" note={<>Error removed from NOAA&apos;s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters.</>}>
+        <Block title="Results by winter" note={<>Error removed from NOAA’s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters. NOAA’s forecast archives do not cover 2020.</>}>
           <WinterGains />
         </Block>
         <LeadTimes />
         <Block title="Sites left out of training" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
-          <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA&apos;s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the skill does not come from memorising known sites.</p>
+          <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA’s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the skill does not come from memorising known sites.</p>
         </Block>
         <Block title="Snow found, month by month" note="The share of snowy mornings each forecast found in the blind test, in the three months with most of the snow.">
           <Months />
@@ -230,8 +243,8 @@ export function PracticeScores() {
           <Honesty />
         </Block>
       </section>
-      <Section title="Snow that NASA's map marks as cloud"
-        intro={<>NASA&apos;s daily snow map often marks bright mountain snow as cloud. We built a snow reader that looks at the original satellite measurements instead. Checked against Landsat, which it never learned from, it finds {pct(reader.landsat.repaired.found, false)} of snowy mornings. The standard map finds {pct(reader.landsat.current.found, false)}.</>}>
+      <Section title="Snow that NASA’s map marks as cloud"
+        intro={<>NASA’s daily snow map often marks bright mountain snow as cloud. We built a snow reader that looks at the original satellite measurements instead. Checked against Landsat, which it never learned from, it finds {pct(reader.landsat.repaired.found, false)} of snowy mornings. The standard map finds {pct(reader.landsat.current.found, false)}.</>}>
         <SnowPicture />
       </Section>
     </>
@@ -240,7 +253,7 @@ export function PracticeScores() {
 
 const STEPS: [string, string][] = [
   ["Satellite measurements", "Satellites measure each site every clear day. Our snow reader turns those measurements into snow, bare ground or cloud."],
-  ["Weather forecast", "NOAA's ensemble gives five versions of tomorrow's weather: snowfall, temperature, wind and moisture."],
+  ["Weather forecast", "NOAA’s ensemble gives five versions of tomorrow’s weather: snowfall, temperature, wind and moisture."],
   ["Terrain", "Height, slope and the direction a site faces shape where snow falls and how long it stays."],
   ["Training", `The model learned how these fit together from ${d.winters.length} winters, ${FIRST} to ${LAST}.`],
   ["Testing", "Every score comes from winters or places the model had not learned from. Sentinel-2, a sharper satellite, is the main judge."],
@@ -261,7 +274,7 @@ export function PracticeLimits() {
   return (
     <Section title="Scope of the scores">
       <div className="proof-foot">
-        <p>They are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. There, we have not shown a lead over NOAA or ECMWF.</p>
+        <p>The scores are about snow lying on the ground at {d.sites.length} sites, the next morning unless a score says otherwise. They are not about how much snow falls. For snowfall, we have not shown a lead over NOAA and ECMWF.</p>
         <p>The blind test covers two winters. On Sentinel-2 the lead over NOAA with the terrain was {pct(w["2025"].noaa_terrain, false)} in 2025 and {pct(w["2026"].noaa_terrain, false)} in 2026. Landsat saw only {count(blind.judges.landsat.snowy)} snowy site-mornings, too few to tell the two apart. The <Link href="/live/" className="textlink">live run</Link> adds a third winter from May 2027.</p>
         <p>The methods, the code and every experiment are open <a className="textlink" href="https://github.com/tmabasa-ds/maloti-ai/tree/main/docs">on GitHub</a>.</p>
       </div>
@@ -301,7 +314,7 @@ export function PracticeWinters() {
   return (
     <>
       <Section title="Snow by elevation and month"
-        intro={<>{count(SNOWY)} snowy site-mornings among {count(CLEAR)} clear ones, May to September, {FIRST} to {LAST}. The winter of 2020 is missing because NOAA&apos;s two forecast archives don&apos;t cover it.</>} />
+        intro={<>{count(SNOWY)} snowy site-mornings among {count(CLEAR)} clear ones, May to September, {FIRST} to {LAST}. The winter of 2020 is missing because NOAA’s two forecast archives don’t cover it.</>} />
       <section className="section section-flush">
         <Block title="By elevation" note="Snowy mornings in every 1,000 clear ones, by height of the site. Lasting snow is mostly on high ground.">
           <Bars id="bh" title="Snowy mornings per 1,000 clear mornings, by elevation" rows={bands} />
