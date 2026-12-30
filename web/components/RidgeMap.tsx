@@ -12,15 +12,6 @@ const LANDMARKS = [
   { name: "Thabana Ntlenyana", lat: -29.467, lon: 29.267 },
   { name: "Afriski", lat: -28.823, lon: 28.728 },
 ];
-/** A site's state on a chance map: how likely snow was said to be, or what a satellite saw. */
-export type Mark = "likely" | "possible" | "unlikely" | "hidden";
-const MARKS: Record<Mark, { r: number; fill: string | null; glow?: boolean }> = {
-  likely: { r: 4.6, fill: "#ffffff", glow: true },
-  possible: { r: 3.6, fill: "#7fb8f0" },
-  unlikely: { r: 1.8, fill: "#66788f" },
-  hidden: { r: 3, fill: null },
-};
-let relief: Promise<ArrayBuffer> | null = null;
 /** Lesotho is drawn warm and South Africa cool: the lines, the dots and the name. */
 const LOOK = {
   Lesotho: { low: [214, 128, 104], high: [255, 214, 192], floor: 0.2, dot: "#ffb596", name: "#ffb596" },
@@ -46,7 +37,7 @@ const inLesotho = (cross: number[], lon: number) => cross.filter((c) => c < lon)
  * The Maloti-Drakensberg as a ridgeline map: each line is an east-west
  * elevation profile from SRTM, stacked north to south. Sites sit on the surface at their coordinates.
  */
-export function RidgeMap({ sites, marks: states }: { sites: Site[]; /** Draw each site by its state instead of by how often it is snowy. */ marks?: Map<string, Mark> }) {
+export function RidgeMap({ sites, max }: { sites: Site[]; /** The value that gives the largest dot. Left out, the largest value here. */ max?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current!;
@@ -128,7 +119,7 @@ export function RidgeMap({ sites, marks: states }: { sites: Site[]; /** Draw eac
         taken.push(r);
         return true;
       };
-      const top = Math.max(1, ...sites.map((s) => s.development_events ?? 0));
+      const top = max ?? Math.max(1, ...sites.map((s) => s.development_events ?? 0));
       ctx.font = `500 11px ${sans}`;
       const narrow = w < 560;
       const few = sites.length <= 30; // names and stems only fit on a sparse map
@@ -139,20 +130,10 @@ export function RidgeMap({ sites, marks: states }: { sites: Site[]; /** Draw eac
         const k = Math.sqrt((s.development_events ?? 0) / top);
         ctx.strokeStyle = "rgba(242,184,160,.8)"; ctx.lineWidth = 1;
         if (few) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
-        const state = states ? MARKS[states.get(s.site_id) ?? "hidden"] : null;
-        const radius = state ? state.r * (narrow ? 0.72 : 1) : (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3);
-        ctx.beginPath(); ctx.arc(x, y0, radius, 0, 7);
-        if (state && !state.fill) {
-          ctx.strokeStyle = "rgba(3,11,23,.9)"; ctx.lineWidth = 3.5; ctx.stroke();
-          ctx.strokeStyle = "#c3cfdd"; ctx.lineWidth = 1.3; ctx.stroke();
-        } else {
-          if (state?.glow) { ctx.shadowColor = "rgba(190,225,255,.95)"; ctx.shadowBlur = 12 * dpr; }
-          ctx.fillStyle = state ? state.fill! : LOOK[country(s.latitude, s.longitude)].dot;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-          ctx.strokeStyle = "rgba(3,11,23,.8)"; ctx.lineWidth = 1; ctx.stroke();
-        }
-        dots.push([x, y0, radius + 1]);
+        ctx.fillStyle = LOOK[country(s.latitude, s.longitude)].dot;
+        ctx.beginPath(); ctx.arc(x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3), 0, 7); ctx.fill();
+        ctx.strokeStyle = "rgba(3,11,23,.8)"; ctx.lineWidth = 1; ctx.stroke();
+        dots.push([x, y0, (few ? 2.5 : narrow ? 1.2 : 1.5) + k * (narrow ? 1.8 : 3) + 1]);
         labels.push({ x, y: y1 - 8, id: s.site_id });
       }
       ctx.fillStyle = "#eef2f6"; ctx.textAlign = "left";
@@ -214,8 +195,8 @@ export function RidgeMap({ sites, marks: states }: { sites: Site[]; /** Draw eac
       }
     };
     const ro = new ResizeObserver(draw);
-    (relief ??= fetch(D.file).then((r) => r.arrayBuffer())).then((b) => { if (dead) return; dem = new Uint16Array(b); ro.observe(cv); draw(); }).catch(() => { relief = null; });
+    fetch(D.file).then((r) => r.arrayBuffer()).then((b) => { if (dead) return; dem = new Uint16Array(b); ro.observe(cv); draw(); }).catch(() => {});
     return () => { dead = true; ro.disconnect(); };
-  }, [sites, states]);
+  }, [sites, max]);
   return <canvas ref={ref} className="ridgemap" role="img" aria-label={`Ridgeline map of the Maloti-Drakensberg, with the Lesotho and South Africa border and ${sites.length} sampling sites`} />;
 }

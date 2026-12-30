@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { RidgeMap, type Mark } from "./RidgeMap";
-import { Key, markOf } from "./StormReplay";
+import { useEffect, useMemo, useState } from "react";
+import { RidgeMap } from "./RidgeMap";
 import { Block } from "./Ui";
 import { pct } from "@/lib/format";
 import { SITES } from "@/lib/practice";
@@ -44,8 +43,7 @@ export function ScoreTable({ s }: { s: Judged }) {
   );
 }
 
-/** `replay` leads the page until the scored season starts, then follows the day's map. */
-export function Live({ replay }: { replay: ReactNode }) {
+export function Live() {
   const [data, setData] = useState<Latest | null>(null);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -54,23 +52,20 @@ export function Live({ replay }: { replay: ReactNode }) {
       .catch(() => setFailed(true));
   }, []);
   const rows = useMemo(() => (data ? [...data.newest.sites].sort((a, b) => b.cover.maloti - a.cover.maloti) : []), [data]);
-  const marks = useMemo(() => new Map<string, Mark>(rows.map((r) => [r.id, markOf(r.cover.maloti * 100)])), [rows]);
-  if (failed) return <>{replay}<section className="section"><p className="sub">The newest outlook could not be loaded just now. The files are on <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>GitHub</a>.</p></section></>;
-  if (!data) return <>{replay}<section className="section" aria-busy="true"><p className="sub">Loading the newest outlook.</p></section></>;
+  const dots = useMemo(() => {
+    const by = new Map(rows.map((r) => [r.id, r.cover.maloti]));
+    return SITES.map((s) => ({ ...s, development_events: (by.get(s.site_id) ?? 0) * 100 }));
+  }, [rows]);
+  if (failed) return <section className="section"><p className="sub">The newest outlook could not be loaded just now. The files are on <a className="textlink" href={`https://github.com/${REPO}/tree/live/outlooks`}>GitHub</a>.</p></section>;
+  if (!data) return <section className="section" aria-busy="true"><p className="sub">Loading the newest outlook.</p></section>;
   const n = data.newest, height = new Map(SITES.map((s) => [s.site_id, s.elevation_m]));
   const scored = data.live.days > 0 ? data.live : null, s2 = scored?.cover?.sentinel2;
-  const likely = rows.filter((r) => markOf(r.cover.maloti * 100) === "likely").length;
   return (
-    <>
-    {n.kind !== "live" && replay}
     <section className="section">
-      <figure className="mapfig storm">
-        <h2>The newest outlook</h2>
-        <p className="storm-big"><strong>{likely} of {rows.length}</strong><span>sites where snow is likely on {day(n.for)}</span></p>
-        <RidgeMap sites={SITES} marks={marks} />
-        <Key items={[["likely", "Likely, 50% or more"], ["possible", "Possible, 10 to 49%"], ["unlikely", "Under 10%"]]} />
+      <figure className="mapfig">
+        <RidgeMap sites={dots} max={100} />
         <figcaption>
-          Chance of snow on the ground, one dot for each of our {SITES.length} sites. Made {clock(n.made_at)} South African time.
+          Chance of snow on the ground on the morning of {day(n.for)}, one dot for each of our {SITES.length} sites. A larger dot is a higher chance. Made {clock(n.made_at)} South African time.
           {n.kind === "rehearsal" && " Rehearsal: the model is built for May to September, so its summer chances are not meaningful yet."}
         </figcaption>
       </figure>
@@ -109,7 +104,5 @@ export function Live({ replay }: { replay: ReactNode }) {
         )}
       </Block>
     </section>
-    {n.kind === "live" && replay}
-    </>
   );
 }
