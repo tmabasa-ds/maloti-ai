@@ -115,7 +115,7 @@ export function Live() {
         <figcaption>Morning of {day(n.for)}, made {clock(n.made_at)} South African time. One dot for each of {SITES.length} sites; a larger dot is a higher chance of snow on the ground.</figcaption>
       </figure>
       <div className="scroll">
-        <table className="tight">
+        <table className="tight forecast">
           <thead><tr><th></th><th className="num">Maloti</th><th className="num">ECMWF</th></tr></thead>
           <tbody>
             <tr><td>Sites where snow on the ground is likely (50% or more)</td><td className="num">{likely("maloti")}</td><td className="num">{likely("ecmwf_ens")}</td></tr>
