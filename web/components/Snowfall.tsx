@@ -16,7 +16,6 @@ export function Snowfall() {
   const bars = (title: string, f: (r: (typeof rows)[number]) => number, share: boolean) => ({
     title, bars: rows.map((r) => ({ name: r.name, ours: r.ours, v: f(r), text: share ? `${f(r)} (${Math.round((100 * f(r)) / data.snowfalls)}%)` : count(f(r)) })),
   });
-  const over = [["ECMWF’s main forecast", data.over.ecmwf], ["ECMWF’s ensemble", data.over.ecmwf_ens], ["NOAA’s ensemble", data.over.noaa], ["Our previous snowfall model", data.over.version2]] as const;
   const us = rows[0]!;
   const own = data.own_record;
   const ownWrong = (k: keyof typeof NAMES) => own.calls[k].called - Math.round(own.calls[k].caught * own.snowfalls);
@@ -31,11 +30,23 @@ export function Snowfall() {
           bars("False alarms (said snowfall, none was seen)", (r) => r.wrong, false),
         ]} />
         <p className="sub" style={{ marginTop: 18 }}>Maloti found about {Math.round((10 * us.found) / data.snowfalls)} in every 10 snowfalls, and was right {whole(us.right)} of the times it said one would come.</p>
+        <p className="sub" style={{ marginTop: 12 }}>On our own satellite snow record, which sees less detail, Maloti found {whole(own.calls.maloti.caught)} and ECMWF {whole(own.calls.ecmwf.caught)}, with {ownWrong("maloti")} false alarms against {ownWrong("ecmwf")}.</p>
       </Block>
+    </Section>
+    </div>
+  );
+}
+
+/** The snowfall figures for scientists: the second record and the error scores. */
+export function SnowfallDetail() {
+  const own = data.own_record;
+  const over = [["ECMWF’s main forecast", data.over.ecmwf], ["ECMWF’s ensemble", data.over.ecmwf_ens], ["NOAA’s ensemble", data.over.noaa], ["Our previous snowfall model", data.over.version2]] as const;
+  return (
+    <>
       <Block title="The same check on our own snow record" note={<>Our own record comes from NASA’s MODIS satellites, which pass every day but see less detail. It has {count(own.snowfalls)} snowfalls in the same two winters.</>}>
-        <p className="sub">Here Maloti found {whole(own.calls.maloti.caught)} of snowfalls and ECMWF {whole(own.calls.ecmwf.caught)}, with {ownWrong("maloti")} false alarms against ECMWF’s {ownWrong("ecmwf")}. Maloti made {whole(own.over.ecmwf.removed)} less error than ECMWF’s main forecast (95% range {whole(own.over.ecmwf.range[0]!)} to {whole(own.over.ecmwf.range[1]!)}) and {whole(own.over.noaa.removed)} less than NOAA’s ({whole(own.over.noaa.range[0]!)} to {whole(own.over.noaa.range[1]!)}).</p>
+        <p className="sub">On this record Maloti made {whole(own.over.ecmwf.removed)} less error than ECMWF’s main forecast (95% range {whole(own.over.ecmwf.range[0]!)} to {whole(own.over.ecmwf.range[1]!)}) and {whole(own.over.noaa.removed)} less than NOAA’s ({whole(own.over.noaa.range[0]!)} to {whole(own.over.noaa.range[1]!)}).</p>
       </Block>
-      <Block title="Snowfall error compared with other forecasts" note={<>How much less error Maloti made on Sentinel-2’s snowfalls, by the same Brier score as above, with the 95% range.</>}>
+      <Block title="Snowfall error compared with other forecasts" note={<>How much less error Maloti made on Sentinel-2’s snowfalls, by the Brier score, with the 95% range.</>}>
         <div className="scroll">
           <table className="tight">
             <thead><tr><th>Compared with</th><th className="num">Less error</th><th className="num">95% range</th></tr></thead>
@@ -48,8 +59,7 @@ export function Snowfall() {
         </div>
         <p className="sub" style={{ marginTop: 18 }}>When ECMWF’s forecast is put through our own method it does as well as Maloti. The gain comes from how the forecast is used, not from a better weather forecast. A range that reaches below zero means the lead is not certain.</p>
       </Block>
-    </Section>
-    </div>
+    </>
   );
 }
 
