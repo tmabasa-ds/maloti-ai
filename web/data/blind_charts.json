@@ -1,5 +1,10 @@
 {
  "schema": "maloti.blind-charts/1",
+ "matched": {
+  "line": 0.8192,
+  "false": 92,
+  "found": 1049
+ },
  "reliability": [
   {
    "low": 0.0,

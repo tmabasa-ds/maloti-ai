@@ -33,7 +33,12 @@ def main() -> int:
         raise SystemExit("these figures do not match the published blind test")
     who = {"maloti": blind.MODEL, "noaa_terrain": blind.NOAA}
     bin_ = np.minimum((q[blind.MODEL] * 5).astype(int), 4)
-    out = {"schema": "maloti.blind-charts/1",
+    # worked out after the test: Maloti's line raised until it raises no more false alarms than NOAA did at 50%
+    y = q.y == 1
+    allowed = int(((q[blind.NOAA] >= 0.5) & ~y).sum())
+    line = min(t for t in np.unique(q[blind.MODEL]) if ((q[blind.MODEL] >= t) & ~y).sum() <= allowed)
+    matched = {"line": round(float(line), 4), "false": int(((q[blind.MODEL] >= line) & ~y).sum()), "found": int(((q[blind.MODEL] >= line) & y).sum())}
+    out = {"schema": "maloti.blind-charts/1", "matched": matched,
            "reliability": [{"low": b / 5, "n": len(g), "said": round(float(g[blind.MODEL].mean()), 4), "seen": round(float(g.y.mean()), 4)} for b, g in q.groupby(bin_)],
            "months": [{"month": int(m), "n": len(g), "snowy": int(g.y.sum()), **{k: round(float(((g[c] >= 0.5) & (g.y == 1)).sum() / g.y.sum()), 4) for k, c in who.items()}}
                       for m, g in q.groupby(pd.to_datetime(q.date).dt.month)]}
