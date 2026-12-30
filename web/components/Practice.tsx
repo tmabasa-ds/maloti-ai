@@ -186,7 +186,6 @@ function SnowPicture() {
 
 /** Results page: what the model does better, judged by Sentinel-2 unless it says otherwise. */
 export function PracticeScores() {
-  const { unseen_places: far } = d.gain, { reader } = d;
   return (
     <>
       <section className="section section-tight">
@@ -202,6 +201,15 @@ export function PracticeScores() {
         <Block title="Snow found and missed" note={<>In the blind test, the Sentinel-2 satellite gave a clear view on {count(B.mornings)} site-mornings (one site on one morning). There was snow on {count(B.snowy)} of them. A forecast counts as saying snow when it gives a chance of 50% or more. NOAA here means the forecast of the US weather agency, after it was also taught the height and shape of each site.</>}>
           <Counts />
         </Block>
+      </section>
+    </>
+  );
+}
+
+/** How the error is measured, and the blind test in full. */
+export function PracticeError() {
+  return (
+    <>
         <Block title="What “less error” means" note={<>Both forecasts give a chance of snow, not a yes or no. The standard way to score chances is the Brier score: every forecast gets an error, and the average is taken. Lower is better.</>}>
           <ErrorExample />
         </Block>
@@ -212,6 +220,15 @@ export function PracticeScores() {
         <Block title="Results by winter" note={<>Error removed from NOAA’s forecast with the terrain, winter by winter, on our own satellite snow record. Each winter was scored by a model that had not seen it. The last two are the blind test. The model was ahead in {AHEAD === YEARS.length ? "all" : `${AHEAD} of`} {YEARS.length} winters. NOAA’s forecast archives do not cover 2020.</>}>
           <WinterGains />
         </Block>
+    </>
+  );
+}
+
+/** Further tests of the model. */
+export function PracticeTests() {
+  const { unseen_places: far } = d.gain;
+  return (
+    <>
         <LeadTimes />
         <Block title="Sites left out of training" note={<>We left sites out of training, along with everything within 15 km of them, and then tested the model there. This is on our own snow record, {EXAM}.</>}>
           <p className="sub">At these sites it made {pct(far.noaa_terrain.removed, false)} less error than NOAA’s forecast with the terrain (95% range {pct(far.noaa_terrain.range[0], false)} to {pct(far.noaa_terrain.range[1], false)}). So the skill does not come from memorising known sites.</p>
@@ -222,12 +239,18 @@ export function PracticeScores() {
         <Block title="What a chance of snow means" note="If a forecast says 70%, snow should be seen on about 70 of every 100 such mornings. Here is what Maloti said in the blind test, beside how often snow was seen.">
           <Honesty />
         </Block>
-      </section>
+    </>
+  );
+}
+
+/** The snow that NASA’s daily map hides. */
+export function PracticeCloud() {
+  const { reader } = d;
+  return (
       <Section title="Snow that NASA’s map marks as cloud"
         intro={<>NASA’s daily snow map often marks bright mountain snow as cloud. We built a snow reader that looks at the original satellite measurements instead. Checked against Landsat, which it never learned from, it finds {pct(reader.landsat.repaired.found, false)} of snowy mornings. The standard map finds {pct(reader.landsat.current.found, false)}.</>}>
         <SnowPicture />
       </Section>
-    </>
   );
 }
 

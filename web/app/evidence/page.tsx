@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ForestChart, ReliabilityChart } from "@/components/Charts";
-import { PracticeLimits, PracticeProcess, PracticeScores, PracticeWinters } from "@/components/Practice";
-import { Block, PageHead, SkillTable } from "@/components/Ui";
+import { PracticeCloud, PracticeError, PracticeLimits, PracticeProcess, PracticeScores, PracticeTests, PracticeWinters } from "@/components/Practice";
+import { Block, PageHead, Section, SkillTable } from "@/components/Ui";
 import { ScoreTable, type Judged } from "@/components/Live";
-import { Snowfall } from "@/components/Snowfall";
+import { Snowfall, SnowfallDetail } from "@/components/Snowfall";
 import { Ridges } from "@/components/Verdict";
 import replay from "@/data/live_replay.json";
 import { label, num, span } from "@/lib/format";
@@ -106,14 +106,35 @@ export default function Evidence() {
       {blocks.length > 0 && <section className="section">{blocks}</section>}
       <PracticeScores />
       <Snowfall />
-      <PracticeProcess />
-      <PracticeWinters />
-      <section className="section">
+      <Section title="For scientists" intro="Open any line for the methods, the further tests and the data behind the figures above.">
+        <div className="folds">
+          <details>
+            <summary>How the error is measured, and the blind test</summary>
+            <PracticeError />
+          </details>
+          <details>
+            <summary>Snowfall: error scores and the second record</summary>
+            <SnowfallDetail />
+          </details>
+          <details>
+            <summary>Further tests: days ahead, new places, months, stated chances</summary>
+            <PracticeTests />
         <Block title="The live program on 2023 and 2024" note="Every afternoon of these two development winters was run through the program that makes the daily forecast, with models that learned from winters up to 2022 and the two satellites it uses now, NOAA-20 and NOAA-21.">
           <ScoreTable s={{ ...replay.cover, over: { noaa: replay.cover.over.noaa, satellite: replay.cover.over.satellite } } as unknown as Judged} />
           <p className="sub" style={{ marginTop: 18 }}>Snow on the ground, judged by Sentinel-2 on {replay.cover.snowy_days} days with snow.</p>
         </Block>
-      </section>
+          </details>
+          <details>
+            <summary>How the forecast is made</summary>
+            <PracticeProcess />
+            <PracticeCloud />
+          </details>
+          <details>
+            <summary>Snow by elevation and month</summary>
+            <PracticeWinters />
+          </details>
+        </div>
+      </Section>
       <PracticeLimits />
     </div>
   );

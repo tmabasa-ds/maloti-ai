@@ -386,3 +386,11 @@ details>*:not(summary){margin-top:14px}
 .rank small{display:block;margin-top:2px;font-size:12.5px;color:var(--mute)}
 .rank li.ours{border-bottom-color:var(--ember1)}
 .rank li.ours strong{font:700 22px/1.2 var(--d);color:var(--ember1)}
+
+.folds{border-bottom:1px solid var(--line2)}
+.folds>details,.folds>details:first-child{border-top:1px solid var(--line2);padding:20px 0}
+.folds>details>summary{font:700 clamp(17px,2vw,21px)/1.35 var(--d)}
+.folds .section{padding-top:36px}
+.folds .section h2{font-size:clamp(22px,2.6vw,30px)}
+.folds .section-flush{padding-top:0}
+.folds .reveal{animation:none}
