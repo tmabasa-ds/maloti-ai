@@ -160,3 +160,23 @@ def chances(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.
     if out[["maloti", "noaa", "satellite"]].isna().any().any():
         raise ContractError("A chance is missing")
     return out
+
+
+def to_cells(lat, lon) -> tuple[np.ndarray, np.ndarray]:
+    """Column and row (as numbers with a fraction) of a place among the 500 m cells."""
+    from pyproj import Transformer
+
+    e, n = Transformer.from_crs(4326, 32735, always_xy=True).transform(np.asarray(lon), np.asarray(lat))
+    return (e - EAST0) / CELL_M, (NORTH0 - n) / CELL_M
+
+
+def cells_near(places: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    """(place row, cell number) for every 500 m cell whose middle lies within 3 km of a place."""
+    x, y = to_cells(places.latitude, places.longitude)
+    k = int(RADIUS_M / CELL_M) + 1
+    dy, dx = (v.ravel() for v in np.mgrid[-k:k + 1, -k:k + 1])
+    c, r = np.floor(x)[:, None] + dx, np.floor(y)[:, None] + dy
+    inside = np.hypot(c + 0.5 - x[:, None], r + 0.5 - y[:, None]) * CELL_M <= RADIUS_M
+    inside &= (c >= 0) & (c < NX) & (r >= 0) & (r < NY)
+    p = np.broadcast_to(np.arange(len(places))[:, None], c.shape)
+    return p[inside], (r * NX + c)[inside].astype(int)
