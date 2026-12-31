@@ -27,6 +27,10 @@ Much of the lead comes from adding satellite images, which the two forecasts do 
 
 Every afternoon a GitHub workflow makes tomorrow's chances, with NOAA's and ECMWF's beside them, and logs them in a public record before the snow is seen. Scoring runs from 1 May to 30 September 2027. The rules are in `docs/LIVE_2027_DESIGN.md` and the daily files are on the branch `live`.
 
+## The snow map
+
+`/map/` on the site shows the chance of snow over the whole range in 500 m squares, beside what Sentinel-2 saw, on 17 mornings of 2025 and 2026. At 3,158 places at least 6 km from every site the model found 86% of the snowy mornings and was right 91% of the time when it gave 50% or more. Those winters had been used before. Rules and results: `docs/SNOW_MAP_DESIGN.md` and `docs/SNOW_MAP_RESULTS.md`. Code: `scripts/map/`.
+
 ## The original study engine
 
 The sections from here to the layout describe the `maloti` command line engine built for the first study plan. The current model, its blind test and the live run are described above.

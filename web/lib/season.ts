@@ -1,6 +1,9 @@
 /** The daily forecast: where it is published and when it means anything. */
 export const LATEST = "https://raw.githubusercontent.com/tmabasa-ds/maloti-ai/live/latest.json";
 
+/** Tomorrow's snow map, written each afternoon from May to September by .github/workflows/map.yml to the branch `map`. */
+export const MAP_BRANCH = "https://raw.githubusercontent.com/tmabasa-ds/maloti-ai/map";
+
 export const sastDay = (now: Date) => now.toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
 
 /** The model is built for May to September and scored from May 2027, so before then and each summer no numbers are shown. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Block, PageHead } from "@/components/Ui";
 import { blind, utc } from "@/lib/blind";
 import { practice } from "@/lib/practice";
@@ -30,6 +31,9 @@ export default function RecordPage() {
       </Block>
       <Block title="The model" note="Boosted decision trees, a standard method for learning from many measurements at once.">
         <p className="sub">For each site the model looks at tomorrow’s forecast, the last five days of satellite readings, how much snow was left and how fast it melts, what sites at the same height show, and the terrain. It then gives one number: the chance of snow on at least {Math.round(practice.label.snow_fraction_min * 100)}% of the ground within 3 km. A morning counts only when satellites could see at least {Math.round(practice.label.clear_min * 100)}% of that ground.</p>
+      </Block>
+      <Block title="The snow map" note="The same model, asked about the ground between the sites.">
+        <p className="sub">The model knows a site only by its height, slope, direction, weather and satellite images, never by name, so it can be asked about any place. It gives a chance every 2.6 km. A second step then works out which 500 m squares hold the snow. It learned from Sentinel-2 images of 2021 to 2024. The <Link href="/map/" className="textlink">map</Link> shows both steps together.</p>
       </Block>
       <Block title="The snowfall model" note="A second model, for fresh snow.">
         <p className="sub">For each day it estimates the chance that snow falls, and then the chance that the snow is still there when a satellite next has a clear view. It reads NOAA’s and ECMWF’s forecasts, including temperature, moisture and wind high above the mountains, and learns a small adjustment for each site.</p>

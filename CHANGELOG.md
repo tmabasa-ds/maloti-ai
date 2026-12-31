@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The snow map (`docs/SNOW_MAP_DESIGN.md`, `docs/SNOW_MAP_RESULTS.md`, `src/maloti/everywhere.py`, `src/maloti/fine.py`, `scripts/map/`): the live run's model asked about any place in the range, and a second step that places the snow in 500 m squares. At 3,158 places at least 6 km from every site it makes 70% less error than NOAA's forecast with the terrain and 19% less than the satellites alone (Sentinel-2, 2025 and 2026, winters used before). New Map page. A separate workflow makes the next morning's map from May 2027. The model of the live run, its scoring and protocol 1.2.1 are unchanged.
+
 - Website review: all 97 sites are now on the maps (one was off the bottom edge), and the border comes from OpenStreetMap, which moves four sites near it from South Africa to Lesotho (85 and 12, not 81 and 16). Winter charts fit a phone. Data credits, link previews and page descriptions added. `docs/README.md` lists every experiment. Stray package files removed. Scores are unchanged.
 
 - One to five days ahead (`docs/LEAD_TIMES_DESIGN.md`, `docs/LEAD_TIMES_RESULTS.md`, `src/maloti/leads.py`): the blind test's model, taught once per lead, still makes 24% less error than NOAA's and ECMWF's forecasts with the terrain five days ahead (Sentinel-2, 2021 to 2026, winters used before). For new snow on bare ground the rule is met one day ahead only. The Results page shows both. Protocol 1.2.1 and the live run are unchanged.
