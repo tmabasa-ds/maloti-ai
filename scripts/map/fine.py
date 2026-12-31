@@ -20,7 +20,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run import DATA, ROOT, WINTERS, everyone  # noqa: E402
 
-from maloti import blind, everywhere, fine, mountain  # noqa: E402
+from maloti import blind, fine, mountain  # noqa: E402
 from maloti.protocol import load_protocol  # noqa: E402
 
 TAUGHT = (2021, 2022, 2023, 2024)
@@ -91,7 +91,8 @@ def score(a, proto) -> None:
     u = proto["uncertainty"]
     s = b[np.random.default_rng(u["seed"]).integers(len(b), size=(u["bootstrap_draws"], len(b)))].sum(1)
     tot = d.drop(columns=["date", "week"]).sum()
-    rec = {"schema": "maloti.snow-map-fine-score/1", "cells": int(tot.n), "snowy": int(tot.snowy), "days": len(d), "seen": tot.snowy / tot.n, "said": {n: tot[f"said_{n}"] / tot.n for n in (blind.MODEL, "flat", "height")},
+    rec = {"schema": "maloti.snow-map-fine-score/1", "cells": int(tot.n), "snowy": int(tot.snowy), "days": len(d), "seen": tot.snowy / tot.n,
+           "said": {n: tot[f"said_{n}"] / tot.n for n in (blind.MODEL, "flat", "height")},
            "error": {n: tot[n] / tot.n for n in (blind.MODEL, "flat", "height")}, "right": tot.right / tot.called, "caught": tot.right / tot.snowy,
            "over": {n: {"removed": 1 - tot[blind.MODEL] / tot[n], "range": [float(v) for v in np.quantile(1 - s[:, 1] / s[:, i], [0.025, 0.975])]} for i, n in ((2, "flat"), (3, "height"))}}
     ratio = rec["said"][blind.MODEL] / rec["seen"]

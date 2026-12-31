@@ -33,7 +33,8 @@ def main(argv=None) -> int:
     ap.add_argument("--shown", required=True, help="the morning the page opens on")
     a = ap.parse_args(argv)
     places, ground, (model, _) = everyone()[1], fine.Ground.load(), fine.load(MODEL)
-    use_fine = json.loads((DATA / "map" / "fine.json").read_text())["used"]
+    second = json.loads((DATA / "map" / "fine.json").read_text())
+    use_fine = second["used"]
     score = json.loads((DATA / "map" / "between_sites.json").read_text())
     out, high, days = ROOT / "web" / "public" / "map", ground.high(LOWEST_M), []
     every = np.arange(NX * NY)
@@ -58,8 +59,12 @@ def main(argv=None) -> int:
         if f.stem not in {d["date"] for d in days}:
             f.unlink()
     j = score["new_ground"]
-    (ROOT / "web" / "data" / "map.json").write_text(json.dumps({"schema": "maloti.map-site/1", "shown": a.shown, "fine": use_fine, "days": days, "places": score["places"], "mornings": j["mornings"],
-        "calls": j["calls"]["alike"], "noaa": j["calls"]["noaa"], "removed": {r: v["removed"] for r, v in j["over"].items()}, "range": {r: v["removed_95pct"] for r, v in j["over"].items()}}, indent=1) + "\n")
+    (ROOT / "web" / "data" / "map.json").write_text(json.dumps({"schema": "maloti.map-site/1", "shown": a.shown, "fine": use_fine, "days": days,
+        "squares": {k: second[k] for k in ("right", "caught")}, "places": score["places"],
+        "mornings": j["mornings"],
+        "seen": j["snowy"],
+        "calls": {n: {k: j["calls"][m][k] for k in ("right", "caught")} for n, m in (("maloti", "alike"), ("noaa", "noaa"), ("ecmwf", "ecmwf"), ("satellite", "satellite"))},
+        "removed": {r: v["removed"] for r, v in j["over"].items()}, "range": {r: v["removed_95pct"] for r, v in j["over"].items()}}, indent=1) + "\n")
     return 0
 
 

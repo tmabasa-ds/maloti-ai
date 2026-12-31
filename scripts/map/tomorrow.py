@@ -1,6 +1,6 @@
 """Tomorrow's snow map: read the day's VIIRS images over the whole range and add them to the forecasts that the live run has already fetched.
 
-    python scripts/map/daily.py --live live --store map --models models/live
+    python scripts/map/tomorrow.py --live live --store map --models models/live
 
 `live` is a checkout of the branch `live` and is only read. `map` is a checkout of the branch `map`: readings/DAY.csv.gz (what the snow reader made
 of each place that day), days/DAY.png (red: the chance as 0 to 255, blue: ground not covered) and latest.json. A map is made once and not replaced.

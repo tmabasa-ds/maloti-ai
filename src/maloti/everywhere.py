@@ -76,7 +76,8 @@ def describe(lat: np.ndarray, lon: np.ndarray, sat: np.ndarray, v: dict[str, np.
         for q in QUANTILES:
             at = (n - 1) * q / 100
             lo = np.floor(at)
-            a, b = (np.where(some, xs[np.where(some, np.minimum(start + np.where(some, r, 0), start + n - 1), 0).astype(int)], np.nan) if len(xs) else np.full(m, np.nan) for r in (lo, lo + 1))
+            pick = lambda r: np.where(some, np.minimum(start + np.where(some, r, 0), start + n - 1), 0).astype(int)  # noqa: B023, E731
+            a, b = (np.where(some, xs[pick(r)], np.nan) if len(xs) else np.full(m, np.nan) for r in (lo, lo + 1))
             out[f"nd_p{q}"] = a + (b - a) * (at - lo)
         out |= {f"nd_ge{int(100 * s)}": np.bincount(p[ok], x[ok] >= s, m) / n for s in SHARES}
         for b in BANDS:
@@ -163,11 +164,16 @@ def chances(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.
 
 
 def to_cells(lat, lon) -> tuple[np.ndarray, np.ndarray]:
-    """Column and row (as numbers with a fraction) of a place among the 500 m cells."""
-    from pyproj import Transformer
-
-    e, n = Transformer.from_crs(4326, 32735, always_xy=True).transform(np.asarray(lon), np.asarray(lat))
-    return (e - EAST0) / CELL_M, (NORTH0 - n) / CELL_M
+    """Column and row (as numbers with a fraction) of a place among the 500 m cells: UTM zone 35 south, WGS 84, good to a metre here."""
+    a, e2, k0 = 6378137.0, 0.0066943799901413165, 0.9996
+    ep = e2 / (1 - e2)
+    p, along = np.radians(np.asarray(lat, float)), np.radians(np.asarray(lon, float) - 27)
+    n, t, c, q = a / np.sqrt(1 - e2 * np.sin(p) ** 2), np.tan(p) ** 2, ep * np.cos(p) ** 2, along * np.cos(p)
+    m = a * ((1 - e2 / 4 - 3 * e2**2 / 64 - 5 * e2**3 / 256) * p - (3 * e2 / 8 + 3 * e2**2 / 32 + 45 * e2**3 / 1024) * np.sin(2 * p)
+             + (15 * e2**2 / 256 + 45 * e2**3 / 1024) * np.sin(4 * p) - 35 * e2**3 / 3072 * np.sin(6 * p))
+    east = 500_000 + k0 * n * (q + (1 - t + c) * q**3 / 6 + (5 - 18 * t + t**2 + 72 * c - 58 * ep) * q**5 / 120)
+    north = 10_000_000 + k0 * (m + n * np.tan(p) * (q**2 / 2 + (5 - t + 9 * c + 4 * c**2) * q**4 / 24 + (61 - 58 * t + t**2 + 600 * c - 330 * ep) * q**6 / 720))
+    return (east - EAST0) / CELL_M, (NORTH0 - north) / CELL_M
 
 
 def cells_near(places: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:

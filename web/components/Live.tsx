@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { RidgeMap } from "./RidgeMap";
 import { SITES } from "@/lib/practice";
@@ -92,7 +93,7 @@ export function Live() {
       <OffSeason now={now} />
       <figure className="mapfig">
         <RidgeMap sites={PLAIN_SITES} max={1} />
-        <figcaption>The {SITES.length} sites the forecast covers.</figcaption>
+        <figcaption>The {SITES.length} sites the forecast covers. For the ground between them, see the <Link href="/map/" className="textlink">snow map</Link>.</figcaption>
       </figure>
     </section>
   );

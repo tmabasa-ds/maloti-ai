@@ -6,6 +6,7 @@ import { HomeLink } from "./HomeLink";
 const PAGES = [
   { href: "/", label: "Overview" },
   { href: "/live/", label: "Live" },
+  { href: "/map/", label: "Map" },
   { href: "/evidence/", label: "Results" },
   { href: "/sites/", label: "Sites" },
   { href: "/record/", label: "Method" },

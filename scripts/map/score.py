@@ -59,7 +59,8 @@ def main(argv=None) -> int:
         g = p[(p.elevation_m > lo) & (p.elevation_m <= hi)]
         s, y = g[blind.MODEL], g.y
         rec["bands"].append({"from": lo, "to": hi, "places": int(g.site_id.nunique()), "mornings": len(g), "seen": float(y.mean()), "said": float(s.mean()),
-                             "removed": {r: float(1 - ((s - y) ** 2).sum() / ((g[r] - y) ** 2).sum()) for r in RIVALS}, "mapped": bool(0.67 <= s.mean() / max(y.mean(), 1e-9) <= 1.5 or (y.mean() < 0.01 and s.mean() < 0.02))})
+                             "removed": {r: float(1 - ((s - y) ** 2).sum() / ((g[r] - y) ** 2).sum()) for r in RIVALS},
+                             "mapped": bool(0.67 <= s.mean() / max(y.mean(), 1e-9) <= 1.5 or (y.mean() < 0.01 and s.mean() < 0.02))})
     j = rec["new_ground"]
     ratio, calls = j["said"][blind.MODEL] / j["seen"], j["calls"][blind.MODEL]
     rec["holds"] = {"less_error": all(j["over"][r]["difference_95pct"][0] > 0 for r in RIVALS), "calls": bool(calls["right"] >= 0.7 and calls["caught"] >= 0.5), "level": bool(0.8 <= ratio <= 1.25)}
@@ -68,7 +69,8 @@ def main(argv=None) -> int:
         j = rec[k]
         print(f"\n{k}: {j['mornings']} mornings, {j['snowy']} snowy on {j['snowy_days']} days, seen {j['seen']:.3f}, said {j['said'][blind.MODEL]:.3f}, calls {j['calls'][blind.MODEL]}")
         for r in RIVALS:
-            print("  less error than", r, f"{j['over'][r]['removed']:.1%}", np.round(j["over"][r]["removed_95pct"], 3), {w: round(v["removed"][r], 2) for w, v in j["by_winter"].items()}, j["calls"][r])
+            print("  less error than", r, f"{j['over'][r]['removed']:.1%}", np.round(j["over"][r]["removed_95pct"], 3),
+                  {w: round(v["removed"][r], 2) for w, v in j["by_winter"].items()}, j["calls"][r])
     print(pd.DataFrame(rec["bands"]).to_string())
     print("HOLDS:", rec["holds"])
     p.to_pickle(a.work / "judged.pkl")

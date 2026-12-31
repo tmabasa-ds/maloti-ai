@@ -1,4 +1,5 @@
 """The snow map: a place gets what a site gets, hears only the sites, and never itself."""
+import json
 import sys
 from pathlib import Path
 
@@ -56,3 +57,13 @@ def test_the_circle_around_a_cell():
     cells[100, 100] = 2
     seen, snow = fine.around(cells)
     assert np.isclose(seen[200, 200], 1) and np.isclose(snow[100, 106], 1 / 113) and snow[100, 107] == 0
+
+
+def test_the_website_shows_the_recorded_scores():
+    site, full, second = (json.loads((ROOT / p).read_text()) for p in ("web/data/map.json", "data/map/between_sites.json", "data/map/fine.json"))
+    new = full["new_ground"]
+    assert site["places"] == full["places"] and site["mornings"] == new["mornings"] and all(full["holds"].values()) and second["used"]
+    assert site["squares"] == {k: second[k] for k in ("right", "caught")}
+    assert site["calls"]["maloti"]["right"] == new["calls"]["alike"]["right"] and site["calls"]["noaa"]["caught"] == new["calls"]["noaa"]["caught"]
+    assert all(site["removed"][r] == new["over"][r]["removed"] for r in ("noaa", "ecmwf", "satellite"))
+    assert all((ROOT / "web" / "public" / "map" / f"{d['date']}.png").exists() for d in site["days"])

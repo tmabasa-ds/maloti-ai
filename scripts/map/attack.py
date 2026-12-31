@@ -44,8 +44,10 @@ def main(argv=None) -> int:
     rec = {}
     for name, k in cuts.items():
         j = blind.judge(p[k], RIVALS, u)
-        rec[name] = {"mornings": j["mornings"], "snowy": j["snowy"], "days": j["snowy_days"], "calls": j["calls"], "over": {r: {"removed": v["removed"], "range": v["removed_95pct"]} for r, v in j["over"].items()}}
-        print(f"\n{name}: {j['mornings']} mornings, {j['snowy']} snowy on {j['snowy_days']} days, seen {j['seen']:.3f} said {j['said'][blind.MODEL]:.3f}", {k: round(v, 2) for k, v in j["calls"][blind.MODEL].items()})
+        rec[name] = {"mornings": j["mornings"], "snowy": j["snowy"], "days": j["snowy_days"], "calls": j["calls"],
+                     "over": {r: {"removed": v["removed"], "range": v["removed_95pct"]} for r, v in j["over"].items()}}
+        print(f"\n{name}: {j['mornings']} mornings, {j['snowy']} snowy on {j['snowy_days']} days, seen {j['seen']:.3f} said {j['said'][blind.MODEL]:.3f}",
+              {k: round(v, 2) for k, v in j["calls"][blind.MODEL].items()})
         for r, v in j["over"].items():
             print("  ", r, f"{v['removed']:.0%}", np.round(v["removed_95pct"], 2), {k: round(x, 2) for k, x in j["calls"][r].items()})
     (DATA / "map" / "attack.json").write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
