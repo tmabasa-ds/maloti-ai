@@ -36,7 +36,7 @@ def weather(gefs: Path, places: pd.DataFrame) -> dict[pd.Timestamp, np.ndarray]:
 
 def seen(box: Path, winters: tuple) -> list[tuple[pd.Timestamp, np.ndarray]]:
     with np.load(box) as z:
-        return [(pd.Timestamp(d), c) for d, c in zip(z["dates"], z["cells"], strict=True) if int(d[:4]) in winters]
+        return [(pd.Timestamp(str(d)), c) for d, c in zip(z["dates"], z["cells"], strict=True) if int(d[:4]) in winters]
 
 
 def teach(a, proto) -> None:

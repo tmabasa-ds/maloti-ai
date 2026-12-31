@@ -33,7 +33,7 @@ def seen_at(places: pd.DataFrame, box: Path) -> pd.DataFrame:
             c = cells.ravel()[i]
             seen, snow = np.bincount(p, c > 0, len(places)) / n, np.bincount(p, c == 2, len(places)) / n
             k = seen >= 0.7
-            parts.append(pd.DataFrame({"site_id": places.site_id.to_numpy()[k], "date": pd.Timestamp(day), "snow_share": snow[k]}))
+            parts.append(pd.DataFrame({"site_id": places.site_id.to_numpy()[k], "date": pd.Timestamp(str(day)), "snow_share": snow[k]}))
     d = pd.concat(parts, ignore_index=True)
     return d.assign(y=(d.snow_share >= 0.05).astype(int))
 
