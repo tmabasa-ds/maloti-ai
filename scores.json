@@ -1,9 +1,94 @@
 {
  "schema": "maloti.live-scores/1",
- "made_at": "2026-12-30T14:56:36Z",
+ "made_at": "2026-12-31T14:06:04Z",
  "finished": false,
  "rehearsal": {
-  "days": 0,
+  "days": 1,
+  "cover": {
+   "sentinel2": {
+    "mornings": 10,
+    "snowy": 0,
+    "snowy_days": 0,
+    "seen": 0.0,
+    "error": {
+     "maloti": 9.2243e-05,
+     "noaa": 6.159100000000001e-05,
+     "ecmwf": 6.3923e-05,
+     "ecmwf_ens": 0.000150675,
+     "both": 7.273900000000001e-05,
+     "satellite": 0.000403927
+    },
+    "said": {
+     "maloti": 0.007210000000000001,
+     "noaa": 0.00429,
+     "ecmwf": 0.00583,
+     "ecmwf_ens": 0.00907,
+     "both": 0.00669,
+     "satellite": 0.01653
+    },
+    "enough": false
+   },
+   "own_record": {
+    "mornings": 24,
+    "snowy": 0,
+    "snowy_days": 0,
+    "seen": 0.0,
+    "error": {
+     "maloti": 8.504666666666667e-05,
+     "noaa": 2.25975e-05,
+     "ecmwf": 1.1575000000000002e-05,
+     "ecmwf_ens": 2.3711249999999998e-05,
+     "both": 2.050208333333333e-05,
+     "satellite": 0.0015855749999999999
+    },
+    "said": {
+     "maloti": 0.007091666666666667,
+     "noaa": 0.003908333333333333,
+     "ecmwf": 0.002266666666666667,
+     "ecmwf_ens": 0.0034291666666666667,
+     "both": 0.0036541666666666667,
+     "satellite": 0.026183333333333336
+    },
+    "enough": false
+   }
+  },
+  "fell": {
+   "sentinel2": {
+    "mornings": 0,
+    "snowy": 0,
+    "snowy_days": 0,
+    "enough": false
+   },
+   "own_record": {
+    "mornings": 9,
+    "snowy": 0,
+    "snowy_days": 0,
+    "seen": 0.0,
+    "error": {
+     "maloti": 6.15007368178265e-06,
+     "noaa": 1.5746736392909624e-05,
+     "ecmwf_own": 8.076729668490521e-07,
+     "ecmwf_ens_own": 1.0609418193141626e-05,
+     "ecmwf_taught": 1.2549974201397113e-06,
+     "ecmwf_ens_taught": 1.2665445770937588e-06,
+     "version2": 6.15007368178265e-06,
+     "ecmwf3": 1.2549974201397113e-06,
+     "ecmwf_ens3": 1.2665445770937588e-06
+    },
+    "said": {
+     "maloti": 0.002328851240341027,
+     "noaa": 0.0036023182121411867,
+     "ecmwf_own": 0.0008962205339649865,
+     "ecmwf_ens_own": 0.0032150176207584005,
+     "ecmwf_taught": 0.0011001820544360719,
+     "ecmwf_ens_taught": 0.0011137968758587993,
+     "version2": 0.002328851240341027,
+     "ecmwf3": 0.0011001820544360719,
+     "ecmwf_ens3": 0.0011137968758587993
+    },
+    "enough": false
+   }
+  },
   "missed": []
  },
  "live": {
