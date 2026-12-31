@@ -10,5 +10,11 @@
   "logged_at": "2026-12-30T14:56:30Z",
   "url": "https://github.com/tmabasa-ds/maloti-ai/attestations/88956001",
   "in_time": true
+ },
+ "2027-01-01": {
+  "sha256": "7cef0f8a6cbd8b61f2c2fe0d6452acdf2a25182599848e8f8f96d008e16407e0",
+  "logged_at": "2026-12-31T14:05:58Z",
+  "url": "https://github.com/tmabasa-ds/maloti-ai/attestations/89415905",
+  "in_time": true
  }
 }
