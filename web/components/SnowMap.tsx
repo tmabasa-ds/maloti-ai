@@ -119,7 +119,7 @@ export function SnowMap() {
             </div>
             <figcaption>
               <strong>{k === "forecast" ? `Forecast for ${day(date)}` : `Seen on ${day(date)}`}</strong>
-              <span>{k === "forecast" ? <>Made the day before. Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
+              <span>{k === "forecast" ? <>{past ? "From data up to the day before." : "Made the day before."} Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
             </figcaption>
           </figure>
         ))}
@@ -135,7 +135,7 @@ export function SnowMap() {
       </div>
       <Block title="How to read it">
         <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast and satellite images up to the day before, and the terrain. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out too low.</p>
-        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. From May 2027 the next morning’s map appears here every afternoon.</p>
+        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
       </Block>
       <Scores />
     </section>
