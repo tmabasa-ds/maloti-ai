@@ -10,5 +10,11 @@
       ]
     },
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ],
+  "crons": [
+    { "path": "/api/start-live", "schedule": "0 9 * * *" },
+    { "path": "/api/start-live", "schedule": "0 14 * * *" },
+    { "path": "/api/start-live", "schedule": "0 16 * * *" },
+    { "path": "/api/start-live", "schedule": "0 18 * * *" }
   ]
 }
