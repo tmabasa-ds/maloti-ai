@@ -160,3 +160,46 @@ def test_a_fault_in_the_upper_air_waits_first_and_never_costs_the_day(tmp_path, 
     with pytest.raises(daily.NotYet):
         daily.get_air(tmp_path, day, patient=True)
     assert daily.get_air(tmp_path, day, patient=False) == (None, {}) and not list((tmp_path / "air").iterdir())
+
+
+def test_a_fault_in_the_06_utc_run_falls_back_to_00_and_a_fault_in_00_does_not_pass(monkeypatch):
+    import daily
+
+    def broken(*a, **k):
+        raise ValueError("a file that cannot be read")
+
+    monkeypatch.setattr(daily.gefs_later, "member", broken)
+    monkeypatch.setattr(daily.ai_weather, "_ecmwf_job", broken)
+    day = pd.Timestamp("2027-06-01")
+    assert daily._noaa((day, "c00", True)) is None and daily._ecmwf(("ifs", day, 6)) is None
+    with pytest.raises(ValueError):
+        daily._ecmwf(("ifs", day, 0))
+
+
+def test_a_satellite_that_cannot_be_read_is_waited_for_and_then_left_out(monkeypatch):
+    import daily
+
+    def listing(sat, product, day):
+        if sat == "n20":
+            raise OSError("down")
+        return {"20270601_t1300000": ("k", 2_000_000)}
+
+    monkeypatch.setattr(daily.viirs_raw, "listing", listing)
+    monkeypatch.setattr(daily.viirs_raw, "read_days", lambda sat, days: pd.DataFrame({"site_id": ["s0"], "sat": [sat]}))
+    day = pd.Timestamp("2027-06-01")
+    with pytest.raises(daily.NotYet):
+        daily.fetch_images(day, need_all=True)
+    passes, arrived, broken = daily.fetch_images(day, need_all=False)
+    assert list(passes.sat) == ["n21"] and broken == ["n20"] and arrived == {"n20": False, "n21": True}
+
+
+def test_a_file_cut_off_while_writing_is_not_kept(tmp_path):
+    import daily
+
+    def half(p):
+        p.write_text("{")
+        raise OSError("disk")
+
+    with pytest.raises(OSError):
+        daily.save(tmp_path / "x.json", half)
+    assert not list(tmp_path.iterdir())

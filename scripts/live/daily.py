@@ -39,18 +39,32 @@ class NotYet(Exception):
 
 def _noaa(job):
     run, member, late = job
-    return gefs_later.member((run, member)) if late else gefs._member_job((run, member, "dewpoint"))
+    if not late:
+        return gefs._member_job((run, member, "dewpoint"))
+    try:
+        return gefs_later.member((run, member))
+    except Exception as e:  # a 06 UTC file that cannot be read counts as missing: the 00 UTC runs stand
+        print(f"::warning::NOAA 06 UTC {member}: {type(e).__name__}: {e}", flush=True)
+        return None
 
 
 def _ecmwf(job):
-    """None when the run is not there yet."""
+    """None when the run is not there yet, or when the 06 UTC run cannot be read."""
     source, run, hour = job
     try:
         return ai_weather._ecmwf_job((source, run, hour, ai_weather.STEPS if hour == 0 else gefs_later.STEPS))
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None
-        raise RuntimeError(f"HTTP {e.code} for {e.url}") from None
+        if not hour:
+            raise RuntimeError(f"HTTP {e.code} for {e.url}") from None
+        print(f"::warning::{source} 06 UTC: HTTP {e.code} for {e.url}", flush=True)
+        return None
+    except Exception as e:
+        if not hour:
+            raise
+        print(f"::warning::{source} 06 UTC: {type(e).__name__}: {e}", flush=True)
+        return None
 
 
 def fetch_runs(day: pd.Timestamp, need_late: bool) -> dict:
@@ -102,7 +116,8 @@ def get_air(store: Path, day: pd.Timestamp, patient: bool) -> tuple[dict | None,
             f.parent.mkdir(exist_ok=True)
             with np.load(store / "forecasts" / f.name) as z:
                 hour = json.loads(str(z["meta"]))["hour"]
-            np.savez_compressed(f, **fetch_air(day, hour))
+            got = fetch_air(day, hour)
+            save(f, lambda p: np.savez_compressed(p, **got))
             print("upper air of", day.date(), flush=True)
         with np.load(f) as z:
             return {s: upper.unpack(z[s][None])[0] for s in ("noaa", "ecmwf")}, {f"air/{f.name}": live.sha256(f)}
@@ -114,17 +129,45 @@ def get_air(store: Path, day: pd.Timestamp, patient: bool) -> tuple[dict | None,
         return None, {}
 
 
-def fetch_images(day: pd.Timestamp, need_all: bool) -> tuple[pd.DataFrame, dict]:
-    """(site passes, satellite: complete or not)."""
-    arrived = {}
+def fetch_images(day: pd.Timestamp, need_all: bool) -> tuple[pd.DataFrame, dict, list]:
+    """(site passes, satellite: complete or not, satellites that could not be read). A satellite that cannot be read is waited for while
+    `need_all`; after that the run goes on without it."""
+    arrived, got, broken = {}, [], []
+
+    def fault(s, e):
+        why = f"images of {s} on {day:%Y-%m-%d} cannot be read ({type(e).__name__}: {e})"
+        if need_all:
+            raise NotYet(why) from None
+        print(f"::warning::{why}", flush=True)
+        arrived[s] = False
+        broken.append(s)
+
     for s in live.SATS:
-        last = [max(viirs_raw.listing(s, p, day), default="")[10:13] for p in (viirs_raw.GEO, *viirs_raw.BANDS.values())]
-        arrived[s] = min(last) >= LAST_PASS
+        try:
+            last = [max(viirs_raw.listing(s, p, day), default="")[10:13] for p in (viirs_raw.GEO, *viirs_raw.BANDS.values())]
+            arrived[s] = min(last) >= LAST_PASS
+        except Exception as e:
+            fault(s, e)
     if need_all and not all(arrived.values()):
         raise NotYet("images still on their way: " + ", ".join(s for s, ok in arrived.items() if not ok))
-    got = [viirs_raw.read_days(s, pd.DatetimeIndex([day])) for s in live.SATS]
+    for s in live.SATS:
+        if s not in broken:
+            try:
+                got.append(viirs_raw.read_days(s, pd.DatetimeIndex([day])))
+            except Exception as e:
+                fault(s, e)
     got = [g for g in got if len(g)]
-    return (pd.concat(got, ignore_index=True) if got else pd.DataFrame()), arrived
+    return (pd.concat(got, ignore_index=True) if got else pd.DataFrame()), arrived, broken
+
+
+def save(f: Path, write) -> None:
+    """A file is whole or not there at all."""
+    part = f.with_name(f"part-{f.name}")
+    try:
+        write(part)
+        part.replace(f)
+    finally:
+        part.unlink(missing_ok=True)
 
 
 def join_runs(store: Path, runs: pd.DatetimeIndex, noaa_out: Path) -> tuple[dict, dict]:
@@ -154,20 +197,36 @@ def make(a, now: pd.Timestamp) -> str:
     for d in ("forecasts", "viirs", "outlooks"):
         (a.store / d).mkdir(parents=True, exist_ok=True)
     runs = pd.date_range(live.first_run(target), today)
+    gaps = []
     for r in runs:
         f = a.store / "forecasts" / f"{r:%Y-%m-%d}.npz"
-        if not f.exists():
-            np.savez_compressed(f, **fetch_runs(r, need_late=patient or r < today))
-            print("forecasts of", r.date(), flush=True)
+        if f.exists():
+            continue
+        try:
+            got = fetch_runs(r, need_late=patient)
+        except Exception as e:
+            if patient or r == today:
+                raise
+            # an old run that can no longer be read must not stop every later day. Its day is left out, as the training left such days out
+            print(f"::warning::the forecasts of {r:%Y-%m-%d} cannot be read ({type(e).__name__}: {e}). The history goes on without them.", flush=True)
+            gaps.append(f"{r:%Y-%m-%d}")
+            continue
+        save(f, lambda p, got=got: np.savez_compressed(p, **got))
+        print("forecasts of", r.date(), flush=True)
+    runs = runs[~runs.isin(pd.to_datetime(gaps))]
     upper_air, air_input = get_air(a.store, today, patient)
     status_file = a.store / "viirs" / "arrived.json"
     status = json.loads(status_file.read_text()) if status_file.exists() else {}
     for d in runs:
         key = f"{d:%Y-%m-%d}"
         if not all(status.get(key, {"": False}).values()) and (key not in status or d >= today - pd.Timedelta(days=3)):
-            t, status[key] = fetch_images(d, need_all=patient and d == today)
-            t.to_csv(a.store / "viirs" / f"{key}.csv", index=False)
-            status_file.write_text(json.dumps(dict(sorted(status.items())), indent=0) + "\n")
+            t, status[key], broken = fetch_images(d, need_all=patient and d == today)
+            held = a.store / "viirs" / f"{key}.csv"
+            if broken and held.exists() and held.stat().st_size > 5:  # keep what was read before
+                old = pd.read_csv(held)
+                t = pd.concat([t, old[old.sat.isin(broken)]], ignore_index=True)
+            save(held, lambda p, t=t: t.to_csv(p, index=False))
+            save(status_file, lambda p: p.write_text(json.dumps(dict(sorted(status.items())), indent=0) + "\n"))
             print("images of", key, len(t), "site passes", flush=True)
     files = [f for r in runs if (f := a.store / "viirs" / f"{r:%Y-%m-%d}.csv").stat().st_size > 5]
     passes = pd.concat([pd.read_csv(f) for f in files], ignore_index=True) if files else pd.DataFrame()
@@ -185,10 +244,11 @@ def make(a, now: pd.Timestamp) -> str:
             "snowfall": {"version": 3, "model": known3["sha256"]} if upper_air else {"version": 2, "model": known["sha256"]}, "code": os.environ.get("GITHUB_SHA", "local"),
             "inputs": {f"forecasts/{key}.npz": live.sha256(a.store / "forecasts" / f"{key}.npz"), f"viirs/{key}.csv": live.sha256(a.store / "viirs" / f"{key}.csv"),
                        **air_input},
+            **({"history_gaps": gaps} if gaps else {}),
             "note": "Research. Chances of snow at study sites, not a warning and not travel or safety advice."}
     if pd.Timestamp.now("UTC").tz_localize(None) >= deadline and not a.now:
         return "too late"
-    out.write_text(json.dumps(live.to_json(q, head), separators=(",", ":")) + "\n", encoding="utf-8")
+    save(out, lambda p: p.write_text(json.dumps(live.to_json(q, head), separators=(",", ":")) + "\n", encoding="utf-8"))
     best = q.loc[q.cover_maloti.idxmax()]
     print(f"{target:%d %B %Y}: snow on the ground, highest {best.cover_maloti:.1%} at {best.site_id}; ECMWF there {best.cover_ecmwf:.1%}; fresh snow, highest {q.fell_maloti.max():.1%}")
     return "made"
