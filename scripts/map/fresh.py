@@ -25,14 +25,12 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import days  # noqa: E402
 import second  # noqa: E402
 from ecmwf_near import AIR_STEPS  # noqa: E402
-from ecmwf_near import air as ecmwf_air  # noqa: E402
 from fine import LOWEST_M, MODEL  # noqa: E402
 from run import CHUNK, DATA, WINTERS, everyone  # noqa: E402
 from score import NEW_KM, seen_at  # noqa: E402
 
 from maloti import ai_weather, blind, ecmwf_rival, everywhere, fine, looks, mountain, round7, round8, snowfall3  # noqa: E402
-from maloti.providers import ai_weather as ai_weather_files  # noqa: E402
-from maloti.providers import gefs, upper  # noqa: E402
+from maloti.providers import upper  # noqa: E402
 
 KEY = ["site_id", "date"]
 TAUGHT = (2016, 2017, 2018, 2019, 2021, 2022, 2024)
@@ -61,32 +59,6 @@ def ecmwf_of(forecast: dict, above: np.ndarray, runs: pd.DatetimeIndex, places: 
 def joined(now: np.ndarray, other: np.ndarray, choice: str) -> np.ndarray:
     """The circle's chance: the other opinion alone, or the average of both odds."""
     return snowfall3.odds_mean([now, other]) if choice.startswith("now+") else other
-
-
-def with_ecmwf(t, lead: int, later: dict, sites, read, noaa: Path, grounds: dict, far: Path):
-    """For the daily map: a function that gives the circles' chances at some places for the day `lead` days after the newest run. `later` is what
-    `ecmwf_run` gave for every run, in order, under its day."""
-    (columns, model), choice = fine.load(MODEL, f"fresh_{lead}")[0]["ecmwf"], chosen()
-    runs = pd.DatetimeIndex(sorted(later))
-    f = {"runs": runs, **{k: np.stack([later[r][k] for r in runs]).astype(float)[:, None] for k in ("precip", "temp")}}
-    f["precip"] = np.clip(f["precip"], 0, None)
-    above, day = upper.unpack(np.stack([later[r]["air"] for r in runs])), runs[-1] + pd.Timedelta(days=lead)
-
-    def circles(places: pd.DataFrame) -> pd.DataFrame:
-        at = everywhere.inputs(t, places, sites, read, noaa, grounds, lead, far, True)
-        at = at[at.date == day]
-        at = at.merge(ecmwf_of(f, above, runs, places, lead), on=KEY, validate="1:1")
-        if len(at) != len(places):
-            raise ValueError("ECMWF's forecast does not cover every place")
-        now = np.mean([m.predict_proba(at[t.cover["maloti"][0]])[:, 1] for m in t.cover["maloti"][1]], axis=0)
-        return at[KEY].assign(maloti=joined(now, model.predict_proba(at[columns])[:, 1], choice))
-    return circles
-
-
-def ecmwf_run(run: pd.Timestamp) -> dict[str, np.ndarray]:
-    """One run of ECMWF's main forecast, as `with_ecmwf` takes it. Only for runs since 2024."""
-    got = ai_weather_files._ecmwf_job(("ifs", run, 0, (*gefs.STEPS, *gefs.FAR_STEPS)))
-    return {"precip": got["precip"].astype("float32"), "temp": got["temp"].astype("float32"), "air": ecmwf_air(run)}
 
 
 def table(a, proto) -> None:
