@@ -18,8 +18,8 @@ from maloti import mountain, snowfall
 ROOT = Path(__file__).resolve().parents[2]
 DATA, HELD, OUT = ROOT / "data" / "practice", ROOT / "data" / "blind", ROOT / "data" / "practice" / "phone_forecast.json"
 CUTS, MAIN = (0.25, 1.0, 2.5), 1.0
-GROUND = {"ifs": "gfs", "gefs": "gefs"}
-NAMES = {"ifs": "ecmwf", "gefs": "noaa"}
+GROUND = {"ifs": "gfs", "gefs": "gefs", "fgn": "gfs"}
+NAMES = {"ifs": "ecmwf", "gefs": "noaa", "fgn": "google"}
 
 
 def snow(files: dict[str, list[Path]], sites: pd.DataFrame) -> pd.DataFrame:
@@ -82,21 +82,26 @@ def main() -> None:
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--forecasts", type=Path, required=True)
     ap.add_argument("--gefs", type=Path, required=True)
+    ap.add_argument("--ours", type=Path, help="version 3's chances for 2022 to 2024, each winter held out (snowfall3_run.py building)")
     a = ap.parse_args()
     sites = pd.read_csv(DATA / "sites.csv")
-    now = snow({k: [HELD / f"{k}_{y}.npz" for y in (2025, 2026)] for k in GROUND}, sites)
+    now = snow({k: [HELD / f"{k}_{y}.npz" for y in (2025, 2026)] for k in ("ifs", "gefs")}, sites)
     kept = pd.read_pickle(a.work / "check_windows.pkl")
     rec = {"schema": "maloti.phone-forecast/1", "cut_mm": MAIN, "2025_2026": {k: score(kept[k], now, "version3") for k in ("sentinel2", "own_record")}}
     years = (2021, 2022, 2023, 2024)
     before = snow({"ifs": [a.forecasts / f"ifs_{y}.npz" for y in years], "gefs": [a.gefs / f"gefs_{y}.npz" for y in years]}, sites)
     w = snowfall.windows(snowfall.looks_sentinel(pd.read_csv(DATA / "sentinel2.csv.gz")), snowfall.SENTINEL_MAX_DAYS)
     rec["2021_2024"] = {"sentinel2": score(w[w.winter.isin(years)].reset_index(drop=True), before, None)}
+    if a.ours:  # Google's model, 2022 to 2024, beside ours from models that did not learn from the winter scored
+        years = (2022, 2023, 2024)
+        late = snow({"fgn": [a.forecasts / f"fgn_{y}.npz" for y in years], "ifs": [a.forecasts / f"ifs_{y}.npz" for y in years], "gefs": [a.gefs / f"gefs_{y}.npz" for y in years]}, sites)
+        rec["2022_2024"] = {k: score(w.drop(columns="days", errors="ignore"), late, "version3") for k, w in pd.read_pickle(a.ours).items()}
     # mornings with snow lying: did the forecast for that day mention snow at all?
     s = snowfall.looks_sentinel(pd.read_csv(HELD / "sentinel2.csv.gz")).merge(now, on=snowfall.KEY)
     lying = s[s.snow]
     rec["snow_lying_2025_2026"] = {"mornings": len(lying), "forecast_says_snow_that_day": {c: float((lying[c] >= MAIN).mean()) for c in now if c not in snowfall.KEY}}
     OUT.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
-    for era, js in list(rec.items())[2:4]:
+    for era, js in [x for x in rec.items() if x[0][:2] == "20"]:
         for j, r in js.items():
             print(f"\n{era} {j}: {r['windows']} windows, {r['snowfalls']} snowfalls, {r['days']} days; ours", r.get("ours_at_50"))
             for c, v in r["forecast"].items():

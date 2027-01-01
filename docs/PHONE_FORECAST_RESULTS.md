@@ -36,3 +36,35 @@ Forecast says snow = 1 mm of water or more as snow, on any day between two clear
 - The South African Weather Service runs the [UK Met Office's model at 4.4 and 1.5 km](https://scielo.org.za/pdf/sajs/v117n9-10/18.pdf). Lesotho is in a WMO programme that shares
   [ECMWF, NOAA and other forecasts](https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/severe-weather-forecasting-programme-swfp/swfp-southern-africa) with its weather service.
 - In Lesotho [59% get news from radio at least a few times a week, 20% from the internet; 53% and 11% in rural areas](https://www.afrobarometer.org/wp-content/uploads/2025/09/AD1051-Basotho-support-medias-watchdog-role-but-doubt-their-media-is-free-Afrobarometer-24sept25.pdf) (Afrobarometer, 2024).
+
+## The apps that come on the phone
+| App | Share of phones, South Africa / Lesotho | Fed by |
+|---|---|---|
+| Samsung Weather | [50%](https://gs.statcounter.com/vendor-market-share/mobile/south-africa) / [62%](https://gs.statcounter.com/vendor-market-share/mobile/lesotho) | [The Weather Channel](https://news.samsung.com/global/samsung-galaxy-note10-users-get-new-and-upgraded-weather-data), everywhere but China, Japan and Korea (Samsung, 2019; no newer statement found) |
+| Apple Weather | 19% / 8% | Apple's own mix of [NOAA, ECMWF, UK, German, French, Canadian and Japanese models](https://developer.apple.com/weatherkit/data-source-attribution/) |
+| Google (Search, Android, Pixel) | not known | Google's own system, [WeatherNext a main source](https://support.google.com/websearch/answer/13687874), with ECMWF, NOAA and others |
+| Honor, Huawei, Xiaomi | 9%, 7%, 4% / Huawei 7%, Xiaomi 5% | Not confirmed. [AccuWeather supplied Honor](https://www.accuweather.com/en/press/62810049) in 2017 |
+
+Shares are StatCounter's, December 2026, from web use. No app names a South African or Lesotho weather service as its source of daily forecasts here.
+
+**Google's model against ours, winters 2022 to 2024, one day ahead.** The raw WeatherNext 2, not Google's app. Each winter by a version of ours that did not learn from it.
+
+| | Sentinel-2, 388 snowfalls: found | Right | False alarms | Own record, 490: found | Right | False alarms |
+|---|---|---|---|---|---|---|
+| WeatherNext 2, as it comes | 87% | 28% | 853 | 82% | 30% | 942 |
+| ECMWF, as it comes | 76% | 29% | 715 | 70% | 30% | 796 |
+| NOAA ensemble mean, as it comes | 70% | 37% | 460 | 56% | 34% | 521 |
+| **Ours, at 50% or more** | 53% | 81% | 49 | 43% | 82% | 47 |
+
+Loosened to find as many as WeatherNext 2, ours makes 69% [57, 81] fewer false alarms on Sentinel-2 and 53% [37, 66] fewer on our own record. At 50% ours misses about half of the snowfalls in these winters.
+The middle member in place of the mean gives nearly the same (84% found, 30% right). These winters helped choose our model, which flatters it.
+
+**Apple's and Samsung's forecasts cannot be scored.** No past forecasts of theirs for the Maloti were found in the open. ForecastWatch sells archives that include Africa, with no price shown and no word on Lesotho.
+
+**Recording them from May**
+- **Apple WeatherKit**: inside the developer membership, 500,000 calls a month. Its agreement is [quoted](https://github.com/roznet/connectstats/pull/185) as forbidding storage. The agreement itself was not read.
+- **Google Weather API**: about 10,000 calls a month free. [Forecasts must be deleted](https://cloud.google.com/maps-platform/terms/maps-service-terms) after 1 hour (hourly) or 24 hours (daily).
+- **The Weather Company**: [$500 a month](https://www.weathercompany.com/weather-data-apis/weather-data-apis-packages-pricing/) on a yearly term. The 30-day trial is for registered businesses. Storage terms not found.
+- **AccuWeather**: [no archive, and no rating of its service](https://developer.accuweather.com/documentation/terms-of-use).
+
+None can be recorded without permission. Google's WeatherNext model itself is open data (CC BY 4.0 once an hour old) and could be recorded.
