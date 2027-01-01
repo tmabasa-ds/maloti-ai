@@ -139,11 +139,14 @@ def heard_from(sites: pd.DataFrame):
 
 
 def chances(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.DataFrame, noaa: Path, grounds: dict[str, np.ndarray],
-            ecmwf: dict | None = None) -> pd.DataFrame:
+            ecmwf: dict | None = None, lead: int = 1, far: Path | None = None) -> pd.DataFrame:
     """Chances of lying snow at `places` for every day `noaa` allows. `read` holds the day readings of the places and of the sites, one per day
-    from the first day to the last. The chance for day D uses readings up to D-1 and the run of D-1."""
+    from the first day to the last. The chance for day D uses readings up to D-1 and the run of D-1.
+    With `lead` above 1 it uses readings and the run of D-`lead`; `t` must have been taught at that lead, and `far` holds the later hours of the runs."""
+    if t.proto.image_lag_days(t.proto.lead_days_primary) != lead:
+        raise ContractError("These models were taught at another lead")
     both = pd.concat([sites, places[~places.site_id.isin(sites.site_id)]], ignore_index=True)[["site_id", "latitude", "longitude", "elevation_m", "slope_deg", "aspect_sin", "aspect_cos"]]
-    weather = mountain.season_features(noaa, both, grounds["noaa"])
+    weather = mountain.season_features(noaa, both, grounds["noaa"], lead, far)
     read = read[read.site_id.isin(both.site_id)]
     needed = sorted({c for n in ("maloti", "noaa", "satellite") for c in t.cover[n][0]})
     with heard_from(sites):
