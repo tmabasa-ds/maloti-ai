@@ -14,3 +14,8 @@ Every earlier rival in this repository was first moved to the real height of eac
 - **Reported.** Snowfalls found, calls that were right, false alarms, and the difference in snowfalls found with a 95% range from redrawing whole weeks. Winters 2025 and 2026, used before, so not a blind test.
   ECMWF and NOAA alone also on 2021 to 2024.
 - A light fall that melts before the next clear look counts as a false alarm for everyone, so "right" is a lower limit. Snowfalls missed is the firmer number.
+
+## Added the same day, before its scores were computed: the apps that come on the phone
+Jack asked for Apple's and Android's own weather apps. Google says its WeatherNext model is a main source of its weather. We hold WeatherNext 2 (32 members) for 2022 to 2024 only, so those winters are scored the same way:
+WeatherNext 2, ECMWF and NOAA as they come, and ours, each winter by models that did not learn from it. The mean of the members stands for the amount, and the middle one is shown too.
+These winters helped choose version 3, so they flatter it. Apple mixes several agencies' models, ECMWF and NOAA among them, and Samsung shows The Weather Company's forecast. Neither can be rebuilt.
