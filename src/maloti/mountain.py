@@ -123,8 +123,9 @@ def _at_height(site_vals: dict, height: np.ndarray, ground: np.ndarray, hum_kind
                 **{f"recent_{k}d_log": np.log1p(memory(snow_day, snow_last, k, snow_mid)) for k in MEMORY_DAYS})
 
 
-def season_features(path, sites: pd.DataFrame, orography: np.ndarray, lead: int = 1, far=None) -> pd.DataFrame:
-    """One row per site and target day, `lead` days after the run. Beyond one day `far` names the file with the later hours of the same runs.
+def season_features(path, sites: pd.DataFrame, orography: np.ndarray, lead: int = 1, far=None, beyond: bool = False) -> pd.DataFrame:
+    """One row per site and target day, `lead` days after the run. `beyond` keeps the days past the
+    morning after the last run. Beyond one day `far` names the file with the later hours of the same runs.
     Columns prefixed `grid_` use the forecast model's ground, `site_` the real height."""
     meta, data = gefs.load_season(path)
     incomplete = set(meta.get("incomplete_runs", []))
@@ -152,4 +153,4 @@ def season_features(path, sites: pd.DataFrame, orography: np.ndarray, lead: int 
     out |= {f"grid_{k}": v.ravel() for k, v in grid.items()} | {f"site_{k}": v.ravel() for k, v in site.items()}
     d = pd.DataFrame(out)
     gone = pd.to_datetime(sorted(incomplete)) + pd.Timedelta(days=lead)
-    return d[~d.date.isin(gone) & (d.date <= runs[-1] + pd.Timedelta(days=1))].reset_index(drop=True)
+    return d[~d.date.isin(gone) & (d.date <= runs[-1] + pd.Timedelta(days=lead if beyond else 1))].reset_index(drop=True)

@@ -110,3 +110,15 @@ def test_longer_leads_are_asked_only_with_models_taught_for_them_and_shown_only_
     t, _ = live.load(ROOT / "models" / "live")
     with pytest.raises(ContractError):
         everywhere.chances(t, None, None, None, None, {}, lead=2)
+
+
+def test_the_daily_job_keeps_the_mornings_past_the_last_run(tmp_path):
+    from maloti import mountain
+    from maloti.providers import gefs
+    runs, n = pd.date_range("2026-05-01", periods=3), {"wind": 1}
+    for name, far, steps in (("near", False, gefs.STEPS), ("far", True, gefs.FAR_STEPS)):
+        np.savez(tmp_path / f"{name}.npz", meta=json.dumps({"source": "operational", "hum_kind": "dewpoint", "runs": [f"{r:%Y-%m-%d}" for r in runs], "steps": steps}),
+                 **{k: np.full((3, n.get(k, len(gefs.MEMBERS)), v, len(gefs.LATS), len(gefs.LONS)), 20000, np.uint16) for k, v in gefs.sizes(far).items()})
+    ground = pd.read_csv(ROOT / "data" / "practice" / "gefs_orography.csv", index_col=0).to_numpy()
+    days = lambda **k: mountain.season_features(tmp_path / "near.npz", SITES[:2], ground, 2, tmp_path / "far.npz", **k).date.max()  # noqa: E731
+    assert days() == runs[-1] + pd.Timedelta(days=1) and days(beyond=True) == runs[-1] + pd.Timedelta(days=2)

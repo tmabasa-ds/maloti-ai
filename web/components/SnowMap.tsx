@@ -36,7 +36,7 @@ async function read(url: string): Promise<Uint8Array> {
 }
 
 const NAMES = { maloti: "Maloti", noaa: "NOAA with the terrain", ecmwf: "ECMWF with the terrain", satellite: "Satellites alone" } as const;
-type Tomorrow = { schema: string; for: string; said_km2: number };
+type Tomorrow = { schema: string; for: string; said_km2: number; ahead?: { for: string; lead: number; said_km2: number }[] };
 
 function Leads() {
   const one: Ahead = { places: map.calls.maloti, squares: map.squares, removed: map.removed, range: map.range };
@@ -101,17 +101,18 @@ export function SnowMap() {
   }, []);
   useEffect(() => {
     let gone = false;
-    const past = DAYS.some((d) => d.date === date), name = past && lead !== "1" ? `${date}-${lead}` : date;
+    const past = DAYS.some((d) => d.date === date), n = past ? lead : String(tomorrow?.ahead?.find((t) => t.for === date)?.lead ?? 1), name = n === "1" ? date : `${date}-${n}`;
     const have = held.current.get(name);
     if (have) { setSnow(have); return; }
-    read(past ? `/map/${name}.png` : `${MAP_BRANCH}/days/${date}.png`).then((v) => { held.current.set(name, v); if (!gone) setSnow(v); }).catch(() => { if (!gone) setFailed(true); });
+    read(past ? `/map/${name}.png` : `${MAP_BRANCH}/days/${name}.png`).then((v) => { held.current.set(name, v); if (!gone) setSnow(v); }).catch(() => { if (!gone) setFailed(true); });
     return () => { gone = true; };
-  }, [date, lead]);
+  }, [date, lead, tomorrow]);
 
   const turn = useCallback((f: (c: Camera) => void) => { f(camera.current); painters.current.forEach((p) => p()); }, []);
   const zoom = (by: number) => turn((c) => { c.zoom = Math.max(1, Math.min(7, c.zoom * by)); if (pick && by > 1 && c.zoom > 1) { c.x = (pick[0] / G.nx) * 2 - 1; c.y = (G.ny / 2 - pick[1]) / (G.nx / 2); } if (c.zoom === 1) { c.x = HOME.x; c.y = HOME.y; } });
-  const past = DAYS.find((d) => d.date === date);
-  const said = (lead === "1" ? past : past?.ahead?.[lead])?.said_km2 ?? tomorrow?.said_km2 ?? 0;
+  const past = DAYS.find((d) => d.date === date), comes = tomorrow ? [{ for: tomorrow.for, lead: 1, said_km2: tomorrow.said_km2 }, ...(tomorrow.ahead ?? [])] : [];
+  const next = comes.find((t) => t.for === date);
+  const said = (lead === "1" ? past : past?.ahead?.[lead])?.said_km2 ?? next?.said_km2 ?? 0;
   const here = useMemo(() => {
     if (!pick || !snow || !ground) return null;
     const k = Math.floor(pick[1]) * G.nx + Math.floor(pick[0]), v = snow.subarray(3 * k, 3 * k + 3);
@@ -122,7 +123,7 @@ export function SnowMap() {
   return (
     <section className="section snowmap">
       <div className="snowmap-days">
-        {tomorrow && <div><span>Next</span><button type="button" aria-pressed={tomorrow.for === date} onClick={() => setDate(tomorrow.for)}>{day(tomorrow.for)}</button></div>}
+        {tomorrow && <div><span>Next</span>{comes.map((t) => <button key={t.for} type="button" aria-pressed={t.for === date} onClick={() => setDate(t.for)}>{day(t.for)}</button>)}</div>}
         {winters.map((w) => (
           <div key={w} role="group" aria-label={`Winter of ${w}`}>
             <span>{w}</span>
@@ -149,7 +150,7 @@ export function SnowMap() {
             </div>
             <figcaption>
               <strong>{k === "forecast" ? `Forecast for ${day(date)}` : `Seen on ${day(date)}`}</strong>
-              <span>{k === "forecast" ? <>{past ? `From data up to ${lead === "1" ? "the day" : `${WORD[lead].toLowerCase()}`} before.` : "Made the day before."} Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
+              <span>{k === "forecast" ? <>{past ? `From data up to ${lead === "1" ? "the day" : `${WORD[lead].toLowerCase()}`} before.` : next && next.lead > 1 ? `Made ${WORD[String(next.lead) as Lead].toLowerCase()} before.` : "Made the day before."} Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
             </figcaption>
           </figure>
         ))}
@@ -165,7 +166,7 @@ export function SnowMap() {
       </div>
       <Block title="How to read it">
         <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square before it was made. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out low, more so two and three days ahead.</p>
-        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from one, two or three days before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
+        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from one, two or three days before each morning. From May 2027 maps of the next three mornings appear here every afternoon.</p>
       </Block>
       <Scores />
       {LEADS.length > 1 && <Leads />}
