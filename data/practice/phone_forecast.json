@@ -1,0 +1,2046 @@
+{
+ "schema": "maloti.phone-forecast/1",
+ "cut_mm": 1.0,
+ "2025_2026": {
+  "sentinel2": {
+   "windows": 4345,
+   "snowfalls": 356,
+   "days": 22,
+   "forecast": {
+    "ecmwf_plain": {
+     "0.25": {
+      "found": 351,
+      "missed": 5,
+      "false_alarms": 552,
+      "found_share": 0.9859550561797753,
+      "right_share": 0.38870431893687707
+     },
+     "1.0": {
+      "found": 328,
+      "missed": 28,
+      "false_alarms": 372,
+      "found_share": 0.9213483146067416,
+      "right_share": 0.4685714285714286
+     },
+     "2.5": {
+      "found": 300,
+      "missed": 56,
+      "false_alarms": 282,
+      "found_share": 0.8426966292134831,
+      "right_share": 0.5154639175257731
+     },
+     "ours_minus_it_at_50": [
+      -0.3576281950555207,
+      0.03302674618383654
+     ],
+     "ours_same_false_alarms": {
+      "found": 356,
+      "missed": 0,
+      "false_alarms": 372,
+      "found_share": 1.0,
+      "right_share": 0.489010989010989,
+      "minus_it": [
+       0.010837922895357986,
+       0.17216748768472903
+      ]
+     },
+     "ours_same_found": {
+      "found": 328,
+      "missed": 28,
+      "false_alarms": 77,
+      "found_share": 0.9213483146067416,
+      "right_share": 0.8098765432098766,
+      "fewer_false_alarms": 0.793010752688172,
+      "range": [
+       0.581629549630071,
+       0.9341601333693791
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 137,
+        "missed": 6,
+        "false_alarms": 202,
+        "found_share": 0.958041958041958,
+        "right_share": 0.40412979351032446
+       },
+       "ours_at_50": {
+        "found": 99,
+        "missed": 44,
+        "false_alarms": 0,
+        "found_share": 0.6923076923076923,
+        "right_share": 1.0
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 170,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.5290858725761773
+       },
+       "ours_at_50": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 32,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.8565022421524664
+       }
+      }
+     }
+    },
+    "ecmwf_real_height": {
+     "0.25": {
+      "found": 356,
+      "missed": 0,
+      "false_alarms": 830,
+      "found_share": 1.0,
+      "right_share": 0.30016863406408095
+     },
+     "1.0": {
+      "found": 351,
+      "missed": 5,
+      "false_alarms": 581,
+      "found_share": 0.9859550561797753,
+      "right_share": 0.37660944206008584
+     },
+     "2.5": {
+      "found": 329,
+      "missed": 27,
+      "false_alarms": 382,
+      "found_share": 0.9241573033707865,
+      "right_share": 0.46272855133614627
+     },
+     "ours_minus_it_at_50": [
+      -0.4034151061999603,
+      -0.08102756263852955
+     ],
+     "ours_same_false_alarms": {
+      "found": 356,
+      "missed": 0,
+      "false_alarms": 581,
+      "found_share": 1.0,
+      "right_share": 0.3799359658484525,
+      "minus_it": [
+       0.0,
+       0.038045781134856294
+      ]
+     },
+     "ours_same_found": {
+      "found": 351,
+      "missed": 5,
+      "false_alarms": 226,
+      "found_share": 0.9859550561797753,
+      "right_share": 0.608318890814558,
+      "fewer_false_alarms": 0.6110154905335627,
+      "range": [
+       0.46902595234119693,
+       0.7670322333280447
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 141,
+        "missed": 2,
+        "false_alarms": 281,
+        "found_share": 0.986013986013986,
+        "right_share": 0.3341232227488152
+       },
+       "ours_at_50": {
+        "found": 99,
+        "missed": 44,
+        "false_alarms": 0,
+        "found_share": 0.6923076923076923,
+        "right_share": 1.0
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 210,
+        "missed": 3,
+        "false_alarms": 300,
+        "found_share": 0.9859154929577465,
+        "right_share": 0.4117647058823529
+       },
+       "ours_at_50": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 32,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.8565022421524664
+       }
+      }
+     }
+    },
+    "noaa_plain": {
+     "0.25": {
+      "found": 334,
+      "missed": 22,
+      "false_alarms": 330,
+      "found_share": 0.9382022471910112,
+      "right_share": 0.5030120481927711
+     },
+     "1.0": {
+      "found": 307,
+      "missed": 49,
+      "false_alarms": 227,
+      "found_share": 0.8623595505617978,
+      "right_share": 0.5749063670411985
+     },
+     "2.5": {
+      "found": 264,
+      "missed": 92,
+      "false_alarms": 159,
+      "found_share": 0.7415730337078652,
+      "right_share": 0.624113475177305
+     },
+     "ours_minus_it_at_50": [
+      -0.11399315724262221,
+      -0.0043091960149989035
+     ],
+     "ours_same_false_alarms": {
+      "found": 352,
+      "missed": 4,
+      "false_alarms": 227,
+      "found_share": 0.9887640449438202,
+      "right_share": 0.6079447322970639,
+      "minus_it": [
+       0.03787078531796842,
+       0.30912761151891566
+      ]
+     },
+     "ours_same_found": {
+      "found": 307,
+      "missed": 49,
+      "false_alarms": 48,
+      "found_share": 0.8623595505617978,
+      "right_share": 0.8647887323943662,
+      "fewer_false_alarms": 0.788546255506608,
+      "range": [
+       0.5549083869560475,
+       0.9683418860241414
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 116,
+        "missed": 27,
+        "false_alarms": 123,
+        "found_share": 0.8111888111888111,
+        "right_share": 0.48535564853556484
+       },
+       "ours_at_50": {
+        "found": 99,
+        "missed": 44,
+        "false_alarms": 0,
+        "found_share": 0.6923076923076923,
+        "right_share": 1.0
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 104,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.6474576271186441
+       },
+       "ours_at_50": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 32,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.8565022421524664
+       }
+      }
+     }
+    },
+    "noaa_real_height": {
+     "0.25": {
+      "found": 354,
+      "missed": 2,
+      "false_alarms": 605,
+      "found_share": 0.9943820224719101,
+      "right_share": 0.3691345151199166
+     },
+     "1.0": {
+      "found": 351,
+      "missed": 5,
+      "false_alarms": 417,
+      "found_share": 0.9859550561797753,
+      "right_share": 0.45703125
+     },
+     "2.5": {
+      "found": 337,
+      "missed": 19,
+      "false_alarms": 274,
+      "found_share": 0.9466292134831461,
+      "right_share": 0.5515548281505729
+     },
+     "ours_minus_it_at_50": [
+      -0.3750471105527638,
+      -0.08967087118754057
+     ],
+     "ours_same_false_alarms": {
+      "found": 356,
+      "missed": 0,
+      "false_alarms": 417,
+      "found_share": 1.0,
+      "right_share": 0.46054333764553684,
+      "minus_it": [
+       0.0,
+       0.05416147029865436
+      ]
+     },
+     "ours_same_found": {
+      "found": 351,
+      "missed": 5,
+      "false_alarms": 226,
+      "found_share": 0.9859550561797753,
+      "right_share": 0.608318890814558,
+      "fewer_false_alarms": 0.45803357314148685,
+      "range": [
+       0.28683615705528054,
+       0.6213963363806556
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 138,
+        "missed": 5,
+        "false_alarms": 184,
+        "found_share": 0.965034965034965,
+        "right_share": 0.42857142857142855
+       },
+       "ours_at_50": {
+        "found": 99,
+        "missed": 44,
+        "false_alarms": 0,
+        "found_share": 0.6923076923076923,
+        "right_share": 1.0
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 213,
+        "missed": 0,
+        "false_alarms": 233,
+        "found_share": 1.0,
+        "right_share": 0.47757847533632286
+       },
+       "ours_at_50": {
+        "found": 191,
+        "missed": 22,
+        "false_alarms": 32,
+        "found_share": 0.8967136150234741,
+        "right_share": 0.8565022421524664
+       }
+      }
+     }
+    }
+   },
+   "ours_at_50": {
+    "found": 290,
+    "missed": 66,
+    "false_alarms": 32,
+    "found_share": 0.8146067415730337,
+    "right_share": 0.9006211180124224
+   }
+  },
+  "own_record": {
+   "windows": 9424,
+   "snowfalls": 484,
+   "days": 53,
+   "forecast": {
+    "ecmwf_plain": {
+     "0.25": {
+      "found": 431,
+      "missed": 53,
+      "false_alarms": 489,
+      "found_share": 0.890495867768595,
+      "right_share": 0.46847826086956523
+     },
+     "1.0": {
+      "found": 398,
+      "missed": 86,
+      "false_alarms": 289,
+      "found_share": 0.8223140495867769,
+      "right_share": 0.5793304221251819
+     },
+     "2.5": {
+      "found": 359,
+      "missed": 125,
+      "false_alarms": 187,
+      "found_share": 0.7417355371900827,
+      "right_share": 0.6575091575091575
+     },
+     "ours_minus_it_at_50": [
+      -0.22134599096555618,
+      0.005307098111252326
+     ],
+     "ours_same_false_alarms": {
+      "found": 445,
+      "missed": 39,
+      "false_alarms": 289,
+      "found_share": 0.9194214876033058,
+      "right_share": 0.6062670299727521,
+      "minus_it": [
+       0.029401108269394714,
+       0.18113788340187734
+      ]
+     },
+     "ours_same_found": {
+      "found": 398,
+      "missed": 86,
+      "false_alarms": 80,
+      "found_share": 0.8223140495867769,
+      "right_share": 0.8326359832635983,
+      "fewer_false_alarms": 0.7231833910034602,
+      "range": [
+       0.5159947368421053,
+       0.9339708717807464
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 184,
+        "missed": 38,
+        "false_alarms": 164,
+        "found_share": 0.8288288288288288,
+        "right_share": 0.5287356321839081
+       },
+       "ours_at_50": {
+        "found": 140,
+        "missed": 82,
+        "false_alarms": 5,
+        "found_share": 0.6306306306306306,
+        "right_share": 0.9655172413793104
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 214,
+        "missed": 48,
+        "false_alarms": 125,
+        "found_share": 0.816793893129771,
+        "right_share": 0.6312684365781711
+       },
+       "ours_at_50": {
+        "found": 215,
+        "missed": 47,
+        "false_alarms": 31,
+        "found_share": 0.8206106870229007,
+        "right_share": 0.8739837398373984
+       }
+      }
+     }
+    },
+    "ecmwf_real_height": {
+     "0.25": {
+      "found": 449,
+      "missed": 35,
+      "false_alarms": 841,
+      "found_share": 0.9276859504132231,
+      "right_share": 0.34806201550387594
+     },
+     "1.0": {
+      "found": 433,
+      "missed": 51,
+      "false_alarms": 525,
+      "found_share": 0.8946280991735537,
+      "right_share": 0.4519832985386221
+     },
+     "2.5": {
+      "found": 391,
+      "missed": 93,
+      "false_alarms": 304,
+      "found_share": 0.8078512396694215,
+      "right_share": 0.5625899280575539
+     },
+     "ours_minus_it_at_50": [
+      -0.29946514401358826,
+      -0.08461511789181693
+     ],
+     "ours_same_false_alarms": {
+      "found": 457,
+      "missed": 27,
+      "false_alarms": 525,
+      "found_share": 0.9442148760330579,
+      "right_share": 0.4653767820773931,
+      "minus_it": [
+       0.015419271071209531,
+       0.11340543775649777
+      ]
+     },
+     "ours_same_found": {
+      "found": 433,
+      "missed": 51,
+      "false_alarms": 208,
+      "found_share": 0.8946280991735537,
+      "right_share": 0.6755070202808112,
+      "fewer_false_alarms": 0.6038095238095238,
+      "range": [
+       0.4281248342790475,
+       0.786901771794808
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 200,
+        "missed": 22,
+        "false_alarms": 281,
+        "found_share": 0.9009009009009009,
+        "right_share": 0.4158004158004158
+       },
+       "ours_at_50": {
+        "found": 140,
+        "missed": 82,
+        "false_alarms": 5,
+        "found_share": 0.6306306306306306,
+        "right_share": 0.9655172413793104
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 233,
+        "missed": 29,
+        "false_alarms": 244,
+        "found_share": 0.8893129770992366,
+        "right_share": 0.48846960167714887
+       },
+       "ours_at_50": {
+        "found": 215,
+        "missed": 47,
+        "false_alarms": 31,
+        "found_share": 0.8206106870229007,
+        "right_share": 0.8739837398373984
+       }
+      }
+     }
+    },
+    "noaa_plain": {
+     "0.25": {
+      "found": 393,
+      "missed": 91,
+      "false_alarms": 269,
+      "found_share": 0.8119834710743802,
+      "right_share": 0.5936555891238671
+     },
+     "1.0": {
+      "found": 343,
+      "missed": 141,
+      "false_alarms": 171,
+      "found_share": 0.7086776859504132,
+      "right_share": 0.6673151750972762
+     },
+     "2.5": {
+      "found": 307,
+      "missed": 177,
+      "false_alarms": 97,
+      "found_share": 0.6342975206611571,
+      "right_share": 0.7599009900990099
+     },
+     "ours_minus_it_at_50": [
+      -0.05023614064586321,
+      0.11637589376915213
+     ],
+     "ours_same_false_alarms": {
+      "found": 427,
+      "missed": 57,
+      "false_alarms": 171,
+      "found_share": 0.8822314049586777,
+      "right_share": 0.7140468227424749,
+      "minus_it": [
+       0.06560053661616162,
+       0.3209763450834879
+      ]
+     },
+     "ours_same_found": {
+      "found": 343,
+      "missed": 141,
+      "false_alarms": 27,
+      "found_share": 0.7086776859504132,
+      "right_share": 0.927027027027027,
+      "fewer_false_alarms": 0.8421052631578947,
+      "range": [
+       0.6855345911949686,
+       1.0
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 152,
+        "missed": 70,
+        "false_alarms": 86,
+        "found_share": 0.6846846846846847,
+        "right_share": 0.6386554621848739
+       },
+       "ours_at_50": {
+        "found": 140,
+        "missed": 82,
+        "false_alarms": 5,
+        "found_share": 0.6306306306306306,
+        "right_share": 0.9655172413793104
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 191,
+        "missed": 71,
+        "false_alarms": 85,
+        "found_share": 0.7290076335877863,
+        "right_share": 0.6920289855072463
+       },
+       "ours_at_50": {
+        "found": 215,
+        "missed": 47,
+        "false_alarms": 31,
+        "found_share": 0.8206106870229007,
+        "right_share": 0.8739837398373984
+       }
+      }
+     }
+    },
+    "noaa_real_height": {
+     "0.25": {
+      "found": 439,
+      "missed": 45,
+      "false_alarms": 536,
+      "found_share": 0.9070247933884298,
+      "right_share": 0.4502564102564103
+     },
+     "1.0": {
+      "found": 424,
+      "missed": 60,
+      "false_alarms": 319,
+      "found_share": 0.8760330578512396,
+      "right_share": 0.5706594885598923
+     },
+     "2.5": {
+      "found": 395,
+      "missed": 89,
+      "false_alarms": 186,
+      "found_share": 0.8161157024793388,
+      "right_share": 0.6798623063683304
+     },
+     "ours_minus_it_at_50": [
+      -0.25185375606969435,
+      -0.07773109243697479
+     ],
+     "ours_same_false_alarms": {
+      "found": 450,
+      "missed": 34,
+      "false_alarms": 319,
+      "found_share": 0.9297520661157025,
+      "right_share": 0.5851755526657998,
+      "minus_it": [
+       0.006516923500275179,
+       0.15079411114793945
+      ]
+     },
+     "ours_same_found": {
+      "found": 424,
+      "missed": 60,
+      "false_alarms": 161,
+      "found_share": 0.8760330578512396,
+      "right_share": 0.7247863247863248,
+      "fewer_false_alarms": 0.49529780564263326,
+      "range": [
+       0.37433214909000245,
+       0.6689225646509819
+      ]
+     },
+     "by_winter": {
+      "2025": {
+       "it": {
+        "found": 189,
+        "missed": 33,
+        "false_alarms": 149,
+        "found_share": 0.8513513513513513,
+        "right_share": 0.5591715976331361
+       },
+       "ours_at_50": {
+        "found": 140,
+        "missed": 82,
+        "false_alarms": 5,
+        "found_share": 0.6306306306306306,
+        "right_share": 0.9655172413793104
+       }
+      },
+      "2026": {
+       "it": {
+        "found": 235,
+        "missed": 27,
+        "false_alarms": 170,
+        "found_share": 0.8969465648854962,
+        "right_share": 0.5802469135802469
+       },
+       "ours_at_50": {
+        "found": 215,
+        "missed": 47,
+        "false_alarms": 31,
+        "found_share": 0.8206106870229007,
+        "right_share": 0.8739837398373984
+       }
+      }
+     }
+    }
+   },
+   "ours_at_50": {
+    "found": 355,
+    "missed": 129,
+    "false_alarms": 36,
+    "found_share": 0.7334710743801653,
+    "right_share": 0.907928388746803
+   }
+  }
+ },
+ "2021_2024": {
+  "sentinel2": {
+   "windows": 9698,
+   "snowfalls": 567,
+   "days": 34,
+   "forecast": {
+    "ecmwf_plain": {
+     "0.25": {
+      "found": 523,
+      "missed": 44,
+      "false_alarms": 1734,
+      "found_share": 0.9223985890652557,
+      "right_share": 0.23172352680549402
+     },
+     "1.0": {
+      "found": 472,
+      "missed": 95,
+      "false_alarms": 988,
+      "found_share": 0.8324514991181657,
+      "right_share": 0.3232876712328767
+     },
+     "2.5": {
+      "found": 416,
+      "missed": 151,
+      "false_alarms": 497,
+      "found_share": 0.7336860670194003,
+      "right_share": 0.4556407447973713
+     }
+    },
+    "ecmwf_real_height": {
+     "0.25": {
+      "found": 553,
+      "missed": 14,
+      "false_alarms": 2265,
+      "found_share": 0.9753086419753086,
+      "right_share": 0.19623846699787084
+     },
+     "1.0": {
+      "found": 530,
+      "missed": 37,
+      "false_alarms": 1456,
+      "found_share": 0.9347442680776014,
+      "right_share": 0.26686807653575023
+     },
+     "2.5": {
+      "found": 490,
+      "missed": 77,
+      "false_alarms": 825,
+      "found_share": 0.8641975308641975,
+      "right_share": 0.3726235741444867
+     }
+    },
+    "noaa_plain": {
+     "0.25": {
+      "found": 501,
+      "missed": 66,
+      "false_alarms": 1072,
+      "found_share": 0.8835978835978836,
+      "right_share": 0.3184996821360458
+     },
+     "1.0": {
+      "found": 446,
+      "missed": 121,
+      "false_alarms": 613,
+      "found_share": 0.7865961199294532,
+      "right_share": 0.421152030217186
+     },
+     "2.5": {
+      "found": 340,
+      "missed": 227,
+      "false_alarms": 310,
+      "found_share": 0.599647266313933,
+      "right_share": 0.5230769230769231
+     }
+    },
+    "noaa_real_height": {
+     "0.25": {
+      "found": 560,
+      "missed": 7,
+      "false_alarms": 1751,
+      "found_share": 0.9876543209876543,
+      "right_share": 0.24231934227607096
+     },
+     "1.0": {
+      "found": 544,
+      "missed": 23,
+      "false_alarms": 1061,
+      "found_share": 0.9594356261022927,
+      "right_share": 0.33894080996884735
+     },
+     "2.5": {
+      "found": 473,
+      "missed": 94,
+      "false_alarms": 674,
+      "found_share": 0.8342151675485009,
+      "right_share": 0.41238012205754143
+     }
+    }
+   }
+  }
+ },
+ "2022_2024": {
+  "sentinel2": {
+   "windows": 6958,
+   "snowfalls": 388,
+   "days": 28,
+   "forecast": {
+    "google_plain": {
+     "0.25": {
+      "found": 375,
+      "missed": 13,
+      "false_alarms": 1414,
+      "found_share": 0.9664948453608248,
+      "right_share": 0.20961430967020683
+     },
+     "1.0": {
+      "found": 339,
+      "missed": 49,
+      "false_alarms": 853,
+      "found_share": 0.8737113402061856,
+      "right_share": 0.28439597315436244
+     },
+     "2.5": {
+      "found": 277,
+      "missed": 111,
+      "false_alarms": 485,
+      "found_share": 0.7139175257731959,
+      "right_share": 0.36351706036745407
+     },
+     "ours_minus_it_at_50": [
+      -0.5082158176156061,
+      -0.20638099737852833
+     ],
+     "ours_same_false_alarms": {
+      "found": 383,
+      "missed": 5,
+      "false_alarms": 853,
+      "found_share": 0.9871134020618557,
+      "right_share": 0.3098705501618123,
+      "minus_it": [
+       0.018446246962469624,
+       0.2532924377902543
+      ]
+     },
+     "ours_same_found": {
+      "found": 339,
+      "missed": 49,
+      "false_alarms": 268,
+      "found_share": 0.8737113402061856,
+      "right_share": 0.5584843492586491,
+      "fewer_false_alarms": 0.6858147713950762,
+      "range": [
+       0.5663092506054372,
+       0.8117439858913256
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 105,
+        "missed": 12,
+        "false_alarms": 391,
+        "found_share": 0.8974358974358975,
+        "right_share": 0.21169354838709678
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 136,
+        "missed": 32,
+        "false_alarms": 301,
+        "found_share": 0.8095238095238095,
+        "right_share": 0.3112128146453089
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 98,
+        "missed": 5,
+        "false_alarms": 161,
+        "found_share": 0.9514563106796117,
+        "right_share": 0.3783783783783784
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    },
+    "google_real_height": {
+     "0.25": {
+      "found": 388,
+      "missed": 0,
+      "false_alarms": 1837,
+      "found_share": 1.0,
+      "right_share": 0.17438202247191012
+     },
+     "1.0": {
+      "found": 376,
+      "missed": 12,
+      "false_alarms": 1181,
+      "found_share": 0.9690721649484536,
+      "right_share": 0.24149004495825305
+     },
+     "2.5": {
+      "found": 340,
+      "missed": 48,
+      "false_alarms": 748,
+      "found_share": 0.8762886597938144,
+      "right_share": 0.3125
+     },
+     "ours_minus_it_at_50": [
+      -0.5848416064981949,
+      -0.29428500406761293
+     ],
+     "ours_same_false_alarms": {
+      "found": 388,
+      "missed": 0,
+      "false_alarms": 1181,
+      "found_share": 1.0,
+      "right_share": 0.2472912683237731,
+      "minus_it": [
+       0.007983899222830933,
+       0.060201676270298585
+      ]
+     },
+     "ours_same_found": {
+      "found": 376,
+      "missed": 12,
+      "false_alarms": 504,
+      "found_share": 0.9690721649484536,
+      "right_share": 0.42727272727272725,
+      "fewer_false_alarms": 0.5732430143945808,
+      "range": [
+       0.44107194681758,
+       0.7200978154909603
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 112,
+        "missed": 5,
+        "false_alarms": 518,
+        "found_share": 0.9572649572649573,
+        "right_share": 0.17777777777777778
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 163,
+        "missed": 5,
+        "false_alarms": 445,
+        "found_share": 0.9702380952380952,
+        "right_share": 0.2680921052631579
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 101,
+        "missed": 2,
+        "false_alarms": 218,
+        "found_share": 0.9805825242718447,
+        "right_share": 0.3166144200626959
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    },
+    "ecmwf_plain": {
+     "0.25": {
+      "found": 344,
+      "missed": 44,
+      "false_alarms": 1253,
+      "found_share": 0.8865979381443299,
+      "right_share": 0.21540388227927365
+     },
+     "1.0": {
+      "found": 294,
+      "missed": 94,
+      "false_alarms": 715,
+      "found_share": 0.7577319587628866,
+      "right_share": 0.29137760158572845
+     },
+     "2.5": {
+      "found": 247,
+      "missed": 141,
+      "false_alarms": 352,
+      "found_share": 0.6365979381443299,
+      "right_share": 0.41235392320534225
+     },
+     "ours_minus_it_at_50": [
+      -0.452258970605689,
+      -0.027579611833427584
+     ],
+     "ours_same_false_alarms": {
+      "found": 378,
+      "missed": 10,
+      "false_alarms": 715,
+      "found_share": 0.9742268041237113,
+      "right_share": 0.3458371454711802,
+      "minus_it": [
+       0.04862609079321502,
+       0.4559907658420872
+      ]
+     },
+     "ours_same_found": {
+      "found": 294,
+      "missed": 94,
+      "false_alarms": 159,
+      "found_share": 0.7577319587628866,
+      "right_share": 0.6490066225165563,
+      "fewer_false_alarms": 0.7776223776223776,
+      "range": [
+       0.6746421052631579,
+       0.87266440205557
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 96,
+        "missed": 21,
+        "false_alarms": 338,
+        "found_share": 0.8205128205128205,
+        "right_share": 0.22119815668202766
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 104,
+        "missed": 64,
+        "false_alarms": 214,
+        "found_share": 0.6190476190476191,
+        "right_share": 0.3270440251572327
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 94,
+        "missed": 9,
+        "false_alarms": 163,
+        "found_share": 0.912621359223301,
+        "right_share": 0.3657587548638132
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    },
+    "ecmwf_real_height": {
+     "0.25": {
+      "found": 374,
+      "missed": 14,
+      "false_alarms": 1628,
+      "found_share": 0.9639175257731959,
+      "right_share": 0.18681318681318682
+     },
+     "1.0": {
+      "found": 352,
+      "missed": 36,
+      "false_alarms": 1054,
+      "found_share": 0.9072164948453608,
+      "right_share": 0.2503556187766714
+     },
+     "2.5": {
+      "found": 312,
+      "missed": 76,
+      "false_alarms": 584,
+      "found_share": 0.8041237113402062,
+      "right_share": 0.3482142857142857
+     },
+     "ours_minus_it_at_50": [
+      -0.5465593331153973,
+      -0.23999128540305015
+     ],
+     "ours_same_false_alarms": {
+      "found": 387,
+      "missed": 1,
+      "false_alarms": 1054,
+      "found_share": 0.9974226804123711,
+      "right_share": 0.2685634975711312,
+      "minus_it": [
+       0.007122977112793305,
+       0.22656006091757078
+      ]
+     },
+     "ours_same_found": {
+      "found": 352,
+      "missed": 36,
+      "false_alarms": 333,
+      "found_share": 0.9072164948453608,
+      "right_share": 0.5138686131386861,
+      "fewer_false_alarms": 0.6840607210626186,
+      "range": [
+       0.5769189383070301,
+       0.8041293142088749
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 111,
+        "missed": 6,
+        "false_alarms": 450,
+        "found_share": 0.9487179487179487,
+        "right_share": 0.19786096256684493
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 140,
+        "missed": 28,
+        "false_alarms": 353,
+        "found_share": 0.8333333333333334,
+        "right_share": 0.2839756592292089
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 101,
+        "missed": 2,
+        "false_alarms": 251,
+        "found_share": 0.9805825242718447,
+        "right_share": 0.2869318181818182
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    },
+    "noaa_plain": {
+     "0.25": {
+      "found": 323,
+      "missed": 65,
+      "false_alarms": 852,
+      "found_share": 0.8324742268041238,
+      "right_share": 0.27489361702127657
+     },
+     "1.0": {
+      "found": 272,
+      "missed": 116,
+      "false_alarms": 460,
+      "found_share": 0.7010309278350515,
+      "right_share": 0.37158469945355194
+     },
+     "2.5": {
+      "found": 178,
+      "missed": 210,
+      "false_alarms": 189,
+      "found_share": 0.4587628865979381,
+      "right_share": 0.48501362397820164
+     },
+     "ours_minus_it_at_50": [
+      -0.38671330377558416,
+      0.025170564360262607
+     ],
+     "ours_same_false_alarms": {
+      "found": 371,
+      "missed": 17,
+      "false_alarms": 460,
+      "found_share": 0.9561855670103093,
+      "right_share": 0.4464500601684717,
+      "minus_it": [
+       0.09601309571907883,
+       0.4789694579288025
+      ]
+     },
+     "ours_same_found": {
+      "found": 272,
+      "missed": 116,
+      "false_alarms": 117,
+      "found_share": 0.7010309278350515,
+      "right_share": 0.699228791773779,
+      "fewer_false_alarms": 0.7456521739130435,
+      "range": [
+       0.5750443488615101,
+       0.8738869304086694
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 83,
+        "missed": 34,
+        "false_alarms": 227,
+        "found_share": 0.7094017094017094,
+        "right_share": 0.267741935483871
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 97,
+        "missed": 71,
+        "false_alarms": 160,
+        "found_share": 0.5773809523809523,
+        "right_share": 0.377431906614786
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 92,
+        "missed": 11,
+        "false_alarms": 73,
+        "found_share": 0.8932038834951457,
+        "right_share": 0.5575757575757576
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    },
+    "noaa_real_height": {
+     "0.25": {
+      "found": 381,
+      "missed": 7,
+      "false_alarms": 1321,
+      "found_share": 0.9819587628865979,
+      "right_share": 0.22385428907168037
+     },
+     "1.0": {
+      "found": 366,
+      "missed": 22,
+      "false_alarms": 843,
+      "found_share": 0.9432989690721649,
+      "right_share": 0.3027295285359802
+     },
+     "2.5": {
+      "found": 298,
+      "missed": 90,
+      "false_alarms": 515,
+      "found_share": 0.7680412371134021,
+      "right_share": 0.36654366543665434
+     },
+     "ours_minus_it_at_50": [
+      -0.5577905020972631,
+      -0.2732778091473745
+     ],
+     "ours_same_false_alarms": {
+      "found": 383,
+      "missed": 5,
+      "false_alarms": 843,
+      "found_share": 0.9871134020618557,
+      "right_share": 0.31239804241435565,
+      "minus_it": [
+       0.0033091219824823758,
+       0.10101242201426024
+      ]
+     },
+     "ours_same_found": {
+      "found": 366,
+      "missed": 22,
+      "false_alarms": 424,
+      "found_share": 0.9432989690721649,
+      "right_share": 0.46329113924050636,
+      "fewer_false_alarms": 0.49703440094899165,
+      "range": [
+       0.29981009868086406,
+       0.6793481211007049
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 112,
+        "missed": 5,
+        "false_alarms": 404,
+        "found_share": 0.9572649572649573,
+        "right_share": 0.21705426356589147
+       },
+       "ours_at_50": {
+        "found": 55,
+        "missed": 62,
+        "false_alarms": 7,
+        "found_share": 0.4700854700854701,
+        "right_share": 0.8870967741935484
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 156,
+        "missed": 12,
+        "false_alarms": 326,
+        "found_share": 0.9285714285714286,
+        "right_share": 0.3236514522821577
+       },
+       "ours_at_50": {
+        "found": 88,
+        "missed": 80,
+        "false_alarms": 28,
+        "found_share": 0.5238095238095238,
+        "right_share": 0.7586206896551724
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 98,
+        "missed": 5,
+        "false_alarms": 113,
+        "found_share": 0.9514563106796117,
+        "right_share": 0.46445497630331756
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 39,
+        "false_alarms": 14,
+        "found_share": 0.6213592233009708,
+        "right_share": 0.8205128205128205
+       }
+      }
+     }
+    }
+   },
+   "ours_at_50": {
+    "found": 207,
+    "missed": 181,
+    "false_alarms": 49,
+    "found_share": 0.5335051546391752,
+    "right_share": 0.80859375
+   }
+  },
+  "own_record": {
+   "windows": 23120,
+   "snowfalls": 490,
+   "days": 58,
+   "forecast": {
+    "google_plain": {
+     "0.25": {
+      "found": 461,
+      "missed": 29,
+      "false_alarms": 1709,
+      "found_share": 0.9408163265306122,
+      "right_share": 0.21244239631336406
+     },
+     "1.0": {
+      "found": 402,
+      "missed": 88,
+      "false_alarms": 942,
+      "found_share": 0.8204081632653061,
+      "right_share": 0.29910714285714285
+     },
+     "2.5": {
+      "found": 313,
+      "missed": 177,
+      "false_alarms": 522,
+      "found_share": 0.6387755102040816,
+      "right_share": 0.37485029940119763
+     },
+     "ours_minus_it_at_50": [
+      -0.5229019953051643,
+      -0.2787324155086636
+     ],
+     "ours_same_false_alarms": {
+      "found": 456,
+      "missed": 34,
+      "false_alarms": 942,
+      "found_share": 0.9306122448979591,
+      "right_share": 0.3261802575107296,
+      "minus_it": [
+       0.026031283871379082,
+       0.22400675792010993
+      ]
+     },
+     "ours_same_found": {
+      "found": 402,
+      "missed": 88,
+      "false_alarms": 447,
+      "found_share": 0.8204081632653061,
+      "right_share": 0.4734982332155477,
+      "fewer_false_alarms": 0.5254777070063694,
+      "range": [
+       0.3742372472227044,
+       0.6641021107525664
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 184,
+        "missed": 27,
+        "false_alarms": 342,
+        "found_share": 0.8720379146919431,
+        "right_share": 0.34980988593155893
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 128,
+        "missed": 40,
+        "false_alarms": 375,
+        "found_share": 0.7619047619047619,
+        "right_share": 0.2544731610337972
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 90,
+        "missed": 21,
+        "false_alarms": 225,
+        "found_share": 0.8108108108108109,
+        "right_share": 0.2857142857142857
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    },
+    "google_real_height": {
+     "0.25": {
+      "found": 482,
+      "missed": 8,
+      "false_alarms": 2363,
+      "found_share": 0.9836734693877551,
+      "right_share": 0.1694200351493849
+     },
+     "1.0": {
+      "found": 466,
+      "missed": 24,
+      "false_alarms": 1371,
+      "found_share": 0.9510204081632653,
+      "right_share": 0.25367446924333154
+     },
+     "2.5": {
+      "found": 412,
+      "missed": 78,
+      "false_alarms": 812,
+      "found_share": 0.8408163265306122,
+      "right_share": 0.3366013071895425
+     },
+     "ours_minus_it_at_50": [
+      -0.674186497170762,
+      -0.3849458516561461
+     ],
+     "ours_same_false_alarms": {
+      "found": 473,
+      "missed": 17,
+      "false_alarms": 1371,
+      "found_share": 0.9653061224489796,
+      "right_share": 0.25650759219088937,
+      "minus_it": [
+       -0.05732794449439346,
+       0.08494057211925861
+      ]
+     },
+     "ours_same_found": {
+      "found": 466,
+      "missed": 24,
+      "false_alarms": 1187,
+      "found_share": 0.9510204081632653,
+      "right_share": 0.28191167574107684,
+      "fewer_false_alarms": 0.1342086068563093,
+      "range": [
+       -0.0028097757559946246,
+       0.2681384455895817
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 207,
+        "missed": 4,
+        "false_alarms": 508,
+        "found_share": 0.981042654028436,
+        "right_share": 0.2895104895104895
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 154,
+        "missed": 14,
+        "false_alarms": 556,
+        "found_share": 0.9166666666666666,
+        "right_share": 0.21690140845070421
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 105,
+        "missed": 6,
+        "false_alarms": 307,
+        "found_share": 0.9459459459459459,
+        "right_share": 0.25485436893203883
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    },
+    "ecmwf_plain": {
+     "0.25": {
+      "found": 404,
+      "missed": 86,
+      "false_alarms": 1428,
+      "found_share": 0.8244897959183674,
+      "right_share": 0.2205240174672489
+     },
+     "1.0": {
+      "found": 342,
+      "missed": 148,
+      "false_alarms": 796,
+      "found_share": 0.6979591836734694,
+      "right_share": 0.30052724077328646
+     },
+     "2.5": {
+      "found": 269,
+      "missed": 221,
+      "false_alarms": 394,
+      "found_share": 0.5489795918367347,
+      "right_share": 0.4057315233785822
+     },
+     "ours_minus_it_at_50": [
+      -0.43660823170731705,
+      -0.12823980134953727
+     ],
+     "ours_same_false_alarms": {
+      "found": 447,
+      "missed": 43,
+      "false_alarms": 796,
+      "found_share": 0.9122448979591836,
+      "right_share": 0.3596138374899437,
+      "minus_it": [
+       0.09897610921501707,
+       0.34731678925703474
+      ]
+     },
+     "ours_same_found": {
+      "found": 342,
+      "missed": 148,
+      "false_alarms": 222,
+      "found_share": 0.6979591836734694,
+      "right_share": 0.6063829787234043,
+      "fewer_false_alarms": 0.721105527638191,
+      "range": [
+       0.6025912910618793,
+       0.8274643854589177
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 169,
+        "missed": 42,
+        "false_alarms": 296,
+        "found_share": 0.8009478672985783,
+        "right_share": 0.3634408602150538
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 96,
+        "missed": 72,
+        "false_alarms": 275,
+        "found_share": 0.5714285714285714,
+        "right_share": 0.2587601078167116
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 77,
+        "missed": 34,
+        "false_alarms": 225,
+        "found_share": 0.6936936936936937,
+        "right_share": 0.25496688741721857
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    },
+    "ecmwf_real_height": {
+     "0.25": {
+      "found": 453,
+      "missed": 37,
+      "false_alarms": 1957,
+      "found_share": 0.9244897959183673,
+      "right_share": 0.1879668049792531
+     },
+     "1.0": {
+      "found": 418,
+      "missed": 72,
+      "false_alarms": 1185,
+      "found_share": 0.8530612244897959,
+      "right_share": 0.2607610729881472
+     },
+     "2.5": {
+      "found": 359,
+      "missed": 131,
+      "false_alarms": 637,
+      "found_share": 0.7326530612244898,
+      "right_share": 0.3604417670682731
+     },
+     "ours_minus_it_at_50": [
+      -0.5614802703207142,
+      -0.3061170670799966
+     ],
+     "ours_same_false_alarms": {
+      "found": 465,
+      "missed": 25,
+      "false_alarms": 1185,
+      "found_share": 0.9489795918367347,
+      "right_share": 0.2818181818181818,
+      "minus_it": [
+       0.019816648539526298,
+       0.19473855092276143
+      ]
+     },
+     "ours_same_found": {
+      "found": 418,
+      "missed": 72,
+      "false_alarms": 542,
+      "found_share": 0.8530612244897959,
+      "right_share": 0.4354166666666667,
+      "fewer_false_alarms": 0.5426160337552743,
+      "range": [
+       0.4249708911284098,
+       0.666972849022115
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 200,
+        "missed": 11,
+        "false_alarms": 441,
+        "found_share": 0.9478672985781991,
+        "right_share": 0.31201248049922
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 130,
+        "missed": 38,
+        "false_alarms": 428,
+        "found_share": 0.7738095238095238,
+        "right_share": 0.23297491039426524
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 88,
+        "missed": 23,
+        "false_alarms": 316,
+        "found_share": 0.7927927927927928,
+        "right_share": 0.21782178217821782
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    },
+    "noaa_plain": {
+     "0.25": {
+      "found": 373,
+      "missed": 117,
+      "false_alarms": 920,
+      "found_share": 0.7612244897959184,
+      "right_share": 0.288476411446249
+     },
+     "1.0": {
+      "found": 273,
+      "missed": 217,
+      "false_alarms": 521,
+      "found_share": 0.5571428571428572,
+      "right_share": 0.3438287153652393
+     },
+     "2.5": {
+      "found": 155,
+      "missed": 335,
+      "false_alarms": 266,
+      "found_share": 0.3163265306122449,
+      "right_share": 0.3681710213776722
+     },
+     "ours_minus_it_at_50": [
+      -0.27008935739251794,
+      -0.014697189826055971
+     ],
+     "ours_same_false_alarms": {
+      "found": 412,
+      "missed": 78,
+      "false_alarms": 521,
+      "found_share": 0.8408163265306122,
+      "right_share": 0.4415862808145766,
+      "minus_it": [
+       0.18290637419153744,
+       0.3938229878229878
+      ]
+     },
+     "ours_same_found": {
+      "found": 273,
+      "missed": 217,
+      "false_alarms": 110,
+      "found_share": 0.5571428571428572,
+      "right_share": 0.7127937336814621,
+      "fewer_false_alarms": 0.7888675623800384,
+      "range": [
+       0.6493330993330994,
+       0.8878706312070282
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 124,
+        "missed": 87,
+        "false_alarms": 167,
+        "found_share": 0.5876777251184834,
+        "right_share": 0.4261168384879725
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 81,
+        "missed": 87,
+        "false_alarms": 238,
+        "found_share": 0.48214285714285715,
+        "right_share": 0.25391849529780564
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 68,
+        "missed": 43,
+        "false_alarms": 116,
+        "found_share": 0.6126126126126126,
+        "right_share": 0.3695652173913043
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    },
+    "noaa_real_height": {
+     "0.25": {
+      "found": 459,
+      "missed": 31,
+      "false_alarms": 1500,
+      "found_share": 0.936734693877551,
+      "right_share": 0.2343032159264931
+     },
+     "1.0": {
+      "found": 426,
+      "missed": 64,
+      "false_alarms": 884,
+      "found_share": 0.8693877551020408,
+      "right_share": 0.3251908396946565
+     },
+     "2.5": {
+      "found": 338,
+      "missed": 152,
+      "false_alarms": 542,
+      "found_share": 0.689795918367347,
+      "right_share": 0.3840909090909091
+     },
+     "ours_minus_it_at_50": [
+      -0.5589024478128228,
+      -0.33576469776190226
+     ],
+     "ours_same_false_alarms": {
+      "found": 453,
+      "missed": 37,
+      "false_alarms": 884,
+      "found_share": 0.9244897959183673,
+      "right_share": 0.3388182498130142,
+      "minus_it": [
+       -0.024,
+       0.13690680039138944
+      ]
+     },
+     "ours_same_found": {
+      "found": 426,
+      "missed": 64,
+      "false_alarms": 574,
+      "found_share": 0.8693877551020408,
+      "right_share": 0.426,
+      "fewer_false_alarms": 0.3506787330316742,
+      "range": [
+       0.18059983517777256,
+       0.5011759431984147
+      ]
+     },
+     "by_winter": {
+      "2022": {
+       "it": {
+        "found": 196,
+        "missed": 15,
+        "false_alarms": 319,
+        "found_share": 0.9289099526066351,
+        "right_share": 0.38058252427184464
+       },
+       "ours_at_50": {
+        "found": 81,
+        "missed": 130,
+        "false_alarms": 8,
+        "found_share": 0.38388625592417064,
+        "right_share": 0.9101123595505618
+       }
+      },
+      "2023": {
+       "it": {
+        "found": 137,
+        "missed": 31,
+        "false_alarms": 417,
+        "found_share": 0.8154761904761905,
+        "right_share": 0.24729241877256317
+       },
+       "ours_at_50": {
+        "found": 65,
+        "missed": 103,
+        "false_alarms": 32,
+        "found_share": 0.3869047619047619,
+        "right_share": 0.6701030927835051
+       }
+      },
+      "2024": {
+       "it": {
+        "found": 93,
+        "missed": 18,
+        "false_alarms": 148,
+        "found_share": 0.8378378378378378,
+        "right_share": 0.38589211618257263
+       },
+       "ours_at_50": {
+        "found": 64,
+        "missed": 47,
+        "false_alarms": 7,
+        "found_share": 0.5765765765765766,
+        "right_share": 0.9014084507042254
+       }
+      }
+     }
+    }
+   },
+   "ours_at_50": {
+    "found": 210,
+    "missed": 280,
+    "false_alarms": 47,
+    "found_share": 0.42857142857142855,
+    "right_share": 0.8171206225680934
+   }
+  }
+ },
+ "snow_lying_2025_2026": {
+  "mornings": 1298,
+  "forecast_says_snow_that_day": {
+   "ecmwf_plain": 0.06933744221879815,
+   "ecmwf_real_height": 0.0901386748844376,
+   "noaa_plain": 0.059322033898305086,
+   "noaa_real_height": 0.10939907550077041
+  }
+ }
+}

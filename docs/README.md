@@ -34,6 +34,8 @@ Each experiment has a design file, with the rules it would be judged by, and a r
 | Snowfall 1 | [rules](SNOWFALL_1_DESIGN.md) | [results](SNOWFALL_1_RESULTS.md) |
 | Snowfall 2 | [rules](SNOWFALL_2_DESIGN.md) | [results](SNOWFALL_2_RESULTS.md) |
 | Snowfall 3, used in the live run | [rules](SNOWFALL_3_DESIGN.md) | [results](SNOWFALL_3_RESULTS.md) |
+| What a phone forecast says about Maloti snow | [rules](PHONE_FORECAST_DESIGN.md) | [results](PHONE_FORECAST_RESULTS.md) |
+| What people are told, a daily record from 1 May 2027 | [rules](TOLD_2027_DESIGN.md) | after the season |
 | Against reported snowfall dates | [rules](SNOWFALL_DATES_DESIGN.md) | [results](SNOWFALL_DATES_RESULTS.md) |
 | Against ECMWF's reconstructed weather | [rules](SNOWFALL_STAND_IN_DESIGN.md) | [results](SNOWFALL_STAND_IN_RESULTS.md) |
 
