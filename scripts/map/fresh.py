@@ -33,7 +33,7 @@ from maloti import ai_weather, blind, ecmwf_rival, everywhere, fine, looks, moun
 from maloti.providers import upper  # noqa: E402
 
 KEY = ["site_id", "date"]
-TAUGHT = (2016, 2017, 2018, 2019, 2021, 2022, 2023, 2024)
+TAUGHT = (2016, 2017, 2018, 2019, 2021, 2022, 2024)
 AIR_OF = {2: (42, 54), 3: (66, 78)}  # hours of the air read for each lead
 PLAIN = [f"ec_{c}" for c in ecmwf_rival.PLAIN]
 OPINIONS = {"now": round8.EYES, "ecmwf": [*round8.EYES, *PLAIN], "air": [*round8.EYES, *PLAIN, *snowfall3.AIR]}

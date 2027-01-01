@@ -15,20 +15,20 @@ Opinions, taught at the 97 sites at each lead with the circles' own settings:
 - `air`: that, and ECMWF's air at hours 42 and 54 (two days) or 66 and 78 (three days);
 - `now+ecmwf`, `now+air`: the odds of `now` and the other averaged.
 
-ECMWF is at hand for 2016 to 2019 and 2021 to 2024, so these winters teach.
+ECMWF is at hand for 2016 to 2019, 2021, 2022 and 2024, so these seven winters teach. Changed at 08:00 UTC, still before any score: 2023 was on this list, but the only open copy of its first half refuses most requests.
 
-## The choice, on those eight winters
+## The choice, on those seven winters
 
 Each winter is scored by models that did not learn from it, on our own record. `Fresh` means that the satellites alone give snow less than 50%. Chosen is the one with the least error on fresh mornings, summed over both leads, out of those which
 
-- have less error than `now` on fresh mornings in at least five of eight winters at both leads, and
+- have less error than `now` on fresh mornings in at least five of seven winters at both leads, and
 - have no more error than `now` on all mornings at either lead.
 
 If none does, 2025 and 2026 are not opened and the map stays as it is.
 
 ## The check, 2025 and 2026, once
 
-The chosen opinion, taught on the eight winters, against the map as it is now. If it is an average, `now` is the circles' model the site uses today, which learned from ten winters. Judged by Sentinel-2 at places 6 km or more from every site and 1,800 m or higher, and on the 500 m squares with the second step unchanged. A lead changes only if all of these hold at that lead:
+The chosen opinion, taught on the seven winters, against the map as it is now. If it is an average, `now` is the circles' model the site uses today, which learned from ten winters. Judged by Sentinel-2 at places 6 km or more from every site and 1,800 m or higher, and on the 500 m squares with the second step unchanged. A lead changes only if all of these hold at that lead:
 
 1. fresh mornings: less error than now, with the 95% range from redrawing whole weeks above zero;
 2. fresh mornings: finds at least as many, and is right at least 70% of the time;
