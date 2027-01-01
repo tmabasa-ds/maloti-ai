@@ -138,6 +138,18 @@ def heard_from(sites: pd.DataFrame):
         yield
 
 
+def inputs(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.DataFrame, noaa: Path, grounds: dict[str, np.ndarray], lead: int = 1,
+           far: Path | None = None, beyond: bool = False) -> pd.DataFrame:
+    """What `chances` gives the models of `t`, one row per place and day."""
+    both = pd.concat([sites, places[~places.site_id.isin(sites.site_id)]], ignore_index=True)[["site_id", "latitude", "longitude", "elevation_m", "slope_deg", "aspect_sin", "aspect_cos"]]
+    weather = mountain.season_features(noaa, both, grounds["noaa"], lead, far, beyond)
+    read = read[read.site_id.isin(both.site_id)]
+    needed = sorted({c for n in ("maloti", "noaa", "satellite") for c in t.cover[n][0]})
+    with heard_from(sites):
+        at = round8.inputs(round8.first_rows(weather, both), read, weather, weather[KEY], both, t.proto, needed)
+    return at[at.site_id.isin(places.site_id)].sort_values(KEY, ignore_index=True)
+
+
 def chances(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.DataFrame, noaa: Path, grounds: dict[str, np.ndarray],
             ecmwf: dict | None = None, lead: int = 1, far: Path | None = None, beyond: bool = False) -> pd.DataFrame:
     """Chances of lying snow at `places` for every day `noaa` allows. `read` holds the day readings of the places and of the sites, one per day
@@ -145,13 +157,7 @@ def chances(t: live.Taught, places: pd.DataFrame, sites: pd.DataFrame, read: pd.
     With `lead` above 1 it uses readings and the run of D-`lead`; `t` must have been taught at that lead, and `far` holds the later hours of the runs."""
     if t.proto.image_lag_days(t.proto.lead_days_primary) != lead:
         raise ContractError("These models were taught at another lead")
-    both = pd.concat([sites, places[~places.site_id.isin(sites.site_id)]], ignore_index=True)[["site_id", "latitude", "longitude", "elevation_m", "slope_deg", "aspect_sin", "aspect_cos"]]
-    weather = mountain.season_features(noaa, both, grounds["noaa"], lead, far, beyond)
-    read = read[read.site_id.isin(both.site_id)]
-    needed = sorted({c for n in ("maloti", "noaa", "satellite") for c in t.cover[n][0]})
-    with heard_from(sites):
-        at = round8.inputs(round8.first_rows(weather, both), read, weather, weather[KEY], both, t.proto, needed)
-    at = at[at.site_id.isin(places.site_id)].sort_values(KEY, ignore_index=True)
+    at = inputs(t, places, sites, read, noaa, grounds, lead, far, beyond)
     out = at[KEY].copy()
     for n in ("maloti", "noaa", "satellite"):
         columns, models = t.cover[n]

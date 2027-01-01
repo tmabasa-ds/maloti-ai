@@ -1,0 +1,53 @@
+name: beside
+# The version with ECMWF beside the snow map, winter 2027 (docs/SNOW_MAP_BESIDE_2027_DESIGN.md). It only reads the branches `live` and `map` and writes
+# only the branch `beside`, which the site never reads, so it can never change or delay either of them. No secret is used.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 14-22 * 5-9 *"
+    - cron: "23 14-22 29-30 4 *"
+permissions:
+  contents: write
+concurrency:
+  group: beside
+  cancel-in-progress: false
+jobs:
+  beside:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open the branches
+        id: open
+        run: |
+          git fetch -q --depth 1 origin live && git worktree add --detach live FETCH_HEAD
+          if ! git ls-remote --exit-code --heads origin map > /dev/null; then echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch -q --depth 1 origin map && git worktree add --detach map FETCH_HEAD
+          if git ls-remote --exit-code --heads origin beside > /dev/null; then
+            git fetch -q --depth 1 origin beside && git worktree add -B beside beside FETCH_HEAD
+          else
+            git worktree add --orphan -b beside beside
+          fi
+          day=$(date -u +%F)
+          if [ -f "beside/chances/$(date -u -d '2 days' +%F)-2.npz" ] || [ ! -f "map/readings/$day.csv.gz" ] || [ ! -f "live/forecasts/$day.npz" ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.open.outputs.go == 'true'
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: scripts/live/requirements.txt }
+      - name: Both versions' chances
+        if: steps.open.outputs.go == 'true'
+        run: |
+          python -m pip install -q -r scripts/live/requirements.txt pillow
+          python -m pip install -q --no-deps -e .
+          python scripts/map/beside.py make --live live --map map --store beside --models models/live
+      - name: Keep them
+        if: steps.open.outputs.go == 'true'
+        run: |
+          cd beside
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Both versions, $(date -u +'%F %H:%M') UTC [skip ci]"
+          for i in 1 2 3 4; do git push -q origin HEAD:beside && exit 0; sleep $((i * 5)); done
+          exit 1

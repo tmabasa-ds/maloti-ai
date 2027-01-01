@@ -110,7 +110,7 @@ def table(a, winter: int) -> dict[str, np.ndarray]:
     wx = weather(near, places, a.lead, far)
     file = a.work / f"chances{a.lead}_{winter}.pkl"
     q = {d: g.set_index("site_id").maloti.reindex(places.site_id).to_numpy() for d, g in pd.read_pickle(file).groupby("date")} if file.exists() else {}
-    out = {k: [] for k in ("x", "y", "circle", "chance", "day")}
+    out = {k: [] for k in ("x", "y", "circle", "chance", "day", "cell")}
     for after, known in second.remembered(a.work, winter, places, ground, cells):
         day = after + pd.Timedelta(days=a.lead - 1)  # `known` holds the looks up to the day before `after`, which is the day of the run
         if day not in boxes or day not in wx or (q and day not in q):
@@ -123,6 +123,7 @@ def table(a, winter: int) -> dict[str, np.ndarray]:
             out["y"].append(s.ravel()[cells[k]] == 2)
             out["circle"].append(((clear >= 0.7) & (share >= 0.05))[k])
             out["chance"].append((ground.spread(q[day])[cells[k]] if q else np.full(len(k), np.nan)).astype("float32"))
+            out["cell"].append(cells[k])
             out["day"].append(np.full(len(k), day.to_datetime64()))
     return {k: np.concatenate(v) for k, v in out.items()}
 
