@@ -47,10 +47,10 @@ function Leads() {
       <div className="scroll">
         <table className="tight">
           <thead><tr><th>Ahead</th><th className="num">Snowy mornings found</th><th className="num">Right when it said snow</th><th className="num">Less error than NOAA with the terrain</th><th className="num">Less error than satellites alone</th></tr></thead>
-          <tbody>{rows.map(([n, a]) => <tr key={n}><td>{WORD[n]}</td><td className="num">{whole(a.places.caught)}</td><td className="num">{whole(a.places.right)}</td><td className="num">{gain(a, "noaa")}</td><td className="num">{gain(a, "satellite")}</td></tr>)}</tbody>
+          <tbody>{rows.map(([n, a]) => <tr key={n}><td style={{ whiteSpace: "nowrap" }}>{WORD[n]}</td><td className="num">{whole(a.places.caught)}</td><td className="num">{whole(a.places.right)}</td><td className="num">{gain(a, "noaa")}</td><td className="num">{gain(a, "satellite")}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="sub" style={{ marginTop: 20 }}>On the 500 m squares, the map found {rows.map(([n, a], i) => `${i ? (i === rows.length - 1 ? " and " : ", ") : ""}${whole(a.squares.found)} of the white ground ${WORD[n].toLowerCase()} ahead`).join("")}. Much of the lead over NOAA comes from knowing what snow already lies on the ground. For snow that has yet to fall, the two are about level at two and three days.</p>
+      <p className="sub" style={{ marginTop: 20 }}>Of the white 500 m squares, the map found {rows.map(([n, a], i) => `${i ? (i === rows.length - 1 ? " and " : ", ") : ""}${whole(a.squares.found)} ${WORD[n].toLowerCase()} ahead`).join("")}. Much of the lead over NOAA comes from knowing what snow already lies on the ground. For snow that has yet to fall, the two are about level at two and three days.</p>
     </Block>
   );
 }
