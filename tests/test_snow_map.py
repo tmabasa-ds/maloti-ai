@@ -5,8 +5,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from maloti import everywhere, fine, looks, round3
+from maloti import everywhere, fine, live, looks, round3
+from maloti.schemas import ContractError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "data"))
@@ -95,3 +97,16 @@ def test_memory_keeps_the_last_clear_look_and_counts_its_days():
     m.add({"nd": one * -0.2, "r1": one * 0.9, "cloud": one * 0.9}, one * 0, one * 0)
     nd, _, age, amount, eve = m.inputs()[:, :5].T
     assert np.isclose(nd[0], 0.7) and age[0] == 2 and np.isclose(amount[0], 0.3) and np.isnan([nd[1], age[1]]).all() and np.allclose(eve, -0.2)
+
+
+def test_longer_leads_are_asked_only_with_models_taught_for_them_and_shown_only_if_they_passed():
+    record = json.loads((ROOT / "data" / "map" / "days.json").read_text())
+    site = json.loads((ROOT / "web" / "data" / "map.json").read_text())
+    passed = [n for n in (2, 3) if all(all(record["leads"][str(k)]["rules"].values()) for k in range(2, n + 1))]
+    assert record["shown"] == passed == [int(k) for k in sorted(site["ahead"])]
+    for n, a in site["ahead"].items():
+        assert a["removed"]["noaa"] == record["leads"][n]["places"]["over"]["noaa"]["removed"] and a["squares"]["found"] == record["leads"][n]["squares"]["maps"]["two"]["found"]
+        assert all((ROOT / "web" / "public" / "map" / f"{d['date']}-{n}.png").exists() for d in site["days"])
+    t, _ = live.load(ROOT / "models" / "live")
+    with pytest.raises(ContractError):
+        everywhere.chances(t, None, None, None, None, {}, lead=2)
