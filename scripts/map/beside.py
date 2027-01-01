@@ -22,8 +22,6 @@ import pandas as pd
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "live"), str(Path(__file__).resolve().parents[1] / "data")]
 import days as longer  # noqa: E402  (scripts/map/days.py)
 import fresh  # noqa: E402
-from daily import join_runs  # noqa: E402  (scripts/live/daily.py)
-from tomorrow import later_hours  # noqa: E402
 
 from maloti import blind, ecmwf_rival, everywhere, fine, live, round8  # noqa: E402
 from maloti.protocol import load_protocol  # noqa: E402
@@ -81,6 +79,9 @@ def versions(t: live.Taught, models: dict, places: pd.DataFrame, sites: pd.DataF
 
 
 def make(a) -> str:
+    from daily import join_runs  # scripts/live/daily.py; here, because the score needs neither eccodes nor pillow
+    from tomorrow import later_hours
+
     now = pd.Timestamp.now("UTC").tz_localize(None)
     eve = pd.Timestamp(a.run) if a.run else now.normalize()
     todo = [n for n in longer.LEADS if 5 <= (eve + pd.Timedelta(days=n)).month <= 9 and not (a.store / "chances" / f"{eve + pd.Timedelta(days=n):%Y-%m-%d}-{n}.npz").exists()]
