@@ -26,6 +26,7 @@ Each experiment has a design file, with the rules it would be judged by, and a r
 | The 500 m map, second step that knows what the satellites last saw | [rules](SNOW_MAP_2_DESIGN.md) | [results](SNOW_MAP_2_RESULTS.md) |
 | The map two and three days ahead | [rules](SNOW_MAP_DAYS_DESIGN.md) | [results](SNOW_MAP_DAYS_RESULTS.md) |
 | Fresh snow two and three days ahead, with ECMWF: not adopted | [rules](SNOW_MAP_FRESH_DESIGN.md) | [results](SNOW_MAP_FRESH_RESULTS.md) |
+| The ECMWF version beside the map, winter 2027 | [rules](SNOW_MAP_BESIDE_2027_DESIGN.md) | after the winter |
 | One to five days ahead | [rules](LEAD_TIMES_DESIGN.md) | [results](LEAD_TIMES_RESULTS.md) |
 
 ## Fresh snowfall
