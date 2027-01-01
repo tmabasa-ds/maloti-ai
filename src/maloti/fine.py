@@ -72,9 +72,9 @@ class Ground:
         return np.column_stack([*(self.cell[c][k] for c in CELL[:5]), season, w]).astype("float32")
 
 
-def load(folder: Path):
-    about = json.loads((folder / "fine.json").read_text(encoding="utf-8"))
-    raw = (folder / "fine.pkl.xz").read_bytes()
+def load(folder: Path, name: str = "fine"):
+    about = json.loads((folder / f"{name}.json").read_text(encoding="utf-8"))
+    raw = (folder / f"{name}.pkl.xz").read_bytes()
     if hashlib.sha256(raw).hexdigest() != about["sha256"]:
         raise ContractError("The model file is not the one on record")
     return pickle.loads(lzma.decompress(raw)), about
