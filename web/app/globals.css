@@ -407,6 +407,8 @@ details>*:not(summary){margin-top:14px}
 .snowmap button{min-height:36px;padding:0 13px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--soft);font:400 14px/1 var(--s);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .snowmap button:hover{color:var(--ink);border-color:var(--mute)}
 .snowmap button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+.snowmap-lead{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:22px}
+.snowmap-lead span{margin-right:6px;color:var(--mute);font-size:14px}
 .snowmap-side{display:none;gap:6px;margin-bottom:14px}
 .snowmap-pair{position:relative;-webkit-user-select:none;user-select:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .snowmap-pair.only{grid-template-columns:1fr}
@@ -434,9 +436,10 @@ details>*:not(summary){margin-top:14px}
 .snowmap-tools{position:absolute;top:12px;right:12px;display:flex;gap:6px}
 .snowmap-tools button{min-width:40px;background:rgba(3,11,23,.78)}
 @media(max-width:859px){
+  .snowmap-lead span{width:100%}
   .snowmap-side{display:flex}
   .snowmap-side button{flex:1;min-height:44px}
-  .snowmap-days button,.snowmap-tools button{min-height:40px}
+  .snowmap-days button,.snowmap-lead button,.snowmap-tools button{min-height:40px}
   .snowmap-pair{grid-template-columns:1fr}
   .snowmap-pair.show-forecast .seen,.snowmap-pair.show-seen .forecast{display:none}
   .snowmap-frame{height:min(64svh,560px);min-height:380px}

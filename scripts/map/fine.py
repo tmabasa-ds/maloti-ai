@@ -28,9 +28,9 @@ MODEL = ROOT / "models" / "map"
 ROWS, LOWEST_M, BAND_M = 1_500_000, 1800.0, 100
 
 
-def weather(gefs: Path, places: pd.DataFrame) -> dict[pd.Timestamp, np.ndarray]:
+def weather(gefs: Path, places: pd.DataFrame, lead: int = 1, far: Path | None = None) -> dict[pd.Timestamp, np.ndarray]:
     oro = pd.read_csv(DATA / "practice" / "gefs_orography.csv", index_col=0).to_numpy()
-    w = mountain.season_features(gefs, places, oro)
+    w = mountain.season_features(gefs, places, oro, lead, far)
     return {d: g.set_index("site_id").loc[places.site_id, fine.WEATHER].to_numpy("float32") for d, g in w.groupby("date")}
 
 

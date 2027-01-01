@@ -8,7 +8,14 @@ import { G, STEEP } from "@/lib/range";
 import { inSeason, MAP_BRANCH, sastDay } from "@/lib/season";
 import map from "@/data/map.json";
 
-const DAYS = map.days;
+type Lead = "1" | "2" | "3";
+type Done = { said_km2: number; right: number; found: number };
+type Ahead = { places: { right: number; caught: number }; squares: { right: number; found: number }; removed: { noaa: number; satellite: number }; range: { noaa: number[]; satellite: number[] } };
+const DAYS = map.days as (Done & { date: string; seen_km2: number; ahead?: Partial<Record<Lead, Done>> })[];
+const LONGER = map.ahead as Partial<Record<Lead, Ahead>>;
+/** How many days ahead the map can be shown: one, and the longer leads that passed their test. */
+const LEADS = ["1", ...Object.keys(LONGER).sort()] as Lead[];
+const WORD = { "1": "One day", "2": "Two days", "3": "Three days" } as const;
 const FIRST_SHOWN = map.shown;
 const day = (iso: string, long = true) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: long ? "long" : "short", year: "numeric", timeZone: "UTC" });
 const whole = (v: number) => `${Math.round(100 * v)}%`;
@@ -30,6 +37,23 @@ async function read(url: string): Promise<Uint8Array> {
 
 const NAMES = { maloti: "Maloti", noaa: "NOAA with the terrain", ecmwf: "ECMWF with the terrain", satellite: "Satellites alone" } as const;
 type Tomorrow = { schema: string; for: string; said_km2: number };
+
+function Leads() {
+  const one: Ahead = { places: map.calls.maloti, squares: map.squares, removed: map.removed, range: map.range };
+  const rows = LEADS.map((n) => [n, n === "1" ? one : LONGER[n]!] as const);
+  const gain = (a: Ahead, r: "noaa" | "satellite") => `${whole(a.removed[r])} (${whole(a.range[r][0]!)} to ${whole(a.range[r][1]!)})`;
+  return (
+    <Block title="One, two and three days ahead" note="The same places, winters and satellite. Each forecast uses only the weather run and satellite images available that many days before the morning.">
+      <div className="scroll">
+        <table className="tight">
+          <thead><tr><th>Ahead</th><th className="num">Snowy mornings found</th><th className="num">Right when it said snow</th><th className="num">Less error than NOAA with the terrain</th><th className="num">Less error than satellites alone</th></tr></thead>
+          <tbody>{rows.map(([n, a]) => <tr key={n}><td style={{ whiteSpace: "nowrap" }}>{WORD[n]}</td><td className="num">{whole(a.places.caught)}</td><td className="num">{whole(a.places.right)}</td><td className="num">{gain(a, "noaa")}</td><td className="num">{gain(a, "satellite")}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p className="sub" style={{ marginTop: 20 }}>Of the white 500 m squares, the map found {rows.map(([n, a], i) => `${i ? (i === rows.length - 1 ? " and " : ", ") : ""}${whole(a.squares.found)} ${WORD[n].toLowerCase()} ahead`).join("")}. Much of the lead over NOAA comes from knowing what snow already lies on the ground. For snow that has yet to fall, the two are about level at two and three days.</p>
+    </Block>
+  );
+}
 
 function Scores() {
   return (
@@ -54,6 +78,7 @@ export function SnowMap() {
   const [ground, setGround] = useState<Ground | null>(null);
   const [failed, setFailed] = useState(false);
   const [date, setDate] = useState(FIRST_SHOWN);
+  const [lead, setLead] = useState<Lead>("1");
   const [snow, setSnow] = useState<Uint8Array | null>(null);
   const [side, setSide] = useState<"forecast" | "seen">("forecast");
   const [pick, setPick] = useState<[number, number] | null>(null);
@@ -76,16 +101,17 @@ export function SnowMap() {
   }, []);
   useEffect(() => {
     let gone = false;
-    const have = held.current.get(date);
+    const past = DAYS.some((d) => d.date === date), name = past && lead !== "1" ? `${date}-${lead}` : date;
+    const have = held.current.get(name);
     if (have) { setSnow(have); return; }
-    read(DAYS.some((d) => d.date === date) ? `/map/${date}.png` : `${MAP_BRANCH}/days/${date}.png`).then((v) => { held.current.set(date, v); if (!gone) setSnow(v); }).catch(() => { if (!gone) setFailed(true); });
+    read(past ? `/map/${name}.png` : `${MAP_BRANCH}/days/${date}.png`).then((v) => { held.current.set(name, v); if (!gone) setSnow(v); }).catch(() => { if (!gone) setFailed(true); });
     return () => { gone = true; };
-  }, [date]);
+  }, [date, lead]);
 
   const turn = useCallback((f: (c: Camera) => void) => { f(camera.current); painters.current.forEach((p) => p()); }, []);
   const zoom = (by: number) => turn((c) => { c.zoom = Math.max(1, Math.min(7, c.zoom * by)); if (pick && by > 1 && c.zoom > 1) { c.x = (pick[0] / G.nx) * 2 - 1; c.y = (G.ny / 2 - pick[1]) / (G.nx / 2); } if (c.zoom === 1) { c.x = HOME.x; c.y = HOME.y; } });
   const past = DAYS.find((d) => d.date === date);
-  const said = past?.said_km2 ?? tomorrow?.said_km2 ?? 0;
+  const said = (lead === "1" ? past : past?.ahead?.[lead])?.said_km2 ?? tomorrow?.said_km2 ?? 0;
   const here = useMemo(() => {
     if (!pick || !snow || !ground) return null;
     const k = Math.floor(pick[1]) * G.nx + Math.floor(pick[0]), v = snow.subarray(3 * k, 3 * k + 3);
@@ -106,6 +132,10 @@ export function SnowMap() {
           </div>
         ))}
       </div>
+      {past && LEADS.length > 1 && <div className="snowmap-lead" role="group" aria-label="How far ahead">
+        <span>Forecast made from data</span>
+        {LEADS.map((n) => <button key={n} type="button" aria-pressed={n === lead} onClick={() => setLead(n)}>{WORD[n]} before</button>)}
+      </div>}
       {past && <div className="snowmap-side" role="group" aria-label="Which map to show">
         <button type="button" aria-pressed={side === "forecast"} onClick={() => setSide("forecast")}>Forecast</button>
         <button type="button" aria-pressed={side === "seen"} onClick={() => setSide("seen")}>Seen by satellite</button>
@@ -119,7 +149,7 @@ export function SnowMap() {
             </div>
             <figcaption>
               <strong>{k === "forecast" ? `Forecast for ${day(date)}` : `Seen on ${day(date)}`}</strong>
-              <span>{k === "forecast" ? <>{past ? "From data up to the day before." : "Made the day before."} Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
+              <span>{k === "forecast" ? <>{past ? `From data up to ${lead === "1" ? "the day" : `${WORD[lead].toLowerCase()}`} before.` : "Made the day before."} Expected snow area: {count(said)}&nbsp;km².</> : <>Sentinel-2, about 10 in the morning. Snow area: {count(past?.seen_km2 ?? 0)}&nbsp;km². <i className="snowmap-cloud" />Cloud.</>}</span>
             </figcaption>
           </figure>
         ))}
@@ -134,10 +164,11 @@ export function SnowMap() {
         <p aria-live="polite">{here ? <>At {count(here.height)} m: forecast chance <b>{chance(here.chance)}</b>, {past ? <>satellite saw <b>{here.seen}</b></> : "for that morning"}.</> : <>Drag to turn. Tap or click anywhere to read the chance at that spot.</>}</p>
       </div>
       <Block title="How to read it">
-        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square up to the day before. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out somewhat low.</p>
-        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
+        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square before it was made. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out low, more so two and three days ahead.</p>
+        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from one, two or three days before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
       </Block>
       <Scores />
+      {LEADS.length > 1 && <Leads />}
     </section>
   );
 }

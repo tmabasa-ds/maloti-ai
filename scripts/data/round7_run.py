@@ -33,13 +33,17 @@ def read_all(names: tuple) -> pd.DataFrame:
 
 
 class Data:
-    def __init__(self, gefs_dir: str, proto, last: int, taught: int = round7.LAST_TAUGHT):
-        """Everything up to winter `last`. The snow reader is taught by Sentinel-2 up to winter `taught`, 2020 unless asked otherwise."""
+    def __init__(self, gefs_dir: str, proto, last: int, taught: int = round7.LAST_TAUGHT, weather: pd.DataFrame | None = None):
+        """Everything up to winter `last`. The snow reader is taught by Sentinel-2 up to winter `taught`, 2020 unless asked otherwise.
+        `weather` takes the place of the one-day forecasts in `gefs_dir`, and only its winters are kept."""
         def upto(f):
             return f[f.date.astype(str).str[:4].astype(int) <= last].reset_index(drop=True)
         self.proto, self.sites = proto, pd.read_csv(DATA / "sites.csv")
-        self.weather = features(Path(gefs_dir), self.sites).pipe(upto)
+        self.weather = (features(Path(gefs_dir), self.sites) if weather is None else weather).pipe(upto)
         terra, aqua = (upto(read_all((n,))) for n in ("labels", "labels_aqua"))
+        if weather is not None:
+            held = set(self.weather.date.dt.year)
+            terra, aqua = (f[f.date.astype(str).str[:4].astype(int).isin(held)].reset_index(drop=True) for f in (terra, aqua))
         self.d = round3.table(self.sites, terra, self.weather, proto, "wide", aqua)
         with2020 = [upto(read_all(n)) for n in (("labels", "labels_terra_2020"), ("labels_aqua", "labels_aqua_2020"), ("raw_terra", "raw_terra_2020"), ("raw_aqua", "raw_aqua_2020"))]
         teach = read_all(("sentinel2", "sentinel2_teaching"))
