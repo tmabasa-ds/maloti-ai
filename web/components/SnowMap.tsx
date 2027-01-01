@@ -50,7 +50,7 @@ function Leads() {
           <tbody>{rows.map(([n, a]) => <tr key={n}><td>{WORD[n]}</td><td className="num">{whole(a.places.caught)}</td><td className="num">{whole(a.places.right)}</td><td className="num">{gain(a, "noaa")}</td><td className="num">{gain(a, "satellite")}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="sub" style={{ marginTop: 20 }}>On the 500 m squares, the map found {rows.map(([n, a], i) => `${i ? (i === rows.length - 1 ? " and " : ", ") : ""}${whole(a.squares.found)} of the white ground ${WORD[n].toLowerCase()} ahead`).join("")}.</p>
+      <p className="sub" style={{ marginTop: 20 }}>On the 500 m squares, the map found {rows.map(([n, a], i) => `${i ? (i === rows.length - 1 ? " and " : ", ") : ""}${whole(a.squares.found)} of the white ground ${WORD[n].toLowerCase()} ahead`).join("")}. Much of the lead over NOAA comes from knowing what snow already lies on the ground. For snow that has yet to fall, the two are about level at two and three days.</p>
     </Block>
   );
 }
@@ -164,8 +164,8 @@ export function SnowMap() {
         <p aria-live="polite">{here ? <>At {count(here.height)} m: forecast chance <b>{chance(here.chance)}</b>, {past ? <>satellite saw <b>{here.seen}</b></> : "for that morning"}.</> : <>Drag to turn. Tap or click anywhere to read the chance at that spot.</>}</p>
       </div>
       <Block title="How to read it">
-        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square up to the day before. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out somewhat low.</p>
-        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
+        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square before it was made. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out low, more so two and three days ahead.</p>
+        <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from one, two or three days before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
       </Block>
       <Scores />
       {LEADS.length > 1 && <Leads />}

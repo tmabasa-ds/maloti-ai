@@ -24,6 +24,7 @@ Each experiment has a design file, with the rules it would be judged by, and a r
 | A tougher ECMWF rival | [rules](ECMWF_RIVAL_DESIGN.md) | [results](ECMWF_RIVAL_RESULTS.md) |
 | Any place in the range, and the 500 m map | [rules](SNOW_MAP_DESIGN.md) | [results](SNOW_MAP_RESULTS.md) |
 | The 500 m map, second step that knows what the satellites last saw | [rules](SNOW_MAP_2_DESIGN.md) | [results](SNOW_MAP_2_RESULTS.md) |
+| The map two and three days ahead | [rules](SNOW_MAP_DAYS_DESIGN.md) | [results](SNOW_MAP_DAYS_RESULTS.md) |
 | One to five days ahead | [rules](LEAD_TIMES_DESIGN.md) | [results](LEAD_TIMES_RESULTS.md) |
 
 ## Fresh snowfall
