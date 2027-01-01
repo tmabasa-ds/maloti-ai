@@ -9,7 +9,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts" / n) for n in ("map", "live", "data")]
+from maloti.providers import gefs  # noqa: E402
+
+_far = gefs.FAR_STEPS, gefs.FAR_SWE_STEPS
 import beside  # noqa: E402
+
+gefs.FAR_STEPS, gefs.FAR_SWE_STEPS = _far  # the map's scripts stop at hour 78; other tests read up to hour 126
 
 U = {"bootstrap_draws": 200, "seed": 1}
 
@@ -53,6 +58,6 @@ def test_the_score_is_not_read_early_or_twice(tmp_path, monkeypatch):
 
 
 def test_it_writes_to_its_own_branch_only():
-    flow = (ROOT / ".github" / "workflows" / "beside.yml").read_text()
+    flow = (ROOT / ".github" / "workflows" / "beside.yml").read_text(encoding="utf-8")
     assert [line.split("HEAD:")[1].split()[0] for line in flow.splitlines() if "git push" in line] == ["beside"]
-    assert not any("beside" in f.read_text() and "npz" in f.read_text() for f in (ROOT / "web" / "components").glob("*.tsx"))
+    assert not any("beside/" in f.read_text(encoding="utf-8") for f in (ROOT / "web" / "components").glob("*.tsx"))
