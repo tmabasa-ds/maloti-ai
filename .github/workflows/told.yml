@@ -1,0 +1,56 @@
+name: told
+# What people in South Africa and Lesotho are told about the weather, winter 2027 (docs/TOLD_2027_DESIGN.md). Separate from the live run: it writes only to the branch `told`.
+# Records from 30 April to 29 September 2027. Starts outside those days do nothing, except one started by hand, which is a rehearsal.
+# Several starts a day, because GitHub skips many. Yr is asked only if the repository variable YR_CLIENT holds the name we give ourselves there.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 11-19 * 4-9 *"
+    - cron: "23 12 * 1-3,10-12 1"  # once a week in the quiet months, to stay switched on
+permissions:
+  actions: write  # only to keep the schedule switched on: GitHub switches it off after 60 quiet days
+  contents: write
+concurrency:
+  group: told
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Stay switched on
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/told.yml/enable"
+      - name: Is it the season?
+        id: gate
+        run: |
+          day=$(date -u +%F)
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [[ "$day" > "2027-04-29" ]] && [[ "$day" < "2027-09-30" ]]; }; then echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+      - name: Open the branch told, or start it
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          code=0; git ls-remote --exit-code --heads origin told || code=$?
+          if [ $code -eq 0 ]; then git fetch -q --depth 1 origin told && git worktree add -B told told FETCH_HEAD
+          elif [ $code -eq 2 ]; then git worktree add --orphan -b told told
+          else exit $code; fi
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
+        with: { python-version: "3.13" }
+      - name: Record
+        if: steps.gate.outputs.go == 'true'
+        env: { YR_CLIENT: "${{ vars.YR_CLIENT }}" }
+        run: python scripts/told/record.py --store told
+      - name: Keep it
+        if: "!cancelled() && steps.gate.outputs.go == 'true'"
+        run: |
+          cd told
+          git config user.name "maloti-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "What people were told, $(date -u +'%F %H:%M') UTC [skip ci]"
+          for i in 1 2 3 4; do git push -q origin HEAD:told && exit 0; git pull --rebase -q origin told || true; sleep $((i * 5)); done
+          exit 1
