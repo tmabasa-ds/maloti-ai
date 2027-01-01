@@ -1,0 +1,14 @@
+{
+ "schema": "maloti.snow-map-days/1",
+ "sha256": "bce5abf805cf8572ae17638fb293afd4134971795c7ce944eef57bfca42f1673",
+ "winters": [
+  2016,
+  2017,
+  2018,
+  2019,
+  2021,
+  2022,
+  2024
+ ],
+ "mornings": 76875
+}

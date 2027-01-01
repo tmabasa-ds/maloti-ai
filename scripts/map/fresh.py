@@ -25,12 +25,14 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 import days  # noqa: E402
 import second  # noqa: E402
 from ecmwf_near import AIR_STEPS  # noqa: E402
+from ecmwf_near import air as ecmwf_air  # noqa: E402
 from fine import LOWEST_M, MODEL  # noqa: E402
 from run import CHUNK, DATA, WINTERS, everyone  # noqa: E402
 from score import NEW_KM, seen_at  # noqa: E402
 
 from maloti import ai_weather, blind, ecmwf_rival, everywhere, fine, looks, mountain, round7, round8, snowfall3  # noqa: E402
-from maloti.providers import upper  # noqa: E402
+from maloti.providers import ai_weather as ai_weather_files  # noqa: E402
+from maloti.providers import gefs, upper  # noqa: E402
 
 KEY = ["site_id", "date"]
 TAUGHT = (2016, 2017, 2018, 2019, 2021, 2022, 2024)
@@ -46,11 +48,45 @@ def orography(name: str) -> np.ndarray:
 
 def ecmwf(folder: Path, winter: int, places: pd.DataFrame, lead: int) -> pd.DataFrame:
     """ECMWF's forecast at the height of each place and the air above it, `lead` days ahead. Days whose run is missing are left out."""
-    e = ecmwf_rival.features(ai_weather.load(folder / f"ifs_near_{winter}.npz", test_winters=True), orography("gfs"), places, lead)
+    return ecmwf_of(ai_weather.load(folder / f"ifs_near_{winter}.npz", test_winters=True), upper.load(folder / f"air_near_{winter}.npz", winter), upper.runs_of(winter), places, lead)
+
+
+def ecmwf_of(forecast: dict, above: np.ndarray, runs: pd.DatetimeIndex, places: pd.DataFrame, lead: int) -> pd.DataFrame:
+    e = ecmwf_rival.features(forecast, orography("gfs"), places, lead)
     e = e[[*KEY, *ecmwf_rival.PLAIN]].rename(columns=dict(zip(ecmwf_rival.PLAIN, PLAIN, strict=True)))
-    v = upper.load(folder / f"air_near_{winter}.npz", winter)[:, :, :, [AIR_STEPS.index(h) for h in AIR_OF[lead]]]
-    a = snowfall3.air(v, upper.runs_of(winter), places, orography("gefs")).dropna()
+    a = snowfall3.air(above[:, :, :, [AIR_STEPS.index(h) for h in AIR_OF[lead]]], runs, places, orography("gefs")).dropna()
     return e.merge(a.assign(date=a.date + pd.Timedelta(days=lead - 1)), on=KEY, validate="1:1").astype({c: "float32" for c in (*PLAIN, *snowfall3.AIR)})
+
+
+def joined(now: np.ndarray, other: np.ndarray, choice: str) -> np.ndarray:
+    """The circle's chance: the other opinion alone, or the average of both odds."""
+    return snowfall3.odds_mean([now, other]) if choice.startswith("now+") else other
+
+
+def with_ecmwf(t, lead: int, later: dict, sites, read, noaa: Path, grounds: dict, far: Path):
+    """For the daily map: a function that gives the circles' chances at some places for the day `lead` days after the newest run. `later` is what
+    `ecmwf_run` gave for every run, in order, under its day."""
+    (columns, model), choice = fine.load(MODEL, f"fresh_{lead}")[0]["ecmwf"], chosen()
+    runs = pd.DatetimeIndex(sorted(later))
+    f = {"runs": runs, **{k: np.stack([later[r][k] for r in runs]).astype(float)[:, None] for k in ("precip", "temp")}}
+    f["precip"] = np.clip(f["precip"], 0, None)
+    above, day = upper.unpack(np.stack([later[r]["air"] for r in runs])), runs[-1] + pd.Timedelta(days=lead)
+
+    def circles(places: pd.DataFrame) -> pd.DataFrame:
+        at = everywhere.inputs(t, places, sites, read, noaa, grounds, lead, far, True)
+        at = at[at.date == day]
+        at = at.merge(ecmwf_of(f, above, runs, places, lead), on=KEY, validate="1:1")
+        if len(at) != len(places):
+            raise ValueError("ECMWF's forecast does not cover every place")
+        now = np.mean([m.predict_proba(at[t.cover["maloti"][0]])[:, 1] for m in t.cover["maloti"][1]], axis=0)
+        return at[KEY].assign(maloti=joined(now, model.predict_proba(at[columns])[:, 1], choice))
+    return circles
+
+
+def ecmwf_run(run: pd.Timestamp) -> dict[str, np.ndarray]:
+    """One run of ECMWF's main forecast, as `with_ecmwf` takes it. Only for runs since 2024."""
+    got = ai_weather_files._ecmwf_job(("ifs", run, 0, (*gefs.STEPS, *gefs.FAR_STEPS)))
+    return {"precip": got["precip"].astype("float32"), "temp": got["temp"].astype("float32"), "air": ecmwf_air(run)}
 
 
 def table(a, proto) -> None:
@@ -69,7 +105,8 @@ def _left_out(job) -> pd.DataFrame:
     t, p = pd.read_pickle(path), days.plan(days.t_proto(), lead)
     t = t[t.y.notna()]
     learn, at = t[t.winter != winter], t[t.winter == winter]
-    return at[[*KEY, "winter", "y"]].assign(**{n: round7.build(n, p).fit(learn[c], learn.y.astype(int)).predict_proba(at[c])[:, 1] for n, c in {**OPINIONS, **RIVALS}.items()})
+    others = RIVALS if lead == 2 else {"satellite": RIVALS["satellite"]}  # the choice needs only the satellites
+    return at[[*KEY, "winter", "y"]].assign(**{n: round7.build(n, p).fit(learn[c], learn.y.astype(int)).predict_proba(at[c])[:, 1] for n, c in {**OPINIONS, **others}.items()})
 
 
 def building(a, proto) -> None:
@@ -126,7 +163,7 @@ def chances(a, proto) -> None:
         now = pd.read_pickle(a.work / f"chances{a.lead}_{w}.pkl")
         q = now.rename(columns={"maloti": "now"}).merge(got, on=KEY, how="left", validate="1:1")
         gone = q.ecmwf.isna()  # no run from ECMWF: the map as it is now
-        q["maloti"] = np.where(gone, q.now, snowfall3.odds_mean([q.now, q.ecmwf.fillna(0.5)]) if chosen().startswith("now+") else q.ecmwf).astype("float32")
+        q["maloti"] = np.where(gone, q.now, joined(q.now.to_numpy(), q.ecmwf.fillna(0.5).to_numpy(), chosen())).astype("float32")
         q.to_pickle(a.work / f"fresh{a.lead}_{w}.pkl")
         print("chances", a.lead, w, len(q), "rows,", int(gone.sum()), "without ECMWF", flush=True)
 

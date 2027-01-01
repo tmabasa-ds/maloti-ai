@@ -1,0 +1,70 @@
+{
+ "all": {
+  "now": {
+   "removed": 0.0,
+   "winters_better": 0
+  },
+  "ecmwf": {
+   "removed": 0.07048958321600252,
+   "winters_better": 6
+  },
+  "air": {
+   "removed": 0.04469486233579911,
+   "winters_better": 7
+  },
+  "noaa": {
+   "removed": -0.5720773756436863,
+   "winters_better": 1
+  },
+  "satellite": {
+   "removed": -0.5253044161761984,
+   "winters_better": 1
+  },
+  "ecmwf_terrain": {
+   "removed": -0.6056618746216713,
+   "winters_better": 1
+  },
+  "now+ecmwf": {
+   "removed": 0.05459124244781344,
+   "winters_better": 7
+  },
+  "now+air": {
+   "removed": 0.0489351539912215,
+   "winters_better": 7
+  }
+ },
+ "bare": {
+  "now": {
+   "removed": 0.0,
+   "winters_better": 0
+  },
+  "ecmwf": {
+   "removed": 0.08749187321434682,
+   "winters_better": 7
+  },
+  "air": {
+   "removed": 0.05276436005286422,
+   "winters_better": 6
+  },
+  "noaa": {
+   "removed": -0.20833116841521182,
+   "winters_better": 3
+  },
+  "satellite": {
+   "removed": -0.5669161326392185,
+   "winters_better": 1
+  },
+  "ecmwf_terrain": {
+   "removed": -0.24608617771343888,
+   "winters_better": 1
+  },
+  "now+ecmwf": {
+   "removed": 0.06463234051456868,
+   "winters_better": 7
+  },
+  "now+air": {
+   "removed": 0.05437005210957868,
+   "winters_better": 7
+  }
+ }
+}

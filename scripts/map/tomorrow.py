@@ -22,14 +22,16 @@ from PIL import Image
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "live"), str(Path(__file__).resolve().parents[1] / "data")]
 import days as longer  # noqa: E402  (scripts/map/days.py)
+import fresh  # noqa: E402
 from daily import DATA, GROUNDS, join_runs  # noqa: E402  (scripts/live/daily.py)
 from viirs_box import read_day  # noqa: E402
 
 from maloti import everywhere, fine, live, looks, round8, snow_map  # noqa: E402
-from maloti.providers import gefs  # noqa: E402
+from maloti.providers import gefs, upper  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "data" / "map"
+FRESH = [int(k) for k, v in json.loads((MAP / "fresh.json").read_text())["leads"].items() if v["passed"]]  # the leads whose circles also hear ECMWF
 
 
 def readings(job) -> str:
@@ -74,6 +76,24 @@ def later_hours(store: Path, runs: pd.DatetimeIndex, out: Path) -> None:
     np.savez(out, meta=json.dumps(meta), **{k: np.stack([h[k] for h in held]) for k in gefs.SHAPES})
 
 
+def later_ecmwf(store: Path, runs: pd.DatetimeIndex) -> dict | None:
+    """ECMWF's runs since the first, kept in later/ecmwf-DAY.npz. None when one cannot be had: the maps are then made without ECMWF."""
+    out = {}
+    try:
+        for r in runs:
+            file = store / "later" / f"ecmwf-{r:%Y-%m-%d}.npz"
+            if not file.exists():
+                np.savez_compressed(file, **fresh.ecmwf_run(r))
+            with np.load(file) as z:
+                out[r] = {k: z[k] for k in z.files}
+                if (out[r]["air"] == upper.GAP).all():
+                    raise ValueError(f"no air for {r.date()}")
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::the longer maps go without ECMWF: {type(e).__name__}: {e}", flush=True)
+        return None
+    return out
+
+
 def save(c: np.ndarray, out: Path) -> float:
     """The picture of one map, and the km2 of snow it expects."""
     v = np.stack([np.round(np.nan_to_num(c) * 255), 0 * c, np.where(np.isnan(c), 255, 0)], -1)
@@ -112,15 +132,17 @@ def make(a, target: pd.Timestamp) -> str:
         said, ahead = save(c, out), []
         try:  # the longer leads come after the one-day map is saved, and can never hold it up
             later_hours(a.store, runs, Path(tmp) / "far.npz")
+            ecmwf = later_ecmwf(a.store, runs) if FRESH else None
             for lead in longer.LEADS:
                 day = eve + pd.Timedelta(days=lead)
                 if day.month > 9:  # the models know May to September
                     continue
                 t = live.Taught(taught.reader, taught.reader_inputs, fine.load(longer.MODEL, f"circles_{lead}")[0], {}, longer.plan(longer.t_proto(), lead))
                 to_day = round8.by_day(r, [*sites.site_id, *places.site_id], pd.date_range(runs[0] + pd.Timedelta(days=1), day))
+                circles = fresh.with_ecmwf(t, lead, ecmwf, sites, to_day, Path(tmp) / "gefs.npz", grounds, Path(tmp) / "far.npz") if ecmwf and lead in FRESH else None
                 m = snow_map.cells(t, fine.load(longer.MODEL, f"squares_{lead}")[0], day, to_day, Path(tmp) / "gefs.npz", grounds, sites, places, ground, memory.inputs(),
-                                   lead=lead, far=Path(tmp) / "far.npz")
-                ahead.append({"for": f"{day:%Y-%m-%d}", "lead": lead, "said_km2": round(save(m, a.store / "days" / f"{day:%Y-%m-%d}-{lead}.png"), -1)})
+                                   lead=lead, far=Path(tmp) / "far.npz", circles=circles)
+                ahead.append({"for": f"{day:%Y-%m-%d}", "lead": lead, "ecmwf": circles is not None, "said_km2": round(save(m, a.store / "days" / f"{day:%Y-%m-%d}-{lead}.png"), -1)})
         except Exception as e:  # noqa: BLE001
             print(f"::warning::no map beyond {ahead[-1]['for'] if ahead else target.date()}: {type(e).__name__}: {e}", flush=True)
     (a.store / "latest.json").write_text(json.dumps({"schema": "maloti.map-live/1", "for": f"{target:%Y-%m-%d}", "kind": live.kind(target), "made_at": f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M:%SZ}",
