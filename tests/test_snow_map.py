@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from maloti import everywhere, fine, round3
+from maloti import everywhere, fine, looks, round3
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "data"))
@@ -60,10 +60,38 @@ def test_the_circle_around_a_cell():
 
 
 def test_the_website_shows_the_recorded_scores():
-    site, full, second = (json.loads((ROOT / p).read_text()) for p in ("web/data/map.json", "data/map/between_sites.json", "data/map/fine.json"))
+    site, full, second = (json.loads((ROOT / p).read_text()) for p in ("web/data/map.json", "data/map/between_sites.json", "data/map/second.json"))
     new = full["new_ground"]
     assert site["places"] == full["places"] and site["mornings"] == new["mornings"] and all(full["holds"].values()) and second["used"]
-    assert site["squares"] == {k: second[k] for k in ("right", "caught")}
+    assert site["squares"] == {k: second["maps"]["two"][k] for k in ("right", "found")}
     assert site["calls"]["maloti"]["right"] == new["calls"]["alike"]["right"] and site["calls"]["noaa"]["caught"] == new["calls"]["noaa"]["caught"]
     assert all(site["removed"][r] == new["over"][r]["removed"] for r in ("noaa", "ecmwf", "satellite"))
     assert all((ROOT / "web" / "public" / "map" / f"{d['date']}.png").exists() for d in site["days"])
+
+
+def test_a_pass_laid_on_the_squares_finds_its_own_pixels(tmp_path):
+    cells = np.array([100 * everywhere.NX + 100, 100 * everywhere.NX + 300])
+    lats, lons = np.meshgrid(np.arange(-28.9, -28.84, 0.003), np.arange(27.9, 28.1, 0.003))
+    lat, lon = lats.ravel(), lons.ravel()
+    x, y = everywhere.to_cells(lat, lon)
+    raw = np.where(x < 101, 6000, 2000).astype("uint16")
+    names = np.array(["20240601_t1130000", "20240601_t1131000"])
+    f = {"lat": lat, "lon": lon, "r1": raw, "r3": np.full(len(lat), 2000, "uint16"), "r1_f": np.array([1e-4, 0]), "r3_f": np.array([1e-4, 0])}
+    half = np.arange(len(lat)) % 2 == 0
+    file = tmp_path / "n20_2024-06-01.npz"
+    np.savez(file, names=names, **{f"{j}_{k}": v if k.endswith("_f") else v[half if j == 0 else ~half] for j in (0, 1) for k, v in f.items()})
+    got = looks.passes(file, cells)
+    assert len(got) == 1 and len(got[0][0]) == 2  # two files a minute apart are one pass
+    nd = got[0][1]["nd"]
+    col, row = cells % everywhere.NX + 0.5, cells // everywhere.NX + 0.5
+    far = np.array([np.hypot(x - c, y - r).min() for c, r in zip(col, row, strict=True)])
+    assert np.isclose(nd[0], 0.5)
+    assert np.array_equal(np.isfinite(nd), far <= looks.REACH_M / everywhere.CELL_M)
+
+
+def test_memory_keeps_the_last_clear_look_and_counts_its_days():
+    m, one = looks.Memory(2), np.ones(2, "float32")
+    m.add({"nd": one * 0.7, "r1": one * 0.5, "cloud": np.array([0.1, 0.9])}, one * 0.3, one)
+    m.add({"nd": one * -0.2, "r1": one * 0.9, "cloud": one * 0.9}, one * 0, one * 0)
+    nd, _, age, amount, eve = m.inputs()[:, :5].T
+    assert np.isclose(nd[0], 0.7) and age[0] == 2 and np.isclose(amount[0], 0.3) and np.isnan([nd[1], age[1]]).all() and np.allclose(eve, -0.2)

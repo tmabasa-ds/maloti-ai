@@ -1,5 +1,7 @@
 # Snow at any place in the range: results
 
+**Since 1 January 2027 the map uses version 2 of the second step** (`docs/SNOW_MAP_2_RESULTS.md`), which has 46% less error on the 500 m squares than the one below. The scores between the sites are unchanged.
+
 Rules, committed before any score: `docs/SNOW_MAP_DESIGN.md` (commit `980e37f`). Scores: `data/map/between_sites.json` and `data/map/fine.json`, each worked out once on 31 December 2026.
 
 **The model holds between the sites, and the finer step is used.** Not a blind test: the winters 2025 and 2026 had been opened before. The ground is new, and nothing was taught again.

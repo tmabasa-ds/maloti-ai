@@ -19,8 +19,9 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fine import LOWEST_M, MODEL, seen, weather  # noqa: E402
 from run import DATA, ROOT, WINTERS, everyone  # noqa: E402
+from second import remembered  # noqa: E402
 
-from maloti import fine  # noqa: E402
+from maloti import fine, looks  # noqa: E402
 from maloti.everywhere import CELL_M, NX, NY  # noqa: E402
 
 CLEAR, SNOW_KM2 = 0.9, 200
@@ -32,22 +33,23 @@ def main(argv=None) -> int:
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--shown", required=True, help="the morning the page opens on")
     a = ap.parse_args(argv)
-    places, ground, (model, _) = everyone()[1], fine.Ground.load(), fine.load(MODEL)
-    second = json.loads((DATA / "map" / "fine.json").read_text())
-    use_fine = second["used"]
+    places, ground, both_steps = everyone()[1], fine.Ground.load(), tuple(fine.load(MODEL, n)[0] for n in ("fine", "second"))
+    second = json.loads((DATA / "map" / "second.json").read_text())
+    if not second["used"]:
+        raise SystemExit("version 2 did not pass")
     score = json.loads((DATA / "map" / "between_sites.json").read_text())
     out, high, days = ROOT / "web" / "public" / "map", ground.high(LOWEST_M), []
-    every = np.arange(NX * NY)
+    every = np.flatnonzero(high)
     for w in WINTERS:
         q = pd.read_pickle(a.work / f"chances_{w}.pkl")
         q, wx = {d: g.set_index("site_id").reindex(places.site_id).maloti.to_numpy() for d, g in q.groupby("date")}, weather(DATA / "blind" / f"gefs_{w}.npz", places)
+        known = {d: v for d, v in remembered(a.work, w, places, ground, every) if d in q}
         for day, cells in seen(a.work / "s2_box.npz", (w,)):
             cells = cells.ravel()
             if (cells[high] > 0).mean() < CLEAR or (cells[high] == 2).sum() * KM2 < SNOW_KM2 or day not in q:
                 continue
             c = ground.spread(q[day])
-            if use_fine:
-                c = c * model.predict_proba(ground.inputs(every, day, wx[day]))[:, 1]
+            c[every] *= looks.share(*both_steps, np.column_stack([ground.inputs(every, day, wx[day]), known[day]]))
             c = np.where(high, np.clip(c, 0, 1), 0)
             both = high & (cells > 0)
             snow, said = cells == 2, c >= 0.5
@@ -59,8 +61,8 @@ def main(argv=None) -> int:
         if f.stem not in {d["date"] for d in days}:
             f.unlink()
     j = score["new_ground"]
-    (ROOT / "web" / "data" / "map.json").write_text(json.dumps({"schema": "maloti.map-site/1", "shown": a.shown, "fine": use_fine, "days": days,
-        "squares": {k: second[k] for k in ("right", "caught")}, "places": score["places"],
+    (ROOT / "web" / "data" / "map.json").write_text(json.dumps({"schema": "maloti.map-site/1", "shown": a.shown, "fine": True, "days": days,
+        "squares": {k: second["maps"]["two"][k] for k in ("right", "found")}, "places": score["places"],
         "mornings": j["mornings"],
         "seen": j["snowy"],
         "calls": {n: {k: j["calls"][m][k] for k in ("right", "caught")} for n, m in (("maloti", "alike"), ("noaa", "noaa"), ("ecmwf", "ecmwf"), ("satellite", "satellite"))},

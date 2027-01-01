@@ -45,7 +45,7 @@ function Scores() {
           </tbody>
         </table>
       </div>
-      <p className="sub" style={{ marginTop: 20 }}>Saying snow means a chance of 50% or more that at least 5% of the ground within 3 km is white. Brackets hold the 95% range. Much of the lead over the two weather agencies comes from the satellite images of the day before, which their forecasts do not use here. On the 500 m squares of the map, ground given 50% or more was white {whole(map.squares.right)} of the time, and that was {whole(map.squares.caught)} of all the white ground.</p>
+      <p className="sub" style={{ marginTop: 20 }}>Saying snow means a chance of 50% or more that at least 5% of the ground within 3 km is white. Brackets hold the 95% range. Much of the lead over the two weather agencies comes from the satellite images of the day before, which their forecasts do not use here. On the 500 m squares of the map, ground given 50% or more was white {whole(map.squares.right)} of the time, and that was {whole(map.squares.found)} of all the white ground.</p>
     </Block>
   );
 }
@@ -134,7 +134,7 @@ export function SnowMap() {
         <p aria-live="polite">{here ? <>At {count(here.height)} m: forecast chance <b>{chance(here.chance)}</b>, {past ? <>satellite saw <b>{here.seen}</b></> : "for that morning"}.</> : <>Drag to turn. Tap or click anywhere to read the chance at that spot.</>}</p>
       </div>
       <Block title="How to read it">
-        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast and satellite images up to the day before, and the terrain. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out too low.</p>
+        <p className="sub">White is a high chance of snow lying on that ground at the given morning. Each square is 500 m wide. The forecast uses the weather forecast, the terrain, and what satellites saw of each square up to the day before. It covers ground above 1,800 m. Heights are drawn {STEEP} times steeper than life. The expected snow area adds up the chances, and in the biggest storms it has come out somewhat low.</p>
         <p className="sub" style={{ marginTop: 14 }}>The {DAYS.length} mornings are all those of 2025 and 2026 on which Sentinel-2 saw at least 90% of the high ground, with snow on 200 km² or more. Their forecasts were worked out afterwards, using only data from before each morning. From May 2027 the next morning’s map appears here every afternoon.</p>
       </Block>
       <Scores />
