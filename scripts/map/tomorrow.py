@@ -4,7 +4,8 @@
 
 `live` is a checkout of the branch `live` and is only read. `map` is a checkout of the branch `map`: readings/DAY.csv.gz (what the snow reader made
 of each place that day), looks/DAY.npz (that day's pixels laid on the 500 m squares), days/DAY.png (red: the chance as 0 to 255, blue: ground not
-covered) and latest.json. A map is made once and not replaced. It uses the models of the live run and changes nothing in it.
+covered), DAY-2.png and DAY-3.png for the mornings two and three days after the newest run, later/DAY.npz (hours 36 to 78 of that day's run) and
+latest.json. A map is made once and not replaced. It uses the models of the live run and changes nothing in it.
 """
 from __future__ import annotations
 
@@ -20,10 +21,12 @@ import pandas as pd
 from PIL import Image
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1] / "live"), str(Path(__file__).resolve().parents[1] / "data")]
+import days as longer  # noqa: E402  (scripts/map/days.py)
 from daily import DATA, GROUNDS, join_runs  # noqa: E402  (scripts/live/daily.py)
 from viirs_box import read_day  # noqa: E402
 
 from maloti import everywhere, fine, live, looks, round8, snow_map  # noqa: E402
+from maloti.providers import gefs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "data" / "map"
@@ -51,6 +54,31 @@ def readings(job) -> str:
     np.savez_compressed(cells_to, **{k: v.astype("float16") for k, v in look.items()})
     out.drop(columns="angle").round(4).to_csv(to, index=False, compression={"method": "gzip", "mtime": 0})
     return "read"
+
+
+def later_hours(store: Path, runs: pd.DatetimeIndex, out: Path) -> None:
+    """Hours 36 to 78 of every run since the first. Each run is kept in later/DAY.npz, and one that is missing is fetched, however old it is."""
+    (store / "later").mkdir(exist_ok=True)
+    held = []
+    for r in runs:
+        file = store / "later" / f"{r:%Y-%m-%d}.npz"
+        if not file.exists():
+            with ProcessPoolExecutor(12) as ex:
+                got = list(ex.map(gefs._member_job, [(r, m, "dewpoint", True) for m in gefs.MEMBERS]))
+            if any(g is None for g in got):
+                raise ValueError(f"NOAA does not hold every later hour of the run of {r.date()}")
+            np.savez_compressed(file, **{k: got[0][k][None] if k == "wind" else np.stack([g[k] for g in got]) for k in gefs.SHAPES})
+        with np.load(file) as z:
+            held.append({k: z[k] for k in gefs.SHAPES})
+    meta = {"source": "operational", "hum_kind": "dewpoint", "runs": [f"{r:%Y-%m-%d}" for r in runs], "incomplete_runs": [], "steps": gefs.FAR_STEPS}
+    np.savez(out, meta=json.dumps(meta), **{k: np.stack([h[k] for h in held]) for k in gefs.SHAPES})
+
+
+def save(c: np.ndarray, out: Path) -> float:
+    """The picture of one map, and the km2 of snow it expects."""
+    v = np.stack([np.round(np.nan_to_num(c) * 255), 0 * c, np.where(np.isnan(c), 255, 0)], -1)
+    Image.fromarray(np.nan_to_num(v).astype("uint8").reshape(everywhere.NY, everywhere.NX, 3)).save(out, optimize=True)
+    return float(np.nansum(c)) * (everywhere.CELL_M / 1000) ** 2
 
 
 def make(a, target: pd.Timestamp) -> str:
@@ -81,11 +109,23 @@ def make(a, target: pd.Timestamp) -> str:
         join_runs(a.live, runs, Path(tmp) / "gefs.npz")
         grounds = {"noaa": pd.read_csv(DATA / f"{GROUNDS['noaa']}_orography.csv", index_col=0).to_numpy()}
         c = snow_map.cells(taught, second, target, read, Path(tmp) / "gefs.npz", grounds, sites, places, ground, memory.inputs())
-    v = np.stack([np.round(np.nan_to_num(c) * 255), 0 * c, np.where(np.isnan(c), 255, 0)], -1)
-    Image.fromarray(np.nan_to_num(v).astype("uint8").reshape(everywhere.NY, everywhere.NX, 3)).save(out, optimize=True)
-    said = float(np.nansum(c)) * (everywhere.CELL_M / 1000) ** 2
+        said, ahead = save(c, out), []
+        try:  # the longer leads come after the one-day map is saved, and can never hold it up
+            later_hours(a.store, runs, Path(tmp) / "far.npz")
+            for lead in longer.LEADS:
+                day = eve + pd.Timedelta(days=lead)
+                if day.month > 9:  # the models know May to September
+                    continue
+                t = live.Taught(taught.reader, taught.reader_inputs, fine.load(longer.MODEL, f"circles_{lead}")[0], {}, longer.plan(longer.t_proto(), lead))
+                to_day = round8.by_day(r, [*sites.site_id, *places.site_id], pd.date_range(runs[0] + pd.Timedelta(days=1), day))
+                m = snow_map.cells(t, fine.load(longer.MODEL, f"squares_{lead}")[0], day, to_day, Path(tmp) / "gefs.npz", grounds, sites, places, ground, memory.inputs(),
+                                   lead=lead, far=Path(tmp) / "far.npz")
+                ahead.append({"for": f"{day:%Y-%m-%d}", "lead": lead, "said_km2": round(save(m, a.store / "days" / f"{day:%Y-%m-%d}-{lead}.png"), -1)})
+        except Exception as e:  # noqa: BLE001
+            print(f"::warning::no map beyond {ahead[-1]['for'] if ahead else target.date()}: {type(e).__name__}: {e}", flush=True)
     (a.store / "latest.json").write_text(json.dumps({"schema": "maloti.map-live/1", "for": f"{target:%Y-%m-%d}", "kind": live.kind(target), "made_at": f"{pd.Timestamp.now('UTC'):%Y-%m-%dT%H:%M:%SZ}",
-                                                     "said_km2": round(said, -1), "newest_image": str(r.date.max().date()) if len(r) else None, "model": about["sha256"]}, indent=1) + "\n")
+                                                     "said_km2": round(said, -1), "ahead": ahead, "newest_image": str(r.date.max().date()) if len(r) else None,
+                                                     "model": about["sha256"]}, indent=1) + "\n")
     print(f"{target.date()}: snow expected on {said:.0f} km2, highest chance {np.nanmax(c):.0%}")
     return "made"
 

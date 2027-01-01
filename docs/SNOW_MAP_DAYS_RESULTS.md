@@ -58,4 +58,4 @@ The storm of 13 August 2026 was not on the ground at the last clear look: carrie
 
 ## The daily map
 
-The daily map from May 2027 stays at one day ahead. The longer leads need later hours of NOAA's run that the daily workflow does not fetch yet.
+From 30 April 2027 the workflow `map.yml` also makes the maps two and three days ahead, after the one-day map is saved, so they can never hold it up. It keeps hours 36 to 78 of each of NOAA's runs on the branch `map` (`later/`), because the models use the earlier forecasts of the winter too. Replaying 10 August 2026 with the daily code, with no image after that day, gave the scored chances at 300 places to eight decimals. The scored live run is not touched.
