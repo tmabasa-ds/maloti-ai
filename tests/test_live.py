@@ -203,3 +203,16 @@ def test_a_file_cut_off_while_writing_is_not_kept(tmp_path):
     with pytest.raises(OSError):
         daily.save(tmp_path / "x.json", half)
     assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("days", [1, 2, 3, 4])
+def test_ecmwf_features_hold_however_short_the_history_is(days):
+    from maloti import ecmwf_rival
+
+    sites = pd.read_csv(ROOT / "data" / "practice" / "sites.csv")
+    ground = pd.read_csv(ROOT / "data" / "practice" / "gfs_orography.csv", index_col=0).to_numpy()
+    rng = np.random.default_rng(0)
+    runs = pd.date_range("2027-04-30", periods=days)
+    f = {"runs": runs, "precip": rng.uniform(0, 2, (days, 1, 8, *ground.shape)), "temp": rng.uniform(260, 280, (days, 1, 8, *ground.shape))}
+    d = ecmwf_rival.features(f, ground, sites)
+    assert len(d) == days * len(sites)

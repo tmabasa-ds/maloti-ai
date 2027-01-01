@@ -40,7 +40,7 @@ def features(f: dict, ground: np.ndarray, sites: pd.DataFrame, lead: int = 1) ->
         s, tt, m = (v[:, :, 4 * (at_lead - 1):4 * at_lead + 1] for v in (snow, t, melt))
         was = {"snow_log": np.log1p(s.sum(2).mean(1)), "temp_mean_c": tt.mean(axis=(1, 2)), "melt_degree_days": m.sum(2).mean(1)}
         for c, v in was.items():
-            shift = max(back - lead + 1, 0)
+            shift = min(max(back - lead + 1, 0), len(v))  # with only two runs, three days back is before both
             earlier[back, c] = np.vstack([np.full_like(v[:shift], np.nan), v[:len(v) - shift]])
     rain, t, snow, melt = (v[:, :, 4 * (lead - 1):4 * lead + 1] for v in (rain, t, snow, melt))
     total = snow.sum(2)
