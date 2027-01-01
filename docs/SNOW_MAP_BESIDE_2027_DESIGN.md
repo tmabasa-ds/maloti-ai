@@ -34,3 +34,9 @@ If the answer is anything else, the map stays. The same rules may then be read o
 - The test is weak. If the gains of 2025 and 2026 (11% and 5%) are the true ones, the range for three such winters would clear zero about one time in three at two days and less than one in ten at three days. No verdict is the likeliest outcome, and it would not show that ECMWF does not help.
 - ECMWF plans to change its rain units in 2027. The reader knows both and stops on any other.
 - Nothing is learned or tuned on these mornings.
+
+## To read the score
+In a full clone with the branch `beside` checked out next to it, after `scripts/map/sentinel2_box.py` has read the winter of 2027: `python scripts/map/beside.py score --store beside --box s2_2027.npz --before "fresh_judged{lead}.pkl" --out data/map/beside.json`. It refuses to run before 11 October 2027 or twice. The judged mornings of 2025 and 2026 are in the project files, folder `beside-2027`, with these fingerprints:
+
+- `fresh_judged2.pkl`: `4fc1cc68cd03def3ac8baf16a1cdc2e2877db0a48e903314194509d3888bcfc5`
+- `fresh_judged3.pkl`: `60cab88ca36534a7c6cddd81e6d16d14d6c85a8ac0792034fd0c431e0dbb7e35`
