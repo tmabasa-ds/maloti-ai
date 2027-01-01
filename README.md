@@ -29,7 +29,7 @@ Every afternoon a GitHub workflow makes tomorrow's chances, with NOAA's and ECMW
 
 ## The snow map
 
-`/map/` on the site shows the chance of snow over the whole range in 500 m squares, beside what Sentinel-2 saw, on 17 mornings of 2025 and 2026. At 3,158 places at least 6 km from every site the model found 86% of the snowy mornings and was right 91% of the time when it gave 50% or more. Those winters had been used before. Rules and results: `docs/SNOW_MAP_DESIGN.md` and `docs/SNOW_MAP_RESULTS.md`. Code: `scripts/map/`.
+`/map/` on the site shows the chance of snow over the whole range in 500 m squares, beside what Sentinel-2 saw, on 17 mornings of 2025 and 2026. At 3,158 places at least 6 km from every site the model found 86% of the snowy mornings and was right 91% of the time when it gave 50% or more. On the 500 m squares it found 79% of the white ground and was right 91% of the time. Those winters had been used before. Rules and results: `docs/SNOW_MAP_DESIGN.md`, `docs/SNOW_MAP_RESULTS.md`, `docs/SNOW_MAP_2_DESIGN.md` and `docs/SNOW_MAP_2_RESULTS.md`. Code: `scripts/map/`.
 
 ## The original study engine
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The snow map's second step, version 2 (`docs/SNOW_MAP_2_DESIGN.md`, `docs/SNOW_MAP_2_RESULTS.md`, `src/maloti/looks.py`, `scripts/map/second.py`): it now knows what the VIIRS satellites last saw of each 500 m square. 46% less error than version 1 on 2025 and 2026 (winters used before), and big storms come out at 87% of their seen area instead of 71%. The map page and the daily map use it. The live run is unchanged.
+
 - The snow map (`docs/SNOW_MAP_DESIGN.md`, `docs/SNOW_MAP_RESULTS.md`, `src/maloti/everywhere.py`, `src/maloti/fine.py`, `scripts/map/`): the live run's model asked about any place in the range, and a second step that places the snow in 500 m squares. At 3,158 places at least 6 km from every site it makes 70% less error than NOAA's forecast with the terrain and 19% less than the satellites alone (Sentinel-2, 2025 and 2026, winters used before). New Map page. A separate workflow makes the next morning's map from May 2027. The model of the live run, its scoring and protocol 1.2.1 are unchanged.
 
 - Website review: all 97 sites are now on the maps (one was off the bottom edge), and the border comes from OpenStreetMap, which moves four sites near it from South Africa to Lesotho (85 and 12, not 81 and 16). Winter charts fit a phone. Data credits, link previews and page descriptions added. `docs/README.md` lists every experiment. Stray package files removed. Scores are unchanged.

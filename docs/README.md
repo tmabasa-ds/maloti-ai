@@ -23,6 +23,7 @@ Each experiment has a design file, with the rules it would be judged by, and a r
 | Rounds 8 and 9: the satellites used in the live run | [8](ROUND_8_DESIGN.md), [9](ROUND_9_DESIGN.md) | [8](ROUND_8_RESULTS.md), [9](ROUND_9_RESULTS.md) |
 | A tougher ECMWF rival | [rules](ECMWF_RIVAL_DESIGN.md) | [results](ECMWF_RIVAL_RESULTS.md) |
 | Any place in the range, and the 500 m map | [rules](SNOW_MAP_DESIGN.md) | [results](SNOW_MAP_RESULTS.md) |
+| The 500 m map, second step that knows what the satellites last saw | [rules](SNOW_MAP_2_DESIGN.md) | [results](SNOW_MAP_2_RESULTS.md) |
 | One to five days ahead | [rules](LEAD_TIMES_DESIGN.md) | [results](LEAD_TIMES_RESULTS.md) |
 
 ## Fresh snowfall

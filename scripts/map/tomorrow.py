@@ -3,8 +3,8 @@
     python scripts/map/tomorrow.py --live live --store map --models models/live
 
 `live` is a checkout of the branch `live` and is only read. `map` is a checkout of the branch `map`: readings/DAY.csv.gz (what the snow reader made
-of each place that day), days/DAY.png (red: the chance as 0 to 255, blue: ground not covered) and latest.json. A map is made once and not replaced.
-It uses the models of the live run and changes nothing in it.
+of each place that day), looks/DAY.npz (that day's pixels laid on the 500 m squares), days/DAY.png (red: the chance as 0 to 255, blue: ground not
+covered) and latest.json. A map is made once and not replaced. It uses the models of the live run and changes nothing in it.
 """
 from __future__ import annotations
 
@@ -23,17 +23,17 @@ sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve
 from daily import DATA, GROUNDS, join_runs  # noqa: E402  (scripts/live/daily.py)
 from viirs_box import read_day  # noqa: E402
 
-from maloti import everywhere, fine, live, round8, snow_map  # noqa: E402
+from maloti import everywhere, fine, live, looks, round8, snow_map  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 MAP = ROOT / "data" / "map"
 
 
 def readings(job) -> str:
-    """The snow reader's answer for every place and pass of one day."""
+    """The snow reader's answer for every place and pass of one day, and the day's pixels on the squares."""
     day, store, models = job
-    to = store / "readings" / f"{day:%Y-%m-%d}.csv.gz"
-    if to.exists():
+    to, cells_to = store / "readings" / f"{day:%Y-%m-%d}.csv.gz", store / "looks" / f"{day:%Y-%m-%d}.npz"
+    if to.exists() and cells_to.exists():
         return "there"
     taught, _ = live.load(models)
     sites, places = pd.read_csv(DATA / "sites.csv"), pd.read_csv(MAP / "places.csv.gz")
@@ -45,7 +45,10 @@ def readings(job) -> str:
             t = everywhere.passes_of(Path(tmp) / f"{sat}_{day:%Y-%m-%d}.npz", both)
             if len(t):
                 got.append(round8.measure(taught.reader, t, taught.reader_inputs))
-    out = pd.concat(got, ignore_index=True) if got else pd.DataFrame(columns=["site_id", "date", "sat", "pass_utc", "angle", "cloud", "snow", "amount"])
+        out = pd.concat(got, ignore_index=True) if got else pd.DataFrame(columns=["site_id", "date", "sat", "pass_utc", "angle", "cloud", "snow", "amount"])
+        ground = fine.Ground.load()
+        look = looks.one_day([Path(tmp) / f"{s}_{day:%Y-%m-%d}.npz" for s in live.SATS], out, places, ground, np.flatnonzero(ground.high(snow_map.LOWEST_M)))
+    np.savez_compressed(cells_to, **{k: v.astype("float16") for k, v in look.items()})
     out.drop(columns="angle").round(4).to_csv(to, index=False, compression={"method": "gzip", "mtime": 0})
     return "read"
 
@@ -57,7 +60,7 @@ def make(a, target: pd.Timestamp) -> str:
     eve = target - pd.Timedelta(days=1)
     if not (a.live / "forecasts" / f"{eve:%Y-%m-%d}.npz").exists():
         return "waiting for the live run"
-    for d in ("readings", "days"):
+    for d in ("readings", "looks", "days"):
         (a.store / d).mkdir(parents=True, exist_ok=True)
     runs = pd.date_range(live.first_run(target), eve)
     with ProcessPoolExecutor(3) as ex:
@@ -66,11 +69,18 @@ def make(a, target: pd.Timestamp) -> str:
     sites, places = pd.read_csv(DATA / "sites.csv"), pd.read_csv(MAP / "places.csv.gz")
     r = pd.concat([pd.read_csv(a.store / "readings" / f"{d:%Y-%m-%d}.csv.gz") for d in runs], ignore_index=True).assign(date=lambda t: pd.to_datetime(t.date))
     read = round8.by_day(r, [*sites.site_id, *places.site_id], pd.date_range(runs[0] + pd.Timedelta(days=1), target))
-    second = fine.load(ROOT / "models" / "map")[0] if json.loads((MAP / "fine.json").read_text())["used"] else None
+    ground, second = fine.Ground.load(), tuple(fine.load(ROOT / "models" / "map", n)[0] for n in ("fine", "second"))
+    cells = np.flatnonzero(ground.high(snow_map.LOWEST_M))
+    each = {d: g.set_index("site_id").reindex(places.site_id) for d, g in round8.by_day(r, list(places.site_id), runs).groupby("date")}
+    memory = looks.Memory(len(cells))
+    for d in runs:
+        with np.load(a.store / "looks" / f"{d:%Y-%m-%d}.npz") as z:
+            look = {k: z[k].astype("float32") for k in z.files}
+        memory.add(look, **{n: ground.spread(each[d][n].to_numpy(float))[cells].astype("float32") for n in ("amount", "snow")})
     with tempfile.TemporaryDirectory() as tmp:
         join_runs(a.live, runs, Path(tmp) / "gefs.npz")
         grounds = {"noaa": pd.read_csv(DATA / f"{GROUNDS['noaa']}_orography.csv", index_col=0).to_numpy()}
-        c = snow_map.cells(taught, second, target, read, Path(tmp) / "gefs.npz", grounds, sites, places, fine.Ground.load())
+        c = snow_map.cells(taught, second, target, read, Path(tmp) / "gefs.npz", grounds, sites, places, ground, memory.inputs())
     v = np.stack([np.round(np.nan_to_num(c) * 255), 0 * c, np.where(np.isnan(c), 255, 0)], -1)
     Image.fromarray(np.nan_to_num(v).astype("uint8").reshape(everywhere.NY, everywhere.NX, 3)).save(out, optimize=True)
     said = float(np.nansum(c)) * (everywhere.CELL_M / 1000) ** 2

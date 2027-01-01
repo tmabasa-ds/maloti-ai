@@ -41,6 +41,16 @@ def _look(job) -> dict:
     return looks.one_day(files, read, places, ground, cells)
 
 
+def remembered(work: Path, winter: int, places: pd.DataFrame, ground: fine.Ground, cells: np.ndarray):
+    """(day, what is known of each cell on the morning of that day) from 2 May to 1 October."""
+    r = {d: g.set_index("site_id").reindex(places.site_id) for d, g in pd.read_pickle(work / f"read_{winter}.pkl").groupby("date")}
+    days, memory = pd.date_range(f"{winter}-05-01", f"{winter}-09-30"), looks.Memory(len(cells))
+    with ProcessPoolExecutor(4) as ex:
+        for eve, look in zip(days, ex.map(_look, [(work, d) for d in days]), strict=True):
+            memory.add(look, **{n: ground.spread(r[eve][n].to_numpy(float))[cells].astype("float32") for n in ("amount", "snow")})
+            yield eve + pd.Timedelta(days=1), memory.inputs()
+
+
 def prepare(a, proto) -> None:
     places, ground = everyone()[1], fine.Ground.load()
     cells = np.flatnonzero(ground.high(LOWEST_M))
@@ -48,36 +58,29 @@ def prepare(a, proto) -> None:
     for w in a.winters:
         file = (a.gefs_dir or DATA / "blind") / f"gefs_{w}.npz"
         wx = weather(file, places)
-        days = pd.date_range(f"{w}-05-01", f"{w}-09-30")
         if not (a.work / f"read_{w}.pkl").exists():
             readings(a.work, w).to_pickle(a.work / f"read_{w}.pkl")
-        r = pd.read_pickle(a.work / f"read_{w}.pkl")
-        r = {d: g.set_index("site_id").reindex(places.site_id) for d, g in r.groupby("date")}
         chance = a.work / f"chances_{w}.pkl"
         q = {d: g.set_index("site_id").maloti.reindex(places.site_id).to_numpy() for d, g in pd.read_pickle(chance).groupby("date")} if chance.exists() else {}
-        memory, out = looks.Memory(len(cells)), {k: [] for k in ("x", "y", "circle", "chance", "day", "cell")}
-        with ProcessPoolExecutor(4) as ex:
-            for eve, look in zip(days, ex.map(_look, [(a.work, d) for d in days]), strict=True):
-                spread = {n: ground.spread(r[eve][n].to_numpy(float))[cells].astype("float32") for n in ("amount", "snow")}
-                memory.add(look, **spread)
-                day = eve + pd.Timedelta(days=1)
-                if day in boxes and day in wx:
-                    s = boxes[day]
-                    clear, share = (v.ravel()[cells] for v in fine.around(s))
-                    k = np.flatnonzero(s.ravel()[cells] > 0)
-                    if len(k):
-                        out["x"].append(np.column_stack([ground.inputs(cells[k], day, wx[day]), memory.inputs()[k]]))
-                        out["y"].append(s.ravel()[cells[k]] == 2)
-                        out["circle"].append(((clear >= 0.7) & (share >= 0.05))[k])
-                        out["chance"].append((ground.spread(q[day])[cells[k]] if day in q else np.full(len(k), np.nan)).astype("float32"))
-                        out["day"].append(np.full(len(k), day.to_datetime64()))
-                        out["cell"].append(cells[k].astype("int32"))
+        out = {k: [] for k in ("x", "y", "circle", "chance", "day", "cell")}
+        for day, known in remembered(a.work, w, places, ground, cells):
+            if day in boxes and day in wx:
+                s = boxes[day]
+                clear, share = (v.ravel()[cells] for v in fine.around(s))
+                k = np.flatnonzero(s.ravel()[cells] > 0)
+                if len(k):
+                    out["x"].append(np.column_stack([ground.inputs(cells[k], day, wx[day]), known[k]]))
+                    out["y"].append(s.ravel()[cells[k]] == 2)
+                    out["circle"].append(((clear >= 0.7) & (share >= 0.05))[k])
+                    out["chance"].append((ground.spread(q[day])[cells[k]] if day in q else np.full(len(k), np.nan)).astype("float32"))
+                    out["day"].append(np.full(len(k), day.to_datetime64()))
+                    out["cell"].append(cells[k].astype("int32"))
         np.savez(a.work / f"second_{w}.npz", **{k: np.concatenate(v) for k, v in out.items()})
         print(w, sum(map(len, out["y"])), "cells", flush=True)
 
 
-OLD = len(fine.CELL) + len(fine.WEATHER)  # the first inputs are those of version 1
-LAST_ND, LAST_AGE = OLD, OLD + 2
+OLD = LAST_ND = looks.LAST_ND
+LAST_AGE = OLD + 2
 PICTURE_ND, PICTURE_AGE = np.arange(-0.6, 0.9, 0.1), np.array([1.5, 2.5, 4.5, 7.5])
 LARGE_KM2 = 2000
 
@@ -109,7 +112,7 @@ def compare(d: dict, one, two, picture: np.ndarray) -> pd.DataFrame:
     """One row a morning: squared error, expected area and calls of each map."""
     first = d["chance"] * one.predict_proba(d["x"][:, :OLD])[:, 1]
     looked = np.isfinite(d["x"][:, LAST_ND])
-    second = np.where(looked, d["chance"] * two.predict_proba(d["x"])[:, 1], first)
+    second = d["chance"] * looks.share(one, two, d["x"])
     at = np.digitize(d["x"][:, LAST_ND], PICTURE_ND) * (len(PICTURE_AGE) + 1) + np.digitize(d["x"][:, LAST_AGE], PICTURE_AGE)
     last = np.where(looked, picture[at], 0.0)
     t = pd.DataFrame({"date": d["day"], "n": 1, "white": d["y"].astype(float)})
@@ -127,7 +130,8 @@ def summary(t: pd.DataFrame, u) -> dict:
     out = {"cells": int(tot.n), "white": int(tot.white), "days": len(t), "maps": {}, "over": {}, "large_mornings": len(large)}
     for m in ("two", "one", "picture"):
         out["maps"][m] = {"error": tot[f"e_{m}"] / tot.n, "said_over_seen": tot[f"said_{m}"] / tot.white, "right": tot[f"right_{m}"] / max(tot[f"called_{m}"], 1),
-                          "found": tot[f"right_{m}"] / tot.white, "large_said_over_seen": float(large[f"said_{m}"].sum() / large.white.sum()) if len(large) else None, "area_off_km2": float((t[f"said_{m}"] - t.white).abs().mean() * KM2)}
+                          "found": tot[f"right_{m}"] / tot.white, "large_said_over_seen": float(large[f"said_{m}"].sum() / large.white.sum()) if len(large) else None,
+                          "area_off_km2": float((t[f"said_{m}"] - t.white).abs().mean() * KM2)}
     for i, m in ((1, "one"), (2, "picture")):
         out["over"][m] = {"removed": 1 - tot.e_two / tot[f"e_{m}"], "range": [float(v) for v in np.quantile(1 - s[:, 0] / s[:, i], [0.025, 0.975])],
                           "by_winter": {str(w): float(1 - g.e_two.sum() / g[f"e_{m}"].sum()) for w, g in t.groupby(t.date.dt.year)}}

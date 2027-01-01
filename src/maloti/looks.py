@@ -12,12 +12,12 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from maloti.everywhere import CELL_M, FIRST_FILL, NX, to_cells
-from maloti.fine import Ground
+from maloti.fine import CELL, WEATHER, Ground
 
 REACH_M = 900.0  # a cell takes the nearest pixel, never one farther off than this
 CLEAR = 0.5
 LOOK = ["nd", "r1"]
-INPUTS = ["last_nd", "last_r1", "last_age", "last_amount", "eve_nd", "eve_cloud", "eve_amount", "eve_snow"]
+LAST_ND = len(CELL) + len(WEATHER)  # the looks follow the inputs of version 1
 
 
 def _pixels(z, j: int) -> tuple[np.ndarray, np.ndarray, dict[str, np.ndarray]]:
@@ -76,6 +76,17 @@ def one_day(files: list[Path], read: pd.DataFrame, places: pd.DataFrame, ground:
             cloud = np.minimum(cloud, c)
     with np.errstate(invalid="ignore", divide="ignore"):
         return {n: (t / weight).astype("float32") for n, t in total.items()} | {"cloud": cloud.astype("float32")}
+
+
+def share(one, two, x: np.ndarray) -> np.ndarray:
+    """The chance that a cell is white, given that its circle is snowy. A cell with no clear look yet keeps version 1."""
+    k = np.isfinite(x[:, LAST_ND])
+    out = np.empty(len(x))
+    if k.any():
+        out[k] = two.predict_proba(x[k])[:, 1]
+    if (~k).any():
+        out[~k] = one.predict_proba(x[~k, :LAST_ND])[:, 1]
+    return out
 
 
 class Memory:
