@@ -67,4 +67,4 @@ The middle member in place of the mean gives nearly the same (84% found, 30% rig
 - **The Weather Company**: [$500 a month](https://www.weathercompany.com/weather-data-apis/weather-data-apis-packages-pricing/) on a yearly term. The 30-day trial is for registered businesses. Storage terms not found.
 - **AccuWeather**: [no archive, and no rating of its service](https://developer.accuweather.com/documentation/terms-of-use).
 
-None can be recorded without permission. Google's WeatherNext model itself is open data (CC BY 4.0 once an hour old) and could be recorded.
+None clearly allows a record without permission. Google's WeatherNext model itself is kept by Google and open (CC BY 4.0) once the hours it forecasts are an hour past, so it can be read after the season.
