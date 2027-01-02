@@ -59,11 +59,15 @@ jobs:
         if: steps.earlier.outputs.complete != '' && github.ref == 'refs/heads/main'
         run: |
           [ -d ecmwf_earlier ] || exit 0
+          # Vercel deploys every branch from the folder web/, and this one holds data only: tell it not to, or each push mails a failed deployment
+          mkdir -p ecmwf_earlier/web && echo '{ "git": { "deploymentEnabled": false } }' > ecmwf_earlier/web/vercel.json
           url=$(git remote get-url origin); auth=$(git config --get http.https://github.com/.extraheader)
           cd ecmwf_earlier && git init -q -b ecmwf-earlier-data
           git config user.name "maloti-bot"; git config user.email "actions@users.noreply.github.com"
           git config http.https://github.com/.extraheader "$auth"
           git add . && git commit -qm "ECMWF control forecasts 2007 to 2015 from TIGGE (CC BY 4.0), finished winters [skip ci]"
+          # push only when a file has changed
+          if git fetch -q --depth 1 "$url" ecmwf-earlier-data && git diff --quiet FETCH_HEAD HEAD; then echo "The branch already holds these files"; exit 0; fi
           git push -qf "$url" ecmwf-earlier-data
       - name: Fetch TIGGE control forecasts, all seasons (lead 1)
         id: fetch
